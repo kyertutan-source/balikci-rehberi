@@ -1,0 +1,16 @@
+name = "balikci-rehberi"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Kota ve bildirilen hatalı sonuçlar için. Kurulum: npx wrangler kv namespace create BR
+# komutunun verdiği id'yi aşağıya yaz.
+[[kv_namespaces]]
+binding = "BR"
+id = "BURAYA_KV_ID"
+
+[vars]
+AYLIK_KOTA = "100"
+# Gizli değerler (koda yazılmaz):
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put REVENUECAT_SECRET

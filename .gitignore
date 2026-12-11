@@ -2,3 +2,6 @@ node_modules/
 www/claude.js
 .DS_Store
 *.apk
+www/pro.js
+server/node_modules/
+server/.wrangler/

@@ -199,6 +199,20 @@ footer a{color:inherit}
 .keyrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .keyrow input{flex:1 1 260px;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line,#9db4bd);border-radius:8px;background:var(--bg);color:var(--ink)}
 #keynote{font-size:14px;color:var(--mut)}
+.protag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;vertical-align:1px}
+.lock{border:1px dashed var(--acc);border-radius:12px;padding:16px;margin:12px 0;background:var(--card)}
+.lock p{margin:4px 0 12px;color:var(--mut)}
+#pdlg{max-width:440px;width:calc(100% - 24px);border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--ink)}
+#pdlg .pb{padding:18px 20px 22px}
+#pdlg ul{padding-left:20px;margin:8px 0 16px}
+#pdlg .plans{display:grid;gap:10px}
+#pdlg .plan{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+#pdlg .plan[aria-pressed=true]{border-color:var(--acc)}
+#pdlg .plan small{display:block;color:var(--mut)}
+#pdlg .fine{font-size:13px;color:var(--mut);margin-top:12px}
+#perr{color:var(--bad);font-size:14px;min-height:1em;margin-top:8px}
+#spots ol{padding-left:20px}
+.rep{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:0;margin-top:8px}
 </style>
 </head>
 <body>
@@ -244,7 +258,7 @@ footer a{color:inherit}
 </header>
 
 <nav id="nav" class="band" aria-label="Bölümler"><div class="scroll">
- <a href="#fc">Hava tahmini</a><a href="#turler">Türler</a><a href="#tani">Tür tanıma</a><a href="#log">Av günlüğü</a><a href="#galeri">Galeri</a><a href="#safety">Güvenlik ve sağlık</a><a href="#wear">Kıyafet</a><a href="#knots">Düğümler</a><a href="#gear">Ekipman listesi</a><a href="#rules">Kurallar</a><a href="#ayar">Ayarlar</a>
+ <a href="#fc">Hava tahmini</a><a href="#turler">Türler</a><a href="#tani">Tür tanıma</a><a href="#log">Av günlüğü</a><a href="#galeri">Galeri</a><a href="#safety">Güvenlik ve sağlık</a><a href="#wear">Kıyafet</a><a href="#knots">Düğümler</a><a href="#gear">Ekipman listesi</a><a href="#rules">Kurallar</a><a href="#ayar">Ayarlar</a><a href="#ayar" id="navpro">Pro</a>
 </div></nav>
 
 <section id="fc" class="band">
@@ -252,9 +266,9 @@ footer a{color:inherit}
   <h2 id="fch">Hava tahmini</h2>
   <p class="sub" id="fcsub">Kısa vade saat saat, orta vade 10 gün, uzun vade ay takvimi ve mevsim eğilimi.</p>
   <div class="tabs" role="group" aria-label="Tahmin süresi">
-   <button class="chip" data-fc="kisa" aria-pressed="true">Kısa vade · 12 saat</button>
+   <button class="chip" data-fc="kisa" aria-pressed="true">Kısa vade · 24 saat<span class="protag">Pro</span></button>
    <button class="chip" data-fc="orta" aria-pressed="false">Orta vade · 10 gün</button>
-   <button class="chip" data-fc="uzun" aria-pressed="false">Uzun vade · 30 gün ve 3 ay</button>
+   <button class="chip" data-fc="uzun" aria-pressed="false">Uzun vade · 30 gün ve 3 ay<span class="protag">Pro</span></button>
   </div>
   <div id="fcout"></div>
  </div>
@@ -282,7 +296,7 @@ footer a{color:inherit}
 <section id="tani" class="band" style="background:var(--foam)">
  <div class="wrap">
   <div>
-   <h2>Fotoğraftan tür tanıma</h2>
+   <h2>Fotoğraftan tür tanıma<span class="protag">Pro</span></h2>
    <p class="sub">Yakaladığın ya da gördüğün canlının net bir fotoğrafını seç. Yandan, tüm gövde ve yüzgeçler görünecek şekilde çekilmiş fotoğraf en iyi sonucu verir.</p>
    <div class="drop">
     <img id="idprev" alt="Seçilen fotoğraf" hidden>
@@ -306,13 +320,14 @@ footer a{color:inherit}
    <div><b id="s3">–</b><span id="s3l">En büyük balık</span></div>
    <div><b id="s4">–</b><span>En verimli yem</span></div>
   </div>
+  <div id="spots"></div>
   <div id="entries"></div>
  </div>
 </section>
 
 <section id="galeri" class="band">
  <div class="wrap">
-  <h2>Av galerim</h2>
+  <h2>Av galerim<span class="protag">Pro</span></h2>
   <p class="sub">Günlüğe fotoğrafla eklediğin avlar burada toplanır. Fotoğraflar sana özel saklanır.</p>
   <div id="gal"></div>
  </div>
@@ -389,12 +404,20 @@ footer a{color:inherit}
 <section id="ayar" class="band">
  <div class="wrap">
   <h2>Ayarlar</h2>
-  <h3>Fotoğraftan tür tanıma için Claude API anahtarı</h3>
+  <h3>Balıkçının Rehberi Pro</h3>
+  <div id="substat" class="sub"></div>
+  <div class="keyrow"><button class="btn" id="subbuy" type="button">Pro'ya geç</button><button class="btn g" id="subrestore" type="button">Satın alımları geri yükle</button><button class="btn g" id="submanage" type="button" hidden>Aboneliği yönet</button></div>
+  <h3 style="margin-top:22px">Bildirimler</h3>
+  <label class="ck"><input type="checkbox" id="notif"> İyi av günlerinden bir önceki akşam haber ver (Pro)</label>
+  <div id="keybox">
+  <h3 style="margin-top:22px">Test modu: Claude API anahtarı</h3>
   <p class="sub">Tür tanıma Claude'a fotoğraf gönderir. Bunun için Anthropic Console'dan (console.anthropic.com › API Keys) alacağın bir API anahtarı gerekir. Anahtar yalnızca bu telefonda saklanır, başka bir yere gönderilmez; her tanıma birkaç sent (ABD doları) API ücreti tutar.</p>
   <div class="keyrow"><input id="apikey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." aria-label="Claude API anahtarı"><button class="btn" id="keysave" type="button">Kaydet</button><button class="btn g" id="keydel" type="button">Sil</button></div>
   <div id="keynote" role="status"></div>
+  </div>
   <h3 style="margin-top:22px">Verilerin</h3>
   <p class="sub">Av günlüğün ve fotoğrafların yalnızca bu telefonda saklanır. Uygulamayı silersen ya da verilerini temizlersen kayıtlar da silinir.</p>
+  <p class="sub"><a href="privacy.html">Gizlilik politikası</a></p>
  </div>
 </section>
 
@@ -426,8 +449,30 @@ footer a{color:inherit}
  </form>
  <datalist id="yeml"></datalist>
 </dialog>
+<dialog id="pdlg" aria-labelledby="pt">
+ <div class="dh"><h2 id="pt">Balıkçının Rehberi Pro</h2><button class="x" id="px" aria-label="Kapat" type="button">×</button></div>
+ <div class="pb">
+  <ul>
+   <li>Fotoğraftan tür tanıma (ayda 100 tanıma)</li>
+   <li>Saatlik ve 10 günlük hava ve dalga tahmini</li>
+   <li>30 günlük ay takvimi ve 3 aylık eğilim</li>
+   <li>İyi av günü bildirimleri</li>
+   <li>Sınırsız fotoğraflı av günlüğü, galeri ve en verimli noktaların</li>
+  </ul>
+  <div class="plans">
+   <button class="plan" data-plan="annual" aria-pressed="true" type="button"><span><b>Yıllık</b><small id="pa-note">En avantajlı</small></span><b id="pa-price"></b></button>
+   <button class="plan" data-plan="monthly" aria-pressed="false" type="button"><span><b>Aylık</b><small id="pm-note">İstediğin zaman iptal et</small></span><b id="pm-price"></b></button>
+  </div>
+  <button class="btn" id="pbuy" type="button" style="width:100%;margin-top:14px">Devam et</button>
+  <div id="perr" role="alert"></div>
+  <p class="fine">Ödeme Google Play hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir; Google Play › Ödemeler ve abonelikler bölümünden iptal edebilirsin. Ücretsiz deneme varsa, deneme bitmeden iptal edersen ücret alınmaz. <a href="privacy.html">Gizlilik politikası</a></p>
+  <button class="rep" id="prestore" type="button">Satın alımları geri yükle</button>
+ </div>
+</dialog>
 <dialog id="idlg" aria-label="Fotoğraf"><div class="dh"><h2 id="it">Fotoğraf</h2><button class="x" id="ix" aria-label="Kapat">×</button></div><img id="bigimg" alt=""></dialog>
 
+<script src="config.js"></script>
+<script src="pro.js"></script>
 <script src="claude.js"></script>
 <script>
 // Fotoğraflar telefonda IndexedDB'de tutulur
@@ -1229,6 +1274,7 @@ $("f-reg").innerHTML=REG.map(r=>`<option value="${r.id}">${esc(r.ad)}</option>`)
 $("f-tur").innerHTML=[...SP].sort((a,b)=>a.ad.localeCompare(b.ad,"tr")).map(s=>`<option value="${s.id}">${esc(s.ad)}</option>`).join("")+`<option value="diger">Diğer</option>`;
 $("yeml").innerHTML=[...new Set(SP.flatMap(s=>s.yem.concat(s.alt)))].map(y=>`<option value="${esc(y)}">`).join("");
 function openForm(en,tur,file,boy){
+ if(!en&&!PRO&&LOG.length>=FREE_LOG){openPay();return}
  EDIT=en||null;PEND=file||null;$("ferr").textContent="";
  $("ft").textContent=en?"Kaydı düzenle":"Yeni av";
  $("f-date").value=en?en.tarih:ymd(selDate());
@@ -1240,7 +1286,7 @@ function openForm(en,tur,file,boy){
  $("f-boy").value=en?en.boy||"":"";$("f-kg").value=en?en.kg||"":"";
  $("f-yem").value=en?en.yem||"":"";$("f-not").value=en?en.not||"":"";
  $("f-birak").checked=!!(en&&en.birak);$("f-foto").value="";
- $("f-foto").parentElement.style.display=ASSETS?"":"none";
+ $("f-foto").parentElement.style.display=ASSETS&&PRO?"":"none";if(!PRO)PEND=null;
  if(boy)$("f-boy").value=boy;
  $("f-foto").parentElement.firstChild.textContent=PEND&&ASSETS?"Fotoğraf (tanıma ekranındaki fotoğraf eklenecek)":"Fotoğraf";
  $("fsave").disabled=false;$("fdlg").showModal();
@@ -1292,19 +1338,21 @@ async function initLog(){
 }
 // fotoğraftan tür tanıma
 let SAMPLE=null,IDF=null,IDC=null;
-$("idfile").onchange=e=>{const f=e.target.files[0];if(!f)return;IDF=f;const im=$("idprev");im.src=URL.createObjectURL(f);im.hidden=false;SAMPLE=getKey()?1:null;$("idgo").disabled=!SAMPLE;if(!SAMPLE)$("idres").innerHTML='<h3>Sonuç</h3><p class="sub">Tür tanıma için önce <a href="#ayar">Ayarlar</a> bölümüne Claude API anahtarını gir.</p>'};
+$("idfile").onchange=e=>{const f=e.target.files[0];if(!f)return;IDF=f;const im=$("idprev");im.src=URL.createObjectURL(f);im.hidden=false;SAMPLE=canId()?1:null;$("idgo").disabled=false;if(!SAMPLE&&!useServer())$("idres").innerHTML='<h3>Sonuç</h3><p class="sub">Test modunda tür tanıma için önce <a href="#ayar">Ayarlar</a> bölümüne Claude API anahtarını gir.</p>'};
 $("idstop").onclick=()=>IDC&&IDC.abort();
 $("idgo").onclick=async()=>{
- if(!SAMPLE||!IDF)return;
+ if(!IDF)return;
+ if(!PRO){openPay();return}
+ if(!SAMPLE)return;
  IDC=new AbortController();$("idgo").disabled=true;$("idstop").hidden=false;
  $("idres").innerHTML='<h3>Sonuç</h3><p>İnceleniyor… Bu 10–40 saniye sürebilir.</p>';
  const list=SP.map(s=>s.id+" = "+s.ad+" ("+s.lat+")").join("\n");
  const prompt="Türkiye'nin denizlerindeki, göllerindeki ve akarsularındaki balık ve su ürünleri konusunda uzman bir balıkçı ve biyologsun. Ekteki fotoğraftaki canlıyı tanı.\n\nRehberdeki türler (id = ad (latince)):\n"+list+"\n\nCanlı bu listedeyse id alanına listedeki id'yi yaz; listede yoksa id null olsun ve adını yine yaz. Yalnızca şu JSON nesnesini döndür, başka metin yazma:\n{\"id\": \"listeden id ya da null\", \"ad\": \"Türkçe yaygın adı\", \"latin\": \"bilimsel adı\", \"guven\": 0-100 arası tam sayı, \"neden\": \"fotoğrafta gördüğün ayırt edici özellikler, en fazla 2 cümle\", \"benzer\": [{\"ad\": \"karışabilecek tür\", \"fark\": \"nasıl ayırt edilir, kısa\"}], \"boy_cm\": tahmini boy sayı ya da null, \"uyari\": \"zehirli, zehirli dikenli, korunan ya da avı yasak, istilacı ise kısa Türkçe uyarı; yoksa boş metin\"}\nFotoğrafta balık ya da su ürünü yoksa id null, ad boş metin olsun ve neden alanında açıkla. Tüm metinler Türkçe olsun.";
  try{
-  const img=await shrink(IDF);const r=await BRClaude.identify({apiKey:getKey(),prompt,image:img,signal:IDC.signal});
+  const img=await shrink(IDF);const r=useServer()?await idServer(img,IDC.signal):await BRClaude.identify({apiKey:getKey(),prompt,image:img,signal:IDC.signal});LASTID=r;
   showId(r||{});
  }catch(e){
-  const c=e&&e.code,msg={bad_key:"API anahtarı geçersiz ya da yetkisiz; Ayarlar'dan kontrol et.",offline:"İnternet bağlantısı yok.",cancelled:"Durduruldu.",not_granted:"Tür tanıma için Claude izni verilmedi.",sampling_disabled:"Bu hesapta Claude kullanılamıyor.",images_unavailable:"Bu görünümde fotoğraf gönderilemiyor.",image_rejected:"Bu fotoğraf kullanılamadı; başka bir JPEG ya da PNG dene.",rate_limited:"Çok fazla istek; biraz sonra tekrar dene.",invalid_json:"Yanıt okunamadı; tekrar dene.",refused:"Bu fotoğraf için yanıt verilemedi.",session_expired:"Oturum süresi doldu; claude.ai'ye yeniden gir."}[c]||"Tanıma yapılamadı; tekrar dene.";
+  const c=e&&e.code,msg={not_pro:"Tür tanıma Pro aboneliği gerektirir.",quota:"Bu ayki tanıma hakkın doldu; gelecek ay yenilenir.",upstream:"Sunucu şu an yanıt vermiyor; biraz sonra tekrar dene.",bad_key:"API anahtarı geçersiz ya da yetkisiz; Ayarlar'dan kontrol et.",offline:"İnternet bağlantısı yok.",cancelled:"Durduruldu.",not_granted:"Tür tanıma için Claude izni verilmedi.",sampling_disabled:"Bu hesapta Claude kullanılamıyor.",images_unavailable:"Bu görünümde fotoğraf gönderilemiyor.",image_rejected:"Bu fotoğraf kullanılamadı; başka bir JPEG ya da PNG dene.",rate_limited:"Çok fazla istek; biraz sonra tekrar dene.",invalid_json:"Yanıt okunamadı; tekrar dene.",refused:"Bu fotoğraf için yanıt verilemedi.",session_expired:"Oturum süresi doldu; claude.ai'ye yeniden gir."}[c]||"Tanıma yapılamadı; tekrar dene.";
   $("idres").innerHTML='<h3>Sonuç</h3><p></p>';$("idres").querySelector("p").textContent=msg;
  }finally{$("idgo").disabled=false;$("idstop").hidden=true;IDC=null}
 };
@@ -1312,7 +1360,8 @@ function showId(r){
  const sp=SP.find(s=>s.id===r.id),g=Math.max(0,Math.min(100,parseInt(r.guven)||0)),boy=+r.boy_cm>0?Math.round(+r.boy_cm):null;
  if(!r.ad&&!sp){$("idres").innerHTML='<h3>Sonuç</h3><p></p>';$("idres").querySelector("p").textContent=String(r.neden||"Fotoğrafta bir balık ya da su ürünü bulunamadı.");return}
  const ben=Array.isArray(r.benzer)?r.benzer.slice(0,3):[];
- $("idres").innerHTML=`${sp?fish(sp.f,260,70):""}<h3>${esc(sp?sp.ad:r.ad)}</h3><div class="lat">${esc(r.latin||(sp?sp.lat:""))}</div><div class="meta" style="margin-top:8px">Güven %${g}</div><div class="conf"><i style="width:${g}%;background:${scCol(g)}"></i></div>${r.uyari?`<div class="warn" style="margin:0 0 12px">${esc(r.uyari)}</div>`:""}<p>${esc(r.neden||"")}</p>${ben.length?`<h4>Karışabilecek türler</h4><ul>${ben.map(b=>`<li><b>${esc(b&&b.ad)}</b>: ${esc(b&&b.fark)}</li>`).join("")}</ul>`:""}${boy?`<p class="meta">Tahmini boy yaklaşık ${boy} cm${sp&&parseInt(sp.boy)?`; asgari boy ${esc(sp.boy)}. ${boy<parseInt(sp.boy)?"Boyu tutmuyor olabilir, ölç ve gerekiyorsa bırak.":"Yine de mutlaka ölç."}`:""}</p>`:""}${sp?"":`<p class="meta">Bu tür rehberde henüz yok.</p>`}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${sp?`<button class="btn g" id="idcard">Tür kartını aç</button>`:""}<button class="btn" id="idlog">Günlüğe ekle</button></div><p class="legend">Fotoğraftan tanıma hata yapabilir. Yasak ya da korunan bir türden şüpheleniyorsan balığı hemen suya bırak.</p>`;
+ $("idres").innerHTML=`${sp?fish(sp.f,260,70):""}<h3>${esc(sp?sp.ad:r.ad)}</h3><div class="lat">${esc(r.latin||(sp?sp.lat:""))}</div><div class="meta" style="margin-top:8px">Güven %${g}</div><div class="conf"><i style="width:${g}%;background:${scCol(g)}"></i></div>${r.uyari?`<div class="warn" style="margin:0 0 12px">${esc(r.uyari)}</div>`:""}<p>${esc(r.neden||"")}</p>${ben.length?`<h4>Karışabilecek türler</h4><ul>${ben.map(b=>`<li><b>${esc(b&&b.ad)}</b>: ${esc(b&&b.fark)}</li>`).join("")}</ul>`:""}${boy?`<p class="meta">Tahmini boy yaklaşık ${boy} cm${sp&&parseInt(sp.boy)?`; asgari boy ${esc(sp.boy)}. ${boy<parseInt(sp.boy)?"Boyu tutmuyor olabilir, ölç ve gerekiyorsa bırak.":"Yine de mutlaka ölç."}`:""}</p>`:""}${sp?"":`<p class="meta">Bu tür rehberde henüz yok.</p>`}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${sp?`<button class="btn g" id="idcard">Tür kartını aç</button>`:""}<button class="btn" id="idlog">Günlüğe ekle</button></div><p class="legend">Fotoğraftan tanıma yapay zekâ ile yapılır ve hata yapabilir. Yasak ya da korunan bir türden şüpheleniyorsan balığı hemen suya bırak.</p><button class="rep" id="idrep" type="button">Sonuç yanlış mı? Bildir</button>`;
+ $("idrep").onclick=reportId;
  if(sp)$("idcard").onclick=()=>openSp(sp.id);
  $("idlog").onclick=()=>openForm(null,sp?sp.id:"diger",IDF,boy);
 }
@@ -1351,8 +1400,118 @@ async function loadWx(force){
   if(my!==busy)return;
   if(cached)use(cached,false);else note(navigator.onLine===false?"İnternet bağlantısı yok; hava verisi alınamadı. Ay, güneş ve türler yine çalışır.":"Hava verisi alınamadı.","Tekrar dene");
  }
- renderDay();renderFc();
+ renderDay();renderFc();if(typeof planNotif==='function')planNotif();
 }
+// ---- Pro ----
+const CFG=window.BR_CONFIG||{},FREE_DAYS=4,FREE_LOG=20;
+let PRO=false,LASTID=null,OFFER=null,PLAN="annual";
+const useServer=()=>!!CFG.apiUrl&&!(window.BRPro&&BRPro.isTest());
+const canId=()=>useServer()?PRO:!!getKey();
+function lockBox(t){return `<div class="lock"><b>Pro özelliği</b><p>${esc(t)}</p><button class="btn" data-pay type="button">Pro'ya geç</button></div>`}
+document.addEventListener("click",e=>{if(e.target.closest("[data-pay]"))openPay()});
+async function idServer(img,signal){
+ const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=()=>rej(r.error);r.readAsDataURL(img)});
+ const uid=await BRPro.userId();
+ let r;
+ try{r=await fetch(CFG.apiUrl.replace(/\/$/,"")+"/identify",{method:"POST",signal,headers:{"content-type":"application/json"},body:JSON.stringify({uid,image:b64,media:img.type||"image/jpeg",species:SP.map(s=>s.id+" = "+s.ad+" ("+s.lat+")")})})}
+ catch(e){throw Object.assign(new Error("x"),{code:e&&e.name==="AbortError"?"cancelled":"offline"})}
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw Object.assign(new Error("x"),{code:j.error||"upstream"});
+ return j.result||{};
+}
+async function reportId(){
+ const b=$("idrep");b.disabled=true;
+ try{
+  if(useServer())await fetch(CFG.apiUrl.replace(/\/$/,"")+"/report",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({uid:await BRPro.userId(),result:LASTID})});
+  else{const a=lsg("brh-reports",[]);a.push({at:Date.now(),result:LASTID});lss("brh-reports",a.slice(-50))}
+  b.textContent="Teşekkürler, bildirimin alındı.";
+ }catch(e){b.textContent="Gönderilemedi, tekrar dene.";b.disabled=false}
+}
+function openPay(){
+ if(PRO&&!(window.BRPro&&BRPro.isTest())){location.hash="#ayar";return}
+ $("perr").textContent="";
+ $("pa-price").textContent=OFFER&&OFFER.annual?OFFER.annual.price+" / yıl":CFG.annualFallback||"";
+ $("pm-price").textContent=OFFER&&OFFER.monthly?OFFER.monthly.price+" / ay":CFG.monthlyFallback||"";
+ const tr=OFFER&&((OFFER.annual&&OFFER.annual.trial)||(OFFER.monthly&&OFFER.monthly.trial));
+ $("pbuy").textContent=tr?"7 gün ücretsiz dene":"Devam et";
+ $("pdlg").showModal();
+ if(window.BRPro&&!BRPro.isTest()&&!OFFER)BRPro.offerings().then(o=>{OFFER=o;if($("pdlg").open&&o)openPay()}).catch(()=>{});
+}
+document.querySelectorAll("#pdlg .plan").forEach(b=>b.onclick=()=>{PLAN=b.dataset.plan;document.querySelectorAll("#pdlg .plan").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("px").onclick=()=>$("pdlg").close();
+$("pdlg").addEventListener("click",e=>{if(e.target===$("pdlg"))$("pdlg").close()});
+$("pbuy").onclick=async()=>{
+ if(!window.BRPro)return;
+ if(BRPro.isTest()){$("perr").textContent="Test sürümü: satın alma mağaza kurulunca açılacak. Pro özellikleri şu an zaten açık.";return}
+ $("pbuy").disabled=true;$("perr").textContent="";
+ try{
+  if(!OFFER)OFFER=await BRPro.offerings();
+  const p=OFFER&&OFFER[PLAN];
+  if(!p){$("perr").textContent="Abonelik seçenekleri yüklenemedi; internet bağlantını kontrol et.";return}
+  const r=await BRPro.buy(p.pkg);
+  if(r.ok){$("pdlg").close()}else if(!r.cancelled)$("perr").textContent=r.error;
+ }catch(e){$("perr").textContent="Satın alma başlatılamadı."}finally{$("pbuy").disabled=false}
+};
+const doRestore=async()=>{try{const s=await BRPro.restore();$("substat").textContent=s.pro?"Pro aboneliğin geri yüklendi.":"Bu Google hesabında etkin bir Pro aboneliği bulunamadı."}catch(e){$("substat").textContent="Geri yükleme yapılamadı."}};
+$("prestore").onclick=()=>{$("pdlg").close();location.hash="#ayar";doRestore()};
+$("subrestore").onclick=doRestore;
+$("subbuy").onclick=openPay;
+$("submanage").onclick=()=>{const s=BRPro.get();window.open(s.manageUrl||"https://play.google.com/store/account/subscriptions","_blank")};
+$("notif").checked=lsg("brh-notif",false);
+$("notif").onchange=async e=>{
+ if(e.target.checked&&!PRO){e.target.checked=false;openPay();return}
+ lss("brh-notif",e.target.checked);
+ if(e.target.checked)planNotif();else if(window.BRPro)BRPro.cancelGoodDays().catch(()=>{});
+};
+function planNotif(){
+ if(!PRO||!lsg("brh-notif",false)||!window.BRPro||!WX)return;
+ const r=reg(),days=Object.entries(WX.days).map(([k,w])=>{const[y,m,d]=k.split("-").map(Number),dt=new Date(y,m-1,d,12);return{dt,w,sc:scoreOf(w,dt).sc}}).filter(x=>x.sc>=75&&x.dt>new Date()).slice(0,5);
+ BRPro.scheduleGoodDays(days.map(x=>({date:x.dt,title:"Yarın iyi av günü: "+r.ad,body:`Puan ${x.sc}. ${x.w.dir} ${Math.round(x.w.wind)} km/sa, ${Math.round(x.w.hi)}°. ${x.w.phrase||""}`.trim()}))).then(s=>{if(s&&s.denied){$("notif").checked=false;lss("brh-notif",false)}}).catch(()=>{});
+}
+function applyPro(){
+ const test=window.BRPro&&BRPro.isTest();
+ $("keybox").hidden=!test&&!!CFG.apiUrl;
+ $("navpro").hidden=PRO&&!test;
+ $("subbuy").hidden=PRO&&!test;
+ $("submanage").hidden=!PRO||test;
+ const s=window.BRPro?BRPro.get():{};
+ $("substat").textContent=test?"Test sürümü: Pro özellikleri açık. Mağaza ve abonelik ayarları yapılınca gerçek satın alma devreye girer.":PRO?"Pro aboneliğin etkin"+(s.until?" · yenilenme "+new Date(s.until).toLocaleDateString("tr-TR"):"")+"."+(s.userId?" Kimliğin: "+s.userId:""):"Ücretsiz sürümdesin. Pro ile tür tanıma, uzun vade tahmin, bildirimler ve sınırsız fotoğraflı günlük açılır.";
+ [...$("day").options].forEach(o=>{const i=+o.value;o.disabled=!PRO&&i>=FREE_DAYS;o.textContent=o.textContent.replace(" · Pro","")+(!PRO&&i>=FREE_DAYS?" · Pro":"")});
+ if(!PRO&&S.day>=FREE_DAYS){S.day=0;$("day").value=0}
+ SAMPLE=canId()?1:null;
+ refreshAll();renderLog();planNotif();
+}
+async function initPro(){
+ if(!window.BRPro){PRO=true;applyPro();return}
+ BRPro.onChange(s=>{const was=PRO;PRO=!!s.pro;if(was!==PRO||!initPro.done){initPro.done=1;applyPro()}});
+ await BRPro.init();
+ if(!initPro.done){initPro.done=1;PRO=!!BRPro.get().pro;applyPro()}
+}
+// Kilitler: tahmin sekmeleri, galeri, en verimli noktalar
+const _renderFc=renderFc;
+renderFc=function(){
+ _renderFc();
+ if(PRO)return;
+ if(S.fc==="kisa")$("fcout").innerHTML=lockBox("Saat saat rüzgar, hamle, yağış ve dalga tahmini Pro'da.");
+ else if(S.fc==="uzun")$("fcout").innerHTML=lockBox("30 günlük ay takvimi, en iyi av günleri ve 3 aylık mevsim eğilimi Pro'da.");
+ else{document.querySelectorAll("#fcout .dr").forEach(b=>{if(+b.dataset.i>=FREE_DAYS)b.remove()});const dl=document.querySelector("#fcout .dl");if(dl)dl.insertAdjacentHTML("afterend",lockBox("Ücretsiz sürümde bugün ve sonraki 3 gün. 10 günlük tahmin Pro'da."))}
+};
+const _renderLog=renderLog;
+renderLog=function(){
+ _renderLog();
+ if(!PRO){$("gal").innerHTML=lockBox("Fotoğraflı av kayıtların ve galerin Pro'da.");$("spots").innerHTML=LOG.length>=3?lockBox("Günlüğünden en verimli noktalarını, yemlerini ve saatlerini çıkarma Pro'da."):"";
+  if(LOG.length>=FREE_LOG-3)$("lognote").textContent=`Ücretsiz sürümde ${FREE_LOG} kayda kadar. Şu an ${LOG.length} kayıt var.`;return}
+ renderSpots();
+};
+function renderSpots(){
+ if(LOG.length<3){$("spots").innerHTML="";return}
+ const g={};
+ for(const e of LOG){const k=(e.reg||"")+"|"+String(e.yer||"").trim().toLocaleLowerCase("tr");const o=g[k]||(g[k]={reg:e.reg,yer:String(e.yer||"").trim(),n:0,adet:0,tur:{},yem:{},ay:{}});o.n++;o.adet+=+e.adet||0;o.tur[e.tur]=(o.tur[e.tur]||0)+(+e.adet||1);if(e.yem)o.yem[e.yem]=(o.yem[e.yem]||0)+(+e.adet||1);if(e.ay)o.ay[e.ay]=(o.ay[e.ay]||0)+(+e.adet||1)}
+ const top=o=>{const x=Object.entries(o).sort((a,b)=>b[1]-a[1])[0];return x?x[0]:""};
+ const xs=Object.values(g).sort((a,b)=>b.adet/b.n-a.adet/a.n).slice(0,5);
+ $("spots").innerHTML=`<h3>En verimli noktaların</h3><ol>${xs.map(o=>`<li><b>${esc(o.yer||regName(o.reg)||"Yer belirtilmemiş")}</b>${o.yer?" · "+esc(regName(o.reg)):""}: çıkış başına ${(o.adet/o.n).toFixed(1)} balık, ${o.n} çıkış. En çok ${esc(spName(top(o.tur)))}${top(o.yem)?", en iyi yem "+esc(top(o.yem)):""}${top(o.ay)?", en verimli ay evresi "+esc(top(o.ay)):""}.</li>`).join("")}</ol>`;
+}
+$("day").addEventListener("change",e=>{if(!PRO&&+e.target.value>=FREE_DAYS){S.day=0;e.target.value=0;openPay()}},true);
 // kontroller
 function refreshAll(){renderPins();renderList();renderToday();renderDay();renderFc()}
 $("reg").innerHTML=REG.map(r=>`<option value="${r.id}">${esc(r.ad)}</option>`).join("");
@@ -1375,11 +1534,12 @@ renderEq();refreshAll();renderLog();
 note("Hava verisi için bağlantı kuruluyor…");
 loadWx();
 initLog();
-SAMPLE=getKey()?1:null;
+initPro();
+SAMPLE=canId()?1:null;
 $("apikey").value=getKey();
 const keyNote=()=>{$("keynote").textContent=getKey()?"Anahtar kayıtlı. Tür tanıma açık.":"Anahtar yok. Tür tanıma kapalı."};keyNote();
-$("keysave").onclick=()=>{const v=$("apikey").value.trim();if(!/^sk-ant-/.test(v)){$("keynote").textContent="Bu bir Claude API anahtarına benzemiyor (sk-ant- ile başlar).";return}try{localStorage.setItem("brh-key",v)}catch(e){}SAMPLE=1;if(IDF)$("idgo").disabled=false;keyNote()};
-$("keydel").onclick=()=>{try{localStorage.removeItem("brh-key")}catch(e){}$("apikey").value="";SAMPLE=null;$("idgo").disabled=true;keyNote()};
+$("keysave").onclick=()=>{const v=$("apikey").value.trim();if(!/^sk-ant-/.test(v)){$("keynote").textContent="Bu bir Claude API anahtarına benzemiyor (sk-ant- ile başlar).";return}try{localStorage.setItem("brh-key",v)}catch(e){}SAMPLE=canId()?1:null;keyNote()};
+$("keydel").onclick=()=>{try{localStorage.removeItem("brh-key")}catch(e){}$("apikey").value="";SAMPLE=canId()?1:null;keyNote()};
 }
 </script>
 </body>
