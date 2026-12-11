@@ -347,6 +347,24 @@ footer{background:var(--bg)}
 .sp-pane h4{margin:16px 0 6px}.sp-pane h4:first-child{margin-top:0}
 .sp-pane p{margin:0}.sp-pane ul,.sp-pane ol{margin:0;padding-left:20px}
 .sp-pane .months{margin-top:4px}
+/* uyarılar, tarifler, satıcılar */
+.alrts{display:grid;gap:8px;margin:12px 0}
+.alrt{border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:var(--card)}
+.alrt b{display:block}.alrt small{display:block;opacity:.85;margin-top:2px;line-height:1.45}
+.alrt.l1{border-color:#c98a00}.alrt.l2{border-color:#e06a1b}.alrt.l3{border-color:#d3322b}
+.alrt .lv{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+.alrt.l1 .lv{color:#c98a00}.alrt.l2 .lv{color:#e06a1b}.alrt.l3 .lv{color:#d3322b}
+.dr .al{display:block;font-size:12px;font-weight:600;margin-top:2px}
+.dr .al.l1{color:#c98a00}.dr .al.l2{color:#e06a1b}.dr .al.l3{color:#d3322b}
+.trf{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;background:var(--card)}
+.trf summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px}
+.trf summary::-webkit-details-marker{display:none}
+.trf summary small{font-weight:400;opacity:.75;white-space:nowrap}
+.trf>div{padding:0 14px 14px}.trf h5{margin:10px 0 4px;font-size:14px}
+.sat{display:grid;gap:10px;margin-top:12px}
+.sat>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.sat .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sat .row a{min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:inherit;font-size:14px}
 /* karşılama ekranı */
 #welcome{position:fixed;inset:0;z-index:100;background:#F2F2F7;display:flex;flex-direction:column;overflow:hidden;transition:opacity .35s ease,transform .35s ease}
 #welcome.out{opacity:0;transform:scale(1.02);pointer-events:none}
@@ -381,6 +399,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
     <label for="day">Av günü<select id="day"></select></label>
    </div>
    <div id="score"><span class="big" id="sc">–</span><div><span class="tag" id="sctag">Hesaplanıyor</span><div id="scwhy"></div></div></div>
+   <div id="alerts" class="alrts" aria-live="polite"></div>
    <div class="read">
     <div><b id="r-wind">–</b><span>Rüzgar km/sa (hamle)</span></div>
     <div><b id="r-wave">–</b><span>Dalga, açık deniz</span></div>
@@ -412,7 +431,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
  </div>
 </header>
 
-<section id="rmenu" class="band"><div class="wrap"><div class="over">Bilgi ve araçlar</div><h2>Rehber</h2><div class="tiles"><a href="#safety"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6L12 3z"/></svg><span>Güvenlik ve ilk yardım</span></a><a href="#wear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3.5 6 5.5 10 8 9v12h8V9l2.5 1 2-4L16 3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></svg><span>Kıyafet önerisi</span></a><a href="#knots"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-3 2.5-5 5-5s4 2 3 5-2 5 1 5 5-2 9-5"/><circle cx="8" cy="12" r="2.5"/></svg><span>Düğümler</span></a><a href="#gear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Ekipman listesi</span></a><a href="#rules"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6h5L5 8zM19 8l-2.5 6h5L19 8z"/></svg><span>Kurallar ve yasaklar</span></a><a href="#tani"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3"/></svg><span>Fotoğraftan tür tanıma</span></a><a href="#ayar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Ayarlar ve Pro</span></a></div></div></section>
+<section id="rmenu" class="band"><div class="wrap"><div class="over">Bilgi ve araçlar</div><h2>Rehber</h2><div class="tiles"><a href="#satici"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Yakındaki satıcılar</span></a><a href="#safety"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6L12 3z"/></svg><span>Güvenlik ve ilk yardım</span></a><a href="#wear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3.5 6 5.5 10 8 9v12h8V9l2.5 1 2-4L16 3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></svg><span>Kıyafet önerisi</span></a><a href="#knots"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-3 2.5-5 5-5s4 2 3 5-2 5 1 5 5-2 9-5"/><circle cx="8" cy="12" r="2.5"/></svg><span>Düğümler</span></a><a href="#gear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Ekipman listesi</span></a><a href="#rules"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6h5L5 8zM19 8l-2.5 6h5L19 8z"/></svg><span>Kurallar ve yasaklar</span></a><a href="#tani"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3"/></svg><span>Fotoğraftan tür tanıma</span></a><a href="#ayar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Ayarlar ve Pro</span></a></div></div></section>
 <section id="harita" class="band"><div class="wrap"><div class="over">23 bölge</div><h2>Harita</h2><p class="sub">Bir noktaya dokun, o bölgenin havası ve türleri her sekmede kullanılır.</p><div id="mapslot"></div></div></section>
 <nav id="nav" class="band" aria-label="Bölümler"><div class="scroll">
  <a href="#fc">Hava tahmini</a><a href="#turler">Türler</a><a href="#tani">Tür tanıma</a><a href="#log">Av günlüğü</a><a href="#galeri">Galeri</a><a href="#safety">Güvenlik ve sağlık</a><a href="#wear">Kıyafet</a><a href="#knots">Düğümler</a><a href="#gear">Ekipman listesi</a><a href="#rules">Kurallar</a><a href="#ayar">Ayarlar</a><a href="#ayar" id="navpro">Pro</a>
@@ -487,6 +506,25 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
   <h2>Av galerim<span class="protag">Pro</span></h2>
   <p class="sub">Günlüğe fotoğrafla eklediğin avlar burada toplanır. Fotoğraflar sana özel saklanır.</p>
   <div id="gal"></div>
+ </div>
+</section>
+
+<section id="satici" class="band">
+ <div class="wrap">
+  <h2>Yakındaki satıcılar</h2>
+  <p class="sub">Yemci, olta ve av malzemecileri ile balıkçılar. Veriler OpenStreetMap'ten gelir; her dükkan haritada kayıtlı olmayabilir, o yüzden harita uygulamasında arama bağlantıları da var.</p>
+  <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
+   <button class="btn" id="satbul" type="button">Konumuma göre bul</button>
+   <button class="btn g" id="satbolge" type="button">Seçili bölgeye göre bul</button>
+  </div>
+  <div class="tabs" role="group" aria-label="Satıcı türü" style="margin-top:12px">
+   <button class="chip" data-st="hepsi" aria-pressed="true" type="button">Hepsi</button>
+   <button class="chip" data-st="av" aria-pressed="false" type="button">Yem ve av malzemesi</button>
+   <button class="chip" data-st="balik" aria-pressed="false" type="button">Balıkçı</button>
+  </div>
+  <div id="satnote" class="sub" role="status" style="margin-top:10px"></div>
+  <div id="satlist" class="sat"></div>
+  <div id="satara" class="sub" style="margin-top:12px"></div>
  </div>
 </section>
 
@@ -633,6 +671,10 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 <script src="config.js"></script>
 <script src="pro.js"></script>
 <script src="claude.js"></script>
+<script src="konum.js"></script>
+<script src="data/tarifler.js"></script>
+<script src="data/uyarilar.js"></script>
+<script src="data/saticilar.js"></script>
 <script>
 // Tür fotoğrafları: Wikipedia/Wikimedia Commons'tan özgür lisanslı fotoğraf, çeken ve lisans bilgisiyle
 const PHOTO=(()=>{
@@ -1252,7 +1294,7 @@ function match(sp){
  if(S.y.length&&!S.y.every(k=>sp.y[k]))return false;
  if(S.season&&status(sp,dt)[0]!=="ok")return false;
  if(S.region&&!inRegion(sp,r))return false;
- if(S.q){const t=(sp.ad+" "+sp.lat+" "+sp.yem.join(" ")+" "+sp.alt.join(" ")+" "+sp.tarif.ad+" "+sp.yer).toLocaleLowerCase("tr");if(!t.includes(S.q.toLocaleLowerCase("tr")))return false}
+ if(S.q){const t=(sp.ad+" "+sp.lat+" "+sp.yem.join(" ")+" "+sp.alt.join(" ")+" "+trfAdlar(sp)+" "+sp.yer).toLocaleLowerCase("tr");if(!t.includes(S.q.toLocaleLowerCase("tr")))return false}
  return true;
 }
 function renderList(){
@@ -1268,6 +1310,12 @@ function renderToday(){
  $("todayl").innerHTML=xs.length?xs.slice(0,10).map(sp=>`<button data-id="${sp.id}">${esc(sp.ad)}</button>`).join(""):`<span style="color:var(--mut)">Bu tarihte sezonu açık tür yok; listeden sezon dışı türlere bak.</span>`;
 }
 SPX=id=>SP.find(s=>s.id===id);
+function trfList(sp){return window.BR_TARIF?BR_TARIF.forSp(sp):[{ad:sp.tarif.ad,a:sp.tarif.m}]}
+function trfAdlar(sp){return trfList(sp).map(r=>r.ad).join(" ")}
+function trfHtml(sp){
+ const L=trfList(sp);
+ return `<p class="legend" style="margin:0 0 10px">${L.length} tarif</p>${L.map((r,i)=>`<details class="trf"${i===0?" open":""}><summary><span>${esc(r.ad)}</span><small>${[r.s,r.k?r.k+" kişi":"",r.z].filter(Boolean).map(esc).join(" · ")}</small></summary><div>${r.m?`<h5>Malzemeler</h5><ul>${r.m.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<h5>Yapılışı</h5><ol>${r.a.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${r.i?`<p class="legend">İpucu: ${esc(r.i)}</p>`:""}${r.uyari?`<p class="legend"><b>Dikkat:</b> ${esc(r.uyari)}</p>`:""}</div></details>`).join("")}`;
+}
 function openSp(id){
  const sp=SP.find(s=>s.id===id);if(!sp)return;
  const dt=selDate(),m=dt.getMonth()+1,[k,l]=status(sp,dt);
@@ -1283,7 +1331,7 @@ function openSp(id){
   <div class="sp-pane" data-p="0"><h4>Nerede bulunur</h4><p>${esc(sp.yer)}</p><h4>Ne zaman</h4><div class="months">${MN.map((n,i)=>`<div class="${banM(i+1)?"ban":sp.ay.includes(i+1)?"on":""} ${i+1===m?"now":""}">${n}</div>`).join("")}</div><div class="legend">Lacivert aylar en verimli, kırmızı yasak, çerçeveli ay seçili gün. En iyi saatler: ${esc(sp.saat)}</div><h4>Avlanma şekli</h4><div class="meth">${meth}</div></div>
   <div class="sp-pane" data-p="1" hidden><h4>Yem</h4><ul>${sp.yem.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>Bulamazsan alternatif yemler</h4>${sp.alt.length?`<ul>${sp.alt.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"<p>Belirgin bir alternatif yok.</p>"}<h4>Takım ve ekipman</h4><p>${esc(sp.tak)}</p></div>
   <div class="sp-pane" data-p="2" hidden><div class="law"><dl><dt>Asgari boy</dt><dd>${esc(sp.boy)}${sp.boyF?` <span class="flag">${esc(sp.boyF)}</span>`:""}</dd><dt>Günlük limit</dt><dd>${esc(sp.lim)}</dd><dt>Yasak dönem</dt><dd>${esc(sp.yasakT)}</dd></dl></div></div>
-  <div class="sp-pane" data-p="3" hidden><h4>${esc(sp.tarif.ad)}</h4><ol>${sp.tarif.m.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+  <div class="sp-pane" data-p="3" hidden>${trfHtml(sp)}</div>
   <div class="sp-pane" data-p="4" hidden><p>${mine.length?`${mine.length} kayıt, toplam ${mine.reduce((a,e)=>a+(+e.adet||0),0)} balık. En büyüğü ${Math.max(0,...mine.map(e=>+e.boy||0))||"–"} cm.`:"Henüz bu türden kaydın yok."}</p><button class="btn" id="logsp">Bu türü günlüğe ekle</button></div>
  </div>`;
  $("dlg").querySelector(".sp-tabs").onclick=e=>{const t=e.target.closest("[data-t]");if(!t)return;const n=t.dataset.t;
@@ -1360,7 +1408,7 @@ function renderFc(){
  if(S.fc==="orta"){
   const D=WX&&WX.key===r.key?Object.entries(WX.days).sort():[];
   if(!D.length){out.innerHTML=`<p class="sub">${MCP?"10 günlük tahmin yükleniyor ya da alınamadı.":"10 günlük tahmin alınamadı."}</p>`;return}
-  out.innerHTML=`<div class="dl">${D.map(([k,w])=>{const[y,m,d]=k.split("-").map(Number),dt=new Date(y,m-1,d,12),i=Math.round((dt-t0)/864e5),{sc}=scoreOf(w,dt);return `<button class="dr" data-i="${i}" aria-current="${i===S.day}"><div><b>${i===0?"Bugün":i===1?"Yarın":DN[dt.getDay()]}</b><div class="ph">${d} ${MN[m-1]}</div></div><div><div>${esc(w.phrase)}</div><div class="ph">${esc(w.dir)} ${Math.round(w.wind)} km/sa, hamle ${Math.round(w.gust)} · yağış %${w.rain}${dz?" · dalga "+wvOf(w)+" m":""}</div></div><div><b>${Math.round(w.hi)}°</b> / ${Math.round(w.lo)}°</div><div class="bar" title="Av günü puanı ${sc}"><i style="width:${sc}%;background:${scCol(sc)}"></i></div></button>`}).join("")}</div><p class="legend">Çubuk av günü puanı: rüzgar, hamle, yağış, fırtına ve ay evresinden hesaplanır. Bir güne dokununca yukarıdaki panel o güne geçer.</p>`;
+  out.innerHTML=`<div class="dl">${D.map(([k,w])=>{const[y,m,d]=k.split("-").map(Number),dt=new Date(y,m-1,d,12),i=Math.round((dt-t0)/864e5),{sc}=scoreOf(w,dt);return `<button class="dr" data-i="${i}" aria-current="${i===S.day}"><div><b>${i===0?"Bugün":i===1?"Yarın":DN[dt.getDay()]}</b><div class="ph">${d} ${MN[m-1]}</div></div><div><div>${esc(w.phrase)}</div>${w.alerts&&w.alerts.length?`<span class="al l${w.alerts[0].lvl}">${esc(w.alerts[0].ad)}${w.alerts.length>1?" +"+(w.alerts.length-1):""}</span>`:""}<div class="ph">${esc(w.dir)} ${Math.round(w.wind)} km/sa, hamle ${Math.round(w.gust)} · yağış %${w.rain}${dz?" · dalga "+wvOf(w)+" m":""}</div></div><div><b>${Math.round(w.hi)}°</b> / ${Math.round(w.lo)}°</div><div class="bar" title="Av günü puanı ${sc}"><i style="width:${sc}%;background:${scCol(sc)}"></i></div></button>`}).join("")}</div><p class="legend">Çubuk av günü puanı: rüzgar, hamle, yağış, fırtına ve ay evresinden hesaplanır. Bir güne dokununca yukarıdaki panel o güne geçer.</p>`;
   return;
  }
  const days=Array.from({length:35},(_,i)=>{const d=new Date(t0);d.setDate(d.getDate()+i);return d});
@@ -1390,8 +1438,11 @@ function renderDay(){
   ["r-wind","r-wave","r-temp","r-rain"].forEach(i=>$(i).textContent="–");
   $("sc").textContent="–";$("sctag").textContent=WX&&WX.key===r.key?"Tahmin yok":"Hava bekleniyor";$("scwhy").textContent="";
  }
+ renderAlerts(w);
  renderWear();
 }
+function alHtml(a){return `<div class="alrt l${a.lvl}"><b><span class="lv">${esc(BR_UYARI.SEVIYE[a.lvl])}</span>${esc(a.ad)}</b><small>${esc(a.metin)}</small></div>`}
+function renderAlerts(w){const A=w&&w.alerts||[];$("alerts").innerHTML=A.map(alHtml).join("");$("alerts").hidden=!A.length}
 // kıyafet
 const SST={Karadeniz:[9,8,8,10,15,21,24,25,22,18,14,11],Marmara:[10,9,10,12,16,21,24,25,22,19,15,12],Ege:[15,14,15,16,19,23,25,25,24,21,18,16],Akdeniz:[18,17,17,19,22,26,28,29,28,25,22,19]};
 const CLIM={Karadeniz:[[3,10],[3,10],[5,12],[8,16],[13,20],[17,24],[20,27],[20,27],[17,24],[13,20],[8,16],[5,12]],Marmara:[[3,9],[3,10],[4,12],[8,17],[12,22],[17,27],[20,29],[20,29],[16,25],[12,20],[8,15],[5,11]],Ege:[[5,13],[6,14],[8,17],[11,21],[15,26],[20,31],[22,34],[22,33],[18,29],[14,24],[10,18],[7,14]],Akdeniz:[[6,15],[7,16],[9,18],[12,21],[16,25],[20,30],[23,34],[23,34],[19,31],[15,27],[11,21],[8,17]],Ic:[[-4,4],[-3,6],[0,11],[5,17],[9,22],[13,27],[16,30],[16,30],[12,26],[7,20],[2,12],[-2,6]]};
@@ -1582,18 +1633,19 @@ function parseWx(r,f,m){
  (MH.time||[]).forEach((t,i)=>hw[t]=MH.wave_height[i]);
  const now=Date.now()-36e5;
  const hours=(H.time||[]).map((t,i)=>({ts:t,t:t.slice(11,16),temp:+H.temperature_2m[i],wind:+H.wind_speed_10m[i]||0,gust:+H.wind_gusts_10m[i]||0,dir:dirOf(H.wind_direction_10m[i]),rain:+H.precipitation_probability[i]||0,wave:hw[t]!=null?+hw[t]:null})).filter(h=>new Date(h.ts).getTime()>=now).slice(0,24);
+ if(window.BR_UYARI){const A=BR_UYARI.hesapla(f,m,{deniz:r.su.includes("deniz"),akarsu:r.su.includes("akarsu")});for(const t in days)days[t].alerts=A[t]||[]}
  return{days,hours};
 }
 async function loadWx(force){
- const r=reg(),my=++busy,ck="brh-wx-"+r.id,dz=r.su.includes("deniz");
+ const r=reg(),my=++busy,ck="brh-wx2-"+r.id,dz=r.su.includes("deniz");
  const cached=lsg(ck,null);
  const use=(c,live)=>{const p=parseWx(r,c.f,c.m);WX={key:r.key,days:p.days};WXH={key:r.key,hours:p.hours};note((live?"Open-Meteo · ":"Çevrimdışı, son veri · ")+r.ad+" · "+(live?"güncelleme ":"")+hm(new Date(c.at)),live?"":"Yenile")};
  if(cached&&!force&&Date.now()-cached.at<18e5){use(cached,true);renderDay();renderFc();return}
  note("Hava verisi yükleniyor…");
  try{
   const q="latitude="+r.lat+"&longitude="+r.lon+"&timezone=Europe%2FIstanbul";
-  const fp=getJ("https://api.open-meteo.com/v1/forecast?"+q+"&forecast_days=10&wind_speed_unit=kmh&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,precipitation_probability_max&hourly=temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation_probability");
-  const mp=dz?getJ("https://marine-api.open-meteo.com/v1/marine?"+q+"&forecast_days=10&daily=wave_height_max&hourly=wave_height,sea_surface_temperature").catch(()=>null):Promise.resolve(null);
+  const fp=getJ("https://api.open-meteo.com/v1/forecast?"+q+"&forecast_days=10&wind_speed_unit=kmh&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,precipitation_probability_max,precipitation_sum&hourly=temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation_probability,precipitation,weather_code");
+  const mp=dz?getJ("https://marine-api.open-meteo.com/v1/marine?"+q+"&forecast_days=10&daily=wave_height_max&hourly=wave_height,sea_surface_temperature,swell_wave_height,swell_wave_period").catch(()=>null):Promise.resolve(null);
   const [f,m]=await Promise.all([fp,mp]);
   if(my!==busy)return;
   const c={at:Date.now(),f,m};lss(ck,c);use(c,true);
@@ -1603,6 +1655,34 @@ async function loadWx(force){
  }
  renderDay();renderFc();if(typeof planNotif==='function')planNotif();
 }
+// ---- Yakındaki satıcılar ----
+let SAT=[],SATF="hepsi",SATP=null,SATC=null;
+const SATL={av:"Yem ve av malzemesi",balik:"Balıkçı",outdoor:"Kamp ve outdoor"};
+function renderSat(){
+ const xs=SAT.filter(s=>SATF==="hepsi"||s.tur===SATF||(SATF==="av"&&s.tur==="outdoor"));
+ $("satlist").innerHTML=xs.map(s=>`<div><b>${esc(s.ad)}</b><div class="sub" style="margin:2px 0 0">${esc(SATL[s.tur]||"")} · ${s.km<1?Math.round(s.km*1000)+" m":s.km.toFixed(1)+" km"}${s.adres?" · "+esc(s.adres):""}</div>${s.saat?`<div class="legend">Çalışma saatleri: ${esc(s.saat)}</div>`:""}<div class="row"><a href="${esc(BR_SATICI.yol(s))}" target="_blank" rel="noopener">Yol tarifi</a>${s.tel?`<a href="tel:${esc(s.tel.replace(/[^0-9+]/g,""))}">Ara</a>`:""}${s.web?`<a href="${esc(s.web)}" target="_blank" rel="noopener">Web</a>`:""}</div></div>`).join("");
+ if(SATP){const q=SATF==="balik"?"balıkçı":"olta balık yemi av malzemeleri";$("satara").innerHTML=`Aradığını bulamadın mı? <a href="${esc(BR_SATICI.haritadaAra(q,SATP.lat,SATP.lon))}">Harita uygulamasında ara</a> · <a href="${esc(BR_SATICI.webdeAra(q,SATP.lat,SATP.lon))}" target="_blank" rel="noopener">Google Haritalar</a>`}
+}
+async function findSat(useGps,yenile){
+ if(!window.BR_SATICI)return;
+ if(SATC)SATC.abort();const ac=SATC=new AbortController();
+ $("satnote").textContent=useGps?"Konum alınıyor…":"Aranıyor…";
+ try{
+  let p;
+  if(useGps){
+   try{p=await BRKonum.getPosition()}catch(e){const r=reg();p={lat:r.lat,lon:r.lon};$("satnote").textContent=(e&&e.code==="denied"?"Konum izni verilmedi":"Konum alınamadı")+"; "+r.ad+" çevresinde aranıyor…";useGps=false}
+  }else{const r=reg();p={lat:r.lat,lon:r.lon}}
+  SATP=p;
+  if(useGps)$("satnote").textContent="Aranıyor…";
+  SAT=await BR_SATICI.bul(p.lat,p.lon,{signal:ac.signal,yenile});
+  if(ac!==SATC)return;
+  $("satnote").textContent=SAT.length?`${SAT.length} yer bulundu, yakından uzağa. Kaynak: OpenStreetMap katkıcıları.`:"Bu çevrede OpenStreetMap'te kayıtlı satıcı yok. Aşağıdaki bağlantıyla harita uygulamasında arayabilirsin.";
+  renderSat();
+ }catch(e){if(e&&e.name==="AbortError")return;$("satnote").textContent="Satıcı listesi alınamadı; internet bağlantını kontrol et.";SAT=[];renderSat()}
+}
+$("satbul").onclick=()=>findSat(true);
+$("satbolge").onclick=()=>findSat(false);
+document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{SATF=b.dataset.st;document.querySelectorAll("[data-st]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSat()});
 // ---- Pro ----
 const CFG=window.BR_CONFIG||{},FREE_DAYS=4,FREE_LOG=20;
 let PRO=false,LASTID=null,OFFER=null,PLAN="annual";
@@ -1746,7 +1826,7 @@ $("keydel").onclick=()=>{try{localStorage.removeItem("brh-key")}catch(e){}$("api
 <script>
 // Sekmeli gezinme: beş görünüm, her görünümde tek sayfa; hiçbir ekran alt alta uzamaz
 (()=>{
- const V={bugun:["hero","fc"],turler:["flt","turler"],harita:["harita"],gunluk:["log","galeri"],rehber:["rmenu","tani","safety","wear","knots","gear","rules","ayar"]};
+ const V={bugun:["hero","fc"],turler:["flt","turler"],harita:["harita"],gunluk:["log","galeri"],rehber:["rmenu","tani","satici","safety","wear","knots","gear","rules","ayar"]};
  const SEG={bugun:[["hero","Bugün"],["fc","Tahmin"]],gunluk:[["log","Kayıtlar"],["galeri","Galeri"]]};
  const foot=document.querySelector("body>footer"),anchor=document.getElementById("tabbar"),box={},page={};
  for(const k in V){const d=document.createElement("div");d.className="view";d.id="v-"+k;
