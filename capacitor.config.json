@@ -1,0 +1,8 @@
+{
+  "appId": "com.kyertutan.balikcirehberi",
+  "appName": "Balıkçının Rehberi",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0b3a4c"
+  }
+}

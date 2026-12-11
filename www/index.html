@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3a4c">
+<title>Balıkçının rehberi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#061c26);--ink:light-dark(#0c2430,#e4eef1);--mut:light-dark(#4d6570,#9db4bd);
+--sea:#0a4a63;--sea2:#06364a;--foam:light-dark(#e9f3f5,#0c2c39);--card:light-dark(#ffffff,#0b2834);--line:light-dark(#d3e1e5,#1b4252);
+--hd:light-dark(#0a4a63,#7cc6dc);--acc:#ff5a36;--ok:#1f8a5b;--warn:#c98a00;--bad:#d3322b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:22px}
+img{max-width:100%}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.sub{color:var(--mut);max-width:70ch;margin:8px 0 18px}
+button,select,input,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+/* hero */
+#hero{background:var(--sea);color:#eef7f9}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,3vw,40px);align-items:start}
+@media(max-width:900px){#hero .wrap{grid-template-columns:minmax(0,1fr)}}
+#hero p.lead{margin:8px 0 18px;color:#b9d6de;max-width:52ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#b9d6de;flex:1 1 160px}
+.ctl select{min-height:44px;border-radius:10px;border:1px solid #2b6c85;background:#083b50;color:#fff;padding:0 10px}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#2b6c85;border-radius:12px;overflow:hidden;margin-top:14px}
+.read div{background:var(--sea2);padding:12px}
+.read b{display:flex;align-items:center;gap:8px;font:700 28px/1.1 "Barlow Condensed",sans-serif;color:#fff}
+.read span{font-size:13px;color:#9fc3cd}
+#score{display:flex;align-items:center;gap:14px;margin-top:16px}
+#score .big{font:700 46px/1 "Barlow Condensed",sans-serif}
+#score .tag{padding:4px 12px;border-radius:99px;font-weight:600;background:#fff;color:var(--sea2)}
+#scwhy{font-size:14px;color:#b9d6de;margin-top:4px}
+#wxnote{font-size:14px;color:#b9d6de;margin-top:10px;min-height:1.5em}
+#wxnote button{margin-left:6px;min-height:36px;border-radius:8px;border:0;background:var(--acc);color:#fff;padding:0 12px;cursor:pointer}
+.win{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.win span{background:#083b50;border:1px solid #2b6c85;border-radius:8px;padding:4px 10px;font-size:14px}
+#mapbox{background:var(--sea2);border-radius:16px;padding:10px;position:relative}
+#map{width:100%;height:auto;display:block;cursor:crosshair;border-radius:10px}
+#map .pin{cursor:pointer}
+#map .pin:focus{outline:none}#map .pin:focus-visible circle{stroke:var(--acc);stroke-width:4}
+.maphint{font-size:14px;color:#9fc3cd;margin:8px 4px 2px}
+#today{margin-top:14px}
+#today h3{font-size:20px;color:#fff;margin-bottom:8px}
+#todayl{display:flex;flex-wrap:wrap;gap:8px}
+#todayl button{min-height:40px;border-radius:99px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;padding:0 14px;cursor:pointer}
+/* section nav */
+#nav{background:var(--sea2);padding-block:0}
+#nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;white-space:nowrap}
+#nav a{color:#d6eaf0;text-decoration:none;padding:12px 12px;display:block;font-weight:600}
+#nav a:hover{color:#fff;background:#ffffff14}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+/* filters */
+#flt{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+#flt .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#q{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.sep{width:1px;height:28px;background:var(--line)}
+@media(max-width:600px){.sep{display:none}}
+#count{color:var(--mut);font-size:14px;margin-left:auto}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.card:hover{border-color:var(--sea)}
+.card svg{width:100%;height:84px;background:var(--foam);border-radius:10px}
+.lat{font-style:italic;color:var(--mut);font-size:14px}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;color:#fff;margin-right:4px}
+.st.ok{background:var(--ok)}.st.no{background:var(--bad)}.st.mid{background:var(--warn)}.st.off{background:#6d818a}
+.meta{font-size:14px;color:var(--mut)}.meta b{color:var(--ink)}
+.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--mut)}
+/* dialog */
+dialog{border:0;border-radius:18px;padding:0;max-width:820px;width:calc(100% - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#021018b3}
+.dh{background:var(--sea);color:#fff;padding:18px 20px;display:flex;gap:16px;align-items:center}
+.dh svg{width:150px;height:70px;flex:none}
+.dh .lat{color:#b9d6de}
+.x{margin-left:auto;align-self:flex-start;min-width:44px;min-height:44px;border-radius:10px;border:0;background:#ffffff22;color:#fff;font-size:22px;cursor:pointer}
+.db{padding:18px 20px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:640px){.db{grid-template-columns:minmax(0,1fr)}.dh svg{display:none}}
+.db section.full{grid-column:1/-1}
+h4{margin:0 0 6px;font:700 18px/1.1 "Barlow Condensed",sans-serif;color:var(--hd)}
+.db ul,.db ol{margin:0;padding-left:20px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+.months div{text-align:center;font-size:13px;padding:6px 0;border-radius:6px;background:var(--foam);color:var(--mut)}
+.months div.on{background:var(--sea);color:#fff}.months div.ban{background:var(--bad);color:#fff}.months div.now{outline:2px solid var(--acc)}
+.legend{font-size:13px;color:var(--mut);margin-top:6px}
+.meth{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.meth{grid-template-columns:minmax(0,1fr)}}
+.meth div{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px}
+.meth div.na{opacity:.55}
+.meth b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:18px}
+.law{background:var(--foam);border-radius:12px;padding:12px 14px}
+.law dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.law dt{color:var(--mut)}.law dd{margin:0;font-weight:600}
+.flag{color:var(--warn);font-size:14px;font-weight:500}
+/* log */
+#log{background:var(--foam)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stats b{display:block;font:700 30px/1.1 "Barlow Condensed",sans-serif;color:var(--hd)}
+.stats span{font-size:14px;color:var(--mut)}
+.loghead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#lognote{font-size:14px;color:var(--mut);margin-top:6px}
+#entries{display:grid;gap:10px}
+.ent{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:start}
+@media(max-width:560px){.ent{grid-template-columns:72px minmax(0,1fr)}.ent .acts{grid-column:1/-1}}
+.ent .ph{width:100%;aspect-ratio:1;border-radius:10px;background:var(--foam);object-fit:cover;display:block;overflow:hidden}
+.ent .ph svg{width:100%;height:100%}
+.ent h3{font-size:20px}
+.ent .acts{display:flex;gap:6px;flex-wrap:wrap}
+.ent .acts button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ent .acts button.d{color:var(--bad)}
+#gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+#gal button{border:0;padding:0;background:var(--foam);border-radius:12px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:1}
+#gal img{width:100%;height:100%;object-fit:cover;display:block}
+#gal span{position:absolute;left:0;right:0;bottom:0;padding:6px 8px;background:linear-gradient(transparent,#000a);color:#fff;font-size:14px;text-align:left}
+form.fg{padding:18px 20px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){form.fg{grid-template-columns:minmax(0,1fr)}}
+form.fg label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+form.fg .full{grid-column:1/-1}
+form.fg input,form.fg select,form.fg textarea{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 10px}
+form.fg .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.ck{flex-direction:row!important;align-items:center;gap:8px!important;color:var(--ink)!important}
+.ck input{min-height:0!important;width:22px;height:22px}
+#ferr{color:var(--bad);font-size:14px}
+/* safety etc */
+.sos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+@media(max-width:800px){.sos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sos div{background:var(--bad);color:#fff;border-radius:14px;padding:14px}
+.sos b{display:block;font:700 40px/1 "Barlow Condensed",sans-serif}
+.sos span{font-size:14px}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:16px}
+.rg>div{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.rg h3{color:var(--acc);margin-bottom:6px}
+.rg ul,.rg ol{margin:0;padding-left:18px}
+.rg li{margin-bottom:4px}
+.warn{background:light-dark(#fff4e5,#2a2110);border:1px solid light-dark(#f2c98a,#5a4520);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:16px}
+#safety{background:var(--foam)}
+#wear .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#wearout{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#wearout div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+#wearout h4{margin-bottom:4px}
+#knots .rg>div svg{width:100%;height:90px;background:var(--foam);border-radius:10px;margin-bottom:8px}
+#gear{background:var(--foam)}
+.eq label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.eq input{width:22px;height:22px;flex:none}
+.eq .dn{color:var(--mut);text-decoration:line-through}
+#rules{background:var(--sea);color:#eef7f9}
+#rules .rg>div{background:var(--sea2);border-color:#2b6c85;color:#eef7f9}
+#rules .sub{color:#b9d6de}
+footer{font-size:14px;color:var(--mut)}
+footer a{color:inherit}
+#fc{background:var(--foam)}
+#fc .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.hrs{display:flex;gap:8px;padding-bottom:6px}
+.hr{flex:0 0 92px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--ok);border-radius:12px;padding:10px;text-align:center;font-size:14px}
+.hr.mid{border-top-color:var(--warn)}.hr.bad{border-top-color:var(--bad)}
+.hr b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif}
+.hr .t{color:var(--mut)}
+.dl{display:grid;gap:6px}
+.dr{display:grid;grid-template-columns:92px minmax(0,1fr) 92px 120px;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--ink);width:100%}
+.dr[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+@media(max-width:640px){.dr{grid-template-columns:70px minmax(0,1fr) 70px}.dr .bar{grid-column:1/-1}}
+.dr .bar{height:10px;border-radius:99px;background:var(--foam);overflow:hidden}
+.dr .bar i{display:block;height:100%;border-radius:99px}
+.dr .ph{color:var(--mut);font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;font-size:13px;min-height:72px}
+.cal>div.hot{border-color:var(--acc);background:light-dark(#fff1ec,#2a1712)}
+.cal>div.hd{background:transparent;border:0;min-height:0;font-weight:600;color:var(--mut)}
+.cal b{display:block;font-size:15px}
+.mo3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:760px){.mo3{grid-template-columns:minmax(0,1fr)}}
+.mo3>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.mo3 b.big{font:700 30px/1.1 "Barlow Condensed",sans-serif;color:var(--hd)}
+#tani .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:start}
+@media(max-width:800px){#tani .wrap{grid-template-columns:minmax(0,1fr)}}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:16px;text-align:center;background:var(--foam)}
+.drop img{max-height:320px;border-radius:12px;display:block;margin:0 auto 12px}
+.drop label.btn{display:inline-flex;align-items:center}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+#idres{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:200px}
+.conf{height:12px;border-radius:99px;background:var(--foam);overflow:hidden;margin:6px 0 12px}
+.conf i{display:block;height:100%;background:var(--ok)}
+#bigimg{max-height:80vh;width:100%;object-fit:contain;display:block;background:#000}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.keyrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.keyrow input{flex:1 1 260px;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line,#9db4bd);border-radius:8px;background:var(--bg);color:var(--ink)}
+#keynote{font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header id="hero" class="band">
+ <div class="wrap">
+  <div>
+   <h1>Balıkçının rehberi</h1>
+   <p class="lead">Haritadan bölgeni, listeden av gününü seç. Hava, rüzgar, tahmini dalga, ay, en iyi saatler ve o gün tutabileceğin balıklar burada.</p>
+   <div class="ctl">
+    <label for="reg">Bölge<select id="reg"></select></label>
+    <label for="day">Av günü<select id="day"></select></label>
+   </div>
+   <div id="score"><span class="big" id="sc">–</span><div><span class="tag" id="sctag">Hesaplanıyor</span><div id="scwhy"></div></div></div>
+   <div class="read">
+    <div><b id="r-wind">–</b><span>Rüzgar km/sa (hamle)</span></div>
+    <div><b id="r-wave">–</b><span>Dalga, açık deniz</span></div>
+    <div><b id="r-temp">–</b><span id="r-tl">Sıcaklık</span></div>
+    <div><b id="r-rain">–</b><span>Yağış olasılığı</span></div>
+    <div><b id="r-moon">–</b><span id="r-ml">Ay</span></div>
+    <div><b id="r-sun">–</b><span>Gün doğumu / batımı</span></div>
+   </div>
+   <div class="win" id="wins"></div>
+   <div id="wxnote">Hava verisi yükleniyor…</div>
+  </div>
+  <div>
+   <div id="mapbox">
+    <svg id="map" viewBox="0 0 619 276" role="group" aria-label="Türkiye haritası; bir bölge noktasına dokunarak bölge seç">
+     <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d6283"/><stop offset="1" stop-color="#083b50"/></linearGradient></defs>
+     <rect width="619" height="276" fill="url(#sea)"/>
+     <path d="M329 263L337 267L339 262L343 260L344 253L347 251L352 251L349 242L351 232L352 229L357 228L362 230L366 234L374 234L380 233L386 230L392 228L401 224L407 225L413 228L416 231L423 232L429 233L437 233L441 232L447 230L457 227L471 220L479 216L487 216L491 217L496 217L504 216L511 215L516 214L521 212L524 208L529 211L530 216L527 222L522 227L518 230L513 236L508 237L501 239L497 245L496 249L496 257L497 262L499 268L499 274L497 278L496 283L495 288L494 299L494 308L491 316L488 323L478 327L470 332L461 338L452 344L443 348L434 348L428 348L419 348L411 348L403 348L397 348L387 348L382 348L374 348L366 348L358 348L348 348L341 348L334 348L329 348L334 348L337 346L341 347L342 342L346 338L349 335L351 331L348 323L344 320L346 315L342 313L337 315L332 315L329 306L329 302L329 298L331 291L330 286L325 277L328 266L329 263zM675 8L675 3L675 -1L675 -7L675 -11L675 -15L675 -22L675 -26L675 -30L675 -35L675 -40L675 -46L675 -60L669 -60L673 -60L665 -60L670 -60L675 -60L670 -60L665 -60L672 -60L675 -51L675 -42L675 -53L675 -47L675 -40L675 -35L675 -31L675 -21L675 -16L675 -7L675 6L675 13L675 17L675 22L675 26L675 33L675 38L675 47L675 51L675 47L675 42L675 37L672 33L669 30L667 27L663 28L660 25L657 24L652 22L648 20L645 20L642 19L639 16L635 14L632 12L634 6L635 1L630 -1L623 -1L619 -6L615 -8L611 -9L605 -5L603 -8L599 -10L592 -8L588 -6L584 -5L580 -3L576 -3L573 -5L575 -8L570 -12L561 -16L553 -20L550 -22L547 -25L543 -27L537 -26L532 -29L528 -29L523 -28L506 -29L502 -31L499 -33L491 -35L486 -37L482 -39L477 -41L473 -40L468 -42L462 -43L458 -39L456 -37L453 -39L442 -49L436 -56L417 -60L404 -60L400 -60L390 -60L386 -60L381 -60L376 -60L370 -60L362 -60L353 -60L360 -60L355 -60L360 -60L367 -60L372 -60L384 -60L390 -60L395 -60L400 -60L407 -60L397 -60L392 -60L388 -60L394 -60L400 -60L405 -60L410 -60L414 -60L420 -60L430 -60L434 -60L427 -60L416 -60L410 -60L401 -60L406 -60L411 -60L415 -60L420 -60L428 -60L438 -60L446 -60L451 -60L456 -60L450 -60L454 -60L449 -60L454 -60L459 -60L453 -60L445 -60L440 -60L435 -60L429 -60L423 -60L419 -60L415 -60L409 -60L403 -60L398 -60L393 -60L386 -60L379 -60L374 -60L369 -60L363 -60L356 -60L352 -60L344 -60L339 -60L333 -60L326 -60L320 -60L314 -60L310 -60L305 -60L297 -60L293 -60L286 -60L278 -60L282 -60L274 -60L268 -60L262 -60L253 -60L248 -60L244 -60L236 -60L228 -60L224 -60L220 -60L215 -60L210 -60L204 -60L199 -60L194 -60L188 -60L195 -60L200 -60L210 -60L216 -60L222 -60L226 -60L230 -60L223 -60L215 -60L208 -60L203 -60L197 -60L190 -60L185 -60L180 -60L171 -60L176 -60L171 -60L167 -60L161 -60L153 -60L147 -60L142 -60L138 -60L130 -60L126 -60L118 -60L113 -60L109 -60L104 -60L97 -60L89 -60L84 -60L79 -60L73 -60L78 -60L74 -60L70 -60L64 -60L68 -60L76 -60L71 -60L66 -60L72 -60L76 -60L81 -60L85 -60L91 -60L97 -60L103 -60L107 -60L113 -60L117 -60L136 -60L150 -60L145 -60L137 -60L133 -60L127 -60L117 -60L109 -60L104 -60L99 -60L103 -60L90 -60L78 -60L89 -60L97 -60L102 -60L107 -60L115 -60L123 -60L130 -60L136 -60L144 -60L156 -60L161 -60L175 -60L183 -60L189 -60L194 -60L188 -60L183 -60L176 -60L166 -60L159 -60L148 -60L153 -60L159 -60L149 -60L139 -60L135 -60L140 -60L135 -60L140 -60L147 -60L140 -60L136 -60L129 -60L124 -60L118 -60L123 -60L127 -60L133 -60L138 -60L144 -60L131 -60L126 -60L117 -60L105 -60L99 -60L107 -60L98 -60L105 -60L112 -60L119 -60L126 -60L141 -60L146 -60L150 -60L158 -60L165 -60L171 -60L175 -60L191 -60L198 -60L205 -60L209 -60L220 -60L226 -60L238 -60L232 -60L214 -60L219 -60L228 -60L236 -60L240 -60L247 -60L251 -60L245 -60L250 -60L259 -60L278 -60L297 -60L302 -60L307 -60L328 -60L352 -60L386 -60L406 -60L415 -60L421 -60L444 -60L451 -60L458 -60L463 -60L469 -60L473 -60L477 -60L487 -60L492 -60L499 -60L494 -60L473 -60L460 -60L435 -60L415 -60L407 -60L392 -60L383 -60L373 -60L363 -60L357 -60L344 -60L317 -60L313 -60L296 -60L289 -60L283 -60L275 -60L267 -60L263 -60L258 -60L244 -60L239 -60L235 -60L221 -60L205 -60L215 -60L219 -60L224 -60L230 -60L235 -60L245 -60L252 -60L260 -60L254 -60L274 -60L283 -60L292 -60L287 -60L283 -60L287 -60L291 -60L295 -60L300 -60L310 -60L315 -60L322 -60L326 -60L337 -60L342 -60L355 -60L363 -60L375 -60L383 -60L394 -60L387 -60L377 -60L373 -60L365 -60L357 -60L352 -60L357 -60L365 -60L380 -60L395 -60L402 -60L408 -60L412 -60L428 -60L444 -60L449 -60L459 -60L463 -60L470 -60L461 -60L454 -60L449 -60L467 -60L473 -60L478 -60L490 -60L503 -60L512 -60L522 -60L529 -60L533 -60L538 -60L544 -60L550 -60L557 -60L567 -60L573 -60L580 -60L585 -60L591 -60L596 -60L590 -60L584 -60L577 -60L582 -60L588 -60L563 -60L583 -60L615 -60L629 -60L640 -60L648 -60L657 -60L665 -60L657 -60L649 -60L629 -60L624 -60L611 -60L617 -60L630 -60L636 -60L640 -60L646 -60L653 -60L657 -60L665 -60L675 -60L675 -56L675 -47L675 -41L675 -32L675 -22L675 -13L675 -8L675 -12L675 -16L675 -30L675 -25L675 -31L675 -20L675 -13L675 -8L675 -1L675 7zM332 315L337 315L342 313L346 315L343 319L347 321L351 331L349 335L347 338L344 340L341 343L344 346L339 346L333 348L329 348L324 348L320 348L314 348L308 348L317 345L321 339L322 330L327 323L330 320L332 315zM530 216L539 210L542 206L546 207L553 205L558 207L566 210L571 211L576 211L579 209L582 207L586 209L588 212L588 218L589 221L594 218L597 216L599 214L604 213L606 217L609 228L612 230L613 234L613 239L615 243L619 244L623 258L627 260L632 263L635 267L642 267L649 267L652 269L649 272L645 273L643 279L644 283L647 287L648 291L648 295L645 297L641 299L633 308L633 315L630 317L627 321L629 329L629 334L626 338L625 341L627 343L633 348L638 348L643 348L648 348L653 348L661 348L668 348L674 348L667 348L660 348L655 348L642 348L628 348L614 348L604 348L593 348L584 348L574 348L564 348L553 348L546 348L537 348L528 348L521 348L513 348L506 348L497 348L489 348L482 348L472 348L458 348L448 348L437 348L430 348L435 348L430 348L425 348L421 348L428 348L434 348L443 348L452 344L461 338L470 332L478 327L486 325L491 316L494 309L494 299L495 288L496 283L497 278L499 274L499 268L497 262L496 257L496 252L497 245L499 241L508 237L513 236L518 230L522 227L527 222L530 218zM675 206L675 202L675 191L675 184L675 178L675 172L675 176L675 181L675 186L675 193L675 199L675 207L675 213L675 218L675 227L675 234L675 243L675 248L675 256L675 261L675 265L675 270L675 274L675 278L675 283L675 288L675 292L675 296L675 303L675 308L675 314L675 318L675 323L675 328L675 336L675 346L668 348L661 348L655 348L647 348L643 348L638 348L633 348L627 343L625 341L626 338L629 334L629 329L626 323L628 319L632 317L633 310L641 299L645 297L648 295L648 291L647 287L644 283L643 279L643 276L649 272L652 269L649 267L642 267L637 267L632 263L630 261L625 260L620 246L617 244L614 241L613 236L613 232L610 229L606 217L605 214L606 209L604 206L600 203L599 200L599 196L600 192L594 187L588 185L590 178L592 176L593 172L595 167L593 165L590 163L591 158L589 152L590 147L587 143L587 138L585 133L584 130L582 126L585 124L592 124L595 113L597 111L604 113L607 114L612 123L615 125L617 130L620 132L623 134L627 140L630 141L641 144L647 145L653 143L659 144L668 137L670 134L674 133L675 126L675 120L675 114L675 122L675 128L675 132L675 136L675 140L675 145L675 151L675 155L675 164L675 174L675 179L675 184L675 189L675 193L675 199L675 204L675 214L675 219L675 228L675 235L675 225L675 213L675 206zM80 238L77 236L80 238zM-56 142L-56 146L-52 149L-44 153L-37 153L-36 156L-34 160L-34 166L-32 171L-29 173L-23 174L-22 179L-25 181L-27 179L-31 178L-34 175L-35 172L-37 167L-39 165L-44 164L-51 162L-52 158L-56 155L-56 151L-56 146L-56 140zM-19 148L-23 149L-26 144L-25 141L-22 145L-19 148zM-16 75L-20 77L-24 74L-22 69L-18 69L-16 72zM58 281L55 276L58 271L60 267L59 271L58 275L59 278L58 281zM53 222L51 219L49 217L53 220zM51 231L55 226L60 224L64 225L59 228L54 229L51 231zM8 221L5 223L3 221L2 217L7 212L9 218L8 221zM-1 217L-3 220L-6 219L-5 216L-2 214L-1 217zM6 244L2 246L4 242L6 244zM3 233L-0 231L3 233zM47 188L51 189L55 192L48 194L44 192L40 191L42 189L45 188zM23 199L24 195L28 194L32 193L28 197L23 199zM17 228L20 225L24 224L17 228zM36 237L32 240L30 236L34 236zM-29 197L-31 199L-30 193L-29 197zM-27 206L-29 203L-27 201L-25 204zM-24 229L-30 234L-29 230L-24 229zM-11 200L-11 204L-12 200zM-10 190L-16 187L-18 184L-17 181L-14 183L-11 186L-10 190zM-1 196L-4 198L-8 195L-9 193L-6 194L-2 195zM-18 223L-20 220L-17 222zM25 171L22 174L18 170L20 168L21 163L17 160L22 156L25 158L26 161L27 168L25 171zM35 127L38 133L40 138L37 137L39 140L34 141L27 139L29 133L24 136L19 134L17 132L19 128L25 128L27 125L33 125L35 127zM12 83L8 84L5 81L8 79L11 81zM4 101L2 104L-0 108L-2 104L-4 107L-7 106L-8 101L-2 100L1 101L5 99zM3 203L0 200L5 201zM-24 215L-27 213L-24 215zM79 263L75 262L76 257L75 254L77 251L81 246L89 243L91 245L88 252L86 255L83 258L79 263zM-45 279L-40 279L-38 276L-34 279L-37 280L-32 281L-31 285L-27 285L-21 284L-9 284L-6 286L-0 286L5 288L13 286L14 293L15 295L18 293L23 291L27 291L31 288L30 294L29 298L23 299L16 299L10 300L-3 302L-16 303L-17 299L-18 296L-22 295L-26 294L-41 291L-44 290L-50 291L-53 290L-54 283L-54 279L-51 279L-49 276L-47 278zM32 31L36 33L39 36L41 40L41 44L38 46L32 50L32 56L33 60L29 65L27 67L25 70L17 66L6 64L1 62L-6 60L-9 61L-16 66L-19 65L-23 63L-28 63L-33 69L-38 71L-42 70L-48 70L-47 75L-44 78L-45 83L-39 84L-34 87L-31 90L-30 94L-33 91L-35 89L-39 88L-43 86L-49 87L-46 92L-43 94L-40 99L-42 101L-46 99L-51 91L-56 89L-56 95L-51 102L-56 100L-56 96L-56 91L-56 84L-56 79L-56 85L-56 95L-56 108L-56 115L-56 120L-56 126L-56 133L-56 127L-56 133L-56 139L-56 144L-56 148L-56 153L-56 159L-50 166L-46 167L-41 169L-40 174L-39 182L-39 187L-39 192L-44 189L-49 185L-53 180L-56 182L-56 186L-56 191L-56 196L-56 201L-56 206L-56 201L-56 197L-56 204L-56 208L-56 219L-56 226L-56 234L-56 242L-56 233L-56 228L-56 237L-56 242L-56 234L-56 225L-56 219L-56 224L-56 231L-56 225L-56 217L-56 212L-56 208L-56 198L-56 193L-56 189L-56 184L-56 179L-56 172L-56 167L-56 172L-56 178L-56 173L-56 168L-56 162L-56 167L-56 161L-56 165L-56 160L-56 154L-56 149L-56 143L-56 139L-56 134L-56 130L-56 118L-56 112L-56 106L-56 102L-56 97L-56 90L-56 84L-56 80L-56 75L-56 69L-56 64L-56 56L-56 47L-55 45L-48 43L-44 42L-40 42L-39 39L-33 39L-28 39L-25 38L-23 41L-20 43L-16 46L-10 45L-5 47L-2 50L3 49L7 48L13 47L19 48L24 46L27 43L25 36L24 33L28 30L32 31zM564 56L561 52L557 52L555 49L552 46L547 41L544 37L540 37L537 38L535 41L530 42L526 41L522 40L517 40L514 43L510 41L506 40L510 32L512 27L512 21L509 14L506 4L503 -6L501 -10L492 -13L490 -17L483 -23L473 -25L463 -32L456 -37L458 -39L460 -42L468 -42L473 -40L477 -41L482 -39L486 -37L491 -35L499 -33L502 -31L506 -29L521 -28L528 -29L532 -29L537 -26L543 -27L547 -25L550 -24L553 -20L561 -16L568 -14L575 -10L574 -6L576 -3L580 -3L584 -5L588 -6L592 -8L597 -10L601 -9L605 -5L608 -10L615 -8L619 -6L623 -1L630 -1L634 0L634 6L632 11L635 14L639 16L642 19L645 20L648 20L652 22L656 24L654 28L651 30L649 32L650 35L653 40L655 42L659 44L663 46L664 50L663 54L660 56L655 56L652 54L649 52L644 53L641 53L637 51L634 48L626 43L621 42L612 48L607 50L599 52L588 51L584 53L578 54L575 55L570 55L566 55zM271 297L266 296L264 298L260 299L256 298L254 296L251 293L247 294L242 294L239 295L235 296L231 294L236 293L237 289L238 284L243 286L249 286L254 287L258 286L272 281L276 278L283 275L288 274L285 276L269 288L268 292L271 297zM230 293L233 295L237 296L242 294L245 293L249 294L254 296L254 300L258 299L262 299L265 297L269 298L272 300L268 301L263 301L255 308L252 310L249 311L245 312L241 313L240 316L237 315L232 314L224 312L221 309L218 302L218 297L220 298L223 296L226 294L229 293zM84 21L80 21L76 22L71 23L64 19L62 17L53 18L49 20L43 21L39 24L38 27L33 28L32 31L28 30L24 32L25 36L26 39L26 45L19 48L15 47L10 48L3 49L-2 50L-5 47L-10 45L-14 44L-20 43L-23 41L-24 38L-28 39L-33 39L-39 39L-40 42L-44 42L-48 43L-52 45L-56 44L-56 36L-56 31L-56 27L-56 20L-56 16L-56 7L-56 2L-56 -2L-56 -8L-56 -14L-56 -19L-56 -24L-56 -30L-56 -34L-56 -38L-56 -44L-56 -48L-56 -54L-56 -59L-56 -55L-42 -51L-33 -51L-27 -52L-15 -50L-4 -47L6 -47L12 -48L16 -51L20 -55L28 -60L37 -60L48 -60L56 -60L66 -60L70 -60L75 -59L80 -59L82 -57L85 -53L91 -51L96 -50L102 -50L101 -40L98 -36L94 -37L88 -36L85 -31L82 -27L81 -21L80 -10L76 -8L68 1L73 4L75 6L78 12L83 18L84 21zM607 114L608 111L613 109L616 112L617 117L621 117L627 120L631 118L636 117L637 120L636 125L641 129L642 133L645 139L647 145L641 144L630 141L627 140L624 136L620 132L617 130L615 125L612 123L607 115zM675 163L675 157L675 152L675 147L675 143L675 138L675 133L675 129L675 124L675 118L675 113L675 118L675 123L675 130L670 134L668 137L661 144L659 140L658 136L656 133L661 132L659 128L657 126L655 124L658 121L653 115L650 116L646 113L644 111L642 109L637 105L633 102L639 100L641 96L642 91L635 87L630 83L627 79L624 74L630 68L629 64L626 62L624 60L616 57L618 55L615 52L612 48L619 43L626 43L635 46L637 51L641 53L644 53L649 52L652 54L655 56L660 56L663 54L664 50L663 46L659 44L655 42L653 40L651 36L649 34L651 30L654 28L656 26L660 25L663 28L667 27L669 30L672 33L675 37L675 42L675 47L675 52L675 47L675 42L675 36L675 29L675 35L675 45L675 51L675 55L675 68L675 76L675 80L675 89L675 97L675 106L675 116L675 120L675 124L675 129L675 137L675 142L675 146L675 163zM613 59L611 57L613 59zM605 112L599 104L594 100L590 98L581 99L575 97L571 95L571 90L569 86L568 81L571 77L572 74L572 68L570 63L566 60L564 57L570 55L575 55L578 54L584 53L588 51L596 52L607 52L612 49L615 52L618 54L615 56L621 60L625 61L629 64L631 67L625 72L627 79L630 83L635 87L642 91L641 96L640 99L632 99L637 105L639 108L644 111L646 113L650 116L653 115L658 118L655 123L657 126L659 128L662 131L658 132L659 137L659 144L653 143L649 145L646 142L642 133L641 129L637 126L637 120L636 117L631 118L627 120L623 119L620 116L617 114L615 110L608 111zM613 59L611 57L613 59z" fill="#0f4a60" stroke="#1b6a85" stroke-width=".6"/>
+     <path d="M21 95L14 96L11 95L14 92L18 91L19 90L21 93L21 95zM504 39L506 40L510 41L512 42L514 43L517 40L522 40L526 41L528 41L530 42L534 42L535 41L537 38L538 37L540 37L543 37L544 37L545 40L547 41L552 46L555 48L556 48L555 49L555 51L557 52L559 53L561 52L563 53L564 54L564 55L564 57L566 60L569 61L570 63L572 68L573 71L572 74L571 77L568 81L569 82L569 84L569 86L571 90L572 93L571 94L571 95L575 97L580 99L581 99L587 99L590 98L594 100L599 104L604 110L605 112L606 113L607 114L604 113L600 109L597 111L595 113L593 123L592 124L589 124L585 124L583 124L582 125L582 126L583 128L584 130L584 131L585 133L587 134L587 136L587 138L586 139L586 140L587 143L589 145L590 147L589 152L590 154L591 158L590 163L591 165L593 165L595 166L595 167L593 170L593 172L592 174L592 176L590 178L588 181L588 184L588 185L592 185L594 187L599 190L600 192L598 194L599 196L599 198L599 200L599 203L600 203L604 206L606 208L605 211L605 214L604 213L602 213L600 213L599 214L597 216L594 218L591 220L590 221L589 221L588 220L588 218L588 212L587 210L586 209L585 208L583 208L582 207L579 209L576 211L571 211L568 211L566 210L560 207L558 207L556 206L553 205L548 207L546 207L543 205L542 206L539 210L533 215L530 216L529 211L527 209L525 208L524 208L521 212L516 214L511 215L504 216L499 217L496 217L491 217L487 216L482 216L479 216L471 220L457 227L447 230L441 232L437 233L429 233L423 232L419 232L416 231L413 228L409 226L407 225L404 224L401 224L392 228L389 229L386 230L380 233L377 234L374 234L370 234L366 234L363 232L362 230L357 228L353 228L352 229L351 232L350 240L349 242L353 249L352 251L350 251L347 251L346 252L344 253L343 260L340 261L339 262L337 267L332 264L329 263L331 260L329 254L327 248L329 244L334 239L338 234L338 230L338 228L337 226L334 224L330 226L326 229L324 229L322 231L321 234L318 236L314 237L307 235L300 231L296 228L292 227L289 229L280 236L271 246L269 248L261 253L256 254L253 254L242 256L237 256L233 259L225 256L220 253L217 249L212 242L209 239L201 235L188 228L185 227L176 226L166 225L164 228L163 239L162 242L161 248L160 249L158 250L155 248L153 248L149 250L140 253L136 254L126 250L122 247L119 244L119 239L117 236L117 234L116 232L114 231L112 233L109 233L106 232L99 228L93 228L90 233L87 234L85 235L84 233L87 230L78 231L73 233L70 233L67 232L67 230L70 230L72 229L82 228L84 227L87 223L91 220L91 219L88 219L74 220L64 219L63 221L61 221L61 217L62 215L64 215L69 213L69 210L65 208L65 206L62 206L60 204L59 200L57 196L55 194L55 192L60 191L61 185L60 181L58 181L51 177L49 178L47 174L43 172L41 173L40 174L38 174L35 171L32 170L31 169L32 165L35 165L35 162L33 158L34 155L35 154L38 155L40 158L41 161L40 163L42 166L43 167L43 164L44 163L46 164L49 165L56 163L57 162L52 162L50 161L48 158L46 155L46 154L45 152L46 151L50 149L53 145L52 143L50 143L49 143L47 142L47 139L48 138L48 135L44 130L43 128L44 126L47 123L50 119L50 118L47 117L37 119L33 121L25 121L25 119L25 117L27 114L26 105L27 100L32 99L37 92L45 84L53 84L57 82L62 82L63 83L63 85L68 87L75 87L77 86L79 85L76 81L77 80L80 79L84 80L83 83L82 85L83 85L93 84L104 85L107 84L115 84L117 83L114 81L112 81L110 80L108 79L114 75L117 74L131 72L141 70L140 70L126 68L123 66L119 62L118 61L116 60L117 56L118 53L120 51L125 51L144 54L157 52L171 57L185 56L188 54L191 47L211 36L218 31L225 28L238 24L248 20L251 19L276 21L294 22L302 17L306 19L306 20L305 22L305 24L308 28L311 31L319 35L330 31L332 32L334 33L338 43L341 47L345 49L348 49L351 47L353 46L357 45L363 49L366 53L377 55L388 57L392 60L407 63L412 63L421 59L439 56L451 61L454 61L457 61L461 62L465 62L478 56L482 52L487 52L491 50L501 43L504 39zM84 21L84 26L85 31L90 38L95 41L113 50L117 51L116 54L115 58L114 60L108 61L93 57L89 57L87 58L82 60L76 59L68 61L66 66L61 73L52 77L46 80L36 90L32 95L30 96L28 97L29 94L30 92L30 90L30 87L33 84L36 82L44 78L46 75L40 75L33 76L29 75L25 76L24 73L23 71L24 70L25 70L27 67L29 65L32 62L33 60L33 59L32 57L32 56L32 54L32 50L38 46L40 46L41 44L41 40L40 36L39 36L37 35L36 33L35 32L32 31L32 30L32 29L33 28L38 27L38 26L39 24L40 22L41 21L43 21L47 21L49 20L52 19L53 18L59 17L60 16L62 17L64 19L68 22L69 23L71 23L73 22L76 22L78 22L79 21L80 21L84 21z" fill="#e9dfc4" stroke="#fff" stroke-width=".8"/>
+     <path d="M171 169L173 169L174 169L174 170L173 172L173 173L174 174L175 175L175 176L176 178L176 179L176 180L176 181L175 183L174 184L174 185L173 186L172 185L171 184L171 183L170 182L171 180L171 179L172 178L173 177L172 176L171 174L170 174L170 173L169 171L170 170L171 169zM192 196L191 195L191 193L191 192L191 190L190 188L189 187L188 185L188 184L187 183L187 182L188 182L189 181L191 182L192 183L193 184L194 185L195 185L195 186L196 187L196 189L197 188L198 189L198 190L199 192L199 193L198 193L197 194L195 194L194 195L193 196L192 196zM414 198L414 199L413 200L413 201L412 201L411 202L412 203L410 202L408 201L406 201L405 201L405 199L404 198L403 197L402 196L403 195L404 196L405 197L406 196L405 194L407 194L408 194L409 195L408 195L407 196L406 197L406 198L406 200L407 199L409 199L410 198L411 197L412 196L413 196L414 195L414 194L417 194L418 194L417 192L416 191L415 189L416 189L417 192L419 194L420 193L419 192L420 191L422 191L422 190L423 189L424 189L422 189L422 188L424 186L425 186L425 184L426 185L426 186L425 188L425 189L425 190L424 191L423 192L424 192L423 192L421 193L422 194L421 194L420 195L418 195L417 195L415 196L414 197L414 198zM452 152L452 154L451 155L450 156L449 155L449 154L448 154L445 154L444 154L443 155L439 156L437 156L437 156L439 154L439 154L440 153L441 152L441 150L440 150L439 149L438 149L437 148L437 148L435 148L434 147L433 146L433 146L432 147L431 146L430 145L429 146L429 147L428 146L428 145L427 145L426 145L425 145L424 145L423 145L422 146L421 146L420 146L419 147L418 147L419 146L418 145L417 144L416 144L415 143L415 141L415 141L415 142L416 143L417 143L418 143L418 142L419 141L418 140L417 139L418 139L418 137L419 138L420 139L420 140L421 142L420 143L422 143L421 142L422 141L422 140L423 140L423 139L423 141L423 142L423 143L424 142L425 143L426 142L427 144L428 144L429 144L431 145L432 145L433 145L434 145L435 146L436 147L437 147L438 148L438 149L439 148L440 149L441 149L442 148L443 147L444 147L444 146L444 144L444 143L444 142L445 143L445 144L445 145L445 146L446 146L448 146L450 146L445 147L444 147L443 148L441 149L441 151L441 152L442 152L443 153L445 153L447 153L449 154L451 153L452 153zM253 142L253 143L252 145L253 146L256 150L257 149L257 144L258 146L259 149L259 150L260 151L261 154L262 154L262 155L261 155L259 155L258 156L258 158L257 159L256 160L255 159L254 159L252 157L250 157L249 154L248 154L245 152L244 152L244 150L244 149L246 144L247 143L249 143L250 142L250 140L249 139L249 137L248 135L249 134L251 135L253 138L254 140L253 141zM554 167L551 167L550 167L549 167L549 165L548 164L547 164L547 163L548 162L547 162L546 161L546 160L546 161L544 161L544 162L541 162L540 161L538 161L537 160L536 160L536 161L534 161L534 160L533 159L532 160L531 160L530 160L529 160L529 159L530 159L531 157L532 157L532 155L534 155L534 154L533 153L533 152L533 151L534 151L538 149L539 149L541 148L542 148L544 148L547 148L548 149L553 148L554 147L555 146L556 145L556 144L555 144L554 144L555 145L553 146L553 145L552 144L552 143L554 143L555 142L557 142L557 142L559 142L560 142L560 141L561 141L561 141L562 140L565 140L567 141L568 141L569 141L571 142L570 143L569 143L567 143L566 145L565 145L564 146L563 146L562 147L562 146L560 147L559 148L559 149L558 149L557 150L557 151L556 153L555 154L554 155L553 156L554 155L556 155L556 156L557 157L558 157L560 158L560 161L560 162L559 162L557 163L556 164L555 165L555 166L555 167z" fill="#3b8fb0"/>
+     <g font-family="Barlow Condensed,sans-serif" font-size="13" fill="#9fd4e2" opacity=".8" text-anchor="middle">
+      <text x="430" y="16">KARADENİZ</text><text x="22" y="190">EGE</text><text x="200" y="268">AKDENİZ</text>
+     </g>
+     <g id="pins"></g>
+    </svg>
+    <p class="maphint">Bir noktaya ya da haritada herhangi bir yere dokun; en yakın bölge seçilir.</p>
+   </div>
+   <div id="today"><h3 id="todayh">Bugün burada ne avlanır</h3><div id="todayl"></div></div>
+  </div>
+ </div>
+</header>
+
+<nav id="nav" class="band" aria-label="Bölümler"><div class="scroll">
+ <a href="#fc">Hava tahmini</a><a href="#turler">Türler</a><a href="#tani">Tür tanıma</a><a href="#log">Av günlüğü</a><a href="#galeri">Galeri</a><a href="#safety">Güvenlik ve sağlık</a><a href="#wear">Kıyafet</a><a href="#knots">Düğümler</a><a href="#gear">Ekipman listesi</a><a href="#rules">Kurallar</a><a href="#ayar">Ayarlar</a>
+</div></nav>
+
+<section id="fc" class="band">
+ <div class="wrap">
+  <h2 id="fch">Hava tahmini</h2>
+  <p class="sub" id="fcsub">Kısa vade saat saat, orta vade 10 gün, uzun vade ay takvimi ve mevsim eğilimi.</p>
+  <div class="tabs" role="group" aria-label="Tahmin süresi">
+   <button class="chip" data-fc="kisa" aria-pressed="true">Kısa vade · 12 saat</button>
+   <button class="chip" data-fc="orta" aria-pressed="false">Orta vade · 10 gün</button>
+   <button class="chip" data-fc="uzun" aria-pressed="false">Uzun vade · 30 gün ve 3 ay</button>
+  </div>
+  <div id="fcout"></div>
+ </div>
+</section>
+
+<nav id="flt" class="band" aria-label="Tür filtreleri">
+ <div class="wrap">
+  <input id="q" type="search" placeholder="Tür, yem veya tarif ara" aria-label="Ara">
+  <button class="chip" data-f="su" data-v="deniz" aria-pressed="false">Deniz</button>
+  <button class="chip" data-f="su" data-v="gol" aria-pressed="false">Göl</button>
+  <button class="chip" data-f="su" data-v="akarsu" aria-pressed="false">Akarsu</button>
+  <span class="sep"></span>
+  <button class="chip" data-f="y" data-v="kiyi" aria-pressed="false">Kıyıdan</button>
+  <button class="chip" data-f="y" data-v="tekne" aria-pressed="false">Tekneden</button>
+  <button class="chip" data-f="y" data-v="zipkin" aria-pressed="false">Zıpkınla</button>
+  <span class="sep"></span>
+  <button class="chip" id="f-season" aria-pressed="false">O gün sezonda</button>
+  <button class="chip" id="f-region" aria-pressed="false">Seçili bölgede</button>
+  <span id="count"></span>
+ </div>
+</nav>
+
+<main id="turler" class="band"><div class="wrap"><div id="list"></div></div></main>
+
+<section id="tani" class="band" style="background:var(--foam)">
+ <div class="wrap">
+  <div>
+   <h2>Fotoğraftan tür tanıma</h2>
+   <p class="sub">Yakaladığın ya da gördüğün canlının net bir fotoğrafını seç. Yandan, tüm gövde ve yüzgeçler görünecek şekilde çekilmiş fotoğraf en iyi sonucu verir.</p>
+   <div class="drop">
+    <img id="idprev" alt="Seçilen fotoğraf" hidden>
+    <label class="btn" for="idfile">Fotoğraf seç</label>
+    <input type="file" id="idfile" accept="image/jpeg,image/png,image/webp">
+    <button class="btn g" id="idgo" disabled style="margin-left:8px">Türü tanı</button>
+    <button class="btn g" id="idstop" hidden style="margin-left:8px">Durdur</button>
+   </div>
+  </div>
+  <div id="idres"><h3>Sonuç</h3><p class="sub" style="margin-bottom:0">Fotoğraf seçip "Türü tanı"ya bas. Claude fotoğrafı rehberdeki 55 türle karşılaştırır; listede olmayan türleri de adıyla söyler.</p></div>
+ </div>
+</section>
+
+<section id="log" class="band">
+ <div class="wrap">
+  <div class="loghead"><h2>Av günlüğüm</h2><button class="btn" id="addbtn">Yeni av ekle</button></div>
+  <div id="lognote">Günlük yükleniyor…</div>
+  <div class="stats">
+   <div><b id="s1">0</b><span>Av çıkışı kaydı</span></div>
+   <div><b id="s2">0</b><span>Toplam balık</span></div>
+   <div><b id="s3">–</b><span id="s3l">En büyük balık</span></div>
+   <div><b id="s4">–</b><span>En verimli yem</span></div>
+  </div>
+  <div id="entries"></div>
+ </div>
+</section>
+
+<section id="galeri" class="band">
+ <div class="wrap">
+  <h2>Av galerim</h2>
+  <p class="sub">Günlüğe fotoğrafla eklediğin avlar burada toplanır. Fotoğraflar sana özel saklanır.</p>
+  <div id="gal"></div>
+ </div>
+</section>
+
+<section id="safety" class="band">
+ <div class="wrap">
+  <h2>Güvenlik ve sağlık</h2>
+  <p class="sub">Denize ya da göle çıkmadan önce birine nereye gittiğini ve ne zaman döneceğini söyle. Hava bozuyorsa çıkma.</p>
+  <div class="sos">
+   <div><b>112</b><span>Acil çağrı: ambulans, itfaiye, polis, jandarma ve Sahil Güvenlik</span></div>
+   <div><b>158</b><span>Sahil Güvenlik ihbar hattı (birçok ilde 112'ye yönlenir)</span></div>
+   <div><b>114</b><span>Ulusal Zehir Danışma Merkezi: zehirli balık, diken, ilaç</span></div>
+   <div><b>VHF 16</b><span>Teknede telsizle acil ve çağrı kanalı</span></div>
+  </div>
+  <div class="rg">
+   <div><h3>Deniz tutması</h3><ul><li>Çıkmadan önceki gece iyi uyu; ağır, yağlı yemek ve alkol alma.</li><li>Teknenin ortasında, açık havada dur; ufka bak, telefona bakma.</li><li>Zencefil (şeker, çay) bazı kişilerde işe yarar.</li><li>Eczanede reçetesiz satılan dimenhidrinat ya da meklizin içeren ilaçlar genelde çıkıştan 30–60 dakika önce alınır. Uyku yapabilir; tekne ya da araç kullanacaksan dikkat.</li><li>Kulak arkası bantlar (skopolamin) reçetelidir.</li></ul></div>
+   <div><h3>Güneş çarpması ve sıcak</h3><ul><li>Geniş kenarlı şapka, UV400 polarize gözlük, SPF 50 krem; 2 saatte bir yenile.</li><li>Susamadan su iç; sıcakta saatte yaklaşık yarım litre ile bir litre.</li><li>11.00–16.00 arası gölgede kal.</li><li>Belirtiler: baş ağrısı, bulantı, kızarık ve sıcak deri, sersemlik, bilinç bulanıklığı.</li><li>Yapılacak: serin yere al, giysileri gevşet, ıslak bezle soğut, bilinci yerindeyse su ver. Bilinç bozuksa ağızdan bir şey verme, 112'yi ara.</li></ul></div>
+   <div><h3>Soğuk su ve hipotermi</h3><ul><li>Teknede herkes can yeleği giysin; çocuklar her zaman.</li><li>Soğuk suya düşünce ilk dakika nefesini kontrol et, panik yapma; yaklaşık 10 dakika içinde kendini kurtarmaya çalış.</li><li>Titreme, uyuşma, konuşma bozukluğu: ıslak giysiyi çıkar, kuru ve sıcak tut, sıcak tatlı içecek ver, 112.</li></ul></div>
+   <div><h3>Zehirli diken ve iğne</h3><ul><li>İskorpit, trakonya, aslan balığı ve vatoz dikenleri çok acıtır.</li><li>Yarayı yakmayacak kadar sıcak suya (yaklaşık 45°C) 30–90 dakika sok; ısı zehri etkisizleştirir.</li><li>Görünen diken parçalarını çıkar, yarayı yıka.</li><li>Nefes darlığı, yüzde şişme ya da baygınlıkta hemen 112. Danışmak için 114.</li><li>Kumlukta trakonyaya karşı deniz patiği giy.</li></ul></div>
+   <div><h3>Denizanası</h3><ul><li>Bölgeyi tatlı suyla değil deniz suyuyla yıka, ovalama.</li><li>Kalan dokungaçları pens ya da plastik bir kartla sıyır.</li><li>Soğuk kompres ve ağrı kesici rahatlatır.</li><li>Geniş alan, çocuk ya da alerji belirtisinde sağlık kuruluşuna başvur.</li></ul></div>
+   <div><h3>Kanca batması ve kesik</h3><ul><li>Kanca göz, yüz ya da ekleme yakınsa çıkarmaya çalışma; sabitle, hastaneye git.</li><li>Yüzeysel batmada tırnağı geçtiyse uçtan ileri itip tırnağı kes, geri çek.</li><li>Yarayı temiz suyla yıka, antiseptik sür.</li><li>Tetanoz aşın güncel değilse (10 yıl) aile hekimine danış.</li></ul></div>
+   <div><h3>Kayalık ve tekne güvenliği</h3><ul><li>Dalgalı havada kayalığa çıkma; dalga setleri arasında sakin görünen anlar yanıltır.</li><li>Kaymaz, keçe ya da krampon tabanlı ayakkabı giy.</li><li>Tekneyle çıkmadan önce yakıt, akü, çapa ve can yeleklerini kontrol et; yakıtın üçte biri gidiş, üçte biri dönüş, üçte biri yedek.</li><li>Telefonu su geçirmez kılıfta, şarjlı tut.</li></ul></div>
+   <div><h3>Serbest dalış</h3><ul><li>Asla yalnız dalma; biri dalarken diğeri yüzeyden izlesin.</li><li>Dalıştan önce hızlı hızlı nefes alıp verme (hiperventilasyon): sığ suda bayılmaya yol açar.</li><li>Yüzey şamandırası zorunlu; tekne trafiğinden uzak dur.</li><li>Kulak ağrısında zorlama, çık.</li></ul></div>
+   <div><h3>İlk yardım çantası</h3><ul><li>Yara bandı, steril gazlı bez, elastik bandaj</li><li>Antiseptik, yanık jeli, ağrı kesici</li><li>Pens, makas, kanca kesici</li><li>Deniz tutması ilacı, alerji ilacı (doktorunun önerdiği)</li><li>Isı battaniyesi, düdük, el feneri</li></ul></div>
+  </div>
+  <div class="warn">Buradaki sağlık bilgileri genel bilgidir, tedavi önerisi değildir. İlaç kullanmadan önce eczacına ya da doktoruna danış; hamilelik, çocuklar, kronik hastalık ve başka ilaç kullanımında mutlaka sor. Ciddi durumda 112'yi ara.</div>
+ </div>
+</section>
+
+<section id="wear" class="band">
+ <div class="wrap">
+  <h2>Bu av günü için kıyafet önerisi</h2>
+  <p class="sub" id="wearsub">Seçili bölge ve güne göre hazırlanır.</p>
+  <div class="tabs" role="group" aria-label="Avlanma şekli">
+   <button class="chip" data-w="kiyi" aria-pressed="true">Kıyıdan</button>
+   <button class="chip" data-w="tekne" aria-pressed="false">Tekneden</button>
+   <button class="chip" data-w="zipkin" aria-pressed="false">Zıpkınla dalış</button>
+  </div>
+  <div id="wearout"></div>
+ </div>
+</section>
+
+<section id="knots" class="band" style="background:var(--foam)">
+ <div class="wrap">
+  <h2>Bilmen gereken beş düğüm</h2>
+  <p class="sub">Düğümü sıkmadan önce misinayı tükürükle ya da suyla ıslat; kuru sıkılan düğüm ısınıp zayıflar.</p>
+  <div class="rg" id="knotl"></div>
+ </div>
+</section>
+
+<section id="gear" class="band">
+ <div class="wrap">
+  <div class="loghead"><h2>Çıkmadan önce ekipman listesi</h2><button class="btn g" id="eqreset">İşaretleri temizle</button></div>
+  <p class="sub">İşaretlerin bu cihazda saklanır.</p>
+  <div class="rg eq" id="eql"></div>
+ </div>
+</section>
+
+<section id="rules" class="band">
+ <div class="wrap">
+  <h2>Amatör balıkçının uyması gereken kurallar</h2>
+  <p class="sub">6/2 Numaralı Amatör Amaçlı Su Ürünleri Avcılığı Tebliği (2024–2028) ve sonraki değişikliklerine göre özet. İl müdürlükleri ayrıca yerel yasak koyabilir.</p>
+  <div class="rg">
+   <div><h3>Olta ve iğne</h3><ul><li>Denizde en fazla 4 olta takımı, takım başına 6 iğne; ayrıca en fazla 15 iğneli 1 çapari.</li><li>İç sularda en fazla 4 olta, olta başına 3 iğne.</li><li>Alabalık avında 2 olta, olta başına 2 iğne.</li><li>Yemlik balık en fazla 12 cm olabilir.</li></ul></div>
+   <div><h3>Günlük miktar</h3><ul><li>Kilo ile sınırlı türlerde toplam 5 kg; en büyük balık çıkarıldığında kalan 4 kg'ı geçemez.</li><li>Adetle sınırlı türlerden denizde toplam en fazla 3, iç sularda en fazla 10 balık.</li><li>Boyu tutmayan balığı hemen ve canlı olarak suya bırak.</li></ul></div>
+   <div><h3>Zıpkın ve dalış</h3><ul><li>Gün batımından gün doğumuna kadar sualtı tüfeği yasak.</li><li>Tüp, nargile ve ışık kaynağı yasak; sadece serbest dalış.</li><li>Dalışta yüzey şamandırası zorunlu.</li><li>İç sularda zıpkın ve sualtı tüfeği tamamen yasak.</li><li>1 Ocak 2026'dan beri dalarak avcılık yapanlar için Amatör Balıkçı Belgesi zorunlu.</li></ul></div>
+   <div><h3>Hiç avlanamazsın</h3><ul><li>Orfoz, beyaz lagos, mersin balıkları, yılan balığı.</li><li>Deniz atı, pina, kırmızı mercan, deniz kaplumbağaları, Akdeniz foku, yunuslar.</li><li>Korunan köpekbalıkları ve vatozlar (camgöz, kemane, çekiç vb.).</li><li>Balon balığını avla ama asla yeme: tetrodotoksin içerir, pişirmekle geçmez.</li></ul></div>
+   <div><h3>Koruma alanları ve yasak yerler</h3><ul><li>Gökova, Kaş–Kekova, Fethiye–Göcek, Datça–Bozburun ve Saros gibi özel çevre koruma bölgelerinde avcılığa kapalı alanlar var; yerel tabelaları ve il müdürlüğünü kontrol et.</li><li>Liman içleri, kanallar, baraj seddeleri ve balık çiftliklerinin çevresinde yasaklı kısımlar olabilir.</li><li>Milli park ve tabiat parkı içindeki göl ve derelerde ayrıca izin gerekebilir.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="ayar" class="band">
+ <div class="wrap">
+  <h2>Ayarlar</h2>
+  <h3>Fotoğraftan tür tanıma için Claude API anahtarı</h3>
+  <p class="sub">Tür tanıma Claude'a fotoğraf gönderir. Bunun için Anthropic Console'dan (console.anthropic.com › API Keys) alacağın bir API anahtarı gerekir. Anahtar yalnızca bu telefonda saklanır, başka bir yere gönderilmez; her tanıma birkaç sent (ABD doları) API ücreti tutar.</p>
+  <div class="keyrow"><input id="apikey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." aria-label="Claude API anahtarı"><button class="btn" id="keysave" type="button">Kaydet</button><button class="btn g" id="keydel" type="button">Sil</button></div>
+  <div id="keynote" role="status"></div>
+  <h3 style="margin-top:22px">Verilerin</h3>
+  <p class="sub">Av günlüğün ve fotoğrafların yalnızca bu telefonda saklanır. Uygulamayı silersen ya da verilerini temizlersen kayıtlar da silinir.</p>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p><b>Kaynaklar:</b> <a href="https://resmigazete.gov.tr/eskiler/2024/08/20240811-3.htm">Resmî Gazete, 11 Ağustos 2024 (6/2 Amatör Tebliğ)</a>, <a href="https://www.turkiyegazetesi.com.tr/gundem/balik-avinda-kurallar-degisti-o-tarihlere-dikkat-1109160">2026 zıpkın belgesi değişikliği</a>, <a href="https://avrehberi.com/amator-balikcilik-kurallari/">iç su çizelgeleri özeti</a>, <a href="https://zokala.app/yasal-boylar/">tür boy listesi</a>. Hava ve dalga verisi <a href="https://open-meteo.com/">Open-Meteo</a>'dan gelir (CC BY 4.0); dalga açık deniz değeridir, korunaklı koylarda daha düşüktür. Göllerde dalga rüzgardan tahmin edilir. Deniz suyu sıcaklıkları aylık yaklaşık değerlerdir. Harita: Natural Earth.</p>
+  <p>Kontrol tarihi 11 Aralık 2026. Kaynakları çelişen değerler kartlarda turuncu ile işaretli. Avlanmadan önce bölgendeki Tarım ve Orman İl Müdürlüğü duyurularını kontrol et.</p>
+ </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<dialog id="fdlg" aria-labelledby="ft">
+ <div class="dh"><h2 id="ft">Yeni av</h2><button class="x" id="fx" aria-label="Kapat" type="button">×</button></div>
+ <form class="fg" id="form">
+  <label for="f-date">Tarih<input type="date" id="f-date" required></label>
+  <label for="f-reg">Bölge<select id="f-reg"></select></label>
+  <label class="full" for="f-yer">Yer (koy, iskele, mevki)<input id="f-yer" maxlength="80" placeholder="Örneğin Rumeli Feneri mendireği"></label>
+  <label for="f-tur">Tür<select id="f-tur"></select></label>
+  <label for="f-yon">Avlanma şekli<select id="f-yon"><option value="kiyi">Kıyıdan</option><option value="tekne">Tekneden</option><option value="zipkin">Zıpkınla</option></select></label>
+  <label for="f-adet">Adet<input type="number" id="f-adet" min="0" max="999" step="1" value="1" inputmode="numeric"></label>
+  <label for="f-boy">En büyüğün boyu (cm)<input type="number" id="f-boy" min="0" max="500" step="0.5" inputmode="decimal"></label>
+  <label for="f-kg">Toplam ağırlık (kg)<input type="number" id="f-kg" min="0" max="500" step="0.1" inputmode="decimal"></label>
+  <label for="f-yem">Yem<input id="f-yem" maxlength="60" list="yeml" placeholder="Örneğin canlı karides"></label>
+  <label class="full" for="f-not">Not<textarea id="f-not" rows="3" maxlength="600" placeholder="Hava, akıntı, takım, ne işe yaradı"></textarea></label>
+  <label class="full" for="f-foto">Fotoğraf<input type="file" id="f-foto" accept="image/jpeg,image/png,image/webp"></label>
+  <label class="ck full"><input type="checkbox" id="f-birak"> Hepsini suya geri bıraktım</label>
+  <div class="full" id="ferr" role="alert"></div>
+  <div class="full row"><button type="button" class="btn g" id="fcancel">Vazgeç</button><button type="submit" class="btn" id="fsave">Kaydet</button></div>
+ </form>
+ <datalist id="yeml"></datalist>
+</dialog>
+<dialog id="idlg" aria-label="Fotoğraf"><div class="dh"><h2 id="it">Fotoğraf</h2><button class="x" id="ix" aria-label="Kapat">×</button></div><img id="bigimg" alt=""></dialog>
+
+<script src="claude.js"></script>
+<script>
+// Fotoğraflar telefonda IndexedDB'de tutulur
+const PHOTOS=(()=>{let dbp=null;const open=()=>dbp||(dbp=new Promise((res,rej)=>{const q=indexedDB.open("brh",1);q.onupgradeneeded=()=>q.result.createObjectStore("foto");q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}));
+ const tx=async(mode,fn)=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction("foto",mode),st=t.objectStore("foto"),r=fn(st);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})};
+ return{upload:async b=>{const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);await tx("readwrite",s=>s.put(b,id));return{id}},get:id=>tx("readonly",s=>s.get(id)),del:id=>tx("readwrite",s=>s.delete(id)),keys:()=>tx("readonly",s=>s.getAllKeys())}})();
+const PH={};
+const getKey=()=>{try{return localStorage.getItem("brh-key")||""}catch(e){return ""}};
+</script>
+<script>
+{
+const REG=[
+ {id:"ist",ad:"İstanbul (Boğaz)",key:"318122",lat:41.04,lon:29.03,su:["deniz"],dz:["Karadeniz","Marmara"]},
+ {id:"tek",ad:"Tekirdağ",key:"1295609",lat:40.98,lon:27.51,su:["deniz"],dz:["Marmara"]},
+ {id:"cnk",ad:"Çanakkale",key:"1297075",lat:40.15,lon:26.41,su:["deniz"],dz:["Marmara","Ege"]},
+ {id:"ayv",ad:"Ayvalık",key:"317116",lat:39.32,lon:26.69,su:["deniz"],dz:["Ege"]},
+ {id:"izm",ad:"İzmir",key:"1297938",lat:38.42,lon:27.14,su:["deniz"],dz:["Ege"]},
+ {id:"bod",ad:"Bodrum",key:"319472",lat:37.03,lon:27.43,su:["deniz"],dz:["Ege"]},
+ {id:"fet",ad:"Fethiye",key:"1289418",lat:36.62,lon:29.11,su:["deniz"],dz:["Akdeniz"]},
+ {id:"ant",ad:"Antalya",key:"3588487",lat:36.89,lon:30.70,su:["deniz"],dz:["Akdeniz"]},
+ {id:"aln",ad:"Alanya",key:"316940",lat:36.54,lon:32.00,su:["deniz"],dz:["Akdeniz"]},
+ {id:"mer",ad:"Mersin",key:"1283847",lat:36.80,lon:34.63,su:["deniz"],dz:["Akdeniz"]},
+ {id:"hat",ad:"Hatay kıyısı",key:"1627815",lat:36.59,lon:36.17,su:["deniz","akarsu","gol"],dz:["Akdeniz"]},
+ {id:"zon",ad:"Zonguldak",key:"1310207",lat:41.45,lon:31.79,su:["deniz"],dz:["Karadeniz"]},
+ {id:"sin",ad:"Sinop",key:"6194",lat:42.03,lon:35.15,su:["deniz"],dz:["Karadeniz"]},
+ {id:"sam",ad:"Samsun",key:"1298562",lat:41.29,lon:36.33,su:["deniz","akarsu"],dz:["Karadeniz"]},
+ {id:"trb",ad:"Trabzon",key:"1305174",lat:41.00,lon:39.72,su:["deniz","akarsu"],dz:["Karadeniz"]},
+ {id:"riz",ad:"Rize",key:"1309391",lat:41.02,lon:40.52,su:["deniz","akarsu"],dz:["Karadeniz"]},
+ {id:"edi",ad:"Edirne (Meriç)",key:"1309112",lat:41.68,lon:26.56,su:["akarsu","gol"],dz:[]},
+ {id:"sap",ad:"Sapanca Gölü",key:"320562",lat:40.69,lon:30.26,su:["gol","akarsu"],dz:[]},
+ {id:"ank",ad:"Ankara barajları",key:"1291699",lat:39.93,lon:32.86,su:["gol","akarsu"],dz:[]},
+ {id:"egi",ad:"Eğirdir Gölü",key:"1313298",lat:37.95,lon:30.86,su:["gol","akarsu"],dz:[]},
+ {id:"bey",ad:"Beyşehir Gölü",key:"1311383",lat:37.75,lon:31.52,su:["gol","akarsu"],dz:[]},
+ {id:"kbn",ad:"Keban Barajı (Elazığ)",key:"1313647",lat:38.80,lon:39.20,su:["gol","akarsu"],dz:[]},
+ {id:"van",ad:"Van Gölü havzası",key:"1295820",lat:38.50,lon:43.38,su:["gol","akarsu"],dz:[]}
+];
+const ALL=["Karadeniz","Marmara","Ege","Akdeniz"];
+// Tür verisi: yeni tür eklemek için SP dizisine bir nesne ekle.
+const SP=[
+{id:"lufer",ad:"Lüfer",lat:"Pomatomus saltatrix",su:["deniz"],dz:["Karadeniz","Marmara","Ege"],f:{c:"#5f8fa6",b:"#dfe9ee",t:"fish"},
+ yer:"İstanbul Boğazı ve Çanakkale akıntıları, burun uçları, mendirek dipleri. Büyükleri sonbaharda Karadeniz'den Marmara'ya göçer.",
+ yem:["Canlı istavrit veya zargana","Sardalya fileto (ölü yem)","20–40 g kaşık ve dalan maket","Lüfer zokası, sürütme tüyü"],
+ tak:"2,7–3,3 m spin kamış (20–60 g), 3000–4000 makine, 0,30 misina. Dişleri keskin: 0,45 fluorokarbon ya da ince çelik köstek.",
+ ay:[9,10,11,12],saat:"Gün doğumu ve batımı, akıntı dönerken; Boğaz'da gece de iyi.",
+ y:{kiyi:"Mendirek ve kayalıktan kaşık, zoka ya da şamandıralı canlı yem.",tekne:"Boğaz'da akıntıya bırakma canlı yem, çaparili sürütme.",zipkin:null},
+ boy:"18 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Izgara lüfer",m:["Lüferi temizle, iki yanına 2–3 çizik at, tuz ve zeytinyağıyla ov.","Kızgın ızgarada her yüzünü 5–6 dakika pişir; sık çevirme.","Roka, kırmızı soğan ve limonla sıcak servis et."]}},
+{id:"levrek",ad:"Levrek",lat:"Dicentrarchus labrax",su:["deniz"],dz:ALL,f:{c:"#8a9aa3",b:"#eef2f4",t:"fish"},
+ yer:"Dalgalı kayalık kıyılar, köpüklü su, dere ve nehir ağızları, liman içleri.",
+ yem:["Canlı karides","Mamun ve sülünez","Yüzey ve dalan maketler (9–14 cm)","Silikon shad"],
+ tak:"2,7–3,3 m spin (10–40 g), 3000 makine, 0,12–0,16 mm PE + 0,30 fluorokarbon lider.",
+ ay:[10,11,12,1,2,3],saat:"Alacakaranlık ve gece; poyraz ya da lodos sonrası bulanık, köpüklü suda.",
+ y:{kiyi:"Köpüklü kayalık ve mendireklerden maket atışı; gece şamandıralı karides.",tekne:"Kıyıya paralel sürüklenip kayalıklara maket atışı.",zipkin:"Sabah erken sığ kayalıkta pusu; köpüklü suda yaklaşır."},
+ boy:"25 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Tuzda levrek",m:["1,5 kg kaya tuzunu 2 yumurta akıyla karıştır.","Temizlenmiş levreğin içine defne ve limon koy, tuzla tamamen kapla.","200°C fırında 25–30 dakika pişir, tuz kabuğunu masada kır."]}},
+{id:"cipura",ad:"Çipura",lat:"Sparus aurata",su:["deniz"],dz:["Marmara","Ege","Akdeniz"],f:{c:"#9aa7ad",b:"#eef0ee",t:"bream",s:"#e4b32c"},
+ yer:"Kumluk ile kayalığın birleştiği yerler, deniz çayırı, midye kayaları, lagün girişleri.",
+ yem:["Mamun","Boru kurdu","Küçük yengeç","Midye ve karides"],
+ tak:"3,6–4,2 m surf ya da dip kamışı, 0,25–0,30 misina, 2–4 numara iğne, 30–80 g kurşun.",
+ ay:[8,9,10,11],saat:"Sabah erken, akşamüstü ve gece.",
+ y:{kiyi:"Dip takımı ile kumluk-kayalık geçişine atış.",tekne:"Demirli bolentino, 5–25 m.",zipkin:"Kayalık kenarında yavaş yaklaşma; ürkek balık."},
+ boy:"20 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Çipura ızgara",m:["Pullarını al, içini temizle, tuz ve kekik ser.","Orta ateşte her yüzü 6–7 dakika pişir.","Zeytinyağı, limon ve maydanozlu sosla servis et."]}},
+{id:"istavrit",ad:"İstavrit",lat:"Trachurus mediterraneus",su:["deniz"],dz:ALL,f:{c:"#6f97a8",b:"#e8eff2",t:"fish"},
+ yer:"İskele, mendirek ve liman ağızları; sürü halinde gezer.",
+ yem:["Tüylü ya da sedefli çapari","Tavuk göğsü şeridi","Karides parçası"],
+ tak:"2,4–3 m hafif kamış, 6–10 iğneli çapari, 20–40 g kurşun.",
+ ay:[9,10,11,12,1,2],saat:"Sabah erken ve akşam; gece ışık altında.",
+ y:{kiyi:"İskele ve mendirekten çapari.",tekne:"Demirli tekneden çapari; sürü bulununca çok verimli.",zipkin:null},
+ boy:"12 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"İstavrit tava",m:["Başını ve içini temizle, yıka, tuzla.","Mısır ununa bula, kızgın yağda kızart.","Roka ve soğan salatasıyla ye."]}},
+{id:"palamut",ad:"Palamut",lat:"Sarda sarda",su:["deniz"],dz:["Karadeniz","Marmara","Ege"],f:{c:"#3d6f8a",b:"#e3ecef",t:"tuna"},
+ yer:"Karadeniz'den Marmara'ya göç yolu: Boğazlar, burunlar, açık su.",
+ yem:["Palamut çaparisi (yaprak)","20–40 g kaşık","Sürütme rapala ve ışıklı tüy"],
+ tak:"Tekneden sürütme takımı 0,40–0,50 misina; kıyıdan 2,7–3 m spin, 3000 makine.",
+ ay:[8,9,10,11],saat:"Sabah ilk ışık ve akşam; sürü kuşları takip et.",
+ y:{kiyi:"Boğaz ve burunlardan kaşık atışı.",tekne:"Sürütme ve çapari; martıların daldığı yere git.",zipkin:null},
+ boy:"25 cm",lim:"5 kg",yasakT:"1 Nisan–14 Ağustos",yasak:[[4,1,8,14]],
+ tarif:{ad:"Fırında palamut",m:["Palamutu dilimle, tuz ve karabiberle ovala.","Tepsiye soğan, domates ve biber yatır, balığı üstüne koy.","200°C fırında 20–25 dakika pişir."]}},
+{id:"kefal",ad:"Kefal",lat:"Mugil cephalus, Chelon auratus",su:["deniz","akarsu"],dz:ALL,f:{c:"#7f9099",b:"#eef1f2",t:"fish"},
+ yer:"Limanlar, dere ağızları, lagünler, sığ koylar; acı suya da girer.",
+ yem:["Peynirli ekmek hamuru","Boru kurdu","Ekmek ile yemleme"],
+ tak:"3,6–4,5 m şamandıralı (bolonez) kamış, 0,18–0,20 misina, 10–12 numara iğne, ince şamandıra.",
+ ay:[4,5,6,9,10,11],saat:"Sabah ve öğleden sonra sakin suda.",
+ y:{kiyi:"Liman içinde şamandıralı hamur; yemleyip bekle.",tekne:"Sığ koyda demirleyip şamandıra.",zipkin:"Sığ kumluk ve dere ağızlarında."},
+ boy:"30 cm (has ve sarıkulak)",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Kefal pilakisi",m:["Havuç, patates, kereviz ve sarımsağı zeytinyağında kavur.","Su ekleyip sebzeler yumuşayınca kefal dilimlerini koy.","Kısık ateşte 15 dakika pişir, soğuk servis et."]}},
+{id:"barbun",ad:"Barbun ve tekir",lat:"Mullus barbatus, M. surmuletus",su:["deniz"],dz:ALL,f:{c:"#d9665a",b:"#f6dcd3",t:"fish"},
+ yer:"Barbun kumluk-çamurlu dipte, tekir kayalık ve çayırlıkta.",
+ yem:["Boru kurdu","Mamun","Küçük karides"],
+ tak:"İnce dip takımı, 2–3 iğne, 8–10 numara iğne, 0,20 köstek.",
+ ay:[5,6,7,8,9],saat:"Gündüz.",
+ y:{kiyi:"Kumluk dibe hafif dip takımı.",tekne:"10–40 m kumluk zeminde bolentino.",zipkin:"Tekir kayalık ve çayırlıkta kolay hedef."},
+ boy:"11–12 cm",boyF:"Kaynaklar 11 ve 12 cm diyor; il müdürlüğünden teyit et.",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Barbun tava",m:["Pullarını al, içini temizle, tuzla.","Una bulayıp kızgın zeytinyağında çıtır olana kadar kızart.","Limon ve roka ile servis et."]}},
+{id:"mezgit",ad:"Mezgit",lat:"Merlangius merlangus",su:["deniz"],dz:["Karadeniz","Marmara"],f:{c:"#a3a69a",b:"#f0f0ea",t:"fish"},
+ yer:"Karadeniz ve Marmara'da 30–80 m çamurlu dip; kışın kıyıya yaklaşır.",
+ yem:["Midye","Karides","Sardalya parçası"],
+ tak:"Tekne dip takımı, 3–5 iğne, 100–200 g kurşun, 0,30 misina.",
+ ay:[11,12,1,2,3],saat:"Gündüz.",
+ y:{kiyi:"Kışın Karadeniz'de derin mendireklerden dip takımı.",tekne:"Asıl yöntem: derin dipte bolentino.",zipkin:null},
+ boy:"13 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Mezgit tava",m:["Fileto çıkar ya da bütün olarak temizle.","Yumurtaya, sonra una bula.","Kızgın yağda kısa sürede kızart."]}},
+{id:"kalkan",ad:"Kalkan",lat:"Scophthalmus maximus",su:["deniz"],dz:["Karadeniz","Marmara"],f:{c:"#8c7a5e",b:"#d9cdb4",t:"flat"},
+ yer:"Karadeniz ve Marmara'da 20–80 m kumluk dip.",
+ yem:["Canlı istavrit veya mezgit","Sardalya"],
+ tak:"Güçlü dip takımı, 0,50 misina, 1/0–4/0 iğne, 150–300 g kurşun.",
+ ay:[10,11,12,1,2,3],saat:"Gündüz, sabah saatleri.",
+ y:{kiyi:"Karadeniz'in kumluk kıyılarında surf takımıyla canlı yem.",tekne:"Kumlukta demirli canlı yem.",zipkin:"Kumda gömülü yatar; kışın sığda serbest dalışla nadiren."},
+ boy:"45 cm",lim:"1 adet",yasakT:"15 Nisan–15 Haziran",yasak:[[4,15,6,15]],
+ tarif:{ad:"Kalkan tava",m:["Dilimleri tuzla, 10 dakika beklet.","Mısır ununa bulayıp bol yağda kızart.","Roka, soğan ve limonla servis et."]}},
+{id:"hamsi",ad:"Hamsi",lat:"Engraulis encrasicolus",su:["deniz"],dz:["Karadeniz","Marmara"],f:{c:"#4f7f95",b:"#e9f0f2",t:"long"},
+ yer:"Karadeniz kıyıları, kışın limanlara yaklaşan sürüler.",
+ yem:["İnce sedefli çapari"],
+ tak:"Hafif kamış, 10–12 numara iğneli çapari, 10–20 g kurşun.",
+ ay:[11,12,1,2],saat:"Sabah erken ve akşam.",
+ y:{kiyi:"Karadeniz limanlarında çapari.",tekne:"Sürü üstünde çapari.",zipkin:null},
+ boy:"Belirtilmemiş",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Hamsi tava",m:["Başını ve kılçığını ayıkla, kelebek aç.","Mısır ununa bula, tavaya yelpaze diz.","Kızgın yağda iki yüzünü kızart."]}},
+{id:"kolyoz",ad:"Kolyoz",lat:"Scomber colias",su:["deniz"],dz:ALL,f:{c:"#3f7a6c",b:"#e8efe9",t:"tuna"},
+ yer:"Açık su ve kıyıya yakın sürüler; Marmara ve Ege'de yaygın.",
+ yem:["Tüylü çapari","Küçük kaşık","Balık şeridi"],
+ tak:"2,4–3 m hafif spin, çapari ya da 10–20 g kaşık.",
+ ay:[8,9,10,11],saat:"Sabah ve akşam.",
+ y:{kiyi:"İskele ve burunlardan çapari ve kaşık.",tekne:"Sürü bulunca çapari.",zipkin:null},
+ boy:"18 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Kolyoz pilakisi",m:["Soğan, sarımsak, havuç ve patatesi zeytinyağında kavur.","Domates ve su ekle, kolyozu üstüne yerleştir.","15 dakika kısık ateşte pişir."]}},
+{id:"sargoz",ad:"Sargoz",lat:"Diplodus sargus",su:["deniz"],dz:["Marmara","Ege","Akdeniz"],f:{c:"#a8adaf",b:"#f1f2f2",t:"bream",s:"#333"},
+ yer:"Kayalık kıyılar, dalga kıran taşları, köpüklü su.",
+ yem:["Yengeç","Midye","Karides","Mamun"],
+ tak:"3,6–4,2 m şamandıralı ya da dip takımı, 0,20–0,25 fluorokarbon, 4–6 numara iğne.",
+ ay:[10,11,12,1,2,3],saat:"Dalgalı havada gündüz, akşamüstü.",
+ y:{kiyi:"Kayalıktan şamandıra; ekmek ve midyeyle yemleme.",tekne:"Kayalık kenarına demirleyip dip takımı.",zipkin:"Zıpkıncıların favorisi; kayalık oyuklarda."},
+ boy:"21 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Sargoz ızgara",m:["Pullarını al, çizik at, tuz ve zeytinyağı sür.","Orta ateşte her yüzü 6 dakika.","Limonla servis et."]}},
+{id:"karagoz",ad:"Karagöz",lat:"Diplodus vulgaris",su:["deniz"],dz:["Marmara","Ege","Akdeniz"],f:{c:"#9a9f8f",b:"#eeeee8",t:"bream",s:"#222"},
+ yer:"Kayalık dipler, iskele ayakları, mendirekler.",
+ yem:["Karides","Midye","Boru kurdu"],
+ tak:"Hafif dip ya da şamandıralı takım, 0,20 köstek, 6–8 numara iğne.",
+ ay:[10,11,12,1,2,3,4],saat:"Akşam ve gece.",
+ y:{kiyi:"Mendirek ve kayalıkta gece şamandırası.",tekne:"Kayalık dibe bolentino.",zipkin:"Kayalıkta gündüz."},
+ boy:"18 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Karagöz tava",m:["Temizle, tuzla, una bula.","Zeytinyağında iki yüzünü kızart.","Yanına roka koy."]}},
+{id:"mercan",ad:"Mercan",lat:"Pagellus erythrinus",su:["deniz"],dz:["Ege","Akdeniz","Marmara"],f:{c:"#e07a7a",b:"#f6e0dc",t:"bream"},
+ yer:"20–80 m kumluk-kayalık karışık dip.",
+ yem:["Karides","Kalamar şeridi","Boru kurdu"],
+ tak:"Tekne bolentino takımı, 2–3 iğne, 4–6 numara, 80–150 g kurşun.",
+ ay:[5,6,7,8,9,10],saat:"Gündüz.",
+ y:{kiyi:"Derin kayalık kıyılarda uzun atışla.",tekne:"Asıl yöntem: bolentino.",zipkin:"Derin olduğu için ileri seviye."},
+ boy:"15 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Mercan buğulama",m:["Tencereye soğan, domates, biber diz.","Mercanı üstüne koy, beyaz şarap ya da limonlu su ekle.","Kapağı kapalı 20 dakika pişir."]}},
+{id:"akya",ad:"Akya",lat:"Lichia amia",su:["deniz"],dz:["Marmara","Ege","Akdeniz"],f:{c:"#6c8a95",b:"#edf1f1",t:"tuna"},
+ yer:"Burunlar, nehir ağızları, kefal sürülerinin olduğu yerler.",
+ yem:["Canlı kefal veya istavrit","Popper ve stickbait","Büyük dalan maket"],
+ tak:"Güçlü spin (40–100 g), 4000–6000 makine, PE 1,5–2, 0,50 lider.",
+ ay:[6,7,8,9,10],saat:"Sabah erken ve akşam.",
+ y:{kiyi:"Burunlardan yüzey maketi.",tekne:"Canlı kefalle bırakma.",zipkin:"Açık suda merakla yaklaşır; güçlü balık."},
+ boy:"40 cm",lim:"1 adet ya da 5 kg",yasakT:"15 Nisan–15 Mayıs",yasak:[[4,15,5,15]],
+ tarif:{ad:"Akya şiş",m:["Akyayı küp doğra, zeytinyağı, sarımsak ve kekikle marine et.","Biber ve soğanla şişe diz.","Kızgın ızgarada 8–10 dakika çevirerek pişir."]}},
+{id:"eskina",ad:"Eşkina",lat:"Sciaena umbra",su:["deniz"],dz:["Marmara","Ege","Akdeniz"],f:{c:"#5a4a3c",b:"#c9b8a0",t:"fish"},
+ yer:"Kayalık oyuklar, mağara ağızları, iskele altları.",
+ yem:["Canlı karides","Yengeç","Mamun"],
+ tak:"Orta dip takımı, 0,30 köstek, 1–2 numara iğne.",
+ ay:[5,6,7,8,9,10],saat:"Gece.",
+ y:{kiyi:"Gece kayalıkta dip takımı.",tekne:"Kayalık kenarında gece.",zipkin:"Mağara ve oyuklarda gündüz; yavaş yaklaş."},
+ boy:"25 cm",boyF:"Bazı kaynaklar 35 cm diyor; il müdürlüğünden teyit et.",lim:"3 adet",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Eşkina buğulama",m:["Dilimleri tencereye diz.","Soğan, domates, defne ve limon ekle.","Az suyla 20 dakika buğula."]}},
+{id:"kirlangic",ad:"Kırlangıç",lat:"Chelidonichthys lucerna",su:["deniz"],dz:ALL,f:{c:"#d55a3f",b:"#f2d0c0",t:"fish"},
+ yer:"Kumluk ve çamurlu dip, 20–100 m.",
+ yem:["Karides","Sardalya","Kalamar"],
+ tak:"Tekne dip takımı, 2–3 iğne, 1/0 iğne.",
+ ay:[11,12,1,2,3],saat:"Gündüz.",
+ y:{kiyi:"Kumluk kıyıda uzun atış dip takımı.",tekne:"Kumlukta bolentino.",zipkin:null},
+ boy:"18 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Kırlangıç buğulama",m:["Dilimleri havuç, patates ve soğanla tencereye diz.","Limon suyu ve az su ekle.","Kapağı kapalı 25 dakika pişir."]}},
+{id:"ahtapot",ad:"Ahtapot",lat:"Octopus vulgaris",su:["deniz"],dz:["Marmara","Ege","Akdeniz"],f:{c:"#b0645a",b:"#e6b9a8",t:"octo"},
+ yer:"Kayalık sığlar, taş altları, oyuklar.",
+ yem:["Ahtapot zokası (yapay yengeç)","Beyaz bez bağlanmış zoka"],
+ tak:"Sağlam kamış ya da el oltası, 0,50 misina, ahtapot zokası.",
+ ay:[11,12,1,2,3,4],saat:"Gündüz.",
+ y:{kiyi:"Kayalıkta zokayı dipte yavaşça sürükle.",tekne:"Sığ kayalıkta zoka.",zipkin:"Serbest dalışla oyuklarda."},
+ boy:"Belirtilmemiş",lim:"1 adet",yasakT:"15 Nisan–31 Ekim",yasak:[[4,15,10,31]],
+ tarif:{ad:"Ahtapot salatası",m:["Ahtapotu dondur, çöz; kapalı tencerede kendi suyunda 45–60 dakika haşla.","Soğuyunca doğra.","Zeytinyağı, sirke, sarımsak ve maydanozla karıştır."]}},
+{id:"kalamar",ad:"Kalamar",lat:"Loligo vulgaris",su:["deniz"],dz:["Marmara","Ege","Akdeniz"],f:{c:"#d9a8a0",b:"#f4e3df",t:"squid"},
+ yer:"İskele ışıkları, kumluk-çayırlık koylar.",
+ yem:["Kalamar zokası (egi) 2,5–3,5"],
+ tak:"2,4–2,7 m egi kamışı, PE 0,6–0,8, 0,25 fluorokarbon.",
+ ay:[11,12,1,2,3],saat:"Akşam karanlığı ve gece, ışık altında.",
+ y:{kiyi:"İskele ışığı altında egi.",tekne:"Gece ışıkla sürüklenerek egi.",zipkin:null},
+ boy:"Belirtilmemiş",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Kalamar tava",m:["Halka doğra, sütte 30 dakika beklet.","Un ve nişastaya bula.","Çok kızgın yağda 1–2 dakika kızart; fazlası sertleştirir."]}},
+{id:"sinarit",ad:"Sinarit",lat:"Dentex dentex",su:["deniz"],dz:["Ege","Akdeniz"],f:{c:"#a08a8f",b:"#efe6e6",t:"bream",s:"#4a7fb0"},
+ yer:"30–60 m derin kayalıklar, sığlık kenarları.",
+ yem:["Canlı kalamar","Canlı istavrit","Slow jig"],
+ tak:"Tekne canlı yem takımı, 0,50 misina, 3/0–5/0 iğne; ya da slow jig.",
+ ay:[10,11,12,3,4,5],saat:"Sabah erken.",
+ y:{kiyi:"Derin kayalık burunlarda canlı yem, nadiren.",tekne:"Asıl yöntem: canlı yem ve jig.",zipkin:"Derin kayalık; ileri seviye serbest dalış."},
+ boy:"35 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Fırında sinarit",m:["Balığı bütün temizle, içine limon ve rezene koy.","Patates dilimleri üstünde zeytinyağıyla ovala.","200°C fırında 35–40 dakika pişir."]}},
+{id:"zargana",ad:"Zargana",lat:"Belone belone",su:["deniz"],dz:ALL,f:{c:"#2f7f86",b:"#e3efef",t:"long"},
+ yer:"Yüzeye yakın, iskele ve koylar.",
+ yem:["Balık şeridi","Küçük tüylü zoka","Hafif kaşık"],
+ tak:"Hafif spin ve ince şamandıra, 0,18 misina, ince uzun iğne.",
+ ay:[4,5,6,9,10,11],saat:"Gündüz, sakin suda.",
+ y:{kiyi:"Yüzeyde şamandıralı balık şeridi ya da hafif kaşık.",tekne:"Sürü üstünde.",zipkin:null},
+ boy:"Belirtilmemiş",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Zargana tava",m:["Parçala, tuzla, una bula.","Kızgın yağda kızart.","Kılçıkları yeşildir; zararsızdır."]}},
+{id:"sardalya",ad:"Sardalya",lat:"Sardina pilchardus",su:["deniz"],dz:["Marmara","Ege","Akdeniz"],f:{c:"#4f7d98",b:"#eaf0f3",t:"long"},
+ yer:"Kıyıya yakın sürüler, liman ağızları.",
+ yem:["İnce sedefli çapari"],
+ tak:"Hafif kamış, 10–12 numara iğneli çapari.",
+ ay:[8,9,10,11],saat:"Sabah ve akşam.",
+ y:{kiyi:"İskeleden çapari.",tekne:"Sürü üstünde çapari.",zipkin:null},
+ boy:"Belirtilmemiş",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Asma yaprağında sardalya",m:["Sardalyayı temizle, tuzla.","Salamura asma yaprağına sar.","Izgarada her yüzü 3–4 dakika."]}},
+{id:"iskorpit",ad:"İskorpit",lat:"Scorpaena porcus",su:["deniz"],dz:ALL,f:{c:"#9a5b43",b:"#d9b39b",t:"fish"},
+ yer:"Kayalık dipler ve çayırlık; gündüz saklanır.",
+ yem:["Karides","Sardalya","Mamun"],
+ tak:"Dip takımı, 1/0 iğne; dikenleri zehirlidir, eldiven kullan.",
+ ay:[10,11,12,1,2,3],saat:"Akşam ve gece.",
+ y:{kiyi:"Kayalıktan dip takımı.",tekne:"Kayalık dibe bolentino.",zipkin:"Kayalara kamufle olur; dikkatli bak."},
+ boy:"Belirtilmemiş",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"İskorpit çorbası",m:["Balığı soğan, havuç ve kerevizle haşla, süz ve ayıkla.","Suyuna pirinç ekle, ayıklanmış eti geri koy.","Yumurta-limon terbiyesiyle bağla."]}},
+{id:"aslan",ad:"Aslan balığı",lat:"Pterois miles",su:["deniz"],dz:["Akdeniz","Ege"],f:{c:"#b8563a",b:"#f1d4c4",t:"lion"},
+ yer:"Akdeniz kıyıları (Mersin'den Kaş'a), kayalık ve batıklar. İstilacı tür.",
+ yem:["Zıpkın asıl yöntem","Küçük karides ve silikon"],
+ tak:"Zıpkın ya da hafif dip takımı. Dikenleri çok zehirli: kalın eldiven ve maşa kullan.",
+ ay:[1,2,3,4,5,6,7,8,9,10,11,12],saat:"Gündüz.",
+ y:{kiyi:"Kayalıkta nadiren oltaya gelir.",tekne:"Kayalık dipte.",zipkin:"En etkili yöntem; avlanması doğaya katkıdır."},
+ boy:"Yok (istilacı)",lim:"5 kg",yasakT:"Yasak yok",yasak:[],
+ tarif:{ad:"Aslan balığı tava",m:["Eldivenle tüm dikenleri kes; eti zehirsizdir.","Fileto çıkar, tuz ve limonla marine et.","Una bulayıp kısa sürede kızart."]}},
+{id:"sazan",ad:"Sazan",lat:"Cyprinus carpio",su:["gol","akarsu"],dz:[],f:{c:"#a88a4a",b:"#e8d9a8",t:"carp"},
+ yer:"Göller, baraj gölleri, yavaş akan nehirler; sazlık kıyılar.",
+ yem:["Haşlanmış mısır","Boilie","Sazan hamuru (ekmek, galeta, vanilya)","Solucan"],
+ tak:"3,6–3,9 m sazan kamışı (2,75–3 lb), serbest makaralı makine, 0,30–0,35 misina, hair rig ya da method feeder.",
+ ay:[6,7,8,9,10],saat:"Sabah erken, akşam ve gece.",
+ y:{kiyi:"Kıyıdan yemleyip dip takımı; sabır işi.",tekne:"Göllerde tekneyle uzak noktaları yemle.",zipkin:null},
+ boy:"40 cm",lim:"5 adet",bolgesel:true,yasakT:"İle göre değişir: 1 Mart–31 Mayıs, 15 Mart–15 Haziran, 1 Nisan–30 Haziran ya da 15 Mayıs–15 Ağustos",yasak:[],
+ tarif:{ad:"Çizikli sazan tava",m:["Fileto çıkar, kılçıkları kesmek için 3 mm arayla derin çizik at.","Tuz, karabiber ve una bula.","Bol kızgın yağda iyice kızart."]}},
+{id:"turna",ad:"Turna",lat:"Esox lucius",su:["gol","akarsu"],dz:[],f:{c:"#6f7d3f",b:"#dfe2b8",t:"pike"},
+ yer:"Sazlık göller ve yavaş akan nehirler: Trakya, Sakarya havzası, İç Anadolu baraj gölleri.",
+ yem:["Kaşık ve spinner","Büyük silikon shad","Canlı küçük balık"],
+ tak:"2,4–2,7 m spin (15–60 g), 3000–4000 makine, PE 1,5. Çelik tel köstek şart.",
+ ay:[4,5,9,10,11],saat:"Sabah ve bulutlu günler.",
+ y:{kiyi:"Sazlık kenarlarına kaşık ve silikon atışı.",tekne:"Göl ortası otluk kenarlarında spin.",zipkin:null},
+ boy:"40 cm",lim:"5 adet",yasakT:"15 Aralık–31 Mart",yasak:[[12,15,3,31]],
+ tarif:{ad:"Turna köftesi",m:["Fileto çıkar, kılçıkları ayıklayıp kıy.","Soğan, bayat ekmek, yumurta, dereotu ile yoğur.","Köfte şekli verip una bula, kızart."]}},
+{id:"sudak",ad:"Sudak",lat:"Sander lucioperca",su:["gol","akarsu"],dz:[],f:{c:"#7f8a7a",b:"#e3e6dd",t:"pike"},
+ yer:"Baraj gölleri: Hirfanlı, Kesikköprü, Sarıyar, Kemer; Meriç ve Sakarya.",
+ yem:["Silikon shad ve jig kafası","Canlı küçük balık"],
+ tak:"2,4–2,7 m hassas spin, 10–30 g jig, PE 0,8–1 + 0,30 fluorokarbon.",
+ ay:[5,6,9,10,11,12],saat:"Alacakaranlık ve gece; bulanık suda gündüz de.",
+ y:{kiyi:"Taşlık burunlardan dipte jig.",tekne:"Su altı tepelerinde dikey jig.",zipkin:null},
+ boy:"26 cm",lim:"10 adet",yasakT:"15 Mart–30 Nisan",yasak:[[3,15,4,30]],
+ tarif:{ad:"Sudak şinitzel",m:["Fileto çıkar, inceltip tuzla.","Un, yumurta, galeta unu sırasıyla bula.","Tereyağı-yağ karışımında kızart."]}},
+{id:"yayin",ad:"Yayın",lat:"Silurus glanis",su:["gol","akarsu"],dz:[],f:{c:"#4a4f3e",b:"#bfbfa8",t:"cat"},
+ yer:"Büyük nehirler ve barajlar: Sakarya, Kızılırmak, Meriç, Fırat, Seyhan.",
+ yem:["Canlı balık","Sülük","Solucan demeti"],
+ tak:"Çok güçlü takım: PE 50–80 lb ya da 0,60 misina, 6/0–8/0 iğne. Klonk ile sesle çağırma.",
+ ay:[6,7,8,9],saat:"Gece.",
+ y:{kiyi:"Derin çukurlara gece canlı yem.",tekne:"Klonk ve canlı yemle sürüklenme.",zipkin:null},
+ boy:"90 cm",lim:"1 adet",bolgesel:true,yasakT:"İle göre değişir; il müdürlüğüne sor",yasak:[],
+ tarif:{ad:"Yayın şiş",m:["Orta boy yayın seç; büyüklerin eti yağlıdır, bırakmak daha iyi.","Küp doğra, soğan suyu ve baharatla marine et.","Şişe dizip ızgarada pişir."]}},
+{id:"derealabalik",ad:"Dere alabalığı",lat:"Salmo trutta",su:["akarsu"],dz:[],f:{c:"#8c7a4a",b:"#efe3c0",t:"trout",s:"#c0392b"},
+ yer:"Soğuk ve temiz dağ dereleri: Karadeniz, Doğu Anadolu, Toroslar.",
+ yem:["Spinner (0–2 numara)","Yapay sinek","Küçük kaşık"],
+ tak:"1,8–2,1 m ultralight spin, 1000–2000 makine, 0,16–0,18 misina; ya da 4–5 numara sinek takımı.",
+ ay:[3,4,5,6,9],saat:"Sabah erken ve akşamüstü.",
+ y:{kiyi:"Akıntı arkası çukurlara spinner; yavaş, sessiz yaklaş.",tekne:null,zipkin:null},
+ boy:"25 cm",lim:"3 adet",yasakT:"1 Ekim–28 Şubat",yasak:[[10,1,2,28]],
+ tarif:{ad:"Tereyağında alabalık",m:["Temizle, tuzla, una bula.","Tereyağında her yüzü 4–5 dakika kızart.","Bademle ve limonla servis et."]}},
+{id:"gokalabalik",ad:"Gökkuşağı alabalığı",lat:"Oncorhynchus mykiss",su:["gol","akarsu"],dz:[],f:{c:"#7a8a8a",b:"#eef0ee",t:"trout",s:"#d46a8a"},
+ yer:"Baraj gölleri, çiftlik çevreleri, bazı dereler.",
+ yem:["Power bait hamuru","Mısır","Kaşık ve spinner","Solucan"],
+ tak:"2,1–2,4 m hafif spin, 0,18–0,20 misina.",
+ ay:[10,11,12,1,2,3,4,5],saat:"Sabah ve akşam.",
+ y:{kiyi:"Göl kıyısından dip ya da şamandıra.",tekne:"Göllerde trolling.",zipkin:null},
+ boy:"Yok",lim:"10 adet",yasakT:"Orman içi sular dışında yok",yasak:[],
+ tarif:{ad:"Kağıtta alabalık",m:["Alabalığı yağlı kağıda koy, içine dereotu ve limon.","Üstüne tereyağı ve julyen sebze.","Kağıdı kapatıp 200°C'de 20 dakika pişir."]}},
+{id:"tatlisukefali",ad:"Tatlısu kefali",lat:"Squalius cephalus",su:["akarsu","gol"],dz:[],f:{c:"#7a8890",b:"#e9ecee",t:"fish"},
+ yer:"Hemen her akarsu; köprü altları, akıntı kenarları.",
+ yem:["Ekmek","Kiraz ve dut","Çekirge","Küçük spinner"],
+ tak:"Hafif spin ya da şamandıralı takım, 0,18 misina, 8–10 numara iğne.",
+ ay:[4,5,6,7,8,9,10],saat:"Gündüz, sıcak günlerde akşamüstü.",
+ y:{kiyi:"Akıntıya ekmek kabuğu ya da spinner.",tekne:null,zipkin:null},
+ boy:"20 cm",lim:"5 kg",yasakT:"Akarsularda yok (orman içi sular hariç); göllerde il yasağına bak",yasak:[],
+ tarif:{ad:"Tatlısu kefali tava",m:["Kılçıklıdır: sırtına sık çizik at.","Tuzla, una bula.","Kızgın yağda çıtır kızart."]}},
+{id:"kadife",ad:"Kadife",lat:"Tinca tinca",su:["gol"],dz:[],f:{c:"#5f6f2f",b:"#c9cf98",t:"carp"},
+ yer:"Sazlık, çamurlu, durgun göller.",
+ yem:["Solucan","Kurtçuk","Mısır"],
+ tak:"Şamandıralı takım, 0,20 misina, 10–12 numara iğne.",
+ ay:[6,7,8,9],saat:"Sabah çok erken.",
+ y:{kiyi:"Sazlık kenarında şamandıra.",tekne:"Sazlık açıklıklarında.",zipkin:null},
+ boy:"26 cm",lim:"10 adet",bolgesel:true,yasakT:"İle göre değişir (bahar üreme dönemi)",yasak:[],
+ tarif:{ad:"Kadife tava",m:["Kaygan derisini tuzla ov ve yıka.","Dilimle, una bula.","Kızgın yağda kızart."]}},
+{id:"tatlisulevregi",ad:"Tatlısu levreği",lat:"Perca fluviatilis",su:["gol","akarsu"],dz:[],f:{c:"#7a8a3a",b:"#e3e3b0",t:"perch",s:"#d9622b"},
+ yer:"Göller ve barajlar, Trakya ve Kuzeybatı Anadolu.",
+ yem:["Solucan","Küçük spinner","Mikro jig"],
+ tak:"Ultralight spin, 0,16 misina.",
+ ay:[5,6,7,8,9,10,11],saat:"Gündüz.",
+ y:{kiyi:"Taşlık ve iskelelerden mikro jig.",tekne:"Sürü bulununca çok verimli.",zipkin:null},
+ boy:"18 cm",lim:"5 kg",yasakT:"15 Mart–30 Nisan",yasak:[[3,15,4,30]],
+ tarif:{ad:"Tatlısu levreği tava",m:["Pullarını al, fileto çıkar.","Una bula.","Tereyağında kızart."]}},
+{id:"incikefali",ad:"İnci kefali",lat:"Alburnus tarichi",su:["gol","akarsu"],dz:[],f:{c:"#7a96a6",b:"#eef3f5",t:"long"},
+ yer:"Yalnız Van Gölü havzası; baharda derelere üreme göçü yapar. Endemik.",
+ yem:["Küçük solucan","Ekmek"],
+ tak:"Hafif şamandıralı takım, küçük iğne.",
+ ay:[9,10,11],saat:"Gündüz.",
+ y:{kiyi:"Göl kıyısında şamandıra.",tekne:"Göl içinde.",zipkin:null},
+ boy:"18 cm",lim:"5 kg",bolgesel:true,yasakT:"Üreme göçü döneminde derelerde av yasak; Van İl Müdürlüğü takvimine bak",yasak:[],
+ tarif:{ad:"İnci kefali tava",m:["Küçük balıkları temizle, tuzla.","Una bula.","Kızgın yağda kızart."]}}
+];
+SP.push(
+{id:"uskumru",ad:"Uskumru",lat:"Scomber scombrus",su:["deniz"],dz:["Karadeniz","Marmara"],f:{c:"#2f6e78",b:"#e6eef0",t:"tuna"},
+ yer:"Karadeniz ve Marmara'da açık su sürüleri; son yıllarda azaldı.",
+ yem:["Tüylü çapari","Küçük kaşık","Balık şeridi"],
+ tak:"Hafif spin ya da çapari takımı, 0,25 misina.",
+ ay:[10,11,12],saat:"Sabah ve akşam.",
+ y:{kiyi:"Boğaz ve burunlardan çapari.",tekne:"Sürü üstünde çapari ve sürütme.",zipkin:null},
+ boy:"20 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Uskumru dolması",m:["Uskumrunun omurgasını derisini yırtmadan çıkar, etini ayıkla.","Eti soğan, çam fıstığı, kuş üzümü, baharat ve maydanozla kavur.","Derisine geri doldur, una bula ve kızart."]}},
+{id:"orkinos",ad:"Orkinos",lat:"Thunnus thynnus",su:["deniz"],dz:["Marmara","Ege","Akdeniz"],f:{c:"#1f3f66",b:"#dfe6ee",t:"tuna"},
+ yer:"Açık deniz; Ege ve Akdeniz göç yolları, yazın Marmara girişleri.",
+ yem:["Canlı palamut veya istavrit","Büyük popper","Trolling rapalası"],
+ tak:"Büyük oyun takımı: 50–80 lb, kemerli koşum, büyük makine.",
+ ay:[6,7,8,9,10],saat:"Sabah erken, sürü kaynaması gördüğünde.",
+ y:{kiyi:null,tekne:"Açıkta trolling ve canlı yem; ekip işi.",zipkin:null},
+ boy:"115 cm",lim:"1 adet",yasakT:"15 Ekim–15 Haziran; amatör avı özel izin ve kotaya bağlı, izin yoksa bırak",yasak:[[10,15,6,15]],
+ tarif:{ad:"Orkinos tataki",m:["Bonfile kısmını tuz ve karabiberle ovala.","Çok kızgın tavada her yüzü 30 saniye mühürle.","İnce dilimle, soya, susam ve taze soğanla servis et."]}},
+{id:"kilic",ad:"Kılıç",lat:"Xiphias gladius",su:["deniz"],dz:["Marmara","Ege","Akdeniz"],f:{c:"#3e4d63",b:"#d9dee6",t:"sword"},
+ yer:"Açık ve derin sular; Ege ve Akdeniz.",
+ yem:["Kalamar","Gece ışıklı canlı yem"],
+ tak:"Ağır derin su takımı, ışıklı köstek, 80–130 lb.",
+ ay:[6,7,8,9],saat:"Gece, derin drift.",
+ y:{kiyi:null,tekne:"Gece derin suda drift; ileri seviye.",zipkin:null},
+ boy:"110 cm (alt çeneden çatala)",lim:"1 adet",yasakT:"15 Şubat–15 Mart ve 1 Ekim–30 Kasım",yasak:[[2,15,3,15],[10,1,11,30]],
+ tarif:{ad:"Kılıç şiş",m:["Küp doğra, zeytinyağı, limon ve defneyle marine et.","Domates ve biberle şişe diz.","Izgarada 6–8 dakika pişir."]}},
+{id:"lahos",ad:"Lahos",lat:"Epinephelus costae",su:["deniz"],dz:["Ege","Akdeniz"],f:{c:"#7a5a3a",b:"#d9c3a0",t:"bream"},
+ yer:"Kayalık ve mağaralı derin kıyılar. Orfozla karıştırma: orfoz tamamen yasak.",
+ yem:["Canlı istavrit veya kalamar","Ahtapot parçası"],
+ tak:"Güçlü dip takımı ya da zıpkın; kayaya kaçar.",
+ ay:[4,5,9,10,11],saat:"Gündüz.",
+ y:{kiyi:"Derin kayalıktan canlı yem.",tekne:"Kayalık sığlıklarda canlı yem.",zipkin:"Mağara ağızlarında; ileri seviye."},
+ boy:"50 cm",lim:"1 adet",yasakT:"1 Haziran–31 Ağustos",yasak:[[6,1,8,31]],
+ tarif:{ad:"Lahos buğulama",m:["Dilimleri soğan, domates ve sarımsakla diz.","Beyaz şarap ya da limonlu su ekle.","Kapalı kapakta 20–25 dakika pişir."]}},
+{id:"dil",ad:"Dil balığı",lat:"Solea solea",su:["deniz"],dz:ALL,f:{c:"#8b7356",b:"#d8c6a8",t:"flat"},
+ yer:"Kumluk ve çamurlu dip, sığ koylar; gece kıyıya yaklaşır.",
+ yem:["Boru kurdu","Mamun","Küçük karides"],
+ tak:"Hafif dip takımı, küçük iğne (8–10).",
+ ay:[4,5,9,10,11],saat:"Gece.",
+ y:{kiyi:"Gece kumluğa dip takımı.",tekne:"Sığ kumlukta.",zipkin:"Gece yasak olduğu için gündüz kumda gömülüyken zor."},
+ boy:"20 cm",lim:"5 kg",yasakT:"1 Şubat–14 Mart",yasak:[[2,1,3,14]],
+ tarif:{ad:"Dil balığı tava",m:["Koyu derisini soy, tuzla.","Una bula.","Tereyağında her yüzü 3 dakika kızart."]}},
+{id:"fangri",ad:"Fangri",lat:"Pagrus pagrus",su:["deniz"],dz:["Ege","Akdeniz","Marmara"],f:{c:"#d47a6a",b:"#f3d9cf",t:"bream"},
+ yer:"20–80 m kayalık ve sert dip.",
+ yem:["Kalamar şeridi","Karides","Sardalya"],
+ tak:"Tekne bolentino ya da slow jig.",
+ ay:[4,5,6,9,10,11],saat:"Sabah.",
+ y:{kiyi:"Derin kayalık kıyıda, nadiren.",tekne:"Bolentino ve jig.",zipkin:"Derin; ileri seviye."},
+ boy:"Belirtilmemiş",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Fangri fırın",m:["Bütün balığa limon ve kekik koy.","Patates üstünde zeytinyağıyla ovala.","200°C'de 35 dakika pişir."]}},
+{id:"isparoz",ad:"İsparoz",lat:"Diplodus annularis",su:["deniz"],dz:ALL,f:{c:"#b5a77a",b:"#efeadb",t:"bream",s:"#333"},
+ yer:"Deniz çayırı, iskele altları, sığ koylar.",
+ yem:["Boru kurdu","Karides","Ekmek"],
+ tak:"Hafif dip ya da şamandıra, 10–12 numara iğne.",
+ ay:[5,6,7,8,9,10],saat:"Gündüz.",
+ y:{kiyi:"İskeleden hafif takım; çocuklarla av için ideal.",tekne:"Sığ çayırlıkta.",zipkin:null},
+ boy:"Belirtilmemiş",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"İsparoz tava",m:["Temizle, tuzla, una bula.","Kızgın yağda kızart.","Roka ile ye."]}},
+{id:"melanurya",ad:"Melanurya",lat:"Oblada melanura",su:["deniz"],dz:ALL,f:{c:"#8fa0a8",b:"#eef2f3",t:"bream",s:"#111"},
+ yer:"Kayalık kıyılar, yüzeye yakın; ürkek.",
+ yem:["Ekmek","Karides","Kefal hamuru"],
+ tak:"İnce şamandıralı takım, 0,16–0,18 fluorokarbon.",
+ ay:[5,6,7,8,9,10,11],saat:"Akşamüstü ve alacakaranlık.",
+ y:{kiyi:"Kayalıkta yemleyip ince şamandıra.",tekne:"Kayalık kenarı.",zipkin:"Sürü halinde gezer, ürkektir."},
+ boy:"Belirtilmemiş",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Melanurya ızgara",m:["Pullarını al, tuzla.","Izgarada her yüzü 5 dakika.","Limonla servis et."]}},
+{id:"izmarit",ad:"İzmarit",lat:"Spicara smaris",su:["deniz"],dz:ALL,f:{c:"#7a8aa0",b:"#e8ecf2",t:"fish"},
+ yer:"Çayırlık ve kayalık dip, 10–50 m.",
+ yem:["Karides parçası","Çapari"],
+ tak:"Çok iğneli hafif dip takımı.",
+ ay:[1,2,3,4,10,11,12],saat:"Gündüz.",
+ y:{kiyi:"Mendirekten hafif dip.",tekne:"Demirli çapari.",zipkin:null},
+ boy:"Belirtilmemiş",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"İzmarit tava",m:["Temizle, tuzla.","Una bula.","Çıtır kızart."]}},
+{id:"sarpa",ad:"Sarpa",lat:"Sarpa salpa",su:["deniz"],dz:["Ege","Akdeniz","Marmara"],f:{c:"#9aa08a",b:"#f0f0e6",t:"bream",s:"#d9b02c"},
+ yer:"Yosunlu sığ kayalıklar; otla beslenir.",
+ yem:["Yosun","Ekmek","Kefal hamuru"],
+ tak:"İnce şamandıra, küçük iğne.",
+ ay:[9,10,11,12,1,2],saat:"Gündüz.",
+ y:{kiyi:"Kayalıkta yosun yemiyle.",tekne:"Sığ kayalık.",zipkin:"Sürüler halinde, kolay görülür."},
+ boy:"Belirtilmemiş",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Sarpa ızgara",m:["İçini hemen temizle; yosun kokusu çabuk geçer.","Tuz ve zeytinyağı sür.","Izgarada pişir."]}},
+{id:"berlam",ad:"Berlam (bakalyaro)",lat:"Merluccius merluccius",su:["deniz"],dz:ALL,f:{c:"#8a98a3",b:"#eef1f3",t:"long"},
+ yer:"50–200 m çamurlu dip; geceleri yükselir.",
+ yem:["Sardalya","Kalamar şeridi","İstavrit fileto"],
+ tak:"Derin dip takımı, 200–400 g kurşun.",
+ ay:[11,12,1,2,3],saat:"Gece ve sabah erken.",
+ y:{kiyi:null,tekne:"Derin dipte bolentino.",zipkin:null},
+ boy:"20 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Berlam buğulama",m:["Dilimleri sebzelerle diz.","Limon ve az su ekle.","20 dakika kısık ateşte pişir."]}},
+{id:"mavi_yengec",ad:"Mavi yengeç",lat:"Callinectes sapidus",su:["deniz"],dz:["Ege","Akdeniz","Marmara"],f:{c:"#3d6fa0",b:"#cfe0ee",t:"crab"},
+ yer:"Lagünler, nehir ağızları, sığ kumluk; istilacı tür.",
+ yem:["Tavuk parçası","Balık başı","Yengeç kepçesi"],
+ tak:"Yengeç kepçesi ya da iple bağlı yem; eldiven kullan.",
+ ay:[5,6,7,8,9,10],saat:"Akşam ve gece.",
+ y:{kiyi:"İskeleden kepçe ve iple yem.",tekne:"Lagün içinde.",zipkin:null},
+ boy:"13 cm (kabuk genişliği)",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Mavi yengeç haşlama",m:["Canlı yengeci tuzlu kaynar suya at.","12–15 dakika haşla.","Kabuğunu kır, tereyağlı sarımsaklı sosla ye."]}},
+{id:"lambuka",ad:"Lambuka",lat:"Coryphaena hippurus",su:["deniz"],dz:["Ege","Akdeniz"],f:{c:"#2e9a6f",b:"#f2e36a",t:"tuna"},
+ yer:"Açık deniz; yüzen kütük, şamandıra ve sal altlarında.",
+ yem:["Trolling rapalası","Canlı istavrit","Popper"],
+ tak:"Orta güçte trolling ya da spin, 20–30 lb.",
+ ay:[8,9,10,11],saat:"Gündüz.",
+ y:{kiyi:null,tekne:"Yüzen cisimlerin yanında trolling.",zipkin:"Açık suda yüzen cisim altında."},
+ boy:"50 cm",lim:"1 adet",yasakT:"1 Ocak–14 Ağustos",yasak:[[1,1,8,14]],
+ tarif:{ad:"Lambuka ızgara",m:["Fileto çıkar, zeytinyağı ve limonla marine et.","Izgarada kısa sürede pişir.","Mango ya da domates salsasıyla servis et."]}},
+{id:"minekop",ad:"Minekop",lat:"Umbrina cirrosa",su:["deniz"],dz:ALL,f:{c:"#9a8e6a",b:"#ece4cf",t:"fish"},
+ yer:"Kumluk sahiller, dalga kırılan yerler, nehir ağızları.",
+ yem:["Mamun","Boru kurdu","Karides"],
+ tak:"Surf takımı, 4–4,5 m kamış, 80–150 g kurşun.",
+ ay:[5,6,9,10,11],saat:"Gece ve alacakaranlık.",
+ y:{kiyi:"Kumluktan surf.",tekne:"Kumluk kıyıya yakın.",zipkin:null},
+ boy:"45 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Minekop buğulama",m:["Dilimleri sebzeyle diz.","Limon ve defne ekle.","25 dakika buğula."]}},
+{id:"sariagiz",ad:"Sarıağız (granyöz)",lat:"Argyrosomus regius",su:["deniz"],dz:["Ege","Akdeniz","Marmara"],f:{c:"#8a8c7a",b:"#ecebdf",t:"fish"},
+ yer:"Nehir ağızları, kumluk ve bulanık su; büyük boy yapar.",
+ yem:["Canlı kefal","Mamun","Kalamar"],
+ tak:"Güçlü surf ya da dip takımı, 0,40 misina.",
+ ay:[4,5,6,9,10],saat:"Gece.",
+ y:{kiyi:"Nehir ağzında gece canlı yem.",tekne:"Kumluk derinlikte.",zipkin:"Bulanık suda nadiren."},
+ boy:"25 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Sarıağız fırın",m:["Dilimleri tepsiye diz.","Patates, domates, biber ve zeytinyağı ekle.","200°C'de 30 dakika pişir."]}},
+{id:"kupes",ad:"Kupes",lat:"Boops boops",su:["deniz"],dz:ALL,f:{c:"#8aa0a0",b:"#eef3f2",t:"fish",s:"#d9b02c"},
+ yer:"İskele ve limanlar; her yerde.",
+ yem:["Ekmek","Karides","Çapari"],
+ tak:"Hafif şamandıra ya da çapari.",
+ ay:[4,5,6,7,8,9,10],saat:"Gündüz.",
+ y:{kiyi:"İskele ve mendirek.",tekne:"Demirli.",zipkin:null},
+ boy:"Belirtilmemiş",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ tarif:{ad:"Kupes tava",m:["Temizle, tuzla.","Una bula.","Kızart."]}},
+{id:"karabalik",ad:"Karabalık",lat:"Clarias gariepinus",su:["gol","akarsu"],dz:[],f:{c:"#3d3f36",b:"#a9a796",t:"cat"},
+ yer:"Asi Nehri, Amik ve Güneydoğu'nun sıcak suları, kanallar.",
+ yem:["Tavuk ciğeri","Solucan","Canlı küçük balık"],
+ tak:"Güçlü dip takımı, 0,40 misina.",
+ ay:[5,6,7,8,9],saat:"Gece.",
+ y:{kiyi:"Kanal ve nehir kıyısından dip.",tekne:null,zipkin:null},
+ boy:"22 cm",lim:"10 adet",yasakT:"İl yasağına bak",bolgesel:true,yasak:[],
+ tarif:{ad:"Karabalık güveç",m:["Derisini soy, dilimle.","Soğan, biber, domates ve pul biberle güvece diz.","Fırında 40 dakika pişir."]}},
+{id:"siraz",ad:"Siraz",lat:"Capoeta spp.",su:["akarsu","gol"],dz:[],f:{c:"#7a7a5a",b:"#e0dcc4",t:"carp"},
+ yer:"Anadolu'nun hemen tüm akarsuları ve baraj gölleri.",
+ yem:["Solucan","Hamur","Mısır"],
+ tak:"Hafif dip ya da şamandıra.",
+ ay:[6,7,8,9,10],saat:"Sabah ve akşam.",
+ y:{kiyi:"Akıntı kenarında dip takımı.",tekne:null,zipkin:null},
+ boy:"20 cm",lim:"5 kg",yasakT:"İle göre değişir (bahar üreme dönemi)",bolgesel:true,yasak:[],
+ tarif:{ad:"Siraz tava",m:["Yumurtası zehirlidir, at.","Kılçıklıdır: sık çizik at.","Una bulayıp kızart."]}},
+{id:"kerevit",ad:"Kerevit",lat:"Pontastacus leptodactylus",su:["gol","akarsu"],dz:[],f:{c:"#6b5a3a",b:"#c9b58a",t:"crab"},
+ yer:"Eğirdir, Beyşehir ve birçok göl ile yavaş akarsu.",
+ yem:["Balık parçası","Tavuk"],
+ tak:"Kerevit kepçesi ya da yemli ip.",
+ ay:[6,7,8,9],saat:"Gece.",
+ y:{kiyi:"Kıyıdan kepçe.",tekne:"Gölde kepçe.",zipkin:null},
+ boy:"Belirtilmemiş",lim:"5 kg",yasakT:"Göle göre değişir; il müdürlüğüne sor",bolgesel:true,yasak:[],
+ tarif:{ad:"Kerevit haşlama",m:["Canlı kerevitleri tuzlu ve defneli kaynar suya at.","6–8 dakika haşla.","Kuyruk etini tereyağı ve limonla ye."]}},
+{id:"sabut",ad:"Şabut",lat:"Arabibarbus grypus",su:["akarsu","gol"],dz:[],f:{c:"#8a8a6a",b:"#e6e1c8",t:"carp"},
+ yer:"Fırat ve Dicle havzası, Atatürk ve Keban barajları.",
+ yem:["Mısır","Hamur","Canlı küçük balık"],
+ tak:"Güçlü dip takımı, 0,35 misina.",
+ ay:[6,7,8,9,10],saat:"Sabah ve akşam.",
+ y:{kiyi:"Baraj kıyısından dip.",tekne:"Barajda.",zipkin:null},
+ boy:"45 cm",lim:"1 adet",yasakT:"İl yasağına bak",bolgesel:true,yasak:[],
+ tarif:{ad:"Şabut fırın",m:["Dilimleri tepsiye diz.","Soğan, domates ve isotla ört.","200°C'de 35 dakika pişir."]}},
+{id:"havuz",ad:"Havuz balığı",lat:"Carassius gibelio",su:["gol","akarsu"],dz:[],f:{c:"#b59a4a",b:"#ecdca8",t:"carp"},
+ yer:"Neredeyse tüm göl ve barajlar; istilacı tür.",
+ yem:["Solucan","Hamur","Mısır"],
+ tak:"Şamandıralı ya da feeder takım.",
+ ay:[4,5,6,7,8,9,10],saat:"Gündüz.",
+ y:{kiyi:"Kıyıdan şamandıra.",tekne:"Göllerde.",zipkin:null},
+ boy:"Yok (istilacı)",lim:"Sınır yok",yasakT:"Yasak yok; suya geri bırakmaman önerilir",yasak:[],
+ tarif:{ad:"Havuz balığı tava",m:["Pullarını al, sırtına çizik at.","Tuzla, una bula.","Kızart."]}}
+);
+const ALT={
+lufer:["Hamsi ya da istavrit fileto","Silikon shad 10–12 cm","Kalamar şeridi"],
+levrek:["Boru kurdu","Canlı küçük kefal","Kalamar şeridi","Popper (yazın)"],
+cipura:["Midye içi (iple sar)","Kum solucanı","Yengeç bacağı","Karides"],
+istavrit:["Hamsi parçası","Midye içi","Sedefli küçük kaşık"],
+palamut:["Canlı istavrit","Sardalya fileto (şamandırada)","Silikon kaşık"],
+kefal:["Ekmek kabuğu (yüzer)","Sardalya ezmeli hamur","Yeşil yosun"],
+barbun:["Midye içi","Kalamar şeridi (ince)"],
+mezgit:["Hamsi","Kalamar"],
+kalkan:["Kalamar","Büyük sardalya"],
+hamsi:["Çok küçük tüylü çapari"],
+kolyoz:["Hamsi şeridi","Küçük silikon"],
+sargoz:["Boru kurdu","Ekmek hamuru","Kum solucanı"],
+karagoz:["Mamun","Kalamar parçası"],
+mercan:["Midye","Sardalya"],
+akya:["Canlı istavrit","Büyük silikon","Kaşık (40–60 g)"],
+eskina:["Boru kurdu","Kalamar"],
+kirlangic:["Midye","Boru kurdu"],
+ahtapot:["Tavuk butu bağlı zoka","Balık başı"],
+kalamar:["Canlı istavrit (ışık altında)","Gece ışıklı egi"],
+sinarit:["Canlı ahtapot küçükleri","Büyük silikon jig"],
+zargana:["Tavuk derisi şeridi","Hamsi şeridi"],
+sardalya:["Küçük karides parçası"],
+iskorpit:["Kalamar","Midye"],
+aslan:["Küçük silikon karides"],
+sazan:["Patates (haşlanmış)","Nohut ve bakla","Pellet","Kurtçuk"],
+turna:["Büyük kaşık (20–30 g)","Spinnerbait","Canlı küçük sazangil"],
+sudak:["Dalan maket","Spinner","Canlı küçük balık (gece)"],
+yayin:["Kurbağa","Tavuk ciğeri","Büyük silikon"],
+derealabalik:["Doğal böcek, çekirge","Ince kaşık (2–5 g)","Nimf sinek"],
+gokalabalik:["Kurtçuk","Peynir","Mikro jig"],
+tatlisukefali:["Mısır","Peynir","Yapay sinek"],
+kadife:["Haşlanmış buğday","Ekmek"],
+tatlisulevregi:["Kurtçuk","Küçük maket"],
+incikefali:["Kurtçuk"],
+uskumru:["Hamsi şeridi"],orkinos:["Büyük kalamar","Stickbait"],kilic:["Canlı istavrit"],
+lahos:["Canlı küçük kefal"],dil:["Karides"],fangri:["Midye"],isparoz:["Mamun","Midye"],
+melanurya:["Kefal hamuru","Küçük karides"],izmarit:["Boru kurdu"],sarpa:["Ekmek hamuru"],
+berlam:["Hamsi"],mavi_yengec:["Hamsi ve balık artıkları"],lambuka:["Silikon kalamar","Kaşık"],
+minekop:["Karides","Midye"],sariagiz:["Canlı istavrit","Sardalya"],kupes:["Boru kurdu"],
+karabalik:["Balık parçası"],siraz:["Ekmek"],kerevit:["Ciğer"],sabut:["Solucan"],havuz:["Kurtçuk","Ekmek"]
+};
+SP.forEach(s=>s.alt=ALT[s.id]||[]);
+
+const MN=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+const DN=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+const SUL={deniz:"Deniz",gol:"Göl",akarsu:"Akarsu"},YON={kiyi:"Kıyıdan",tekne:"Tekneden",zipkin:"Zıpkınla"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const lsg=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const S=Object.assign({reg:"ist",su:[],y:[],season:false,region:false,q:"",wear:"kiyi"},lsg("brh",{}));
+S.day=0;S.q="";
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const selDate=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+S.day);return d};
+const reg=()=>REG.find(r=>r.id===S.reg)||REG[0];
+const save=()=>lss("brh",{reg:S.reg,su:S.su,y:S.y,season:S.season,region:S.region,wear:S.wear});
+const inR=(m,d,[a,b,c,e])=>{const v=m*100+d,s=a*100+b,t=c*100+e;return s<=t?v>=s&&v<=t:v>=s||v<=t};
+function status(sp,dt){
+ const m=dt.getMonth()+1,d=dt.getDate();
+ if(sp.yasak.some(r=>inR(m,d,r)))return["no","Yasak dönemi"];
+ if(sp.bolgesel&&inR(m,d,[3,1,8,15]))return["mid","İl yasağına bak"];
+ if(sp.ay.includes(m))return["ok","Sezonda"];
+ return["off","Sezon dışı"];
+}
+function inRegion(sp,r){
+ if(sp.id==="incikefali"&&r.id!=="van")return false;
+ if(sp.su.some(x=>x!=="deniz"&&r.su.includes(x)))return true;
+ return sp.su.includes("deniz")&&sp.dz.some(z=>r.dz.includes(z));
+}
+// balık çizimi
+function fish(f,w=300,h=84){
+ const c=f.c,b=f.b,s=f.s||"none",T=f.t;let g="";
+ if(T==="flat")g=`<ellipse cx="150" cy="44" rx="70" ry="30" fill="${c}"/><path d="M215 44l35-22v44z" fill="${c}"/><g fill="${b}" opacity=".55"><circle cx="120" cy="38" r="4"/><circle cx="150" cy="54" r="4"/><circle cx="175" cy="34" r="3"/><circle cx="135" cy="60" r="3"/></g><circle cx="100" cy="36" r="4" fill="#111"/>`;
+ else if(T==="octo")g=`<ellipse cx="150" cy="28" rx="30" ry="22" fill="${c}"/>${[0,1,2,3,4,5].map(i=>`<path d="M${128+i*9} 42q${-14+i*5} 30 ${-24+i*10} 36" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/>`).join("")}<circle cx="140" cy="30" r="3.5" fill="#111"/><circle cx="160" cy="30" r="3.5" fill="#111"/>`;
+ else if(T==="squid")g=`<path d="M70 42l40-16h110l12 16-12 16H110z" fill="${c}"/><path d="M220 26l30-12-6 28 6 28-30-12z" fill="${b}"/>${[0,1,2,3].map(i=>`<path d="M72 ${36+i*4}q-20 ${-6+i*4} -40 ${-4+i*4}" stroke="${c}" stroke-width="3" fill="none"/>`).join("")}<circle cx="96" cy="40" r="4" fill="#111"/>`;
+ else if(T==="crab")g=`${[-1,1].map(k=>[0,1,2].map(i=>`<path d="M${150+k*40} ${50+i*6}l${k*26} ${8+i*4}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`).join("")+`<path d="M${150+k*44} 36q${k*20} -18 ${k*34} -8" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="${150+k*80}" cy="26" r="9" fill="${c}"/>`).join("")}<ellipse cx="150" cy="46" rx="${T==="crab"?48:40}" ry="20" fill="${c}"/><ellipse cx="150" cy="50" rx="34" ry="9" fill="${b}" opacity=".5"/><circle cx="140" cy="30" r="3" fill="#111"/><circle cx="160" cy="30" r="3" fill="#111"/>`;
+ else{
+  const L={long:[60,240,13],tuna:[65,225,20],bream:[80,215,28],carp:[70,220,26],pike:[50,235,15],cat:[50,230,17],trout:[65,225,20],perch:[75,220,24],lion:[85,210,20],fish:[70,220,21],sword:[80,225,17]}[T]||[70,220,21];
+  const[x0,x1,r]=L,my=44;
+  g=`<path d="M${x1} ${my}l34-${r} -8 ${r} 8 ${r}z" fill="${c}"/>`+
+   `<path d="M${x0} ${my}C${x0+30} ${my-r*1.5} ${x1-40} ${my-r*1.3} ${x1} ${my}C${x1-40} ${my+r*1.2} ${x0+30} ${my+r*1.3} ${x0} ${my}z" fill="${c}"/>`+
+   `<path d="M${x0+8} ${my+3}C${x0+40} ${my+r} ${x1-50} ${my+r} ${x1-6} ${my+2}" fill="${b}" opacity=".9"/>`+
+   `<path d="M${x0+70} ${my-r*1.05}q25 -${r*.6} 55 -2" fill="${c}"/>`+
+   `<circle cx="${x0+16}" cy="${my-4}" r="3.6" fill="#111"/>`;
+  if(T==="sword")g+=`<path d="M${x0+2} ${my-3}L${x0-70} ${my-1}L${x0+2} ${my+1}z" fill="${c}"/>`;
+  if(T==="cat")g+=`<path d="M${x0+2} ${my+2}q-22 6 -30 22M${x0+2} ${my}q-24 -2 -34 10" stroke="${c}" stroke-width="2.5" fill="none"/>`;
+  if(T==="lion")g+=[0,1,2,3,4,5,6].map(i=>`<path d="M${x0+40+i*14} ${my-r}l${i*3-6} -26" stroke="${c}" stroke-width="3"/><path d="M${x0+40+i*14} ${my+r}l${i*3-6} 22" stroke="${c}" stroke-width="2"/>`).join("")+[0,1,2,3,4].map(i=>`<rect x="${x0+30+i*24}" y="${my-r}" width="7" height="${r*2}" fill="#fff" opacity=".5"/>`).join("");
+  if(T==="tuna"||T==="perch")g+=[0,1,2,3,4].map(i=>`<path d="M${x0+40+i*26} ${my-r+2}l-6 ${r}" stroke="${s==="none"?"#1d3a44":s}" stroke-width="3" opacity=".45"/>`).join("");
+  if(T==="trout")g+=[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${x0+40+i*18}" cy="${my-6+(i%2)*8}" r="2.6" fill="${s}"/>`).join("");
+  if(T==="bream"&&s!=="none")g+=`<rect x="${x0+30}" y="${my-8}" width="18" height="5" rx="2" fill="${s}"/>`;
+  if(T==="pike")g+=[0,1,2,3,4,5].map(i=>`<ellipse cx="${x0+50+i*25}" cy="${my-2}" rx="6" ry="3" fill="${b}" opacity=".6"/>`).join("");
+ }
+ return `<svg viewBox="0 0 300 88" width="${w}" height="${h}" aria-hidden="true">${g}</svg>`;
+}
+// tür listesi
+function match(sp){
+ const dt=selDate(),r=reg();
+ if(S.su.length&&!sp.su.some(x=>S.su.includes(x)))return false;
+ if(S.y.length&&!S.y.every(k=>sp.y[k]))return false;
+ if(S.season&&status(sp,dt)[0]!=="ok")return false;
+ if(S.region&&!inRegion(sp,r))return false;
+ if(S.q){const t=(sp.ad+" "+sp.lat+" "+sp.yem.join(" ")+" "+sp.alt.join(" ")+" "+sp.tarif.ad+" "+sp.yer).toLocaleLowerCase("tr");if(!t.includes(S.q.toLocaleLowerCase("tr")))return false}
+ return true;
+}
+function renderList(){
+ const dt=selDate(),xs=SP.filter(match);
+ $("count").textContent=xs.length+" / "+SP.length+" tür";
+ $("list").innerHTML=xs.length?xs.map(sp=>{const[k,l]=status(sp,dt);return `<button class="card" data-id="${sp.id}">${fish(sp.f)}<h3>${esc(sp.ad)}</h3><div class="lat">${esc(sp.lat)}</div><div><span class="st ${k}">${l}</span><span class="meta">${sp.su.map(x=>SUL[x]).join(", ")}</span></div><div class="meta">Boy <b>${esc(sp.boy)}</b> · Limit <b>${esc(sp.lim)}</b>${sp.boyF?' <span class="flag">· teyit et</span>':""}</div></button>`}).join(""):`<div class="empty">Bu filtrelerle tür yok. Bir filtreyi kaldırmayı dene.</div>`;
+}
+function renderToday(){
+ const dt=selDate(),r=reg();
+ const xs=SP.filter(sp=>inRegion(sp,r)&&status(sp,dt)[0]==="ok");
+ $("todayh").textContent=(S.day===0?"Bugün ":S.day===1?"Yarın ":dt.getDate()+" "+MN[dt.getMonth()]+" ")+r.ad+" için sezondaki türler";
+ $("todayl").innerHTML=xs.length?xs.slice(0,10).map(sp=>`<button data-id="${sp.id}">${esc(sp.ad)}</button>`).join(""):`<span style="color:#b9d6de">Bu tarihte sezonu açık tür yok; listeden sezon dışı türlere bak.</span>`;
+}
+function openSp(id){
+ const sp=SP.find(s=>s.id===id);if(!sp)return;
+ const dt=selDate(),m=dt.getMonth()+1,[k,l]=status(sp,dt);
+ const banM=i=>sp.yasak.some(rg=>inR(i,15,rg));
+ const meth=[["kiyi","Kıyıdan"],["tekne","Tekneden"],["zipkin","Zıpkınla dalış"]].map(([kk,n])=>`<div class="${sp.y[kk]?"":"na"}"><b>${n}</b>${sp.y[kk]?esc(sp.y[kk]):(kk==="zipkin"&&!sp.su.includes("deniz")?"İç sularda zıpkın yasak.":"Uygun değil.")}</div>`).join("");
+ const mine=LOG.filter(e=>e.tur===sp.id);
+ $("dlg").innerHTML=`<div class="dh">${fish(sp.f,150,70)}<div><h2 id="dt">${esc(sp.ad)}</h2><div class="lat">${esc(sp.lat)}</div><span class="st ${k}" style="margin-top:6px">${l} · ${dt.getDate()} ${MN[m-1]}</span></div><button class="x" id="x" aria-label="Kapat">×</button></div>
+ <div class="db">
+  <section class="full"><h4>Nerede bulunur</h4>${esc(sp.yer)}</section>
+  <section class="full"><h4>Ne zaman</h4><div class="months">${MN.map((n,i)=>`<div class="${banM(i+1)?"ban":sp.ay.includes(i+1)?"on":""} ${i+1===m?"now":""}">${n}</div>`).join("")}</div><div class="legend">Mavi en iyi aylar, kırmızı yasak, turuncu çerçeve seçili gün. En iyi saatler: ${esc(sp.saat)}</div></section>
+  <section><h4>Yem</h4><ul>${sp.yem.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
+  <section><h4>Bulamazsan alternatif yemler</h4>${sp.alt.length?`<ul>${sp.alt.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"Belirgin bir alternatif yok."}</section>
+  <section class="full"><h4>Takım ve ekipman</h4>${esc(sp.tak)}</section>
+  <section class="full"><h4>Avlanma şekli</h4><div class="meth">${meth}</div></section>
+  <section class="full law"><h4>Kurallar</h4><dl><dt>Asgari boy</dt><dd>${esc(sp.boy)}${sp.boyF?` <span class="flag">${esc(sp.boyF)}</span>`:""}</dd><dt>Günlük limit</dt><dd>${esc(sp.lim)}</dd><dt>Yasak dönem</dt><dd>${esc(sp.yasakT)}</dd></dl></section>
+  <section class="full"><h4>Tarif: ${esc(sp.tarif.ad)}</h4><ol>${sp.tarif.m.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></section>
+  <section class="full"><h4>Günlüğünde</h4>${mine.length?`${mine.length} kayıt, toplam ${mine.reduce((a,e)=>a+(+e.adet||0),0)} balık. En büyüğü ${Math.max(0,...mine.map(e=>+e.boy||0))||"–"} cm.`:"Henüz bu türden kaydın yok."} <button class="btn g" id="logsp" style="margin-left:8px">Bu türü günlüğe ekle</button></section>
+ </div>`;
+ const D=$("dlg");if(!D.open)D.showModal();$("x").onclick=()=>D.close();
+ $("logsp").onclick=()=>{D.close();openForm(null,sp.id)};
+}
+// güneş ve ay
+function sun(dt,lat,lon){
+ const rad=Math.PI/180,JD=Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate(),12)/864e5+2440587.5;
+ const n=Math.round(JD-2451545+0.0008),J=n-lon/360,M=(357.5291+0.98560028*J)%360;
+ const C=1.9148*Math.sin(M*rad)+0.02*Math.sin(2*M*rad)+0.0003*Math.sin(3*M*rad),L=(M+C+282.9372)%360;
+ const Jt=2451545+J+0.0053*Math.sin(M*rad)-0.0069*Math.sin(2*L*rad),sd=Math.sin(L*rad)*Math.sin(23.44*rad),cd=Math.cos(Math.asin(sd));
+ const w=Math.acos((Math.sin(-0.833*rad)-Math.sin(lat*rad)*sd)/(Math.cos(lat*rad)*cd))/rad;
+ const toD=j=>new Date((j-2440587.5)*864e5);
+ return{rise:toD(Jt-w/360),set:toD(Jt+w/360)};
+}
+const hm=d=>d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Istanbul"});
+const add=(d,min)=>new Date(d.getTime()+min*6e4);
+function moon(dt){
+ const p=(((dt.getTime()-Date.UTC(2000,0,6,18,14))/864e5/29.530588853)%1+1)%1;
+ const ill=Math.round((1-Math.cos(2*Math.PI*p))/2*100);
+ const nm=p<.03||p>.97?"Yeni ay":p<.22?"Büyüyen hilal":p<.28?"İlk dördün":p<.47?"Büyüyen şişkin ay":p<.53?"Dolunay":p<.72?"Küçülen şişkin ay":p<.78?"Son dördün":"Küçülen hilal";
+ return{p,ill,nm};
+}
+function moonSvg(p,s=28){
+ const r=12,cx=14,cy=14,rx=Math.abs(Math.cos(2*Math.PI*p))*r,wax=p<.5,o=wax?1:0,i=wax?(p<.25?0:1):(p<.75?0:1);
+ return `<svg viewBox="0 0 28 28" width="${s}" height="${s}" aria-hidden="true"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#0b3446" stroke="#2b6c85"/><path d="M${cx} ${cy-r}A${r} ${r} 0 0 ${o} ${cx} ${cy+r}A${rx} ${r} 0 0 ${i} ${cx} ${cy-r}z" fill="#f4efd8"/></svg>`;
+}
+const BF=[[1,0],[6,.1],[12,.2],[20,.6],[29,1],[39,2],[50,3],[62,4],[75,5.5],[89,7]];
+const wave=k=>{for(const[l,h]of BF)if(k<l)return h;return 9};
+const bf=k=>{let i=0;for(const[l]of BF){if(k<l)return i;i++}return 10};
+// harita
+const MK=40,MC=Math.cos(39*Math.PI/180);
+const proj=(lon,lat)=>[(lon-25.3)*MK*MC,(42.5-lat)*MK];
+function renderPins(){
+ $("pins").innerHTML=REG.map(r=>{const[x,y]=proj(r.lon,r.lat),on=r.id===S.reg,lk=!r.su.includes("deniz");
+  return `<g class="pin" data-id="${r.id}" tabindex="0" role="button" aria-label="${esc(r.ad)}" aria-pressed="${on}"><title>${esc(r.ad)}</title>${on?`<circle cx="${x}" cy="${y}" r="14" fill="#ff5a36" opacity=".3"/>`:""}<circle cx="${x}" cy="${y}" r="${on?8:6}" fill="${on?"#ff5a36":lk?"#3b8fb0":"#fff"}" stroke="${on?"#fff":"#06364a"}" stroke-width="2"/>${on?`<text x="${x}" y="${y-16}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="15" font-weight="700" fill="#06364a" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(r.ad)}</text>`:""}</g>`}).join("");
+}
+function pickRegion(id){if(id===S.reg)return;S.reg=id;$("reg").value=id;save();refreshAll();loadWx()}
+$("map").addEventListener("click",e=>{
+ const g=e.target.closest(".pin");if(g){pickRegion(g.dataset.id);return}
+ const svg=$("map"),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+ const m=svg.getScreenCTM();if(!m)return;const q=pt.matrixTransform(m.inverse());
+ let best=null,bd=1e9;for(const r of REG){const[x,y]=proj(r.lon,r.lat),d=(x-q.x)**2+(y-q.y)**2;if(d<bd){bd=d;best=r}}
+ if(best)pickRegion(best.id);
+});
+$("map").addEventListener("keydown",e=>{const g=e.target.closest(".pin");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pickRegion(g.dataset.id);setTimeout(()=>{const n=document.querySelector(`.pin[data-id="${g.dataset.id}"]`);n&&n.focus()},0)}});
+// gün paneli
+let WX=null;
+function dayWx(){const r=reg();return WX&&WX.key===r.key?WX.days[ymd(selDate())]:null}
+function scoreOf(w,dt){
+ const mo=moon(dt);let sc=100,why=[];const b=bf(w.wind);
+ if(b>=6){sc-=55;why.push("kuvvetli rüzgar")}else if(b>=5){sc-=35;why.push("sert rüzgar")}else if(b>=4){sc-=15;why.push("orta rüzgar")}
+ if(w.gust>50){sc-=15;why.push("güçlü hamleler")}
+ if(w.rain>70){sc-=15;why.push("yağış")}
+ if(w.thunder>30){sc-=30;why.push("fırtına riski")}
+ if(mo.ill<8||mo.ill>92)sc+=5;
+ return{sc:Math.max(5,Math.min(100,sc)),why,b};
+}
+const scCol=v=>v>=70?"var(--ok)":v>=45?"var(--warn)":"var(--bad)";
+let WXH=null;S.fc="kisa";
+function renderFc(){
+ const r=reg(),dz=r.su.includes("deniz"),out=$("fcout"),t0=new Date();t0.setHours(12,0,0,0);
+ $("fch").textContent="Hava tahmini · "+r.ad;
+ if(S.fc==="kisa"){
+  const H=WXH&&WXH.key===r.key?WXH.hours:null;
+  if(!H||!H.length){out.innerHTML=`<p class="sub">${MCP?"Saatlik tahmin yükleniyor ya da alınamadı.":"Saatlik tahmin alınamadı."}</p>`;return}
+  out.innerHTML=`<div class="scroll"><div class="hrs">${H.map(h=>{const c=h.wind>=29||h.gust>50?"bad":h.wind>=20?"mid":"";return `<div class="hr ${c}"><div class="t">${esc(h.t)}</div><b>${Math.round(h.temp)}°</b><div>${esc(h.dir)} ${Math.round(h.wind)}</div><div class="t">hamle ${Math.round(h.gust)}</div><div class="t">yağış %${h.rain}</div>${dz?`<div class="t">dalga ${wvOf(h)} m</div>`:""}</div>`}).join("")}</div></div><p class="legend">Üstteki renk: yeşil uygun, sarı dikkat, kırmızı zor (rüzgar 29 km/sa üstü ya da hamle 50 üstü). Km/sa cinsinden.</p>`;
+  return;
+ }
+ if(S.fc==="orta"){
+  const D=WX&&WX.key===r.key?Object.entries(WX.days).sort():[];
+  if(!D.length){out.innerHTML=`<p class="sub">${MCP?"10 günlük tahmin yükleniyor ya da alınamadı.":"10 günlük tahmin alınamadı."}</p>`;return}
+  out.innerHTML=`<div class="dl">${D.map(([k,w])=>{const[y,m,d]=k.split("-").map(Number),dt=new Date(y,m-1,d,12),i=Math.round((dt-t0)/864e5),{sc}=scoreOf(w,dt);return `<button class="dr" data-i="${i}" aria-current="${i===S.day}"><div><b>${i===0?"Bugün":i===1?"Yarın":DN[dt.getDay()]}</b><div class="ph">${d} ${MN[m-1]}</div></div><div><div>${esc(w.phrase)}</div><div class="ph">${esc(w.dir)} ${Math.round(w.wind)} km/sa, hamle ${Math.round(w.gust)} · yağış %${w.rain}${dz?" · dalga "+wvOf(w)+" m":""}</div></div><div><b>${Math.round(w.hi)}°</b> / ${Math.round(w.lo)}°</div><div class="bar" title="Av günü puanı ${sc}"><i style="width:${sc}%;background:${scCol(sc)}"></i></div></button>`}).join("")}</div><p class="legend">Çubuk av günü puanı: rüzgar, hamle, yağış, fırtına ve ay evresinden hesaplanır. Bir güne dokununca yukarıdaki panel o güne geçer.</p>`;
+  return;
+ }
+ const days=Array.from({length:35},(_,i)=>{const d=new Date(t0);d.setDate(d.getDate()+i);return d});
+ const pad=(days[0].getDay()+6)%7;
+ const cells=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].map(x=>`<div class="hd">${x}</div>`).concat(Array(pad).fill('<div class="hd"></div>'),days.slice(0,30).map(d=>{const mo=moon(d),hot=mo.ill<6||mo.ill>94;return `<div class="${hot?"hot":""}"><b>${d.getDate()} ${d.getDate()===1||d===days[0]?MN[d.getMonth()]:""}</b>${moonSvg(mo.p,22)}<div>%${mo.ill}</div>${hot?"<div>Güçlü</div>":""}</div>`}));
+ const ms=[0,1,2].map(k=>{const d=new Date(t0.getFullYear(),t0.getMonth()+k,15,12),m=d.getMonth(),c=clim(r)[m],sst=r.dz[0]?SST[r.dz[0]][m]:null,sp=SP.filter(x=>inRegion(x,r)&&status(x,d)[0]==="ok");
+  const storm=[10,11,0,1,2].includes(m);
+  return `<div><h4>${MN[m]} ${d.getFullYear()}</h4><b class="big">${c[0]}° / ${c[1]}°</b><div class="meta">Hava, yaklaşık ortalama${sst!==null?` · deniz suyu ~${sst}°C`:""}</div><p style="margin:8px 0">${storm?"Poyraz ve lodos fırtınalarının sık olduğu dönem; çıkmadan önce kısa vadeye mutlaka bak.":m>=5&&m<=8?"Sıcak ve genelde sakin; sabah erken ve akşam saatleri verimli. Öğleden sonra imbat ya da meltem artar.":"Geçiş mevsimi; hava hızlı değişebilir."}</p><div class="meta">Sezondaki türler (${sp.length}): <b>${esc(sp.slice(0,8).map(x=>x.ad).join(", ")||"yok")}</b></div></div>`}).join("");
+ out.innerHTML=`<h3 style="margin-bottom:8px">Önümüzdeki 30 gün: ay takvimi</h3><div class="cal">${cells.join("")}</div><p class="legend">Turuncu günler yeni aya ya da dolunaya yakın: gelgit ve akıntılar güçlenir, birçok tür daha hareketli olur. Türkiye denizlerinde gelgit zayıf olsa da Boğazlarda ve sığ koylarda etkisi hissedilir.</p><h3 style="margin-top:22px">Önümüzdeki 3 ay: mevsim eğilimi</h3><div class="mo3">${ms}</div><p class="legend">Uzun vade bir tahmin değil, ${esc(r.dz[0]||"iç bölge")} için uzun yıllar ortalamasıdır. 10 günden sonrası için kimse güvenilir günlük tahmin veremez.</p>`;
+}
+document.querySelectorAll("[data-fc]").forEach(b=>b.onclick=()=>{S.fc=b.dataset.fc;document.querySelectorAll("[data-fc]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderFc()});
+$("fcout").addEventListener("click",e=>{const b=e.target.closest(".dr");if(!b)return;const i=+b.dataset.i;if(i>=0&&i<10){S.day=i;$("day").value=i;refreshAll();document.getElementById("hero").scrollIntoView({behavior:"smooth"})}});
+function renderDay(){
+ const dt=selDate(),r=reg(),s=sun(dt,r.lat,r.lon),mo=moon(dt),w=dayWx(),dz=r.su.includes("deniz");
+ $("r-sun").textContent=hm(s.rise)+" / "+hm(s.set);
+ $("r-moon").innerHTML=moonSvg(mo.p)+"%"+mo.ill;$("r-ml").textContent=mo.nm;
+ $("wins").innerHTML=[["sabah",add(s.rise,-60),add(s.rise,90)],["akşam",add(s.set,-90),add(s.set,60)]].map(([n,a,b])=>`<span>En iyi ${n} penceresi ${hm(a)}–${hm(b)}</span>`).join("")+(mo.ill<8||mo.ill>92?`<span>${mo.ill<8?"Yeni aya yakın":"Dolunaya yakın"}: akıntılar güçlü, balık hareketli olur</span>`:"");
+ if(w){
+  $("r-wind").textContent=Math.round(w.wind)+" ("+Math.round(w.gust)+")";
+  const wv=wvOf(w);$("r-wave").textContent=dz?wv+" m":"Göl";
+  $("r-temp").textContent=Math.round(w.hi)+"° / "+Math.round(w.lo)+"°";$("r-tl").textContent="En yüksek / en düşük";
+  $("r-rain").textContent="%"+w.rain;
+  const{sc,why,b}=scoreOf(w,dt);
+  $("sc").textContent=sc;$("sctag").textContent=sc>=70?"İyi av günü":sc>=45?"İdare eder":"Zor gün";
+  $("scwhy").textContent=(why.length?"Puanı düşüren: "+why.join(", ")+". ":"Rüzgar hafif, koşullar uygun. ")+(dz&&b>=5?"Tekneye çıkma; korunaklı koyda kıyıdan dene. ":"")+(w.phrase||"");
+ }else{
+  ["r-wind","r-wave","r-temp","r-rain"].forEach(i=>$(i).textContent="–");
+  $("sc").textContent="–";$("sctag").textContent=WX&&WX.key===r.key?"Tahmin yok":"Hava bekleniyor";$("scwhy").textContent="";
+ }
+ renderWear();
+}
+// kıyafet
+const SST={Karadeniz:[9,8,8,10,15,21,24,25,22,18,14,11],Marmara:[10,9,10,12,16,21,24,25,22,19,15,12],Ege:[15,14,15,16,19,23,25,25,24,21,18,16],Akdeniz:[18,17,17,19,22,26,28,29,28,25,22,19]};
+const CLIM={Karadeniz:[[3,10],[3,10],[5,12],[8,16],[13,20],[17,24],[20,27],[20,27],[17,24],[13,20],[8,16],[5,12]],Marmara:[[3,9],[3,10],[4,12],[8,17],[12,22],[17,27],[20,29],[20,29],[16,25],[12,20],[8,15],[5,11]],Ege:[[5,13],[6,14],[8,17],[11,21],[15,26],[20,31],[22,34],[22,33],[18,29],[14,24],[10,18],[7,14]],Akdeniz:[[6,15],[7,16],[9,18],[12,21],[16,25],[20,30],[23,34],[23,34],[19,31],[15,27],[11,21],[8,17]],Ic:[[-4,4],[-3,6],[0,11],[5,17],[9,22],[13,27],[16,30],[16,30],[12,26],[7,20],[2,12],[-2,6]]};
+const clim=r=>CLIM[r.dz[0]]||CLIM.Ic;
+function renderWear(){
+ const dt=selDate(),r=reg(),m=dt.getMonth(),w=dayWx(),mode=S.wear;
+ const C0=clim(r)[m],hi=w?w.hi:C0[1],lo=w?w.lo:C0[0],wind=w?w.wind:15,rain=w?w.rain:(m<3||m>9?50:15);
+ $("wearsub").textContent=r.ad+", "+dt.getDate()+" "+MN[m]+": "+(w?`hava ${Math.round(lo)}° ile ${Math.round(hi)}° arası, rüzgar ${Math.round(wind)} km/sa, yağış %${rain}.`:"hava tahmini gelmediği için mevsim ortalamasına göre.");
+ const B=[];
+ const up=[],low=[],head=[],feet=[],extra=[];
+ if(lo<5){up.push("Termal içlik","Kalın polar ara kat","Su ve rüzgar geçirmez mont");low.push("Termal tayt","Su geçirmez pantolon");head.push("Bere ve boyunluk","Parmakları açılabilen eldiven");feet.push("Yün ya da termal çorap","Su geçirmez, astarlı bot")}
+ else if(lo<12){up.push("Termal ya da uzun kollu içlik","Polar","Rüzgarlık ya da yağmurluk");low.push("Kalın pantolon");head.push("Bere");feet.push("Su geçirmez bot")}
+ else if(hi<24){up.push("Uzun kollu UV tişört","Hafif polar (sabah ve akşam için)","İnce rüzgarlık");low.push("Hızlı kuruyan pantolon");head.push("Şapka");feet.push("Kaymaz spor ayakkabı")}
+ else{up.push("Açık renkli, UPF 50 uzun kollu tişört");low.push("Hızlı kuruyan ince pantolon ya da şort");head.push("Geniş kenarlı ya da ense korumalı şapka","Boyunluk (buff)");feet.push("Kaymaz, hafif ayakkabı");extra.push("SPF 50 güneş kremi","En az 2 litre su")}
+ head.push("Polarize UV400 gözlük: suyun içini görmeyi de kolaylaştırır");
+ if(rain>50)extra.push("Yağmurluk takımı (ceket ve pantolon)");
+ if(wind>25)extra.push("Rüzgar geçirmez dış kat; rüzgar hissedilen sıcaklığı birkaç derece düşürür");
+ if(mode==="kiyi"){feet.push("Kayalıkta keçe ya da krampon tabanlı bot");extra.push("Gece avında kafa lambası ve yansıtıcı yelek")}
+ if(mode==="tekne"){extra.unshift("Can yeleği: herkes için, her zaman");feet.push("Beyaz, kaymaz tabanlı tekne ayakkabısı");if(hi<20)extra.push("Açık denizde karadan 3–5 derece daha soğuk hisseder; bir kat fazla al")}
+ if(mode==="zipkin"){
+  const sea=r.dz[0];
+  if(!sea){$("wearout").innerHTML=`<div><h4>Zıpkın</h4>İç sularda zıpkın ve sualtı tüfeği yasak. Deniz kıyısında bir bölge seç.</div>`;return}
+  const t=SST[sea][m],th=t>=24?"3 mm":t>=20?"5 mm":t>=16?"7 mm":"7 mm ya da daha kalın, iki parçalı";
+  $("wearout").innerHTML=[["Dalış elbisesi",[`Su yaklaşık ${t}°C (${sea}, ${MN[m]} ortalaması)`,`${th} açık hücreli (yapışan) serbest dalış elbisesi`,"Kamuflaj desen balığı daha az ürkütür"]],["Baş, el, ayak",[t<22?"Başlıklı ceket":"İnce başlık isteğe bağlı",t<20?"3–5 mm eldiven ve patik":"1,5–3 mm eldiven ve patik","Düşük hacimli maske ve şnorkel"]],["Zorunlu ve önerilen",["Yüzey şamandırası ve bayrak (zorunlu)","Doğru ağırlık kemeri: 5 m'de hafif batacak şekilde","Bıçak","Amatör Balıkçı Belgesi (dalarak avcılık)"]],["Dalış sonrası",["Kuru, sıcak kıyafet ve rüzgarlık","Sıcak içecek ve su"]]].map(([h,l])=>`<div><h4>${h}</h4><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+  return;
+ }
+ $("wearout").innerHTML=[["Üst",up],["Alt",low],["Baş ve el",head],["Ayak",feet],["Ek",extra]].filter(x=>x[1].length).map(([h,l])=>`<div><h4>${h}</h4><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+}
+document.querySelectorAll("[data-w]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.w===S.wear);b.onclick=()=>{S.wear=b.dataset.w;document.querySelectorAll("[data-w]").forEach(x=>x.setAttribute("aria-pressed",x===b));save();renderWear()}});
+// düğümler
+const KN=[
+ {ad:"Geliştirilmiş clinch",ne:"İğne, fırdöndü ve suni yeme bağlamak için. Monofilament misinada en yaygın düğüm.",s:["Misinayı iğne gözünden geçir, 10–15 cm uç bırak.","Ucu ana misinanın etrafında 5–7 tur sar.","Ucu, gözün hemen yanındaki ilk halkadan geçir.","Oluşan büyük halkadan da geçir.","Islat, yavaşça sık, ucu 2–3 mm bırakıp kes."],d:"M30 45h120M150 45c20-18 40-18 40 0s-20 18-40 0M60 45c8-14 16 14 24 0s16 14 24 0 16 14 24 0"},
+ {ad:"Palomar",ne:"Çok sağlam; örgü (PE) misinada ve iğne bağlamada güvenilir.",s:["Misinayı ikiye katla, katlı ucu iğne gözünden geçir.","Katlı kısımla gevşek bir basit düğüm at; iğne halkanın ucunda kalsın.","İğneyi katlı ucun oluşturduğu halkadan geçir.","Islat, iki ucu çekerek sık, fazlasını kes."],d:"M20 40h90M20 50h90M110 40c30-20 60 0 40 10M110 50c30 20 60 0 40-10"},
+ {ad:"Uni (çift uni)",ne:"İki misinayı birbirine eklemek için; farklı kalınlıklarda da tutar.",s:["İki ucu ters yönde 15 cm üst üste koy.","Bir ucu halka yapıp diğer misina etrafında 4–6 tur sar, sık.","Diğer uçla aynısını karşı tarafta yap.","Ana misinaları çekip düğümleri birbirine yaklaştır, uçları kes."],d:"M20 40h200M20 50h200M80 30v30M90 30v30M100 30v30M140 30v30M150 30v30M160 30v30"},
+ {ad:"FG düğümü",ne:"Örgü (PE) ana misinayı fluorokarbon lidere bağlar; makara halkalarından takılmadan geçer.",s:["PE'yi gergin tut, lideri üzerine çapraz sar.","Lideri PE üzerinde zikzak şekilde 15–20 kez sar.","PE ile lider üzerine 2 yarım düğüm at, sık.","Lideri kes, PE ile 4–6 yarım düğüm daha at, ucu yakıp kes."],d:"M10 45h230M60 45l8-12 8 24 8-24 8 24 8-24 8 24 8-24 8 24 8-24 8 24 8-12"},
+ {ad:"Dropper (köstek) halkası",ne:"Ana misinanın ortasına köstek için halka çıkarır; dip ve çapari takımları için.",s:["Misinada 5 cm'lik bir halka yap.","Halkanın iki tarafını birbirine 6–8 kez sar.","Sarmaların ortasında oluşan boşluğu aç, halkayı içinden geçir.","Islat ve iki uçtan çekerek sık."],d:"M10 45h230M110 45c-6-30 26-30 20 0M95 45l40 0M100 40v10M108 40v10M132 40v10M140 40v10"}
+];
+$("knotl").innerHTML=KN.map(k=>`<div><svg viewBox="0 0 250 90" aria-hidden="true"><path d="${k.d}" stroke="var(--hd)" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3>${esc(k.ad)}</h3><p style="margin:0 0 8px;color:var(--mut)">${esc(k.ne)}</p><ol>${k.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`).join("");
+// ekipman listesi
+const EQ=[["Her çıkış",["Kimlik, telefon, powerbank","Amatör Balıkçı Belgesi (zıpkın için zorunlu)","Su ve atıştırmalık","İlk yardım çantası","Şerit metre ya da boy ölçer","Pense, misina makası, kanca çıkarıcı","Yedek iğne, kurşun, fırdöndü","Islak mendil, çöp torbası","Soğutucu çanta ve buz"]],["Kıyıdan",["Kamış ve makine (yedek makara)","Kepçe ya da gaf","Kamış ayağı (taş ayak)","Kafa lambası","Kaymaz ayakkabı","Yem kutusu, yem","Katlanır tabure"]],["Tekneden",["Herkes için can yeleği","VHF telsiz ya da su geçirmez telefon","Yakıt kontrolü (üçte bir kuralı)","Çapa ve halat","Kürek, pompa, düdük, el feneri","Seyir haritası ya da GPS","Güneşlik, şapka, krem"]],["Zıpkın",["Dalış elbisesi, maske, şnorkel, palet","Yüzey şamandırası ve bayrak","Ağırlık kemeri","Tüfek, yedek şiş ve lastik","Bıçak","Balık askısı","Kuru kıyafet"]]];
+let EQS=lsg("brh-eq",{});
+function renderEq(){$("eql").innerHTML=EQ.map(([h,l],i)=>`<div><h3>${h}</h3>${l.map((x,j)=>{const k=i+"-"+j;return `<label><input type="checkbox" data-k="${k}" ${EQS[k]?"checked":""}><span class="${EQS[k]?"dn":""}">${esc(x)}</span></label>`}).join("")}</div>`).join("")}
+$("eql").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;EQS[k]=e.target.checked;lss("brh-eq",EQS);e.target.nextElementSibling.className=e.target.checked?"dn":""});
+$("eqreset").onclick=()=>{EQS={};lss("brh-eq",EQS);renderEq()};
+// av günlüğü
+let LOG=[],DB=null,UID=null,ASSETS=null,MODE="local",EDIT=null,DELP=null,PEND=null;
+const spName=id=>{const s=SP.find(x=>x.id===id);return s?s.ad:(id||"Diğer")};
+const regName=id=>{const r=REG.find(x=>x.id===id);return r?r.ad:""};
+const okId=id=>typeof id==="string"&&/^[A-Za-z0-9_-]{1,128}$/.test(id);
+const imgSrc=id=>okId(id)&&PH[id]||"";
+function renderLog(){
+ const xs=[...LOG].sort((a,b)=>String(b.tarih).localeCompare(String(a.tarih))||(b.created||0)-(a.created||0));
+ $("s1").textContent=xs.length;
+ $("s2").textContent=xs.reduce((a,e)=>a+(+e.adet||0),0);
+ const big=xs.reduce((m,e)=>(+e.boy||0)>(m?+m.boy||0:0)?e:m,null);
+ $("s3").textContent=big&&+big.boy?big.boy+" cm":"–";$("s3l").textContent=big&&+big.boy?"En büyük: "+spName(big.tur):"En büyük balık";
+ const yc={};xs.forEach(e=>{const y=String(e.yem||"").trim().toLocaleLowerCase("tr");if(y)yc[y]=(yc[y]||0)+(+e.adet||1)});
+ const top=Object.entries(yc).sort((a,b)=>b[1]-a[1])[0];$("s4").textContent=top?top[0]:"–";
+ $("entries").innerHTML=xs.length?xs.map(e=>{
+  const sp=SP.find(s=>s.id===e.tur),src=imgSrc(e.foto),d=String(e.tarih||"").split("-");
+  const del=DELP===e.id;
+  return `<article class="ent"><div class="ph">${src?`<img src="${src}" alt="${esc(spName(e.tur))} fotoğrafı" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:sp?fish(sp.f,96,96):""}</div>
+  <div><h3>${esc(spName(e.tur))}${+e.adet?` × ${esc(e.adet)}`:""}${e.birak?' <span class="st ok">Bırakıldı</span>':""}</h3>
+  <div class="meta">${d.length===3?esc(+d[2]+" "+MN[+d[1]-1]+" "+d[0]):""} · ${esc([regName(e.reg),e.yer].filter(Boolean).join(", "))} · ${esc(YON[e.yon]||"")}</div>
+  <div class="meta">${+e.boy?`Boy <b>${esc(e.boy)} cm</b> · `:""}${+e.kg?`<b>${esc(e.kg)} kg</b> · `:""}${e.yem?`Yem <b>${esc(e.yem)}</b>`:""}${e.ay?` · ${esc(e.ay)}`:""}${e.hava?` · ${esc(e.hava)}`:""}</div>
+  ${e.not?`<p style="margin:6px 0 0">${esc(e.not)}</p>`:""}</div>
+  <div class="acts">${del?`<button data-a="delok" data-id="${esc(e.id)}" class="d">Evet, sil</button><button data-a="delno">Vazgeç</button>`:`<button data-a="edit" data-id="${esc(e.id)}">Düzenle</button><button data-a="del" data-id="${esc(e.id)}" class="d">Sil</button>`}</div></article>`}).join(""):`<div class="empty" style="background:var(--card);border-radius:12px">Henüz kayıt yok. İlk avını "Yeni av ekle" ile kaydet; yer, yem ve hava notların zamanla en iyi noktalarını gösterir.</div>`;
+ const ph=xs.filter(e=>imgSrc(e.foto));
+ $("gal").innerHTML=ph.length?ph.map(e=>`<button data-id="${esc(e.id)}"><img src="${imgSrc(e.foto)}" alt="${esc(spName(e.tur))}" loading="lazy"><span>${esc(spName(e.tur))}${+e.boy?" · "+esc(e.boy)+" cm":""}</span></button>`).join(""):`<div class="empty">${ASSETS?"Fotoğraflı av kaydı ekledikçe galerin dolacak.":"Fotoğraf deposu açılamadı."}</div>`;
+}
+$("entries").addEventListener("click",async e=>{
+ const b=e.target.closest("button[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+ if(a==="edit")openForm(LOG.find(x=>x.id===id));
+ else if(a==="del"){DELP=id;renderLog()}
+ else if(a==="delno"){DELP=null;renderLog()}
+ else if(a==="delok"){DELP=null;try{await removeEntry(id)}catch(err){$("lognote").textContent="Silinemedi, tekrar dene."}renderLog();refreshAll()}
+});
+$("gal").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;const en=LOG.find(x=>x.id===b.dataset.id);if(!en)return;$("bigimg").src=imgSrc(en.foto);$("bigimg").alt=spName(en.tur);$("it").textContent=spName(en.tur)+(+en.boy?" · "+en.boy+" cm":"");$("idlg").showModal()});
+$("ix").onclick=()=>$("idlg").close();
+$("f-reg").innerHTML=REG.map(r=>`<option value="${r.id}">${esc(r.ad)}</option>`).join("")+`<option value="">Diğer</option>`;
+$("f-tur").innerHTML=[...SP].sort((a,b)=>a.ad.localeCompare(b.ad,"tr")).map(s=>`<option value="${s.id}">${esc(s.ad)}</option>`).join("")+`<option value="diger">Diğer</option>`;
+$("yeml").innerHTML=[...new Set(SP.flatMap(s=>s.yem.concat(s.alt)))].map(y=>`<option value="${esc(y)}">`).join("");
+function openForm(en,tur,file,boy){
+ EDIT=en||null;PEND=file||null;$("ferr").textContent="";
+ $("ft").textContent=en?"Kaydı düzenle":"Yeni av";
+ $("f-date").value=en?en.tarih:ymd(selDate());
+ $("f-reg").value=en?(en.reg||""):S.reg;
+ $("f-yer").value=en?en.yer||"":"";
+ $("f-tur").value=en?en.tur:(tur||"lufer");
+ $("f-yon").value=en?en.yon||"kiyi":S.wear;
+ $("f-adet").value=en?en.adet??"":1;
+ $("f-boy").value=en?en.boy||"":"";$("f-kg").value=en?en.kg||"":"";
+ $("f-yem").value=en?en.yem||"":"";$("f-not").value=en?en.not||"":"";
+ $("f-birak").checked=!!(en&&en.birak);$("f-foto").value="";
+ $("f-foto").parentElement.style.display=ASSETS?"":"none";
+ if(boy)$("f-boy").value=boy;
+ $("f-foto").parentElement.firstChild.textContent=PEND&&ASSETS?"Fotoğraf (tanıma ekranındaki fotoğraf eklenecek)":"Fotoğraf";
+ $("fsave").disabled=false;$("fdlg").showModal();
+}
+$("addbtn").onclick=()=>openForm(null);
+$("fx").onclick=$("fcancel").onclick=()=>$("fdlg").close();
+async function shrink(file){
+ try{
+  const bm=await createImageBitmap(file),k=Math.min(1,1600/Math.max(bm.width,bm.height));
+  const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);
+  c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(b=>r(b||file),"image/jpeg",.85));
+ }catch(e){return file}
+}
+$("form").addEventListener("submit",async e=>{
+ e.preventDefault();$("ferr").textContent="";$("fsave").disabled=true;
+ const dt=$("f-date").value;
+ const [yy,mm,dd]=dt.split("-").map(Number),d=new Date(yy,mm-1,dd,12);
+ const en={tarih:dt,reg:$("f-reg").value,yer:$("f-yer").value.trim(),tur:$("f-tur").value,yon:$("f-yon").value,adet:+$("f-adet").value||0,boy:+$("f-boy").value||0,kg:+$("f-kg").value||0,yem:$("f-yem").value.trim(),not:$("f-not").value.trim(),birak:$("f-birak").checked,ay:isNaN(d)?"":moon(d).nm,foto:EDIT?EDIT.foto||"":"",created:EDIT?EDIT.created||Date.now():Date.now()};
+ const r=REG.find(x=>x.id===en.reg),w=WX&&r&&WX.key===r.key?WX.days[dt]:null;
+ en.hava=EDIT&&EDIT.hava?EDIT.hava:(w?`${Math.round(w.hi)}°, rüzgar ${w.dir} ${Math.round(w.wind)} km/sa`:"");
+ try{
+  const f=$("f-foto").files[0]||PEND;
+  if(f&&ASSETS){$("ferr").textContent="Fotoğraf yükleniyor…";const bl=await shrink(f);const up=await ASSETS.upload(bl);en.foto=up.id;PH[up.id]=URL.createObjectURL(bl);$("ferr").textContent=""}
+  await putEntry(EDIT?EDIT.id:null,en);PEND=null;
+  $("fdlg").close();refreshAll();
+ }catch(err){$("ferr").textContent=err&&err.code==="unsupported_type"?String(err.message||"Bu dosya türü yüklenemiyor."):err&&err.code==="quota_exceeded"?"Depolama dolu; eski kayıtları silmen gerekiyor.":"Kaydedilemedi, tekrar dene.";$("fsave").disabled=false}
+});
+async function putEntry(id,en){
+ if(MODE==="db"){const c=DB.collection("data/users/"+UID);if(id)await c.doc(id).set(en);else await c.add(en);return}
+ if(!id)id="l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ const i=LOG.findIndex(x=>x.id===id),row=Object.assign({},en,{id});
+ if(i<0)LOG.push(row);else LOG[i]=row;lss("brh-log",LOG.map(x=>Object.assign({},x)));renderLog();
+}
+async function removeEntry(id){
+ if(MODE==="db"){await DB.collection("data/users/"+UID).doc(id).delete();return}
+ const old=LOG.find(x=>x.id===id);if(old&&old.foto){PHOTOS.del(old.foto).catch(()=>{});delete PH[old.foto]}
+ LOG=LOG.filter(x=>x.id!==id);lss("brh-log",LOG);renderLog();
+}
+function localLog(msg){MODE="local";LOG=lsg("brh-log",[]);$("lognote").textContent=msg;renderLog()}
+async function initLog(){
+ localLog("Günlüğün ve fotoğrafların bu telefonda saklanır.");
+ try{
+  ASSETS=PHOTOS;
+  const ids=new Set(LOG.map(e=>e.foto).filter(okId));
+  await Promise.all([...ids].map(async id=>{const b=await PHOTOS.get(id);if(b)PH[id]=URL.createObjectURL(b)}));
+ }catch(e){ASSETS=null;$("lognote").textContent="Fotoğraf deposu açılamadı; kayıtlar fotoğrafsız tutuluyor."}
+ renderLog();
+}
+// fotoğraftan tür tanıma
+let SAMPLE=null,IDF=null,IDC=null;
+$("idfile").onchange=e=>{const f=e.target.files[0];if(!f)return;IDF=f;const im=$("idprev");im.src=URL.createObjectURL(f);im.hidden=false;SAMPLE=getKey()?1:null;$("idgo").disabled=!SAMPLE;if(!SAMPLE)$("idres").innerHTML='<h3>Sonuç</h3><p class="sub">Tür tanıma için önce <a href="#ayar">Ayarlar</a> bölümüne Claude API anahtarını gir.</p>'};
+$("idstop").onclick=()=>IDC&&IDC.abort();
+$("idgo").onclick=async()=>{
+ if(!SAMPLE||!IDF)return;
+ IDC=new AbortController();$("idgo").disabled=true;$("idstop").hidden=false;
+ $("idres").innerHTML='<h3>Sonuç</h3><p>İnceleniyor… Bu 10–40 saniye sürebilir.</p>';
+ const list=SP.map(s=>s.id+" = "+s.ad+" ("+s.lat+")").join("\n");
+ const prompt="Türkiye'nin denizlerindeki, göllerindeki ve akarsularındaki balık ve su ürünleri konusunda uzman bir balıkçı ve biyologsun. Ekteki fotoğraftaki canlıyı tanı.\n\nRehberdeki türler (id = ad (latince)):\n"+list+"\n\nCanlı bu listedeyse id alanına listedeki id'yi yaz; listede yoksa id null olsun ve adını yine yaz. Yalnızca şu JSON nesnesini döndür, başka metin yazma:\n{\"id\": \"listeden id ya da null\", \"ad\": \"Türkçe yaygın adı\", \"latin\": \"bilimsel adı\", \"guven\": 0-100 arası tam sayı, \"neden\": \"fotoğrafta gördüğün ayırt edici özellikler, en fazla 2 cümle\", \"benzer\": [{\"ad\": \"karışabilecek tür\", \"fark\": \"nasıl ayırt edilir, kısa\"}], \"boy_cm\": tahmini boy sayı ya da null, \"uyari\": \"zehirli, zehirli dikenli, korunan ya da avı yasak, istilacı ise kısa Türkçe uyarı; yoksa boş metin\"}\nFotoğrafta balık ya da su ürünü yoksa id null, ad boş metin olsun ve neden alanında açıkla. Tüm metinler Türkçe olsun.";
+ try{
+  const img=await shrink(IDF);const r=await BRClaude.identify({apiKey:getKey(),prompt,image:img,signal:IDC.signal});
+  showId(r||{});
+ }catch(e){
+  const c=e&&e.code,msg={bad_key:"API anahtarı geçersiz ya da yetkisiz; Ayarlar'dan kontrol et.",offline:"İnternet bağlantısı yok.",cancelled:"Durduruldu.",not_granted:"Tür tanıma için Claude izni verilmedi.",sampling_disabled:"Bu hesapta Claude kullanılamıyor.",images_unavailable:"Bu görünümde fotoğraf gönderilemiyor.",image_rejected:"Bu fotoğraf kullanılamadı; başka bir JPEG ya da PNG dene.",rate_limited:"Çok fazla istek; biraz sonra tekrar dene.",invalid_json:"Yanıt okunamadı; tekrar dene.",refused:"Bu fotoğraf için yanıt verilemedi.",session_expired:"Oturum süresi doldu; claude.ai'ye yeniden gir."}[c]||"Tanıma yapılamadı; tekrar dene.";
+  $("idres").innerHTML='<h3>Sonuç</h3><p></p>';$("idres").querySelector("p").textContent=msg;
+ }finally{$("idgo").disabled=false;$("idstop").hidden=true;IDC=null}
+};
+function showId(r){
+ const sp=SP.find(s=>s.id===r.id),g=Math.max(0,Math.min(100,parseInt(r.guven)||0)),boy=+r.boy_cm>0?Math.round(+r.boy_cm):null;
+ if(!r.ad&&!sp){$("idres").innerHTML='<h3>Sonuç</h3><p></p>';$("idres").querySelector("p").textContent=String(r.neden||"Fotoğrafta bir balık ya da su ürünü bulunamadı.");return}
+ const ben=Array.isArray(r.benzer)?r.benzer.slice(0,3):[];
+ $("idres").innerHTML=`${sp?fish(sp.f,260,70):""}<h3>${esc(sp?sp.ad:r.ad)}</h3><div class="lat">${esc(r.latin||(sp?sp.lat:""))}</div><div class="meta" style="margin-top:8px">Güven %${g}</div><div class="conf"><i style="width:${g}%;background:${scCol(g)}"></i></div>${r.uyari?`<div class="warn" style="margin:0 0 12px">${esc(r.uyari)}</div>`:""}<p>${esc(r.neden||"")}</p>${ben.length?`<h4>Karışabilecek türler</h4><ul>${ben.map(b=>`<li><b>${esc(b&&b.ad)}</b>: ${esc(b&&b.fark)}</li>`).join("")}</ul>`:""}${boy?`<p class="meta">Tahmini boy yaklaşık ${boy} cm${sp&&parseInt(sp.boy)?`; asgari boy ${esc(sp.boy)}. ${boy<parseInt(sp.boy)?"Boyu tutmuyor olabilir, ölç ve gerekiyorsa bırak.":"Yine de mutlaka ölç."}`:""}</p>`:""}${sp?"":`<p class="meta">Bu tür rehberde henüz yok.</p>`}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${sp?`<button class="btn g" id="idcard">Tür kartını aç</button>`:""}<button class="btn" id="idlog">Günlüğe ekle</button></div><p class="legend">Fotoğraftan tanıma hata yapabilir. Yasak ya da korunan bir türden şüpheleniyorsan balığı hemen suya bırak.</p>`;
+ if(sp)$("idcard").onclick=()=>openSp(sp.id);
+ $("idlog").onclick=()=>openForm(null,sp?sp.id:"diger",IDF,boy);
+}
+// Hava ve dalga: Open-Meteo
+const PUS=["K","KKD","KD","DKD","D","DGD","GD","GGD","G","GGB","GB","BGB","B","BKB","KB","KKB"];
+const dirOf=d=>d==null||isNaN(d)?"":PUS[Math.round(((+d%360)+360)%360/22.5)%16];
+const WMO={0:"Açık",1:"Çoğunlukla açık",2:"Parçalı bulutlu",3:"Kapalı",45:"Sisli",48:"Kırağılı sis",51:"Hafif çisenti",53:"Çisenti",55:"Yoğun çisenti",56:"Dondurucu çisenti",57:"Dondurucu çisenti",61:"Hafif yağmurlu",63:"Yağmurlu",65:"Kuvvetli yağmur",66:"Dondurucu yağmur",67:"Dondurucu yağmur",71:"Hafif kar",73:"Karlı",75:"Yoğun kar",77:"Kar taneleri",80:"Hafif sağanak",81:"Sağanak",82:"Şiddetli sağanak",85:"Kar sağanağı",86:"Yoğun kar sağanağı",95:"Gök gürültülü fırtına",96:"Dolulu fırtına",99:"Şiddetli dolulu fırtına"};
+const wvOf=o=>{const v=o&&o.wave!=null?o.wave:wave(o?o.wind:0);return v<1?Math.round(v*10)/10:Math.round(v*2)/2};
+let MCP=1,busy=0;
+function note(t,btn){$("wxnote").textContent=t;if(btn){const b=document.createElement("button");b.textContent=btn;b.onclick=()=>loadWx(true);$("wxnote").append(b)}}
+async function getJ(u){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw new Error("http "+r.status);return await r.json()}finally{clearTimeout(tm)}}
+function parseWx(r,f,m){
+ const days={},D=f.daily||{},MD=(m&&m.daily)||{},mi={};
+ (MD.time||[]).forEach((t,i)=>mi[t]=MD.wave_height_max[i]);
+ (D.time||[]).forEach((t,i)=>{const c=D.weather_code[i];days[t]={wind:+D.wind_speed_10m_max[i]||0,gust:+D.wind_gusts_10m_max[i]||0,deg:D.wind_direction_10m_dominant[i],dir:dirOf(D.wind_direction_10m_dominant[i]),hi:+D.temperature_2m_max[i],lo:+D.temperature_2m_min[i],rain:+D.precipitation_probability_max[i]||0,thunder:c>=95?70:0,phrase:WMO[c]||"",wave:mi[t]!=null?+mi[t]:null}});
+ const H=f.hourly||{},MH=(m&&m.hourly)||{},hw={};
+ (MH.time||[]).forEach((t,i)=>hw[t]=MH.wave_height[i]);
+ const now=Date.now()-36e5;
+ const hours=(H.time||[]).map((t,i)=>({ts:t,t:t.slice(11,16),temp:+H.temperature_2m[i],wind:+H.wind_speed_10m[i]||0,gust:+H.wind_gusts_10m[i]||0,dir:dirOf(H.wind_direction_10m[i]),rain:+H.precipitation_probability[i]||0,wave:hw[t]!=null?+hw[t]:null})).filter(h=>new Date(h.ts).getTime()>=now).slice(0,24);
+ return{days,hours};
+}
+async function loadWx(force){
+ const r=reg(),my=++busy,ck="brh-wx-"+r.id,dz=r.su.includes("deniz");
+ const cached=lsg(ck,null);
+ const use=(c,live)=>{const p=parseWx(r,c.f,c.m);WX={key:r.key,days:p.days};WXH={key:r.key,hours:p.hours};note((live?"Open-Meteo · ":"Çevrimdışı, son veri · ")+r.ad+" · "+(live?"güncelleme ":"")+hm(new Date(c.at)),live?"":"Yenile")};
+ if(cached&&!force&&Date.now()-cached.at<18e5){use(cached,true);renderDay();renderFc();return}
+ note("Hava verisi yükleniyor…");
+ try{
+  const q="latitude="+r.lat+"&longitude="+r.lon+"&timezone=Europe%2FIstanbul";
+  const fp=getJ("https://api.open-meteo.com/v1/forecast?"+q+"&forecast_days=10&wind_speed_unit=kmh&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,precipitation_probability_max&hourly=temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation_probability");
+  const mp=dz?getJ("https://marine-api.open-meteo.com/v1/marine?"+q+"&forecast_days=10&daily=wave_height_max&hourly=wave_height,sea_surface_temperature").catch(()=>null):Promise.resolve(null);
+  const [f,m]=await Promise.all([fp,mp]);
+  if(my!==busy)return;
+  const c={at:Date.now(),f,m};lss(ck,c);use(c,true);
+ }catch(e){
+  if(my!==busy)return;
+  if(cached)use(cached,false);else note(navigator.onLine===false?"İnternet bağlantısı yok; hava verisi alınamadı. Ay, güneş ve türler yine çalışır.":"Hava verisi alınamadı.","Tekrar dene");
+ }
+ renderDay();renderFc();
+}
+// kontroller
+function refreshAll(){renderPins();renderList();renderToday();renderDay();renderFc()}
+$("reg").innerHTML=REG.map(r=>`<option value="${r.id}">${esc(r.ad)}</option>`).join("");
+if(!REG.some(r=>r.id===S.reg))S.reg="ist";
+$("reg").value=S.reg;
+const t0=new Date();
+$("day").innerHTML=Array.from({length:10},(_,i)=>{const d=new Date(t0);d.setDate(d.getDate()+i);return `<option value="${i}">${i===0?"Bugün":i===1?"Yarın":DN[d.getDay()]} · ${d.getDate()} ${MN[d.getMonth()]}</option>`}).join("");
+$("reg").onchange=e=>pickRegion(e.target.value);
+$("day").onchange=e=>{S.day=+e.target.value;refreshAll()};
+let qt;$("q").oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();renderList()},150)};
+document.querySelectorAll(".chip[data-f]").forEach(b=>{
+ const arr=S[b.dataset.f];b.setAttribute("aria-pressed",arr.includes(b.dataset.v));
+ b.onclick=()=>{const a=S[b.dataset.f],v=b.dataset.v,i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.setAttribute("aria-pressed",i<0);save();renderList()};
+});
+[["f-season","season"],["f-region","region"]].forEach(([id,k])=>{const b=$(id);b.setAttribute("aria-pressed",!!S[k]);b.onclick=()=>{S[k]=!S[k];b.setAttribute("aria-pressed",S[k]);save();renderList()}});
+$("list").onclick=e=>{const c=e.target.closest(".card");if(c)openSp(c.dataset.id)};
+$("todayl").onclick=e=>{const c=e.target.closest("button[data-id]");if(c)openSp(c.dataset.id)};
+["dlg","fdlg","idlg"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target===$(id))$(id).close()}));
+renderEq();refreshAll();renderLog();
+note("Hava verisi için bağlantı kuruluyor…");
+loadWx();
+initLog();
+SAMPLE=getKey()?1:null;
+$("apikey").value=getKey();
+const keyNote=()=>{$("keynote").textContent=getKey()?"Anahtar kayıtlı. Tür tanıma açık.":"Anahtar yok. Tür tanıma kapalı."};keyNote();
+$("keysave").onclick=()=>{const v=$("apikey").value.trim();if(!/^sk-ant-/.test(v)){$("keynote").textContent="Bu bir Claude API anahtarına benzemiyor (sk-ant- ile başlar).";return}try{localStorage.setItem("brh-key",v)}catch(e){}SAMPLE=1;if(IDF)$("idgo").disabled=false;keyNote()};
+$("keydel").onclick=()=>{try{localStorage.removeItem("brh-key")}catch(e){}$("apikey").value="";SAMPLE=null;$("idgo").disabled=true;keyNote()};
+}
+</script>
+</body>
+</html>
