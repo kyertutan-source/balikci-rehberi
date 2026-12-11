@@ -296,6 +296,53 @@ dialog::backdrop{background:#050b16cc}
 #harita .sub{margin-bottom:14px}
 #rmenu{padding-bottom:8px}
 footer{background:var(--bg)}
+
+/* ===== Tasarım A, 2. tur: yoğun liste, sekmeli detay, sayfalı görünümler ===== */
+.pg[hidden]{display:none!important}
+.seg{position:sticky;top:61px;z-index:6;background:rgba(10,22,40,.96);padding-block:10px!important;border-bottom:1px solid var(--line)}
+.segin{display:flex;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line);max-width:420px}
+.segin a{flex:1;text-align:center;padding:9px 0;border-radius:10px;color:var(--mut);text-decoration:none;font-size:14px;font-weight:600}
+.segin a[aria-selected=true]{background:var(--acc);color:var(--on)}
+.backbar{display:none;position:sticky;top:61px;z-index:6;background:rgba(10,22,40,.96);padding-block:6px!important;border-bottom:1px solid var(--line)}
+.backbar .wrap{display:flex;align-items:center;gap:10px}
+.backbar a{min-height:44px;display:flex;align-items:center;color:var(--acc);text-decoration:none;font-weight:600}
+.backbar span{color:var(--mut);font-size:14px}
+#v-rehber.sub .backbar{display:block}
+#v-rehber.sub .pg{padding-top:18px}
+#list{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0 14px}
+.row{display:flex;align-items:center;gap:14px;width:100%;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.row:first-child{border-top:0}
+.row .th{flex:none;width:56px;height:56px;border-radius:14px;background:var(--sea2);display:grid;place-items:center;overflow:hidden}
+.row .th svg{width:52px;height:24px}
+.row .th img,.sp-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.row .rb{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.row b{font-size:16px}.row i{font-size:13px;color:var(--mut)}.row small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .st{flex:none;margin:0;font-size:11px;padding:3px 9px}
+.empty{padding:30px 0}
+#dlg{display:none;flex-direction:column;max-height:92vh;overflow:hidden;padding:0}
+#dlg[open]{display:flex}
+@media(max-width:640px){#dlg{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border-radius:0;border:0}}
+.sp-top{position:relative;flex:none;height:190px;overflow:hidden;background:var(--sea2);display:grid;place-items:center}
+.sp-ph{width:100%;height:100%;display:grid;place-items:center}
+.sp-ph svg{width:70%;height:auto}
+.sp-top .x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;background:rgba(10,22,40,.75)}
+.sp-head{flex:none;padding:14px 20px 10px}
+.sp-head h2{font-size:30px}
+.sp-head .over{margin-bottom:4px}
+.sp-credit{font-size:11px;color:var(--mut);margin-top:4px;min-height:14px}
+.sp-credit a{color:var(--mut)}
+.sp-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.sp-facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.sp-facts span{font-size:11px;color:var(--mut)}
+.sp-facts b{font-size:14px}.sp-facts b.st{align-self:flex-start;margin:0;font-size:12px}
+.sp-tabs{flex:none;display:flex;gap:6px;overflow-x:auto;padding:4px 20px 10px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.sp-tabs::-webkit-scrollbar{display:none}
+.sp-tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.sp-tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}
+.sp-body{flex:1;overflow-y:auto;padding:16px 20px calc(24px + env(safe-area-inset-bottom))}
+.sp-pane h4{margin:16px 0 6px}.sp-pane h4:first-child{margin-top:0}
+.sp-pane p{margin:0}.sp-pane ul,.sp-pane ol{margin:0;padding-left:20px}
+.sp-pane .months{margin-top:4px}
 </style>
 </head>
 <body>
@@ -561,6 +608,42 @@ footer{background:var(--bg)}
 <script src="config.js"></script>
 <script src="pro.js"></script>
 <script src="claude.js"></script>
+<script>
+// Tür fotoğrafları: Wikipedia/Wikimedia Commons'tan özgür lisanslı fotoğraf, çeken ve lisans bilgisiyle
+const PHOTO=(()=>{
+ const K="brh-foto1",OK=/^(cc0|public domain|pd|cc[ -]by)/i,UA={"Api-User-Agent":"fish-guide/1.0"};
+ let C={};try{C=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}};
+ const P={},Q=[];let run=0;
+ const plain=h=>{const d=document.createElement("div");d.innerHTML=h||"";return (d.textContent||"").replace(/\s+/g," ").trim()};
+ const api=async u=>{const r=await fetch(u,{headers:UA});if(!r.ok)throw new Error(r.status);return r.json()};
+ async function look(lat){
+  const q=await api("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages|pageprops&piprop=name&titles="+encodeURIComponent(lat));
+  const pg=Object.values((q.query&&q.query.pages)||{})[0]||{},fs=[];
+  if(pg.pageimage)fs.push(pg.pageimage);
+  const qid=pg.pageprops&&pg.pageprops.wikibase_item;
+  if(qid){try{const w=await api("https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&property=P18&entity="+qid);
+   ((w.claims&&w.claims.P18)||[]).forEach(c=>{const v=c.mainsnak&&c.mainsnak.datavalue&&c.mainsnak.datavalue.value;if(v)fs.push(v.replace(/ /g,"_"))})}catch(e){}}
+  const L=[...new Set(fs)].sort((a,b)=>(/\.jpe?g$/i.test(b)?1:0)-(/\.jpe?g$/i.test(a)?1:0));
+  for(const f of L){
+   const r=await api("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800&titles=File:"+encodeURIComponent(f));
+   const ii=(Object.values((r.query&&r.query.pages)||{})[0]||{}).imageinfo;if(!ii)continue;
+   const m=ii[0].extmetadata||{},lic=plain(m.LicenseShortName&&m.LicenseShortName.value);if(!OK.test(lic))continue;
+   return{u:ii[0].thumburl||ii[0].url,a:(plain(m.Artist&&m.Artist.value)||"Bilinmiyor").slice(0,90),l:lic,p:ii[0].descriptionurl}}
+  return false}
+ function get(sp){
+  if(C[sp.id]!==undefined)return Promise.resolve(C[sp.id]);
+  if(P[sp.id])return P[sp.id];
+  return P[sp.id]=new Promise(res=>{Q.push(async()=>{try{const lat=sp.lat.split(",")[0].replace(/ spp\.?$/,"").trim();C[sp.id]=await look(lat);save();res(C[sp.id])}catch(e){delete P[sp.id];res(null)}});pump()})}
+ function pump(){while(run<3&&Q.length){run++;Q.shift()().finally(()=>{run--;pump()})}}
+ function fill(root){
+  root.querySelectorAll("[data-ph]").forEach(el=>{const sp=SPX(el.dataset.ph);if(!sp)return;
+   get(sp).then(r=>{if(!r||!el.isConnected)return;const im=new Image();im.alt=sp.ad;im.decoding="async";im.onload=()=>{el.textContent="";el.appendChild(im);el.classList.add("has")};im.src=r.u})});
+  root.querySelectorAll("[data-credit]").forEach(el=>{const sp=SPX(el.dataset.credit);if(!sp)return;
+   get(sp).then(r=>{if(!r||!el.isConnected)return;el.innerHTML="";const a=document.createElement("a");a.href=r.p;a.target="_blank";a.rel="noopener";a.textContent="Foto: "+r.a+" · "+r.l+" · Wikimedia Commons";el.appendChild(a)})})}
+ return{get,fill}})();
+let SPX=()=>null;
+</script>
 <script>
 // Fotoğraflar telefonda IndexedDB'de tutulur
 const PHOTOS=(()=>{let dbp=null;const open=()=>dbp||(dbp=new Promise((res,rej)=>{const q=indexedDB.open("brh",1);q.onupgradeneeded=()=>q.result.createObjectStore("foto");q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}));
@@ -1150,7 +1233,8 @@ function match(sp){
 function renderList(){
  const dt=selDate(),xs=SP.filter(match);
  $("count").textContent=xs.length+" / "+SP.length+" tür";
- $("list").innerHTML=xs.length?xs.map(sp=>{const[k,l]=status(sp,dt);return `<button class="card" data-id="${sp.id}">${fish(sp.f)}<h3>${esc(sp.ad)}</h3><div class="lat">${esc(sp.lat)}</div><div><span class="st ${k}">${l}</span><span class="meta">${sp.su.map(x=>SUL[x]).join(", ")}</span></div><div class="meta">Boy <b>${esc(sp.boy)}</b> · Limit <b>${esc(sp.lim)}</b>${sp.boyF?' <span class="flag">· teyit et</span>':""}</div></button>`}).join(""):`<div class="empty">Bu filtrelerle tür yok. Bir filtreyi kaldırmayı dene.</div>`;
+ $("list").innerHTML=xs.length?xs.map(sp=>{const[k,l]=status(sp,dt);return `<button class="row" data-id="${sp.id}"><span class="th" data-ph="${sp.id}">${fish(sp.f,72,30)}</span><span class="rb"><b>${esc(sp.ad)}</b><i>${esc(sp.lat)}</i><small>${sp.su.map(x=>SUL[x]).join(", ")} · Boy ${esc(sp.boy)}</small></span><span class="st ${k}">${esc(l)}</span></button>`}).join(""):`<div class="empty">Bu filtrelerle tür yok. Bir filtreyi kaldırmayı dene.</div>`;
+ PHOTO.fill($("list"));
 }
 function renderToday(){
  const dt=selDate(),r=reg();
@@ -1158,24 +1242,29 @@ function renderToday(){
  $("todayh").textContent=(S.day===0?"Bugün ":S.day===1?"Yarın ":dt.getDate()+" "+MN[dt.getMonth()]+" ")+r.ad+" için sezondaki türler";
  $("todayl").innerHTML=xs.length?xs.slice(0,10).map(sp=>`<button data-id="${sp.id}">${esc(sp.ad)}</button>`).join(""):`<span style="color:var(--mut)">Bu tarihte sezonu açık tür yok; listeden sezon dışı türlere bak.</span>`;
 }
+SPX=id=>SP.find(s=>s.id===id);
 function openSp(id){
  const sp=SP.find(s=>s.id===id);if(!sp)return;
  const dt=selDate(),m=dt.getMonth()+1,[k,l]=status(sp,dt);
  const banM=i=>sp.yasak.some(rg=>inR(i,15,rg));
  const meth=[["kiyi","Kıyıdan"],["tekne","Tekneden"],["zipkin","Zıpkınla dalış"]].map(([kk,n])=>`<div class="${sp.y[kk]?"":"na"}"><b>${n}</b>${sp.y[kk]?esc(sp.y[kk]):(kk==="zipkin"&&!sp.su.includes("deniz")?"İç sularda zıpkın yasak.":"Uygun değil.")}</div>`).join("");
  const mine=LOG.filter(e=>e.tur===sp.id);
- $("dlg").innerHTML=`<div class="dh">${fish(sp.f,150,70)}<div><h2 id="dt">${esc(sp.ad)}</h2><div class="lat">${esc(sp.lat)}</div><span class="st ${k}" style="margin-top:6px">${l} · ${dt.getDate()} ${MN[m-1]}</span></div><button class="x" id="x" aria-label="Kapat">×</button></div>
- <div class="db">
-  <section class="full"><h4>Nerede bulunur</h4>${esc(sp.yer)}</section>
-  <section class="full"><h4>Ne zaman</h4><div class="months">${MN.map((n,i)=>`<div class="${banM(i+1)?"ban":sp.ay.includes(i+1)?"on":""} ${i+1===m?"now":""}">${n}</div>`).join("")}</div><div class="legend">Altın renkli aylar en iyisi, kırmızı yasak, turuncu çerçeve seçili gün. En iyi saatler: ${esc(sp.saat)}</div></section>
-  <section><h4>Yem</h4><ul>${sp.yem.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
-  <section><h4>Bulamazsan alternatif yemler</h4>${sp.alt.length?`<ul>${sp.alt.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"Belirgin bir alternatif yok."}</section>
-  <section class="full"><h4>Takım ve ekipman</h4>${esc(sp.tak)}</section>
-  <section class="full"><h4>Avlanma şekli</h4><div class="meth">${meth}</div></section>
-  <section class="full law"><h4>Kurallar</h4><dl><dt>Asgari boy</dt><dd>${esc(sp.boy)}${sp.boyF?` <span class="flag">${esc(sp.boyF)}</span>`:""}</dd><dt>Günlük limit</dt><dd>${esc(sp.lim)}</dd><dt>Yasak dönem</dt><dd>${esc(sp.yasakT)}</dd></dl></section>
-  <section class="full"><h4>Tarif: ${esc(sp.tarif.ad)}</h4><ol>${sp.tarif.m.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></section>
-  <section class="full"><h4>Günlüğünde</h4>${mine.length?`${mine.length} kayıt, toplam ${mine.reduce((a,e)=>a+(+e.adet||0),0)} balık. En büyüğü ${Math.max(0,...mine.map(e=>+e.boy||0))||"–"} cm.`:"Henüz bu türden kaydın yok."} <button class="btn g" id="logsp" style="margin-left:8px">Bu türü günlüğe ekle</button></section>
+ const TB=["Av","Yem ve takım","Kurallar","Tarif","Günlüğüm"];
+ $("dlg").innerHTML=`<div class="sp-top"><div class="sp-ph" data-ph="${sp.id}">${fish(sp.f,300,84)}</div><button class="x" id="x" aria-label="Kapat">×</button></div>
+ <div class="sp-head"><div class="over">${sp.su.map(x=>SUL[x]).join(" · ")}</div><h2 id="dt">${esc(sp.ad)}</h2><div class="lat">${esc(sp.lat)}</div><div class="sp-credit" data-credit="${sp.id}"></div>
+  <div class="sp-facts"><div><span>${dt.getDate()} ${MN[m-1]}</span><b class="st ${k}">${esc(l)}</b></div><div><span>Asgari boy</span><b>${esc(sp.boy)}</b></div><div><span>Günlük limit</span><b>${esc(sp.lim)}</b></div></div></div>
+ <div class="sp-tabs" role="tablist" aria-label="Tür bilgileri">${TB.map((t,i)=>`<button role="tab" type="button" data-t="${i}" aria-selected="${i===0}">${t}</button>`).join("")}</div>
+ <div class="sp-body">
+  <div class="sp-pane" data-p="0"><h4>Nerede bulunur</h4><p>${esc(sp.yer)}</p><h4>Ne zaman</h4><div class="months">${MN.map((n,i)=>`<div class="${banM(i+1)?"ban":sp.ay.includes(i+1)?"on":""} ${i+1===m?"now":""}">${n}</div>`).join("")}</div><div class="legend">Altın aylar en verimli, kırmızı yasak, çerçeveli ay seçili gün. En iyi saatler: ${esc(sp.saat)}</div><h4>Avlanma şekli</h4><div class="meth">${meth}</div></div>
+  <div class="sp-pane" data-p="1" hidden><h4>Yem</h4><ul>${sp.yem.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>Bulamazsan alternatif yemler</h4>${sp.alt.length?`<ul>${sp.alt.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"<p>Belirgin bir alternatif yok.</p>"}<h4>Takım ve ekipman</h4><p>${esc(sp.tak)}</p></div>
+  <div class="sp-pane" data-p="2" hidden><div class="law"><dl><dt>Asgari boy</dt><dd>${esc(sp.boy)}${sp.boyF?` <span class="flag">${esc(sp.boyF)}</span>`:""}</dd><dt>Günlük limit</dt><dd>${esc(sp.lim)}</dd><dt>Yasak dönem</dt><dd>${esc(sp.yasakT)}</dd></dl></div></div>
+  <div class="sp-pane" data-p="3" hidden><h4>${esc(sp.tarif.ad)}</h4><ol>${sp.tarif.m.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+  <div class="sp-pane" data-p="4" hidden><p>${mine.length?`${mine.length} kayıt, toplam ${mine.reduce((a,e)=>a+(+e.adet||0),0)} balık. En büyüğü ${Math.max(0,...mine.map(e=>+e.boy||0))||"–"} cm.`:"Henüz bu türden kaydın yok."}</p><button class="btn" id="logsp">Bu türü günlüğe ekle</button></div>
  </div>`;
+ $("dlg").querySelector(".sp-tabs").onclick=e=>{const t=e.target.closest("[data-t]");if(!t)return;const n=t.dataset.t;
+  $("dlg").querySelectorAll(".sp-tabs [data-t]").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===n));
+  $("dlg").querySelectorAll(".sp-pane").forEach(x=>x.hidden=x.dataset.p!==n);$("dlg").querySelector(".sp-body").scrollTop=0};
+ PHOTO.fill($("dlg"),true);
  const D=$("dlg");if(!D.open)D.showModal();$("x").onclick=()=>D.close();
  $("logsp").onclick=()=>{D.close();openForm(null,sp.id)};
 }
@@ -1614,7 +1703,7 @@ document.querySelectorAll(".chip[data-f]").forEach(b=>{
  b.onclick=()=>{const a=S[b.dataset.f],v=b.dataset.v,i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.setAttribute("aria-pressed",i<0);save();renderList()};
 });
 [["f-season","season"],["f-region","region"]].forEach(([id,k])=>{const b=$(id);b.setAttribute("aria-pressed",!!S[k]);b.onclick=()=>{S[k]=!S[k];b.setAttribute("aria-pressed",S[k]);save();renderList()}});
-$("list").onclick=e=>{const c=e.target.closest(".card");if(c)openSp(c.dataset.id)};
+$("list").onclick=e=>{const c=e.target.closest(".row");if(c)openSp(c.dataset.id)};
 $("todayl").onclick=e=>{const c=e.target.closest("button[data-id]");if(c)openSp(c.dataset.id)};
 ["dlg","fdlg","idlg"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target===$(id))$(id).close()}));
 renderEq();refreshAll();renderLog();
@@ -1630,38 +1719,46 @@ $("keydel").onclick=()=>{try{localStorage.removeItem("brh-key")}catch(e){}$("api
 }
 </script>
 <script>
-// Sekmeli gezinme: bölümleri beş görünüme dağıtır
+// Sekmeli gezinme: beş görünüm, her görünümde tek sayfa; hiçbir ekran alt alta uzamaz
 (()=>{
  const V={bugun:["hero","fc"],turler:["flt","turler"],harita:["harita"],gunluk:["log","galeri"],rehber:["rmenu","tani","safety","wear","knots","gear","rules","ayar"]};
- const foot=document.querySelector("body>footer");
- const anchor=document.getElementById("tabbar");
- const box={};
+ const SEG={bugun:[["hero","Bugün"],["fc","Tahmin"]],gunluk:[["log","Kayıtlar"],["galeri","Galeri"]]};
+ const foot=document.querySelector("body>footer"),anchor=document.getElementById("tabbar"),box={},page={};
  for(const k in V){const d=document.createElement("div");d.className="view";d.id="v-"+k;
-  V[k].forEach(id=>{const el=document.getElementById(id);if(el)d.appendChild(el)});
-  if(k==="rehber"&&foot)d.appendChild(foot);
-  anchor.parentNode.insertBefore(d,anchor);box[k]=d}
+  if(SEG[k]){const sg=document.createElement("div");sg.className="seg band";sg.setAttribute("role","tablist");
+   sg.innerHTML='<div class="wrap"><div class="segin">'+SEG[k].map(([id,l])=>'<a href="#'+id+'" role="tab" data-pg="'+id+'">'+l+'</a>').join("")+'</div></div>';d.appendChild(sg)}
+  if(k==="rehber"){const bb=document.createElement("div");bb.className="backbar band";bb.innerHTML='<div class="wrap"><a href="#rehber">‹ Rehber</a><span id="bbt"></span></div>';d.appendChild(bb)}
+  V[k].forEach(id=>{const el=document.getElementById(id);if(el){el.classList.add("pg");d.appendChild(el)}});
+  anchor.parentNode.insertBefore(d,anchor);box[k]=d;page[k]=V[k][0]}
+ // Türler: filtre ve liste tek sayfa
+ document.getElementById("turler").classList.remove("pg");document.getElementById("flt").classList.remove("pg");
+ if(foot){const r=document.querySelector("#rules .wrap");(r||box.rehber).appendChild(foot)}
+ const slot=document.getElementById("mapslot");["mapbox","today"].forEach(id=>{const el=document.getElementById(id);if(el)slot.appendChild(el)});
  const fw=document.querySelector("#flt .wrap"),fs=document.createElement("div");fs.className="fscroll";
  [...fw.children].filter(x=>x.id!=="q"&&x.id!=="count").forEach(x=>fs.appendChild(x));fw.insertBefore(fs,document.getElementById("count"));
- const slot=document.getElementById("mapslot");
- ["mapbox","today"].forEach(id=>{const el=document.getElementById(id);if(el)slot.appendChild(el)});
+ const TT={};document.querySelectorAll(".tiles a").forEach(a=>TT[a.getAttribute("href").slice(1)]=a.textContent.trim());
  let cur="";
+ function setPage(k,id){page[k]=id;box[k].querySelectorAll(":scope>.pg").forEach(el=>el.hidden=el.id!==id);
+  box[k].querySelectorAll("[data-pg]").forEach(a=>a.setAttribute("aria-selected",a.dataset.pg===id));
+  if(k==="rehber"){box[k].classList.toggle("sub",id!=="rmenu");document.getElementById("bbt").textContent=TT[id]||""}}
  function show(k){if(!box[k])k="bugun";
   if(k!==cur){for(const x in box)box[x].classList.toggle("on",x===k);cur=k;
    document.querySelectorAll("#tabbar a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===k?"page":"false"))}}
- function route(id,smooth){
-  if(!id||box[id]){show(id||"bugun");window.scrollTo(0,0);return}
+ for(const k in box)setPage(k,page[k]);
+ function route(id){
+  if(!id)id="bugun";
+  if(box[id]){show(id);if(id==="rehber")setPage("rehber","rmenu");window.scrollTo(0,0);return}
   const el=document.getElementById(id);if(!el){show("bugun");return}
-  const v=el.closest(".view");show(v?v.id.slice(2):"bugun");
-  requestAnimationFrame(()=>el.scrollIntoView({behavior:smooth?"smooth":"auto",block:"start"}))}
+  const v=el.closest(".view");if(!v){show("bugun");return}const k=v.id.slice(2);show(k);
+  const pg=el.closest(".pg");if(pg&&pg.parentNode===v)setPage(k,pg.id);
+  if(pg&&pg!==el)requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));else window.scrollTo(0,0)}
  document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1);
   if(!id||!(box[id]||document.getElementById(id)))return;e.preventDefault();
-  if(location.hash!=="#"+id)history.pushState(null,"","#"+id);route(id,a.closest("#tabbar")?false:true)});
+  if(location.hash!=="#"+id)history.pushState(null,"","#"+id);route(id)});
  window.addEventListener("hashchange",()=>route(location.hash.slice(1)));
  window.addEventListener("popstate",()=>route(location.hash.slice(1)));
- // Pro düğmesi: eski menüdeki Pro bağlantısıyla aynı görünürlük
  const np=document.getElementById("navpro"),bp=document.getElementById("barpro");
  const sync=()=>{bp.hidden=!!(np&&np.hidden)};if(np){new MutationObserver(sync).observe(np,{attributes:true,attributeFilter:["hidden"]});sync()}
- // tarih başlığı
  const hd=document.getElementById("hdate"),dsel=document.getElementById("day");
  const upd=()=>{const o=dsel&&dsel.selectedOptions[0];if(o)hd.textContent=o.textContent};
  if(dsel){dsel.addEventListener("change",upd);setTimeout(upd,0)}
