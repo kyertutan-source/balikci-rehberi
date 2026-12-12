@@ -12,6 +12,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HAS_UPLOAD_KEY: ${{ secrets.UPLOAD_KEYSTORE != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -47,6 +49,26 @@ jobs:
           name: balikci-rehberi-apk
           path: balikci-rehberi.apk
 
+      - name: Play Store paketi (AAB; yükleme anahtarı varsa imzalı)
+        id: aab
+        env:
+          UPLOAD_KEYSTORE: ${{ secrets.UPLOAD_KEYSTORE }}
+          BR_UPLOAD_PASSWORD: ${{ secrets.UPLOAD_PASSWORD }}
+        run: |
+          if [ "$HAS_UPLOAD_KEY" = "true" ]; then
+            echo "$UPLOAD_KEYSTORE" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            export BR_UPLOAD_KEYSTORE="$RUNNER_TEMP/upload.jks"
+          fi
+          (cd android && ./gradlew bundleRelease --no-daemon)
+          rm -f "$RUNNER_TEMP/upload.jks"
+          if [ "$HAS_UPLOAD_KEY" = "true" ]; then cp android/app/build/outputs/bundle/release/app-release.aab balikci-rehberi.aab; echo "signed=1" >> "$GITHUB_OUTPUT"; else echo "Yükleme anahtarı yok: AAB derlendi ama imzalanmadı, yayımlanmıyor."; fi
+
+      - uses: actions/upload-artifact@v4
+        if: steps.aab.outputs.signed == '1'
+        with:
+          name: balikci-rehberi-aab
+          path: balikci-rehberi.aab
+
       - name: İndirme sayfasını güncelle (son sürüm)
         if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
@@ -58,5 +80,9 @@ jobs:
           body: |
             Telefona kurmak için aşağıdaki **balikci-rehberi.apk** dosyasını indir ve aç.
             İlk kurulumda Android "bilinmeyen kaynaklardan yükleme" izni ister.
+            Play Store'a yüklenecek paket: **balikci-rehberi.aab** (yükleme anahtarı eklendiyse).
             Derleme: ${{ github.sha }}
-          files: balikci-rehberi.apk
+          files: |
+            balikci-rehberi.apk
+            balikci-rehberi.aab
+          fail_on_unmatched_files: false

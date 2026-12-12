@@ -32,13 +32,23 @@ android {
             keyAlias "androiddebugkey"
             keyPassword "android"
         }
+        // Play Store yükleme anahtarı: CI'da GitHub Secrets'tan gelir (UPLOAD_KEYSTORE, UPLOAD_PASSWORD)
+        if (System.getenv("BR_UPLOAD_KEYSTORE")) {
+            release {
+                storeFile file(System.getenv("BR_UPLOAD_KEYSTORE"))
+                storePassword System.getenv("BR_UPLOAD_PASSWORD")
+                keyAlias "upload"
+                keyPassword System.getenv("BR_UPLOAD_PASSWORD")
+            }
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            minifyEnabled true
+            if (System.getenv("BR_UPLOAD_KEYSTORE")) signingConfig signingConfigs.release
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
