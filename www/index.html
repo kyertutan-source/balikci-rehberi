@@ -459,7 +459,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
  <div class="wrap">
   <div>
    <div class="over" id="hdate">Av günü</div>
-   <h1>Bugün av günü</h1>
+   <h1 id="verdict">Av durumu hesaplanıyor</h1>
    <div class="ctl">
     <label for="reg">Bölge<select id="reg"></select></label>
     <label for="day">Av günü<select id="day"></select></label>
@@ -1304,7 +1304,7 @@ karabalik:["Balık parçası"],siraz:["Ekmek"],kerevit:["Ciğer"],sabut:["Soluca
 SP.forEach(s=>s.alt=ALT[s.id]||s.alt||[]);
 
 const MN=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
-const DN=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+const DN=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"],DNL=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
 const SUL={deniz:"Deniz",gol:"Göl",akarsu:"Akarsu"},YON={kiyi:"Kıyıdan",tekne:"Tekneden",zipkin:"Zıpkınla"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -1612,11 +1612,13 @@ function renderDay(){
   $("r-temp").textContent=Math.round(w.hi)+"° / "+Math.round(w.lo)+"°";$("r-tl").textContent="En yüksek / en düşük";
   $("r-rain").textContent="%"+w.rain;
   const{sc,why,b}=scoreOf(w,dt);
-  $("sc").textContent=sc;$("sctag").textContent=sc>=70?"İyi av günü":sc>=45?"İdare eder":"Zor gün";
+  const gl=S.day===0?"Bugün":S.day===1?"Yarın":DNL[dt.getDay()];
+  $("verdict").textContent=gl+" "+(sc>=70?"ava çıkmak için iyi bir gün":sc>=45?"ava çıkılır, ama dikkatli ol":"ava çıkmak zor");
+  $("sc").textContent=sc;$("sctag").textContent=sc>=70?"Yüksek puan":sc>=45?"Orta puan":"Düşük puan";
   $("scwhy").textContent=(why.length?"Puanı düşüren: "+why.join(", ")+". ":"Rüzgar hafif, koşullar uygun. ")+(dz&&b>=5?"Tekneye çıkma; korunaklı koyda kıyıdan dene. ":"")+(w.phrase||"");
  }else{
   ["r-wind","r-wave","r-temp","r-rain"].forEach(i=>$(i).textContent="–");
-  $("sc").textContent="–";$("sctag").textContent=WX&&WX.key===r.key?"Tahmin yok":"Hava bekleniyor";$("scwhy").textContent="";
+  $("sc").textContent="–";$("sctag").textContent=WX&&WX.key===r.key?"Tahmin yok":"Hava bekleniyor";$("scwhy").textContent="";$("verdict").textContent="Av durumu hesaplanıyor";
  }
  renderAlerts(w);
  renderWear();
