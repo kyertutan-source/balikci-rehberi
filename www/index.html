@@ -752,6 +752,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 <script src="claude.js"></script>
 <script src="konum.js"></script>
 <script src="paylas.js"></script>
+<script src="geri.js"></script>
 <script src="data/bolgeler.js"></script>
 <script src="data/tarifler.js"></script>
 <script src="data/teknikler.js"></script>
@@ -2116,6 +2117,18 @@ $("keydel").onclick=()=>{try{localStorage.removeItem("brh-key")}catch(e){}$("api
  const upd=()=>{const o=dsel&&dsel.selectedOptions[0];if(o)hd.textContent=o.textContent};
  if(dsel){dsel.addEventListener("change",upd);setTimeout(upd,0)}
  route(location.hash.slice(1));
+ // Geri tuşu: açık pencereyi kapat, alt sayfadan üst sayfaya, başka sekmeden Bugün'e; Bugün'deyse çık
+ function go(id){history.replaceState(null,"","#"+id);route(id)}
+ function back(){
+  const dl=[...document.querySelectorAll("dialog[open]")].pop();if(dl){dl.close();return true}
+  const w=document.getElementById("welcome");if(w&&w.isConnected&&!w.hidden&&getComputedStyle(w).display!=="none")return false;
+  const k=cur||"bugun";
+  if(k==="rehber"&&page.rehber!=="rmenu"){go("rehber");return true}
+  if(SEG[k]&&page[k]!==V[k][0]){go(V[k][0]);return true}
+  if(k!=="bugun"){go("bugun");return true}
+  return false}
+ window.brBack=back;
+ if(window.BRGeri)BRGeri.init(back);
 })();
 </script>
 <script>
