@@ -1,0 +1,107 @@
+// Av bölgeleri: kıyı ilçeleri, göller ve akarsular.
+// lat/lon: ilçenin kıyısı (hava tahmini). mlat/mlon: birkaç km açığı (dalga tahmini, kara hücresine düşmesin diye).
+// Eski kayıtlar bozulmasın diye ilk sürümdeki kimlikler (ist, tek, cnk, ayv, izm, bod, fet, ant, aln, mer, hat, zon, sin, sam, trb, riz,
+// edi, sap, ank, egi, bey, kbn, van) korunur.
+(function () {
+  "use strict";
+  // [id, il, ilçe/yer, lat, lon, mlat, mlon, su, denizler]
+  const D = "deniz", G = "gol", A = "akarsu";
+  const K = "Karadeniz", M = "Marmara", E = "Ege", AK = "Akdeniz";
+  const L = [
+    // Marmara ve Boğazlar
+    ["ist", "İstanbul", "Boğaz (Sarıyer)", 41.10, 29.06, 41.12, 29.07, [D], [K, M]],
+    ["ist_sile", "İstanbul", "Şile", 41.18, 29.61, 41.22, 29.61, [D], [K]],
+    ["ist_kadikoy", "İstanbul", "Kadıköy–Moda", 40.98, 29.03, 40.95, 29.02, [D], [M]],
+    ["ist_adalar", "İstanbul", "Adalar", 40.87, 29.10, 40.85, 29.12, [D], [M]],
+    ["ist_silivri", "İstanbul", "Silivri", 41.07, 28.25, 41.03, 28.25, [D], [M]],
+    ["tek", "Tekirdağ", "Süleymanpaşa", 40.97, 27.51, 40.93, 27.52, [D], [M]],
+    ["tek_sarkoy", "Tekirdağ", "Şarköy", 40.61, 27.11, 40.57, 27.12, [D], [M]],
+    ["cnk_gelibolu", "Çanakkale", "Gelibolu", 40.41, 26.67, 40.39, 26.71, [D], [M, E]],
+    ["cnk", "Çanakkale", "Merkez (Boğaz)", 40.15, 26.41, 40.14, 26.37, [D], [M, E]],
+    ["bal_erdek", "Balıkesir", "Erdek", 40.40, 27.79, 40.44, 27.79, [D], [M]],
+    ["bur_mudanya", "Bursa", "Mudanya", 40.38, 28.88, 40.41, 28.87, [D], [M]],
+    ["yal", "Yalova", "Merkez", 40.66, 29.27, 40.69, 29.27, [D], [M]],
+    ["koc_izmit", "Kocaeli", "İzmit Körfezi", 40.72, 29.65, 40.71, 29.60, [D], [M]],
+    ["koc_kerpe", "Kocaeli", "Kandıra (Kerpe)", 41.16, 30.21, 41.20, 30.21, [D], [K]],
+    // Kuzey Ege
+    ["edi_enez", "Edirne", "Enez (Saros)", 40.72, 26.08, 40.68, 26.10, [D, A], [E]],
+    ["cnk_bozcaada", "Çanakkale", "Bozcaada", 39.83, 26.07, 39.83, 26.02, [D], [E]],
+    ["cnk_assos", "Çanakkale", "Ayvacık (Assos)", 39.49, 26.34, 39.46, 26.34, [D], [E]],
+    ["bal_akcay", "Balıkesir", "Edremit (Akçay)", 39.58, 26.92, 39.55, 26.88, [D], [E]],
+    ["ayv", "Balıkesir", "Ayvalık", 39.32, 26.69, 39.32, 26.62, [D], [E]],
+    // İzmir ve Güney Ege
+    ["izm_dikili", "İzmir", "Dikili", 39.07, 26.89, 39.07, 26.83, [D], [E]],
+    ["izm_foca", "İzmir", "Foça", 38.67, 26.75, 38.67, 26.70, [D], [E]],
+    ["izm", "İzmir", "Körfez (Karşıyaka)", 38.46, 27.10, 38.47, 27.03, [D], [E]],
+    ["izm_urla", "İzmir", "Urla", 38.36, 26.77, 38.40, 26.77, [D], [E]],
+    ["izm_cesme", "İzmir", "Çeşme", 38.32, 26.30, 38.32, 26.25, [D], [E]],
+    ["izm_seferihisar", "İzmir", "Seferihisar (Sığacık)", 38.20, 26.84, 38.17, 26.79, [D], [E]],
+    ["ayd_kusadasi", "Aydın", "Kuşadası", 37.86, 27.26, 37.86, 27.20, [D], [E]],
+    ["ayd_didim", "Aydın", "Didim", 37.37, 27.26, 37.36, 27.20, [D], [E]],
+    ["bod", "Muğla", "Bodrum", 37.03, 27.43, 36.99, 27.43, [D], [E]],
+    ["mug_akyaka", "Muğla", "Ula (Akyaka, Gökova)", 37.05, 28.33, 37.01, 28.30, [D], [E]],
+    ["mug_datca", "Muğla", "Datça", 36.73, 27.69, 36.69, 27.69, [D], [E, AK]],
+    ["mug_marmaris", "Muğla", "Marmaris", 36.85, 28.27, 36.80, 28.27, [D], [AK]],
+    ["mug_dalyan", "Muğla", "Ortaca (Dalyan)", 36.83, 28.64, 36.78, 28.62, [D, G], [AK]],
+    ["mug_gocek", "Muğla", "Göcek", 36.75, 28.94, 36.71, 28.94, [D], [AK]],
+    ["fet", "Muğla", "Fethiye", 36.62, 29.11, 36.62, 29.05, [D], [AK]],
+    // Antalya kıyısı
+    ["ant_kas", "Antalya", "Kaş", 36.20, 29.64, 36.16, 29.64, [D], [AK]],
+    ["ant_demre", "Antalya", "Demre (Kekova)", 36.20, 29.92, 36.16, 29.92, [D], [AK]],
+    ["ant_finike", "Antalya", "Finike", 36.30, 30.15, 36.26, 30.15, [D], [AK]],
+    ["ant_kemer", "Antalya", "Kemer", 36.60, 30.56, 36.60, 30.61, [D], [AK]],
+    ["ant", "Antalya", "Konyaaltı", 36.87, 30.64, 36.84, 30.64, [D], [AK]],
+    ["ant_lara", "Antalya", "Lara", 36.85, 30.80, 36.82, 30.80, [D], [AK]],
+    ["ant_serik", "Antalya", "Serik (Belek, Kadriye)", 36.85, 31.05, 36.81, 31.05, [D], [AK]],
+    ["ant_manavgat", "Antalya", "Manavgat (Side)", 36.77, 31.39, 36.73, 31.39, [D, A], [AK]],
+    ["aln", "Antalya", "Alanya", 36.54, 32.00, 36.50, 32.00, [D], [AK]],
+    ["ant_gazipasa", "Antalya", "Gazipaşa", 36.27, 32.30, 36.23, 32.30, [D], [AK]],
+    // Doğu Akdeniz
+    ["mer_anamur", "Mersin", "Anamur", 36.07, 32.84, 36.03, 32.84, [D], [AK]],
+    ["mer_tasucu", "Mersin", "Silifke (Taşucu)", 36.32, 33.88, 36.28, 33.88, [D, A], [AK]],
+    ["mer_erdemli", "Mersin", "Erdemli", 36.60, 34.31, 36.56, 34.31, [D], [AK]],
+    ["mer", "Mersin", "Merkez", 36.78, 34.62, 36.74, 34.62, [D], [AK]],
+    ["ada_karatas", "Adana", "Karataş", 36.57, 35.38, 36.53, 35.38, [D, A], [AK]],
+    ["hat", "Hatay", "İskenderun", 36.59, 36.17, 36.62, 36.12, [D], [AK]],
+    ["hat_arsuz", "Hatay", "Arsuz", 36.41, 35.88, 36.41, 35.83, [D], [AK]],
+    ["hat_samandag", "Hatay", "Samandağ", 36.08, 35.93, 36.08, 35.88, [D, A], [AK]],
+    // Karadeniz
+    ["krk_igneada", "Kırklareli", "İğneada", 41.88, 27.98, 41.88, 28.03, [D, G], [K]],
+    ["sak_karasu", "Sakarya", "Karasu", 41.10, 30.69, 41.14, 30.69, [D, A], [K]],
+    ["dzc_akcakoca", "Düzce", "Akçakoca", 41.09, 31.12, 41.13, 31.12, [D], [K]],
+    ["zon", "Zonguldak", "Merkez", 41.45, 31.79, 41.49, 31.79, [D], [K]],
+    ["brt_amasra", "Bartın", "Amasra", 41.75, 32.39, 41.79, 32.39, [D], [K]],
+    ["kas_cide", "Kastamonu", "Cide", 41.89, 33.00, 41.93, 33.00, [D], [K]],
+    ["kas_inebolu", "Kastamonu", "İnebolu", 41.98, 33.76, 42.02, 33.76, [D], [K]],
+    ["sin", "Sinop", "Merkez", 42.03, 35.15, 42.06, 35.18, [D], [K]],
+    ["sam_bafra", "Samsun", "Bafra (Kızılırmak ağzı)", 41.72, 35.95, 41.76, 35.95, [D, A], [K]],
+    ["sam", "Samsun", "Merkez", 41.29, 36.33, 41.33, 36.33, [D], [K]],
+    ["ord_unye", "Ordu", "Ünye", 41.13, 37.29, 41.17, 37.29, [D], [K]],
+    ["ord", "Ordu", "Merkez", 40.98, 37.88, 41.02, 37.88, [D], [K]],
+    ["gir", "Giresun", "Merkez", 40.92, 38.39, 40.96, 38.39, [D], [K]],
+    ["trb", "Trabzon", "Merkez", 41.00, 39.72, 41.04, 39.72, [D, A], [K]],
+    ["riz", "Rize", "Merkez", 41.02, 40.52, 41.06, 40.52, [D, A], [K]],
+    ["art_hopa", "Artvin", "Hopa", 41.39, 41.42, 41.43, 41.42, [D, A], [K]],
+    // Göller, barajlar, akarsular
+    ["edi", "Edirne", "Meriç Nehri", 41.68, 26.56, null, null, [A, G], []],
+    ["sap", "Sakarya", "Sapanca Gölü", 40.69, 30.26, null, null, [G, A], []],
+    ["izn", "Bursa", "İznik Gölü", 40.43, 29.72, null, null, [G], []],
+    ["ulu", "Bursa", "Uluabat Gölü", 40.17, 28.60, null, null, [G], []],
+    ["baf", "Aydın", "Bafa Gölü", 37.50, 27.47, null, null, [G], []],
+    ["koy", "Muğla", "Köyceğiz Gölü", 36.95, 28.65, null, null, [G], []],
+    ["ank", "Ankara", "Barajlar", 39.93, 32.86, null, null, [G, A], []],
+    ["hirf", "Kırşehir", "Hirfanlı Barajı", 39.27, 33.52, null, null, [G], []],
+    ["egi", "Isparta", "Eğirdir Gölü", 37.95, 30.86, null, null, [G, A], []],
+    ["bey", "Konya", "Beyşehir Gölü", 37.75, 31.52, null, null, [G, A], []],
+    ["sey", "Adana", "Seyhan Barajı", 37.05, 35.30, null, null, [G, A], []],
+    ["kbn", "Elazığ", "Keban Barajı", 38.80, 39.20, null, null, [G, A], []],
+    ["ata", "Şanlıurfa", "Atatürk Barajı", 37.48, 38.55, null, null, [G, A], []],
+    ["mun", "Tunceli", "Munzur Çayı", 39.11, 39.55, null, null, [A], []],
+    ["cor", "Artvin", "Çoruh Nehri", 41.18, 41.82, null, null, [A], []],
+    ["van", "Van", "Van Gölü havzası", 38.50, 43.38, null, null, [G, A], []],
+  ];
+  window.BR_REG = L.map(([id, il, ilce, lat, lon, mlat, mlon, su, dz]) => ({
+    id, key: id, il, ilce, ad: il + " · " + ilce, lat, lon,
+    mlat: mlat == null ? lat : mlat, mlon: mlon == null ? lon : mlon, su, dz,
+  }));
+})();
