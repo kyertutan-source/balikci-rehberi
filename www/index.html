@@ -2100,7 +2100,7 @@ $("keydel").onclick=()=>{try{localStorage.removeItem("brh-key")}catch(e){}$("api
  for(const k in box)setPage(k,page[k]);
  function route(id){
   if(!id)id="bugun";
-  if(box[id]){show(id);if(id==="rehber")setPage("rehber","rmenu");window.scrollTo(0,0);return}
+  if(box[id]){show(id);if(id==="rehber")setPage("rehber","rmenu");else if(SEG[id]&&V[id].includes(id))setPage(id,id);window.scrollTo(0,0);return}
   const el=document.getElementById(id);if(!el){show("bugun");return}
   const v=el.closest(".view");if(!v){show("bugun");return}const k=v.id.slice(2);show(k);
   const pg=el.closest(".pg");if(pg&&pg.parentNode===v)setPage(k,pg.id);
