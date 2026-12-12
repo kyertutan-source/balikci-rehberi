@@ -34,7 +34,7 @@ npx wrangler deploy
 Anthropic Console'da aylık harcama limiti koymayı unutma.
 
 ## 4. Gizlilik politikası
-`www/privacy.html` içindeki `GELISTIRICI_ADI_SOYADI` ve `ILETISIM_EPOSTASI` yerlerini doldur, sayfayı herkese açık bir adreste yayımla (örneğin Google Sites ya da herkese açık bir GitHub Pages deposu) ve adresi hem Play Console'a hem `www/config.js` › `privacyUrl` alanına yaz.
+Gizlilik politikası yayımlandı: https://claude.ai/artifact/TnRDTSqaY4UkAqRH8dgseP (kaynak `www/privacy.html`). Sayfayı claude.ai'de açıp Paylaş › herkese açık yap, sonra bu adresi Play Console › Uygulama içeriği › Gizlilik politikası alanına yaz. Adres `www/config.js` › `privacyUrl` alanında da kayıtlı.
 
 ## 5. Veri güvenliği formu (Play Console) için yanıtlar
 - **Fotoğraflar:** toplanıyor (yalnızca tür tanıma kullanılınca), işleniyor ama saklanmıyor, üçüncü tarafla paylaşılmıyor (Anthropic hizmet sağlayıcı olarak işler). Zorunlu değil, isteğe bağlı.

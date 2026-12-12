@@ -3,7 +3,7 @@
 window.BR_CONFIG = {
   revenuecatKey: "",      // RevenueCat › Project › API keys › Google Play "goog_..." (herkese açık SDK anahtarı)
   apiUrl: "",             // Tür tanıma sunucusu, örn. https://balikci-rehberi.<hesap>.workers.dev
-  privacyUrl: "",         // Gizlilik politikasının herkese açık adresi
+  privacyUrl: "https://claude.ai/artifact/TnRDTSqaY4UkAqRH8dgseP",       // Gizlilik politikasının herkese açık adresi
   monthlyFallback: "49 TL / ay",
   annualFallback: "349 TL / yıl"
 };
