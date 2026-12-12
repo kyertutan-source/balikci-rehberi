@@ -265,5 +265,5 @@
     return out;
   }
 
-  window.BR_TARIF = { forSp, YONTEM: Y, TUR };
+  window.BR_TARIF = { forSp, YONTEM: Y, TUR, KISA };
 })();
