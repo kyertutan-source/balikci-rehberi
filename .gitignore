@@ -7,3 +7,4 @@ server/node_modules/
 server/.wrangler/
 www/konum.js
 www/paylas.js
+www/geri.js
