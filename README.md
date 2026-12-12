@@ -1,6 +1,6 @@
 # Balıkçının Rehberi (Android)
 
-Türkiye denizleri, gölleri ve akarsuları için balıkçılık rehberi: 55 tür, yem ve takım, mevsim ve yasaklar, tarifler,
+Türkiye denizleri, gölleri ve akarsuları için balıkçılık rehberi: 73 tür, yem ve takım, mevsim ve yasaklar, tarifler,
 haritadan bölge seçimi, saatlik / 10 günlük hava ve dalga tahmini, ay takvimi, av günlüğü ve galeri,
 fotoğraftan tür tanıma, güvenlik ve ilk yardım, kıyafet önerisi, düğümler ve ekipman listesi.
 
@@ -24,7 +24,7 @@ Uygulama [Capacitor](https://capacitorjs.com/) ile paketlenmiş bir web uygulama
 
 | Ücretsiz | Pro (aylık / yıllık abonelik, 7 gün deneme) |
 |---|---|
-| 55 tür kartı, harita, kurallar, güvenlik, düğümler, ekipman | Fotoğraftan tür tanıma (ayda 100) |
+| 73 tür kartı, harita, kurallar, güvenlik, düğümler, ekipman | Fotoğraftan tür tanıma (ayda 100) |
 | Bugün + 3 gün hava ve dalga | Saatlik, 10 günlük tahmin, 30 günlük ay takvimi, 3 aylık eğilim |
 | 20 kayda kadar fotoğrafsız günlük | Sınırsız fotoğraflı günlük, galeri, en verimli noktalar |
 | | İyi av günü bildirimleri |

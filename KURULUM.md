@@ -37,10 +37,25 @@ Anthropic Console'da aylık harcama limiti koymayı unutma.
 `www/privacy.html` içindeki `GELISTIRICI_ADI_SOYADI` ve `ILETISIM_EPOSTASI` yerlerini doldur, sayfayı herkese açık bir adreste yayımla (örneğin Google Sites ya da herkese açık bir GitHub Pages deposu) ve adresi hem Play Console'a hem `www/config.js` › `privacyUrl` alanına yaz.
 
 ## 5. Veri güvenliği formu (Play Console) için yanıtlar
-- Toplanan veri: **Fotoğraflar** (tür tanıma için, işlenir, saklanmaz, paylaşılmaz: Anthropic hizmet sağlayıcı olarak işler), **Satın alma geçmişi** (abonelik doğrulama, RevenueCat), **Uygulama kimliği** (anonim kullanıcı kimliği).
-- Konum, kişisel bilgi, rehber, reklam kimliği: toplanmıyor.
-- Veriler aktarım sırasında şifreleniyor: evet (HTTPS).
-- Kullanıcı veri silme isteyebilir: evet (e-posta ile).
+- **Fotoğraflar:** toplanıyor (yalnızca tür tanıma kullanılınca), işleniyor ama saklanmıyor, üçüncü tarafla paylaşılmıyor (Anthropic hizmet sağlayıcı olarak işler). Zorunlu değil, isteğe bağlı.
+- **Satın alma geçmişi:** toplanıyor (abonelik doğrulama, RevenueCat hizmet sağlayıcı).
+- **Uygulama kimliği / cihaz kimliği:** anonim kullanıcı kimliği, abonelik ve aylık tanıma sayısı için.
+- **Konum:** toplanmıyor. (Yakınımda'da Google Haritalar'ı kullanıcı kendisi açar; konum uygulamanın sunucusuna gitmez.)
+- Kişisel bilgi, rehber, mesaj, reklam kimliği: toplanmıyor. Reklam yok.
+- Veriler aktarım sırasında şifreleniyor: evet (HTTPS). Kullanıcı veri silme isteyebilir: evet (e-posta ile).
 
-## 6. Yayın sürümü (AAB)
-Play Store APK değil AAB ister ve kendi **yükleme anahtarınla** imzalanmalı. Bu adım için yükleme anahtarını oluşturup GitHub deposunun Settings › Secrets bölümüne eklemen gerekecek; iş akışına `bundleRelease` adımı o zaman eklenecek.
+## 6. Yayın paketi (AAB) ve yükleme anahtarı
+Play Store APK değil AAB ister. Derleme hazır: GitHub'a iki gizli değer eklenince her ana dal derlemesinde imzalı **balikci-rehberi.aab** "son-surum" sayfasına düşer.
+1. GitHub'da depo › **Settings › Secrets and variables › Actions › New repository secret**
+2. `UPLOAD_KEYSTORE`: sana verilen `upload.jks.b64` dosyasının içeriğinin tamamı
+3. `UPLOAD_PASSWORD`: sana verilen şifre
+4. **Actions › Android APK › Run workflow** ile yeniden derle; "son-surum" sayfasında `.aab` dosyası görünür.
+Yükleme anahtarını ve şifresini güvenli bir yerde sakla. Play App Signing açık olduğu için kaybedersen Play Console'dan yenisini isteyebilirsin.
+
+## 7. Kapalı test (yeni kişisel hesaplar için zorunlu)
+1. Play Console › **Test › Kapalı test** › yeni kanal oluştur, test kullanıcısı olarak bir Google Grubu ya da e-posta listesi ekle (en az 12 kişi).
+2. **Yeni sürüm oluştur** › `balikci-rehberi.aab` dosyasını yükle, sürüm notunu `play/MAGAZA.md`'den yapıştır, incelemeye gönder.
+3. Test kullanıcıları katılım bağlantısından uygulamayı kurar; **14 gün boyunca** en az 12 kişi testte kalmalı.
+4. 14 gün dolunca Play Console › **Üretime erişim başvurusu**.
+
+Mağaza metinleri ve görseller `play/` klasöründe (`MAGAZA.md`, `ikon-512.png`, `tanitim-1024x500.png`, `ekran/`).
