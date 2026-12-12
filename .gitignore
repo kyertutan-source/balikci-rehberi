@@ -6,3 +6,4 @@ www/pro.js
 server/node_modules/
 server/.wrangler/
 www/konum.js
+www/paylas.js
