@@ -46,9 +46,11 @@ Anthropic Console'da aylık harcama limiti koymayı unutma.
 
 ## 6. Yayın paketi (AAB) ve yükleme anahtarı
 Play Store APK değil AAB ister. Derleme hazır: GitHub'a iki gizli değer eklenince her ana dal derlemesinde imzalı **balikci-rehberi.aab** "son-surum" sayfasına düşer.
-1. GitHub'da depo › **Settings › Secrets and variables › Actions › New repository secret**
-2. `UPLOAD_KEYSTORE`: sana verilen `upload.jks.b64` dosyasının içeriğinin tamamı
-3. `UPLOAD_PASSWORD`: sana verilen şifre
+1. GitHub'da depo › **Actions › "Yükleme anahtarı oluştur (bir kez)" › Run workflow**. Bitince çalışmanın sayfasındaki **yukleme-anahtari** dosyasını indir (1 gün saklanır).
+2. Depo › **Settings › Secrets and variables › Actions › New repository secret**:
+   - `UPLOAD_KEYSTORE`: zip içindeki `UPLOAD_KEYSTORE.txt` dosyasının içeriğinin tamamı
+   - `UPLOAD_PASSWORD`: `UPLOAD_PASSWORD.txt` dosyasının içeriği
+3. Zip'teki `upload.jks` ve şifreyi kendi bilgisayarında ya da şifre yöneticinde sakla.
 4. **Actions › Android APK › Run workflow** ile yeniden derle; "son-surum" sayfasında `.aab` dosyası görünür.
 Yükleme anahtarını ve şifresini güvenli bir yerde sakla. Play App Signing açık olduğu için kaybedersen Play Console'dan yenisini isteyebilirsin.
 

@@ -1,0 +1,34 @@
+name: Yükleme anahtarı oluştur (bir kez)
+
+# Play Store yükleme anahtarını GitHub'ın kendi makinesinde üretir.
+# Sonuç yalnızca bu deponun sahibinin indirebileceği, 1 gün saklanan bir dosya olarak çıkar.
+# İndirdikten sonra iki değeri Settings > Secrets > Actions'a ekle: UPLOAD_KEYSTORE ve UPLOAD_PASSWORD.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  anahtar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Anahtarı üret
+        run: |
+          mkdir out
+          PW=$(openssl rand -base64 24 | tr -dc 'A-Za-z0-9' | head -c 24)
+          keytool -genkeypair -keystore out/upload.jks -storetype PKCS12 -alias upload -keyalg RSA -keysize 4096 -validity 10000 \
+            -storepass "$PW" -keypass "$PW" -dname "CN=Balikcinin Rehberi, O=Balikcinin Rehberi, C=TR"
+          base64 -w0 out/upload.jks > out/UPLOAD_KEYSTORE.txt
+          printf '%s' "$PW" > out/UPLOAD_PASSWORD.txt
+          printf 'UPLOAD_KEYSTORE.txt içeriğini UPLOAD_KEYSTORE secretına,\nUPLOAD_PASSWORD.txt içeriğini UPLOAD_PASSWORD secretına yapıştır.\nupload.jks ve şifreyi güvenli bir yerde sakla, kimseyle paylaşma.\n' > out/OKU-BENI.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yukleme-anahtari
+          path: out/
+          retention-days: 1
