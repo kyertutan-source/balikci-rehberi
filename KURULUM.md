@@ -5,7 +5,7 @@ Sırayla yapılacaklar. Gizli anahtarlar (Anthropic, RevenueCat secret) hiçbir 
 ## 1. Google Play Console
 1. play.google.com/console adresinde geliştirici hesabı aç (bir kerelik 25 $). Kimlik doğrulaması birkaç gün sürebilir.
 2. **Ödemeler profili** oluştur (gelir almak için şart) ve banka hesabını ekle.
-3. Yeni uygulama oluştur: ad "Balıkçının Rehberi", paket adı `com.kyertutan.balikcirehberi`, "Uygulama", "Ücretsiz" (abonelik uygulama içinde satılır).
+3. Yeni uygulama oluştur: ad "Balıkçının Rehberi", paket adı `com.windpace.balikcirehberi`, "Uygulama", "Ücretsiz" (abonelik uygulama içinde satılır).
 4. **Para kazanma › Abonelikler**: iki ürün oluştur
    - `pro_aylik`: aylık temel plan, 7 günlük ücretsiz deneme teklifi
    - `pro_yillik`: yıllık temel plan, 7 günlük ücretsiz deneme teklifi

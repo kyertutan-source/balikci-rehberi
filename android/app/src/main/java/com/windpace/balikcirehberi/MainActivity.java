@@ -1,4 +1,4 @@
-package com.kyertutan.balikcirehberi;
+package com.windpace.balikcirehberi;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
