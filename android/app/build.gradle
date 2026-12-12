@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "com.kyertutan.balikcirehberi"
+    namespace = "com.windpace.balikcirehberi"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.kyertutan.balikcirehberi"
+        applicationId "com.windpace.balikcirehberi"
         minSdkVersion rootProject.ext.minSdkVersion
         // CI her derlemede sürüm numarasını artırır, böylece APK üstüne kurulur
         versionCode = Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER") ?: "1")
