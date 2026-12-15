@@ -199,6 +199,7 @@ footer a{color:inherit}
 .hr{flex:0 0 92px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--ok);border-radius:12px;padding:10px;text-align:center;font-size:14px}
 .hr.mid{border-top-color:var(--warn)}.hr.bad{border-top-color:var(--bad)}
 .hr b{display:block;font:700 26px/1.1 Inter,system-ui,sans-serif}
+.hr .wxi{display:block;margin:4px auto 2px}.hr>div{white-space:nowrap}
 .hr .t{color:var(--mut)}
 .dl{display:grid;gap:6px}
 .dr{display:grid;grid-template-columns:92px minmax(0,1fr) 92px 120px;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--ink);width:100%}
@@ -342,7 +343,7 @@ footer{background:var(--bg)}
 .pg[hidden]{display:none!important}
 .seg{position:sticky;top:51px;z-index:6;background:rgba(242,242,247,.92);backdrop-filter:blur(20px);padding-block:8px!important}
 .segin{display:flex;padding:2px;border-radius:9px;background:var(--fill);max-width:420px}
-.segin a{flex:1;text-align:center;padding:7px 0;border-radius:7px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:500}
+.segin a{flex:1;text-align:center;padding:7px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;border-radius:7px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:500}
 .segin a[aria-selected=true]{background:#fff;font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
 .backbar{display:none;position:sticky;top:51px;z-index:6;background:rgba(242,242,247,.92);backdrop-filter:blur(20px);padding-block:2px!important}
 .backbar .wrap{display:flex;align-items:center;gap:10px}
@@ -380,10 +381,12 @@ footer{background:var(--bg)}
 .sp-facts span{font-size:12px;color:var(--mut)}
 .sp-facts b{font-size:15px;font-weight:600}.sp-facts b.st{align-self:flex-start;margin:0;font-size:15px;padding:0;background:none!important}
 .sp-facts b.st.ok{color:var(--ok)}.sp-facts b.st.no{color:var(--bad)}.sp-facts b.st.mid{color:var(--warn)}.sp-facts b.st.off{color:var(--mut)}
-.sp-tabs{flex:none;display:flex;margin:4px 16px 8px;padding:2px;border-radius:9px;background:var(--fill);overflow-x:auto;scrollbar-width:none}
+.sp-tabs{flex:none;display:flex;gap:2px;margin:6px 16px 8px;padding:4px;border-radius:16px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(11,61,110,.07);overflow-x:auto;scrollbar-width:none}
 .sp-tabs::-webkit-scrollbar{display:none}
-.sp-tabs button{flex:1 0 auto;min-height:32px;padding:0 10px;border-radius:7px;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
-.sp-tabs button[aria-selected=true]{background:#fff;font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.sp-tabs button{position:relative;flex:1 1 auto;min-width:0;min-height:54px;padding:6px 4px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;border:0;background:none;color:var(--mut);font:inherit;font-size:11.5px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.sp-tabs button svg{width:22px;height:22px;flex:none}
+.sp-tabs button[aria-selected=true]{background:var(--acc);color:#fff;font-weight:600;box-shadow:0 4px 10px rgba(11,61,110,.25)}
+.sp-tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .sp-body{flex:1;overflow-y:auto;padding:8px 16px calc(24px + env(safe-area-inset-bottom))}
 .sp-pane{background:var(--card);border-radius:12px;padding:14px 16px}
 .sp-pane h4{margin:16px 0 6px}.sp-pane h4:first-child{margin-top:0}
@@ -402,7 +405,7 @@ footer{background:var(--bg)}
 .trf summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px}
 .trf summary::-webkit-details-marker{display:none}
 .trf summary small{font-weight:400;opacity:.75;white-space:nowrap}
-.tekip{background:var(--fill);border-radius:12px;padding:12px 14px;margin:0 0 12px}.tekip ul{margin:6px 0 0}.sp-tabs .pt{font-size:10px;font-weight:600;color:var(--acc);vertical-align:1px}
+.tekip{background:var(--fill);border-radius:12px;padding:12px 14px;margin:0 0 12px}.tekip ul{margin:6px 0 0}.sp-tabs .pt{position:absolute;top:2px;right:calc(50% - 27px);padding:0 4px;border-radius:5px;background:#E6EEF7;font-size:8.5px;line-height:13px;font-weight:700;color:var(--acc)}.sp-tabs button[aria-selected=true] .pt{background:rgba(255,255,255,.22);color:#fff}
 .trf>div{padding:0 14px 14px}.trf h5{margin:10px 0 4px;font-size:14px}
 .sat{display:grid;gap:10px;margin-top:12px}
 .satk{display:flex;margin:4px 0 12px}.satk button{flex:1;min-height:34px;border:0;border-radius:7px;background:none;font:inherit;font-size:13.5px;font-weight:500;color:var(--ink);cursor:pointer}
@@ -1413,10 +1416,17 @@ function openSp(id,tab){
  const meth=[["kiyi","Kıyıdan"],["tekne","Tekneden"],["zipkin","Zıpkınla dalış"]].map(([kk,n])=>`<div class="${sp.y[kk]?"":"na"}"><b>${n}</b>${sp.y[kk]?esc(sp.y[kk]):(kk==="zipkin"&&!sp.su.includes("deniz")?"İç sularda zıpkın yasak.":"Uygun değil.")}</div>`).join("");
  const mine=LOG.filter(e=>e.tur===sp.id);
  const TB=[["Av",0],["Teknik",5],["Yem",1],["Kurallar",2],["Tarif",3],["Günlüğüm",4]];
+ const TI={0:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
+  5:'<path d="M4 20L19 4"/><path d="M19 4v10.5"/><path d="M19 14.5a2 2 0 1 1-2 2"/><circle cx="8" cy="16" r="2.2"/>',
+  1:'<circle cx="14" cy="4.5" r="1.6"/><path d="M14 6.1v9.4a4.5 4.5 0 0 1-9 0V12l2.5 2.5"/>',
+  2:'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/>',
+  3:'<path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M2.5 11h19"/><path d="M9 7.5c0-1.5 1-1.5 1-3M14 7.5c0-1.5 1-1.5 1-3"/>',
+  4:'<path d="M6 3.5h11.5a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1.5 1.5 0 0 1-1.5-1.5v-14A1.5 1.5 0 0 1 6 3.5z"/><path d="M8.5 3.5v17M11.5 8.5h4M11.5 12h4"/>'};
+ const tIco=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TI[i]}</svg>`;
  $("dlg").innerHTML=`<div class="sp-top"><div class="sp-ph" data-ph="${sp.id}">${fish(sp.f,300,84)}</div><button class="x" id="x" aria-label="Kapat">×</button></div>
  <div class="sp-head"><div class="over">${sp.su.map(x=>SUL[x]).join(" · ")}</div><h2 id="dt">${esc(sp.ad)}</h2><div class="lat">${esc(sp.lat)}</div><div class="sp-credit" data-credit="${sp.id}"></div>
   <div class="sp-facts"><div><span>${dt.getDate()} ${MN[m-1]}</span><b class="st ${k}">${esc(l)}</b></div><div><span>Asgari boy</span><b>${esc(sp.boy)}</b></div><div><span>Günlük limit</span><b>${esc(sp.lim)}</b></div></div></div>
- <div class="sp-tabs" role="tablist" aria-label="Tür bilgileri">${TB.map(([t,i])=>`<button role="tab" type="button" data-t="${i}" aria-selected="${i===0}">${t}${(i===3||i===5)&&!PRO?' <span class="pt">Pro</span>':""}</button>`).join("")}</div>
+ <div class="sp-tabs" role="tablist" aria-label="Tür bilgileri">${TB.map(([t,i])=>`<button role="tab" type="button" data-t="${i}" aria-selected="${i===0}">${tIco(i)}<span>${t}</span>${(i===3||i===5)&&!PRO?'<span class="pt">Pro</span>':""}</button>`).join("")}</div>
  <div class="sp-body">
   <div class="sp-pane" data-p="0">${(()=>{const r=reg(),sk=inRegion(sp,r)?spScore(sp,dt,r,dayWx()):null;if(!sk)return `<p class="legend" style="margin:0 0 12px">${esc(r.ad)} bu türün yaşam alanında değil.</p>`;return `<div class="skbox"><div class="skh">${skRing(sk.puan,56)}<div><b>${S.day===0?"Bugün":S.day===1?"Yarın":dt.getDate()+" "+MN[m-1]} · ${esc(r.ad)}</b><span>${sk.yasak?"Yasak dönem":sk.pen?"En iyi saat "+sk.pen.metin+" ("+sk.pen.ad+")":""}</span></div></div>${skHtml(sk,true)}<p class="legend" style="margin:8px 0 0">${dayWx()?"Hava, dalga, basınç, su sıcaklığı, ay ve sezondan hesaplanır.":"Hava verisi gelmediği için sezon, ay ve mevsim ortalamasıyla hesaplandı."}</p></div>`})()}${sp.uyari?`<div class="warn" style="margin:0 0 12px">${esc(sp.uyari)}</div>`:""}<h4>Nerede bulunur</h4><p>${esc(sp.yer)}</p><h4>Ne zaman</h4><div class="months">${MN.map((n,i)=>`<div class="${banM(i+1)?"ban":sp.ay.includes(i+1)?"on":""} ${i+1===m?"now":""}">${n}</div>`).join("")}</div><div class="legend">Lacivert aylar en verimli, kırmızı yasak, çerçeveli ay seçili gün. En iyi saatler: ${esc(sp.saat)}</div><h4>Avlanma şekli</h4><div class="meth">${meth}</div>${sp.uyari?`<p class="knip" style="margin-top:12px"><b>Dikkat</b> ${esc(sp.uyari)}</p>`:""}</div>
   <div class="sp-pane" data-p="1" hidden><h4>Yem</h4><ul>${sp.yem.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>Bulamazsan alternatif yemler</h4>${sp.alt.length?`<ul>${sp.alt.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"<p>Belirgin bir alternatif yok.</p>"}<h4>Takım ve ekipman</h4><p>${esc(sp.tak)}</p></div>
@@ -1577,13 +1587,13 @@ function renderFc(){
  if(S.fc==="kisa"){
   const H=WXH&&WXH.key===r.key?WXH.hours:null;
   if(!H||!H.length){out.innerHTML=`<p class="sub">${MCP?"Saatlik tahmin yükleniyor ya da alınamadı.":"Saatlik tahmin alınamadı."}</p>`;return}
-  out.innerHTML=`<div class="scroll"><div class="hrs">${H.map(h=>{const c=h.wind>=29||h.gust>50?"bad":h.wind>=20?"mid":"";return `<div class="hr ${c}"><div class="t">${esc(h.t)}</div><b>${Math.round(h.temp)}°</b><div>${esc(h.dir)} ${Math.round(h.wind)}</div><div class="t">hamle ${Math.round(h.gust)}</div><div class="t">yağış %${h.rain}</div>${dz?`<div class="t">dalga ${wvOf(h)} m</div>`:""}</div>`}).join("")}</div></div><p class="legend">Üstteki renk: yeşil uygun, sarı dikkat, kırmızı zor (rüzgar 29 km/sa üstü ya da hamle 50 üstü). Km/sa cinsinden.</p>`;
+  out.innerHTML=`<div class="scroll"><div class="hrs">${H.map(h=>{const c=h.wind>=29||h.gust>50?"bad":h.wind>=20?"mid":"";return `<div class="hr ${c}"><div class="t">${esc(h.t)}</div>${h.code!=null?WXI.kod(h.code,34,h.gece):""}<b>${Math.round(h.temp)}°</b><div>${esc(h.dir)} ${Math.round(h.wind)}</div><div class="t">hamle ${Math.round(h.gust)}</div><div class="t">yağış %${h.rain}</div>${dz?`<div class="t">dalga ${wvOf(h)} m</div>`:""}</div>`}).join("")}</div></div><p class="legend">Üstteki renk: yeşil uygun, sarı dikkat, kırmızı zor (rüzgar 29 km/sa üstü ya da hamle 50 üstü). Km/sa cinsinden.</p>`;
   return;
  }
  if(S.fc==="orta"){
   const D=WX&&WX.key===r.key?Object.entries(WX.days).sort():[];
   if(!D.length){out.innerHTML=`<p class="sub">${MCP?"10 günlük tahmin yükleniyor ya da alınamadı.":"10 günlük tahmin alınamadı."}</p>`;return}
-  out.innerHTML=`<div class="dl">${D.map(([k,w])=>{const[y,m,d]=k.split("-").map(Number),dt=new Date(y,m-1,d,12),i=Math.round((dt-t0)/864e5),{sc}=scoreOf(w,dt);return `<button class="dr" data-i="${i}" aria-current="${i===S.day}"><div><b>${i===0?"Bugün":i===1?"Yarın":DN[dt.getDay()]}</b><div class="ph">${d} ${MN[m-1]}</div></div><div><div>${esc(w.phrase)}</div>${w.alerts&&w.alerts.length?`<span class="al l${w.alerts[0].lvl}">${esc(w.alerts[0].ad)}${w.alerts.length>1?" +"+(w.alerts.length-1):""}</span>`:""}<div class="ph">${esc(w.dir)} ${Math.round(w.wind)} km/sa, hamle ${Math.round(w.gust)} · yağış %${w.rain}${dz?" · dalga "+wvOf(w)+" m":""}</div></div><div class="ti">${WXI.kod(w.code,28)}<span><b>${Math.round(w.hi)}°</b> / ${Math.round(w.lo)}°</span></div><div class="bar" title="Av günü puanı ${sc}"><i style="width:${sc}%;background:${scCol(sc)}"></i></div></button>`}).join("")}</div><p class="legend">Çubuk av günü puanı: rüzgar, hamle, yağış olasılığı ve miktarı, fırtına, dalga, sıcaklık, basınç ve ay evresinden hesaplanır. Bir güne dokununca yukarıdaki panel o güne geçer.</p>`;
+  out.innerHTML=`<div class="dl">${D.map(([k,w])=>{const[y,m,d]=k.split("-").map(Number),dt=new Date(y,m-1,d,12),i=Math.round((dt-t0)/864e5),{sc}=scoreOf(w,dt);return `<button class="dr" data-i="${i}" aria-current="${i===S.day}"><div><b>${i===0?"Bugün":i===1?"Yarın":DN[dt.getDay()]}</b><div class="ph">${d} ${MN[m-1]}</div></div><div><div>${esc(w.phrase)}</div>${w.alerts&&w.alerts.length?`<span class="al l${w.alerts[0].lvl}">${esc(w.alerts[0].ad)}${w.alerts.length>1?" +"+(w.alerts.length-1):""}</span>`:""}<div class="ph">${esc(w.dir)} ${Math.round(w.wind)} km/sa, hamle ${Math.round(w.gust)} · yağış %${w.rain}${dz?" · dalga "+wvOf(w)+" m":""}</div></div><div class="ti">${WXI.kod(w.code,38)}<span><b>${Math.round(w.hi)}°</b> / ${Math.round(w.lo)}°</span></div><div class="bar" title="Av günü puanı ${sc}"><i style="width:${sc}%;background:${scCol(sc)}"></i></div></button>`}).join("")}</div><p class="legend">Çubuk av günü puanı: rüzgar, hamle, yağış olasılığı ve miktarı, fırtına, dalga, sıcaklık, basınç ve ay evresinden hesaplanır. Bir güne dokununca yukarıdaki panel o güne geçer.</p>`;
   return;
  }
  const days=Array.from({length:35},(_,i)=>{const d=new Date(t0);d.setDate(d.getDate()+i);return d});
@@ -1646,7 +1656,9 @@ const WXI=(()=>{
   sicak:sun(22,22,8)};
  T.olu=T.dalga;T.yagis=I.yagmur;T.firtina=I.firtina;T.sis=I.sis;
  const svg=(b,n)=>`<svg class="wxi" width="${n}" height="${n}" viewBox="0 0 44 44" aria-hidden="true">${b}</svg>`;
- return{kod:(c,n=28)=>svg(I[k(c)],n),tur:(t,n=26)=>svg(T[t]||I.bulut,n)};
+ const moonP=`<path d="M27 9a11 11 0 1 0 8 17.5A9 9 0 0 1 27 9z" fill="#F2C94C"/>`;
+ const gece={acik:moonP,az:`<g transform="translate(-5 -4) scale(.8)">${moonP}</g>`+cloud("#D5DCE4",4,6)};
+ return{kod:(c,n=28,g)=>svg(g&&gece[k(c)]||I[k(c)],n),tur:(t,n=26)=>svg(T[t]||I.bulut,n)};
 })();
 function alHtml(a){return `<div class="alrt l${a.lvl}">${WXI.tur(a.tur)}<div><b><span class="lv">${esc(BR_UYARI.SEVIYE[a.lvl])}</span>${esc(a.ad)}</b><small>${esc(a.metin)}</small></div></div>`}
 function renderAlerts(w){const A=w&&w.alerts||[];$("wxic").innerHTML=w?`${WXI.kod(w.code,34)}<div><b>${Math.round(w.hi)}°</b><span>${Math.round(w.lo)}°</span></div>`:"";$("wxic").title=w?w.phrase:"";$("alerts").innerHTML=A.map(alHtml).join("");$("alerts").hidden=!A.length}
@@ -1885,7 +1897,7 @@ function parseWx(r,f,m){
  const H=f.hourly||{},MH=(m&&m.hourly)||{},hw={};
  (MH.time||[]).forEach((t,i)=>hw[t]=MH.wave_height[i]);
  const now=Date.now()-36e5;
- const hours=(H.time||[]).map((t,i)=>({ts:t,t:t.slice(11,16),temp:+H.temperature_2m[i],wind:+H.wind_speed_10m[i]||0,gust:+H.wind_gusts_10m[i]||0,dir:dirOf(H.wind_direction_10m[i]),rain:+H.precipitation_probability[i]||0,wave:hw[t]!=null?+hw[t]:null})).filter(h=>new Date(h.ts).getTime()>=now).slice(0,24);
+ const hours=(H.time||[]).map((t,i)=>({ts:t,t:t.slice(11,16),temp:+H.temperature_2m[i],wind:+H.wind_speed_10m[i]||0,gust:+H.wind_gusts_10m[i]||0,dir:dirOf(H.wind_direction_10m[i]),rain:+H.precipitation_probability[i]||0,code:(H.weather_code||[])[i],gece:H.is_day?H.is_day[i]===0:(+t.slice(11,13)<7||+t.slice(11,13)>=18),wave:hw[t]!=null?+hw[t]:null})).filter(h=>new Date(h.ts).getTime()>=now).slice(0,24);
  hourExtras(days,H,MH);
  if(window.BR_UYARI){const A=BR_UYARI.hesapla(f,m,{deniz:r.su.includes("deniz"),akarsu:r.su.includes("akarsu")});for(const t in days)days[t].alerts=A[t]||[]}
  return{days,hours};
@@ -1898,7 +1910,7 @@ async function loadWx(force){
  note("Hava verisi yükleniyor…");
  try{
   const q="latitude="+r.lat+"&longitude="+r.lon+"&timezone=Europe%2FIstanbul";
-  const fp=getJ("https://api.open-meteo.com/v1/forecast?"+q+"&forecast_days=10&wind_speed_unit=kmh&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,precipitation_probability_max,precipitation_sum&hourly=temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation_probability,precipitation,weather_code,pressure_msl");
+  const fp=getJ("https://api.open-meteo.com/v1/forecast?"+q+"&forecast_days=10&wind_speed_unit=kmh&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,precipitation_probability_max,precipitation_sum&hourly=temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation_probability,precipitation,weather_code,pressure_msl,is_day");
   const mq="latitude="+r.mlat+"&longitude="+r.mlon+"&timezone=Europe%2FIstanbul";
   const mp=dz?getJ("https://marine-api.open-meteo.com/v1/marine?"+mq+"&forecast_days=10&daily=wave_height_max&hourly=wave_height,sea_surface_temperature,swell_wave_height,swell_wave_period").catch(()=>null):Promise.resolve(null);
   const [f,m]=await Promise.all([fp,mp]);
@@ -2077,7 +2089,7 @@ $("keydel").onclick=()=>{try{localStorage.removeItem("brh-key")}catch(e){}$("api
 // Sekmeli gezinme: beş görünüm, her görünümde tek sayfa; hiçbir ekran alt alta uzamaz
 (()=>{
  const V={bugun:["hero","plan","fc"],turler:["flt","turler"],harita:["harita","satici"],gunluk:["log","galeri"],rehber:["rmenu","tani","safety","wear","knots","gear","rules","ayar"]};
- const SEG={bugun:[["hero","Bugün"],["plan","Plan"],["fc","Tahmin"]],harita:[["harita","Harita"],["satici","Yakınımda"]],gunluk:[["log","Kayıtlar"],["galeri","Galeri"]]};
+ const SEG={bugun:[["hero","Bugün"],["plan","Av Planı"],["fc","Hava Tahmini"]],harita:[["harita","Harita"],["satici","Yakınımda"]],gunluk:[["log","Kayıtlar"],["galeri","Galeri"]]};
  const foot=document.querySelector("body>footer"),anchor=document.getElementById("tabbar"),box={},page={};
  for(const k in V){const d=document.createElement("div");d.className="view";d.id="v-"+k;
   if(SEG[k]){const sg=document.createElement("div");sg.className="seg band";sg.setAttribute("role","tablist");
