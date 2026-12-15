@@ -19,6 +19,14 @@
     aslan: [18, 30], sardalya: [12, 22], minekop: [14, 26], sariagiz: [16, 27], mirmir: [16, 27], tirsi: [10, 20],
   };
 
+  // Ek türlerin (turler-ek2.js) sıcaklık ve davranış bilgileri
+  const EK2 = window.BR_TUR_EK2;
+  if (EK2) {
+    Object.assign(SST, EK2.SST);
+    const G = { PELAJIK, DALGA, AVCI, GECE, BULANIK };
+    for (const k in EK2.GRUP) if (G[k]) EK2.GRUP[k].forEach((id) => G[k].add(id));
+  }
+
   function bofor(k) { const L = [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103]; let i = 0; for (const l of L) { if (k < l) return i; i++; } return 11; }
   const r1 = (x) => Math.round(x * 10) / 10;
 

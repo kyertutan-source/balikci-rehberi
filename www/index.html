@@ -758,6 +758,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 <script src="data/teknikler.js"></script>
 <script src="data/dugumler.js"></script>
 <script src="data/turler-ek.js"></script>
+<script src="data/turler-ek2.js"></script>
 <script src="data/avlaklar.js"></script>
 <script src="data/skor.js"></script>
 <script src="data/uyarilar.js"></script>
@@ -841,7 +842,7 @@ const SP=[
  tak:"2,4–3 m hafif kamış, 6–10 iğneli çapari, 20–40 g kurşun.",
  ay:[9,10,11,12,1,2],saat:"Sabah erken ve akşam; gece ışık altında.",
  y:{kiyi:"İskele ve mendirekten çapari.",tekne:"Demirli tekneden çapari; sürü bulununca çok verimli.",zipkin:null},
- boy:"12 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ boy:"13 cm",boyF:"2024 tebliğinde 13 cm; bazı kaynaklar 2026 değişikliğiyle 12 cm diyor, teyit et.",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
  tarif:{ad:"İstavrit tava",m:["Başını ve içini temizle, yıka, tuzla.","Mısır ununa bula, kızgın yağda kızart.","Roka ve soğan salatasıyla ye."]}},
 {id:"palamut",ad:"Palamut",lat:"Sarda sarda",su:["deniz"],dz:["Karadeniz","Marmara","Ege"],f:{c:"#3d6f8a",b:"#e3ecef",t:"tuna"},
  yer:"Karadeniz'den Marmara'ya göç yolu: Boğazlar, burunlar, açık su.",
@@ -859,13 +860,13 @@ const SP=[
  y:{kiyi:"Liman içinde şamandıralı hamur; yemleyip bekle.",tekne:"Sığ koyda demirleyip şamandıra.",zipkin:"Sığ kumluk ve dere ağızlarında."},
  boy:"30 cm (has ve sarıkulak)",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
  tarif:{ad:"Kefal pilakisi",m:["Havuç, patates, kereviz ve sarımsağı zeytinyağında kavur.","Su ekleyip sebzeler yumuşayınca kefal dilimlerini koy.","Kısık ateşte 15 dakika pişir, soğuk servis et."]}},
-{id:"barbun",ad:"Barbun ve tekir",lat:"Mullus barbatus, M. surmuletus",su:["deniz"],dz:ALL,f:{c:"#d9665a",b:"#f6dcd3",t:"fish"},
- yer:"Barbun kumluk-çamurlu dipte, tekir kayalık ve çayırlıkta.",
+{id:"barbun",ad:"Barbun (barbunya)",lat:"Mullus barbatus",su:["deniz"],dz:ALL,f:{c:"#d9665a",b:"#f6dcd3",t:"fish"},
+ yer:"Kumluk ve çamurlu diplerde, 5–100 m. Burnu tekirden daha yuvarlak ve dik, sırt yüzgeci çizgisizdir. Kayalık ve çayırlıktaki akrabası tekirin ayrı kartı var.",
  yem:["Boru kurdu","Mamun","Küçük karides"],
  tak:"İnce dip takımı, 2–3 iğne, 8–10 numara iğne, 0,20 köstek.",
  ay:[5,6,7,8,9],saat:"Gündüz.",
- y:{kiyi:"Kumluk dibe hafif dip takımı.",tekne:"10–40 m kumluk zeminde bolentino.",zipkin:"Tekir kayalık ve çayırlıkta kolay hedef."},
- boy:"11–12 cm",boyF:"Kaynaklar 11 ve 12 cm diyor; il müdürlüğünden teyit et.",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ y:{kiyi:"Kumluk dibe hafif dip takımı.",tekne:"10–40 m kumluk zeminde bolentino.",zipkin:"Kumlukta dipte eşelenirken yaklaşılabilir."},
+ boy:"12 cm",boyF:"Bazı kaynaklar 2026 değişikliğiyle 11 cm diyor; il müdürlüğünden teyit et.",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
  tarif:{ad:"Barbun tava",m:["Pullarını al, içini temizle, tuzla.","Una bulayıp kızgın zeytinyağında çıtır olana kadar kızart.","Limon ve roka ile servis et."]}},
 {id:"mezgit",ad:"Mezgit",lat:"Merlangius merlangus",su:["deniz"],dz:["Karadeniz","Marmara"],f:{c:"#a3a69a",b:"#f0f0ea",t:"fish"},
  yer:"Karadeniz ve Marmara'da 30–80 m çamurlu dip; kışın kıyıya yaklaşır.",
@@ -915,7 +916,7 @@ const SP=[
  y:{kiyi:"Mendirek ve kayalıkta gece şamandırası.",tekne:"Kayalık dibe bolentino.",zipkin:"Kayalıkta gündüz."},
  boy:"18 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
  tarif:{ad:"Karagöz tava",m:["Temizle, tuzla, una bula.","Zeytinyağında iki yüzünü kızart.","Yanına roka koy."]}},
-{id:"mercan",ad:"Mercan",lat:"Pagellus erythrinus",su:["deniz"],dz:["Ege","Akdeniz","Marmara"],f:{c:"#e07a7a",b:"#f6e0dc",t:"bream"},
+{id:"mercan",ad:"Mercan (kırma mercan)",lat:"Pagellus erythrinus",su:["deniz"],dz:["Ege","Akdeniz","Marmara"],f:{c:"#e07a7a",b:"#f6e0dc",t:"bream"},
  yer:"20–80 m kumluk-kayalık karışık dip.",
  yem:["Karides","Kalamar şeridi","Boru kurdu"],
  tak:"Tekne bolentino takımı, 2–3 iğne, 4–6 numara, 80–150 g kurşun.",
@@ -937,7 +938,7 @@ const SP=[
  tak:"Orta dip takımı, 0,30 köstek, 1–2 numara iğne.",
  ay:[5,6,7,8,9,10],saat:"Gece.",
  y:{kiyi:"Gece kayalıkta dip takımı.",tekne:"Kayalık kenarında gece.",zipkin:"Mağara ve oyuklarda gündüz; yavaş yaklaş."},
- boy:"25 cm",boyF:"Bazı kaynaklar 35 cm diyor; il müdürlüğünden teyit et.",lim:"3 adet",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ boy:"35 cm",boyF:"Eski kaynaklarda 25 cm geçiyor; 2024 tebliğinde 35 cm.",lim:"3 adet",yasakT:"Amatöre zaman yasağı yok",yasak:[],
  tarif:{ad:"Eşkina buğulama",m:["Dilimleri tencereye diz.","Soğan, domates, defne ve limon ekle.","Az suyla 20 dakika buğula."]}},
 {id:"kirlangic",ad:"Kırlangıç",lat:"Chelidonichthys lucerna",su:["deniz"],dz:ALL,f:{c:"#d55a3f",b:"#f2d0c0",t:"fish"},
  yer:"Kumluk ve çamurlu dip, 20–100 m.",
@@ -953,7 +954,7 @@ const SP=[
  tak:"Sağlam kamış ya da el oltası, 0,50 misina, ahtapot zokası.",
  ay:[11,12,1,2,3,4],saat:"Gündüz.",
  y:{kiyi:"Kayalıkta zokayı dipte yavaşça sürükle.",tekne:"Sığ kayalıkta zoka.",zipkin:"Serbest dalışla oyuklarda."},
- boy:"Belirtilmemiş",lim:"1 adet",yasakT:"15 Nisan–31 Ekim",yasak:[[4,15,10,31]],
+ boy:"750 g",lim:"1 adet",yasakT:"15 Nisan–31 Ekim",yasak:[[4,15,10,31]],
  tarif:{ad:"Ahtapot salatası",m:["Ahtapotu dondur, çöz; kapalı tencerede kendi suyunda 45–60 dakika haşla.","Soğuyunca doğra.","Zeytinyağı, sirke, sarımsak ve maydanozla karıştır."]}},
 {id:"kalamar",ad:"Kalamar",lat:"Loligo vulgaris",su:["deniz"],dz:["Marmara","Ege","Akdeniz"],f:{c:"#d9a8a0",b:"#f4e3df",t:"squid"},
  yer:"İskele ışıkları, kumluk-çayırlık koylar.",
@@ -1115,7 +1116,7 @@ SP.push(
  tak:"Güçlü dip takımı ya da zıpkın; kayaya kaçar.",
  ay:[4,5,9,10,11],saat:"Gündüz.",
  y:{kiyi:"Derin kayalıktan canlı yem.",tekne:"Kayalık sığlıklarda canlı yem.",zipkin:"Mağara ağızlarında; ileri seviye."},
- boy:"50 cm",lim:"1 adet",yasakT:"1 Haziran–31 Ağustos",yasak:[[6,1,8,31]],
+ boy:"50 cm",boyF:"Tebliğdeki bu kural lagos (E. aeneus) için; lahosa da uygula, il müdürlüğünden teyit et.",lim:"1 adet",yasakT:"1 Haziran–31 Ağustos",yasak:[[6,1,8,31]],
  tarif:{ad:"Lahos buğulama",m:["Dilimleri soğan, domates ve sarımsakla diz.","Beyaz şarap ya da limonlu su ekle.","Kapalı kapakta 20–25 dakika pişir."]}},
 {id:"dil",ad:"Dil balığı",lat:"Solea solea",su:["deniz"],dz:ALL,f:{c:"#8b7356",b:"#d8c6a8",t:"flat"},
  yer:"Kumluk ve çamurlu dip, sığ koylar; gece kıyıya yaklaşır.",
@@ -1123,7 +1124,7 @@ SP.push(
  tak:"Hafif dip takımı, küçük iğne (8–10).",
  ay:[4,5,9,10,11],saat:"Gece.",
  y:{kiyi:"Gece kumluğa dip takımı.",tekne:"Sığ kumlukta.",zipkin:"Gece yasak olduğu için gündüz kumda gömülüyken zor."},
- boy:"20 cm",lim:"5 kg",yasakT:"1 Şubat–14 Mart",yasak:[[2,1,3,14]],
+ boy:"20 cm",lim:"5 kg",yasakT:"1 Ocak–15 Şubat",yasak:[[1,1,2,15]],
  tarif:{ad:"Dil balığı tava",m:["Koyu derisini soy, tuzla.","Una bula.","Tereyağında her yüzü 3 dakika kızart."]}},
 {id:"fangri",ad:"Fangri",lat:"Pagrus pagrus",su:["deniz"],dz:["Ege","Akdeniz","Marmara"],f:{c:"#d47a6a",b:"#f3d9cf",t:"bream"},
  yer:"20–80 m kayalık ve sert dip.",
@@ -1213,13 +1214,13 @@ SP.push(
  y:{kiyi:"İskele ve mendirek.",tekne:"Demirli.",zipkin:null},
  boy:"Belirtilmemiş",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
  tarif:{ad:"Kupes tava",m:["Temizle, tuzla.","Una bula.","Kızart."]}},
-{id:"karabalik",ad:"Karabalık",lat:"Clarias gariepinus",su:["gol","akarsu"],dz:[],f:{c:"#3d3f36",b:"#a9a796",t:"cat"},
+{id:"karabalik",ad:"Afrika karabalığı",lat:"Clarias gariepinus",su:["gol","akarsu"],dz:[],f:{c:"#3d3f36",b:"#a9a796",t:"cat"},
  yer:"Asi Nehri, Amik ve Güneydoğu'nun sıcak suları, kanallar.",
  yem:["Tavuk ciğeri","Solucan","Canlı küçük balık"],
  tak:"Güçlü dip takımı, 0,40 misina.",
  ay:[5,6,7,8,9],saat:"Gece.",
  y:{kiyi:"Kanal ve nehir kıyısından dip.",tekne:null,zipkin:null},
- boy:"22 cm",lim:"10 adet",yasakT:"İl yasağına bak",bolgesel:true,yasak:[],
+ boy:"Tebliğde boy yok",boyF:"Tebliğdeki 22 cm sınırı Dicle karabalığı (Capoeta trutta) için; onun ayrı kartı var.",lim:"5 kg",yasakT:"İl yasağına bak",bolgesel:true,yasak:[],
  tarif:{ad:"Karabalık güveç",m:["Derisini soy, dilimle.","Soğan, biber, domates ve pul biberle güvece diz.","Fırında 40 dakika pişir."]}},
 {id:"siraz",ad:"Siraz",lat:"Capoeta spp.",su:["akarsu","gol"],dz:[],f:{c:"#7a7a5a",b:"#e0dcc4",t:"carp"},
  yer:"Anadolu'nun hemen tüm akarsuları ve baraj gölleri.",
@@ -1415,7 +1416,7 @@ function openSp(id,tab){
   <div class="sp-facts"><div><span>${dt.getDate()} ${MN[m-1]}</span><b class="st ${k}">${esc(l)}</b></div><div><span>Asgari boy</span><b>${esc(sp.boy)}</b></div><div><span>Günlük limit</span><b>${esc(sp.lim)}</b></div></div></div>
  <div class="sp-tabs" role="tablist" aria-label="Tür bilgileri">${TB.map(([t,i])=>`<button role="tab" type="button" data-t="${i}" aria-selected="${i===0}">${t}${(i===3||i===5)&&!PRO?' <span class="pt">Pro</span>':""}</button>`).join("")}</div>
  <div class="sp-body">
-  <div class="sp-pane" data-p="0">${(()=>{const r=reg(),sk=inRegion(sp,r)?spScore(sp,dt,r,dayWx()):null;if(!sk)return `<p class="legend" style="margin:0 0 12px">${esc(r.ad)} bu türün yaşam alanında değil.</p>`;return `<div class="skbox"><div class="skh">${skRing(sk.puan,56)}<div><b>${S.day===0?"Bugün":S.day===1?"Yarın":dt.getDate()+" "+MN[m-1]} · ${esc(r.ad)}</b><span>${sk.yasak?"Yasak dönem":sk.pen?"En iyi saat "+sk.pen.metin+" ("+sk.pen.ad+")":""}</span></div></div>${skHtml(sk,true)}<p class="legend" style="margin:8px 0 0">${dayWx()?"Hava, dalga, basınç, su sıcaklığı, ay ve sezondan hesaplanır.":"Hava verisi gelmediği için sezon, ay ve mevsim ortalamasıyla hesaplandı."}</p></div>`})()}<h4>Nerede bulunur</h4><p>${esc(sp.yer)}</p><h4>Ne zaman</h4><div class="months">${MN.map((n,i)=>`<div class="${banM(i+1)?"ban":sp.ay.includes(i+1)?"on":""} ${i+1===m?"now":""}">${n}</div>`).join("")}</div><div class="legend">Lacivert aylar en verimli, kırmızı yasak, çerçeveli ay seçili gün. En iyi saatler: ${esc(sp.saat)}</div><h4>Avlanma şekli</h4><div class="meth">${meth}</div>${sp.uyari?`<p class="knip" style="margin-top:12px"><b>Dikkat</b> ${esc(sp.uyari)}</p>`:""}</div>
+  <div class="sp-pane" data-p="0">${(()=>{const r=reg(),sk=inRegion(sp,r)?spScore(sp,dt,r,dayWx()):null;if(!sk)return `<p class="legend" style="margin:0 0 12px">${esc(r.ad)} bu türün yaşam alanında değil.</p>`;return `<div class="skbox"><div class="skh">${skRing(sk.puan,56)}<div><b>${S.day===0?"Bugün":S.day===1?"Yarın":dt.getDate()+" "+MN[m-1]} · ${esc(r.ad)}</b><span>${sk.yasak?"Yasak dönem":sk.pen?"En iyi saat "+sk.pen.metin+" ("+sk.pen.ad+")":""}</span></div></div>${skHtml(sk,true)}<p class="legend" style="margin:8px 0 0">${dayWx()?"Hava, dalga, basınç, su sıcaklığı, ay ve sezondan hesaplanır.":"Hava verisi gelmediği için sezon, ay ve mevsim ortalamasıyla hesaplandı."}</p></div>`})()}${sp.uyari?`<div class="warn" style="margin:0 0 12px">${esc(sp.uyari)}</div>`:""}<h4>Nerede bulunur</h4><p>${esc(sp.yer)}</p><h4>Ne zaman</h4><div class="months">${MN.map((n,i)=>`<div class="${banM(i+1)?"ban":sp.ay.includes(i+1)?"on":""} ${i+1===m?"now":""}">${n}</div>`).join("")}</div><div class="legend">Lacivert aylar en verimli, kırmızı yasak, çerçeveli ay seçili gün. En iyi saatler: ${esc(sp.saat)}</div><h4>Avlanma şekli</h4><div class="meth">${meth}</div>${sp.uyari?`<p class="knip" style="margin-top:12px"><b>Dikkat</b> ${esc(sp.uyari)}</p>`:""}</div>
   <div class="sp-pane" data-p="1" hidden><h4>Yem</h4><ul>${sp.yem.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>Bulamazsan alternatif yemler</h4>${sp.alt.length?`<ul>${sp.alt.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"<p>Belirgin bir alternatif yok.</p>"}<h4>Takım ve ekipman</h4><p>${esc(sp.tak)}</p></div>
   <div class="sp-pane" data-p="2" hidden><div class="law"><dl><dt>Asgari boy</dt><dd>${esc(sp.boy)}${sp.boyF?` <span class="flag">${esc(sp.boyF)}</span>`:""}</dd><dt>Günlük limit</dt><dd>${esc(sp.lim)}</dd><dt>Yasak dönem</dt><dd>${esc(sp.yasakT)}</dd></dl></div></div>
   <div class="sp-pane" data-p="3" hidden>${PRO?trfHtml(sp):lockBox(trfList(sp).length+" tarif: malzemeler, adım adım yapılış ve ipuçları Pro'da.")}</div>
