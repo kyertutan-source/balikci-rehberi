@@ -22,7 +22,7 @@
   function bofor(k) { const L = [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103]; let i = 0; for (const l of L) { if (k < l) return i; i++; } return 11; }
   const r1 = (x) => Math.round(x * 10) / 10;
 
-  // ctx: { sezon: "ok"|"off"|"no"|"mid", deniz: bool, w: {wind,gust,rain,thunder,wave,sst,sstKaynak,pDelta}|null, ayEvre: 0..1, ayIsik: 0..100 }
+  // ctx: { sezon: "ok"|"off"|"no"|"mid", deniz: bool, w: {wind,gust,rain,mm,thunder,code,hi,lo,wave,sst,p,pDelta}|null, ayEvre: 0..1, ayIsik: 0..100 }
   function hesapla(sp, ctx) {
     const E = [], id = sp.id;
     const ekle = (p, t) => { if (p) E.push({ p, t }); };
@@ -49,7 +49,9 @@
         else if (w.wave > 1.25) ekle(tekneTur ? -15 : -8, `Dalgalı deniz (${r1(w.wave)} m).`);
         else if (w.wave < 0.6) ekle(5, "Sakin deniz.");
       }
-      if (w.rain > 70) ekle(BULANIK.has(id) ? 5 : -5, BULANIK.has(id) ? "Yağış suyu bulandırır; bu tür bulanık suda iştahlı." : "Yağışlı gün.");
+      const mm = w.mm || 0;
+      if (w.rain >= 40) ekle(-Math.round((w.rain - 30) * 0.25), `Yağış olasılığı %${Math.round(w.rain)}${mm >= 1 ? ", " + Math.round(mm) + " mm" : ""}: ıslanırsın, takım ve zemin kayganlaşır.`);
+      if (BULANIK.has(id) && mm >= 2 && mm < 20) ekle(5, "Yağış suyu bulandırır; bu tür bulanık suda iştahlı.");
       if (w.pDelta != null) {
         if (w.pDelta <= -3) ekle(AVCI.has(id) ? 10 : 3, `Basınç düşüyor (${r1(w.pDelta)} hPa): cephe öncesi ${AVCI.has(id) ? "avcı balıklar iştahlı" : "balık hareketli"}.`);
         else if (w.pDelta >= 4) ekle(-6, `Basınç hızla yükseliyor (+${r1(w.pDelta)} hPa): cephe sonrası balık temkinli.`);
@@ -69,9 +71,57 @@
       if (PELAJIK.has(id) && (e < 0.05 || e > 0.95 || Math.abs(e - 0.5) < 0.05)) ekle(4, "Yeni ay ya da dolunay: sürüler hareketlenir (balıkçı gözlemi).");
     }
     for (const x of E) puan += x.p;
+    // Türün sevdiği koşullar ne olursa olsun, kötü havada skor av günü puanını çok aşmasın
+    if (w) {
+      const g = gun(w, { deniz: ctx.deniz }), tavan = g.sc + 5;
+      if (puan > tavan) { E.push({ p: Math.round(tavan - puan), t: `Hava koşulları puanı sınırlıyor (av günü puanı ${g.sc}).` }); puan = tavan; }
+    }
     puan = Math.max(3, Math.min(97, Math.round(puan)));
     E.sort((a, b) => Math.abs(b.p) - Math.abs(a.p));
     return { puan, etk: E, yasak: false };
+  }
+
+  // Av günü puanı (0–100): türden bağımsız, yalnız hava ve deniz koşulları. 100'den başlar, her olumsuz koşul düşürür.
+  // Eşikler: Bofor (rüzgar), WMO deniz durumu (dalga), MGM yağış sınıfları (günlük mm), uyarilar.js ile uyumlu.
+  // w: {wind, gust, rain (%), mm, thunder, code, hi, lo, wave, p (hPa ort.), pDelta (06→18 hPa)}, o: {deniz}
+  function gun(w, o) {
+    const E = [], ekle = (p, t) => E.push({ p, t });
+    const b = bofor(w.wind), g = w.gust || 0, pr = w.rain || 0, mm = w.mm || 0;
+    if (b >= 7) ekle(-65, "fırtınaya yakın rüzgar");
+    else if (b === 6) ekle(-45, "kuvvetli rüzgar");
+    else if (b === 5) ekle(-28, "sert rüzgar");
+    else if (b === 4) ekle(-12, "orta rüzgar");
+    if (g >= 70) ekle(-25, "çok güçlü hamleler");
+    else if (g >= 50) ekle(-15, "güçlü hamleler");
+    else if (g >= 40) ekle(-6, "hamleler");
+    if (pr >= 30) ekle(-Math.round((pr - 20) * 0.5), `yağış olasılığı %${Math.round(pr)}`); // %50 → -15, %70 → -25, %90 → -35
+    if (mm >= 50) ekle(-40, `çok kuvvetli yağış (${Math.round(mm)} mm)`);
+    else if (mm >= 20) ekle(-25, `kuvvetli yağış (${Math.round(mm)} mm)`);
+    else if (mm >= 10) ekle(-15, `yağış ${Math.round(mm)} mm`);
+    else if (mm >= 5) ekle(-10, `yağış ${Math.round(mm)} mm`);
+    else if (mm >= 1) ekle(-4, `hafif yağış (${Math.round(mm)} mm)`);
+    if (w.thunder > 30 || w.code >= 95) ekle(-40, "gök gürültülü fırtına riski");
+    else if (w.code === 45 || w.code === 48) ekle(-10, "sis");
+    if (o && o.deniz && w.wave != null) {
+      if (w.wave >= 4) ekle(-55, `fırtınalı deniz (${r1(w.wave)} m)`);
+      else if (w.wave >= 2.5) ekle(-35, `çok dalgalı deniz (${r1(w.wave)} m)`);
+      else if (w.wave >= 1.25) ekle(-18, `dalgalı deniz (${r1(w.wave)} m)`);
+      else if (w.wave >= 0.8) ekle(-6, `hafif dalga (${r1(w.wave)} m)`);
+    }
+    if (w.hi >= 40) ekle(-20, "aşırı sıcak");
+    else if (w.hi >= 35) ekle(-10, "çok sıcak");
+    if (w.lo <= -10) ekle(-20, "sert ayaz");
+    else if (w.lo <= 0) ekle(-10, "don");
+    else if (w.hi <= 6) ekle(-5, "soğuk gün");
+    if (w.pDelta != null) {
+      if (w.pDelta <= -6) ekle(-12, `basınç hızla düşüyor (${r1(w.pDelta)} hPa), cephe yaklaşıyor`);
+      else if (w.pDelta <= -3) ekle(5, `basınç düşüyor (${r1(w.pDelta)} hPa), balık hareketli`);
+      else if (w.pDelta >= 4) ekle(-6, `basınç hızla yükseliyor (+${r1(w.pDelta)} hPa), balık temkinli`);
+    }
+    if (w.p != null && w.p < 1000) ekle(-5, `alçak basınç (${Math.round(w.p)} hPa)`);
+    let sc = 100;
+    for (const x of E) sc += x.p;
+    return { sc: Math.max(3, Math.min(100, Math.round(sc))), etk: E, b };
   }
 
   // En iyi saat penceresi. H: o günün saatleri [{h(0-23), wind, gust, rain}], dogus/batis saat (ondalık)
@@ -93,5 +143,5 @@
     return best ? { ad: best.p.ad, metin: fmt(best.p.a) + "–" + fmt(best.p.b) } : null;
   }
 
-  window.BR_SKOR = { hesapla, pencere, bofor };
+  window.BR_SKOR = { hesapla, pencere, bofor, gun };
 })();

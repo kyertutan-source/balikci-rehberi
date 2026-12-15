@@ -38,6 +38,7 @@ button,select,input,textarea{font:inherit;font-size:16px}
 .read div{background:var(--sea2);padding:12px}
 .read b{display:flex;align-items:center;gap:8px;font:700 28px/1.1 Inter,system-ui,sans-serif;color:#fff}
 .read span{font-size:13px;color:#9fc3cd}
+.read .wide{grid-column:1/-1}
 #score{display:flex;align-items:center;gap:14px;margin-top:16px}
 #score .big{font:700 46px/1 Inter,system-ui,sans-serif}
 #score .tag{padding:4px 12px;border-radius:99px;font-weight:600;background:#fff;color:var(--sea2)}
@@ -474,9 +475,10 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
     <div><b id="r-wind">–</b><span>Rüzgar km/sa (hamle)</span></div>
     <div><b id="r-wave">–</b><span>Dalga, açık deniz</span></div>
     <div><b id="r-temp">–</b><span id="r-tl">Sıcaklık</span></div>
-    <div><b id="r-rain">–</b><span>Yağış olasılığı</span></div>
+    <div><b id="r-rain">–</b><span id="r-rl">Yağış olasılığı</span></div>
     <div><b id="r-moon">–</b><span id="r-ml">Ay</span></div>
     <div><b id="r-sun">–</b><span>Gün doğumu / batımı</span></div>
+    <div class="wide"><b id="r-pres">–</b><span id="r-pl">Basınç</span></div>
    </div>
    <div class="win" id="wins"></div>
    <div id="wxnote">Hava verisi yükleniyor…</div>
@@ -1554,7 +1556,7 @@ function renderPlan(){
   ${skHtml(c.sk,false)}
   <div class="row avr">${av?`<button type="button" data-av="${av.id}">Avlak: ${esc(av.ad)}</button>`:""}<button type="button" data-sp="${c.sp.id}">Tür ve teknik</button></div></article>`};
  out.innerHTML=card(pick[0],0)+(PRO?pick.slice(1).map((c,i)=>card(c,i+1)).join(""):lockBox("Diğer 4 öneri, çevre ilçelerin karşılaştırması ve 3 günlük plan Pro'da."))+
-  `<p class="legend">${NEAR.err?"Çevre ilçelerin havası alınamadı; yalnızca seçili bölge hesaplandı. ":""}${NEAR.R.length} ilçe, 3 gün ve ${SP.length} tür karşılaştırıldı. Skor; sezon, rüzgar, dalga, basınç değişimi, su sıcaklığı ve aydan hesaplanır.</p>`;
+  `<p class="legend">${NEAR.err?"Çevre ilçelerin havası alınamadı; yalnızca seçili bölge hesaplandı. ":""}${NEAR.R.length} ilçe, 3 gün ve ${SP.length} tür karşılaştırıldı. Skor; sezon, rüzgar, yağış, dalga, basınç değişimi, su sıcaklığı ve aydan hesaplanır.</p>`;
 }
 $("planout").addEventListener("click",e=>{const a=e.target.closest("[data-av]");if(a){location.hash="#harita";setTimeout(()=>showAvlak(a.dataset.av),80);return}const b=e.target.closest("[data-sp]");if(b)openSp(b.dataset.sp)});
 document.addEventListener("brh-page",e=>{if(e.detail==="plan")loadNear()});
@@ -1562,13 +1564,9 @@ document.addEventListener("brh-page",e=>{if(e.detail==="plan")loadNear()});
 let WX=null;
 function dayWx(){const r=reg();return WX&&WX.key===r.key?WX.days[ymd(selDate())]:null}
 function scoreOf(w,dt){
- const mo=moon(dt);let sc=100,why=[];const b=bf(w.wind);
- if(b>=6){sc-=55;why.push("kuvvetli rüzgar")}else if(b>=5){sc-=35;why.push("sert rüzgar")}else if(b>=4){sc-=15;why.push("orta rüzgar")}
- if(w.gust>50){sc-=15;why.push("güçlü hamleler")}
- if(w.rain>70){sc-=15;why.push("yağış")}
- if(w.thunder>30){sc-=30;why.push("fırtına riski")}
- if(mo.ill<8||mo.ill>92)sc+=5;
- return{sc:Math.max(5,Math.min(100,sc)),why,b};
+ const mo=moon(dt),g=BR_SKOR.gun(w,{deniz:reg().su.includes("deniz")});let sc=g.sc;
+ if((mo.ill<8||mo.ill>92)&&sc>=40)sc=Math.min(100,sc+5);
+ return{sc,why:g.etk.filter(x=>x.p<0).map(x=>x.t),b:g.b};
 }
 const scCol=v=>v>=70?"var(--ok)":v>=45?"var(--warn)":"var(--bad)";
 let WXH=null;S.fc="kisa";
@@ -1584,7 +1582,7 @@ function renderFc(){
  if(S.fc==="orta"){
   const D=WX&&WX.key===r.key?Object.entries(WX.days).sort():[];
   if(!D.length){out.innerHTML=`<p class="sub">${MCP?"10 günlük tahmin yükleniyor ya da alınamadı.":"10 günlük tahmin alınamadı."}</p>`;return}
-  out.innerHTML=`<div class="dl">${D.map(([k,w])=>{const[y,m,d]=k.split("-").map(Number),dt=new Date(y,m-1,d,12),i=Math.round((dt-t0)/864e5),{sc}=scoreOf(w,dt);return `<button class="dr" data-i="${i}" aria-current="${i===S.day}"><div><b>${i===0?"Bugün":i===1?"Yarın":DN[dt.getDay()]}</b><div class="ph">${d} ${MN[m-1]}</div></div><div><div>${esc(w.phrase)}</div>${w.alerts&&w.alerts.length?`<span class="al l${w.alerts[0].lvl}">${esc(w.alerts[0].ad)}${w.alerts.length>1?" +"+(w.alerts.length-1):""}</span>`:""}<div class="ph">${esc(w.dir)} ${Math.round(w.wind)} km/sa, hamle ${Math.round(w.gust)} · yağış %${w.rain}${dz?" · dalga "+wvOf(w)+" m":""}</div></div><div class="ti">${WXI.kod(w.code,28)}<span><b>${Math.round(w.hi)}°</b> / ${Math.round(w.lo)}°</span></div><div class="bar" title="Av günü puanı ${sc}"><i style="width:${sc}%;background:${scCol(sc)}"></i></div></button>`}).join("")}</div><p class="legend">Çubuk av günü puanı: rüzgar, hamle, yağış, fırtına ve ay evresinden hesaplanır. Bir güne dokununca yukarıdaki panel o güne geçer.</p>`;
+  out.innerHTML=`<div class="dl">${D.map(([k,w])=>{const[y,m,d]=k.split("-").map(Number),dt=new Date(y,m-1,d,12),i=Math.round((dt-t0)/864e5),{sc}=scoreOf(w,dt);return `<button class="dr" data-i="${i}" aria-current="${i===S.day}"><div><b>${i===0?"Bugün":i===1?"Yarın":DN[dt.getDay()]}</b><div class="ph">${d} ${MN[m-1]}</div></div><div><div>${esc(w.phrase)}</div>${w.alerts&&w.alerts.length?`<span class="al l${w.alerts[0].lvl}">${esc(w.alerts[0].ad)}${w.alerts.length>1?" +"+(w.alerts.length-1):""}</span>`:""}<div class="ph">${esc(w.dir)} ${Math.round(w.wind)} km/sa, hamle ${Math.round(w.gust)} · yağış %${w.rain}${dz?" · dalga "+wvOf(w)+" m":""}</div></div><div class="ti">${WXI.kod(w.code,28)}<span><b>${Math.round(w.hi)}°</b> / ${Math.round(w.lo)}°</span></div><div class="bar" title="Av günü puanı ${sc}"><i style="width:${sc}%;background:${scCol(sc)}"></i></div></button>`}).join("")}</div><p class="legend">Çubuk av günü puanı: rüzgar, hamle, yağış olasılığı ve miktarı, fırtına, dalga, sıcaklık, basınç ve ay evresinden hesaplanır. Bir güne dokununca yukarıdaki panel o güne geçer.</p>`;
   return;
  }
  const days=Array.from({length:35},(_,i)=>{const d=new Date(t0);d.setDate(d.getDate()+i);return d});
@@ -1606,14 +1604,17 @@ function renderDay(){
   $("r-wind").textContent=Math.round(w.wind)+" ("+Math.round(w.gust)+")";
   const wv=wvOf(w);$("r-wave").textContent=dz?wv+" m":"Göl";
   $("r-temp").textContent=Math.round(w.hi)+"° / "+Math.round(w.lo)+"°";$("r-tl").textContent="En yüksek / en düşük";
-  $("r-rain").textContent="%"+w.rain;
+  $("r-rain").textContent="%"+w.rain;$("r-rl").textContent="Yağış olasılığı"+(w.mm>=1?" · "+Math.round(w.mm)+" mm":"");
+  const pd=w.pDelta==null?null:Math.round(w.pDelta);
+  $("r-pres").textContent=w.p?Math.round(w.p)+" hPa"+(pd<=-1?" ↓"+(-pd):pd>=1?" ↑"+pd:""):"–";
+  $("r-pl").textContent="Basınç"+(pd==null?"":pd<=-1?", gün içinde düşüyor":pd>=1?", gün içinde yükseliyor":", sabit");
   const{sc,why,b}=scoreOf(w,dt);
   const gl=S.day===0?"Bugün":S.day===1?"Yarın":DNL[dt.getDay()];
   $("verdict").textContent=gl+" "+(sc>=70?"ava çıkmak için iyi bir gün":sc>=45?"ava çıkılır, ama dikkatli ol":"ava çıkmak zor");
   $("sc").textContent=sc;$("sctag").textContent=sc>=70?"Yüksek puan":sc>=45?"Orta puan":"Düşük puan";
   $("scwhy").textContent=(why.length?"Puanı düşüren: "+why.join(", ")+". ":"Rüzgar hafif, koşullar uygun. ")+(dz&&b>=5?"Tekneye çıkma; korunaklı koyda kıyıdan dene. ":"")+(w.phrase||"");
  }else{
-  ["r-wind","r-wave","r-temp","r-rain"].forEach(i=>$(i).textContent="–");
+  ["r-wind","r-wave","r-temp","r-rain","r-pres"].forEach(i=>$(i).textContent="–");
   $("sc").textContent="–";$("sctag").textContent=WX&&WX.key===r.key?"Tahmin yok":"Hava bekleniyor";$("scwhy").textContent="";$("verdict").textContent="Av durumu hesaplanıyor";
  }
  renderAlerts(w);
@@ -1874,12 +1875,12 @@ function hourExtras(days,H,MH){
  const hw={},st={};(MH.time||[]).forEach((t,i)=>{hw[t]=MH.wave_height&&MH.wave_height[i];st[t]=MH.sea_surface_temperature&&MH.sea_surface_temperature[i]});
  (H.time||[]).forEach((t,i)=>{const d=days[t.slice(0,10)];if(!d)return;(d.h=d.h||[]).push({h:+t.slice(11,13),wind:+H.wind_speed_10m[i]||0,gust:+H.wind_gusts_10m[i]||0,rain:+H.precipitation_probability[i]||0,p:H.pressure_msl?+H.pressure_msl[i]:null,sst:st[t]!=null?+st[t]:null})});
  for(const t in days){const h=days[t].h||[],ss=h.map(x=>x.sst).filter(x=>x!=null&&!isNaN(x)),a=h.find(x=>x.h===6),b=h.find(x=>x.h===18);
-  days[t].sst=ss.length?ss.reduce((p,c)=>p+c,0)/ss.length:null;days[t].pDelta=a&&b&&a.p&&b.p?b.p-a.p:null}
+  days[t].sst=ss.length?ss.reduce((p,c)=>p+c,0)/ss.length:null;days[t].pDelta=a&&b&&a.p&&b.p?b.p-a.p:null;const ps=h.map(x=>x.p).filter(x=>x>0);days[t].p=ps.length?ps.reduce((p,c)=>p+c,0)/ps.length:null}
 }
 function parseWx(r,f,m){
  const days={},D=f.daily||{},MD=(m&&m.daily)||{},mi={};
  (MD.time||[]).forEach((t,i)=>mi[t]=MD.wave_height_max[i]);
- (D.time||[]).forEach((t,i)=>{const c=D.weather_code[i];days[t]={wind:+D.wind_speed_10m_max[i]||0,gust:+D.wind_gusts_10m_max[i]||0,deg:D.wind_direction_10m_dominant[i],dir:dirOf(D.wind_direction_10m_dominant[i]),hi:+D.temperature_2m_max[i],lo:+D.temperature_2m_min[i],rain:+D.precipitation_probability_max[i]||0,thunder:c>=95?70:0,code:c,phrase:WMO[c]||"",wave:mi[t]!=null?+mi[t]:null}});
+ (D.time||[]).forEach((t,i)=>{const c=D.weather_code[i];days[t]={wind:+D.wind_speed_10m_max[i]||0,gust:+D.wind_gusts_10m_max[i]||0,deg:D.wind_direction_10m_dominant[i],dir:dirOf(D.wind_direction_10m_dominant[i]),hi:+D.temperature_2m_max[i],lo:+D.temperature_2m_min[i],rain:+D.precipitation_probability_max[i]||0,mm:+(D.precipitation_sum||[])[i]||0,thunder:c>=95?70:0,code:c,phrase:WMO[c]||"",wave:mi[t]!=null?+mi[t]:null}});
  const H=f.hourly||{},MH=(m&&m.hourly)||{},hw={};
  (MH.time||[]).forEach((t,i)=>hw[t]=MH.wave_height[i]);
  const now=Date.now()-36e5;
