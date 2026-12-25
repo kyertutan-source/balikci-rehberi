@@ -251,5 +251,14 @@ assert.ok(JSON.parse(sahne).webgl && JSON.parse(sahne).tuval === 2, "sahne WebGL
 const sah = () => u.js(`(()=>{const c=document.querySelectorAll("#dzsahne canvas")[1],d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;let h=0;for(let i=0;i<d.length;i+=16)h=(h*31+d[i])|0;return h})()`);
 const s1 = await sah(); await bekle(1200); assert.notEqual(await sah(), s1, "deniz sahnesi hareket etmiyor");
 await u.js(`BRGorunum.sec("gece")`); await bekle(1500); resim("10-deniz-gece"); await u.kayda("10-deniz-gece"); await u.js(`scrollTo(0,900)`); await bekle(2500); resim("11-deniz-grafik"); await u.kayda("11-deniz-grafik"); await u.js(`BRGorunum.sec("acik")`);
+// Bugün ekranı ve deniz izi, gerçek tahminle: kadran çiziliyor, saatiyle yazılan avın izi kayda giriyor, eski kayıt değişmiyor
+await u.js(`(()=>{location.hash="#bugun";scrollTo(0,0);return 1})()`); await bekle(3000);
+console.log("Bugün:", await u.js(`[sctag,verdict,scwhy].map(x=>x.textContent).join(" | ")`));
+assert.match(await u.js("sctag.textContent"), /^(Gidilir|Dikkatli|Gitme|Geçti)$/); resim("12-bugun"); await u.kayda("12-bugun");
+await u.js(`(()=>{document.getElementById("addbtn").click();document.querySelector('[data-once="0"]').click();return 1})()`); await bekle(1200); resim("13-av-girisi"); await u.kayda("13-av-girisi");
+await u.js(`(()=>{fsave.click();return 1})()`); await dene("deniz izi penceresi", 15, () => u.js(`!!document.querySelector("#izdlg[open]")`)); await bekle(1800); resim("14-deniz-izi"); await u.kayda("14-deniz-izi");
+const son = JSON.parse(await u.js(`localStorage.getItem("brh-log")`));
+assert.equal(son.length, 2); assert.deepEqual(son[0], KAYIT[0], "yeni kayıt eski kaydı değiştirdi"); assert.ok(son[1].iz && son[1].iz.r != null, "deniz izi kayda girmedi");
+console.log("Deniz izi:", JSON.stringify(son[1].iz));
 cokme();
 u.kapat();

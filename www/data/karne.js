@@ -15,7 +15,7 @@
   const saatDilimi = (e) => (SAAT.test(e.saat) ? DILIM[Math.floor(+e.saat.slice(0, 2) / 4)] : "");
   // Kayıttaki hava metni: "18°, rüzgar KB 12 km/sa" (o günün bölge tahminindeki en yüksek rüzgar)
   function ruzgar(e) {
-    const m = /rüzgar\s+(?:\S+\s+)?(\d+)\s*km\/sa/.exec(String(e.hava || ""));
+    const m = /rüzg[aâ]r\s+(?:\S+\s+)?(\d+)\s*km\/sa/.exec(String(e.hava || ""));
     return m ? RUZGAR.find((r) => +m[1] < r[0])[1] : "";
   }
   const ayNo = (e) => { const m = /^\d{4}-(\d{2})-\d{2}$/.exec(String(e.tarih || "")); return m && +m[1] >= 1 && +m[1] <= 12 ? +m[1] - 1 : -1; };

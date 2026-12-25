@@ -27,8 +27,10 @@
     c.restore();
   }
   // Fotoğraf yoksa: logodaki derinlik halkaları, ortasında türün çizimi
-  function halkalar(c, y1) {
+  // Kaydın deniz izi varsa logo halkaları yerine o çizilir (saat noktası olmadan); dalga ve rüzgârdan çıkar, yer göstermez
+  function halkalar(c, y1, iz) {
     const L = window.BR_LOGO;
+    if (iz && window.BR_IZC) { c.fillStyle = "#EDF5F8"; c.fillRect(0, 0, W, y1); c.save(); c.translate(W / 2, y1 / 2); window.BR_IZC.ciz(c, iz, 640, { renk: ["#E0EEF3", "#CFE5EC", "#B9D9E4", "#9FCBDA", "#83BBCF", "#6FAFC6"] }); c.restore(); return; }
     c.fillStyle = L ? L.halkaRenk[0] : "#E3F0F4"; c.fillRect(0, 0, W, y1);
     if (!L) return;
     c.save(); c.translate(-30, -92); c.scale(2.2, 2.2);
@@ -36,7 +38,7 @@
     c.restore();
   }
 
-  // bilgi: { ad, degerler: [[etiket, değer]], alt, rozetler: [], foto?: adres, cizim?: svg metni } → Blob (JPEG)
+  // bilgi: { ad, degerler: [[etiket, değer]], alt, rozetler: [], foto?: adres, cizim?: svg metni, iz?: yalnız dalga, rüzgâr, basınç ve su değerleri } → Blob (JPEG)
   async function ciz(bilgi) {
     if (document.fonts) await Promise.all([400, 600, 700].map((k) => document.fonts.load(`${k} 40px Archivo`, "Aşğİı"))).catch(() => {});
     const foto = bilgi.foto ? await resim(bilgi.foto).catch(() => null) : null;
@@ -49,9 +51,9 @@
       const w = foto.naturalWidth, h = foto.naturalHeight, k = Math.max(W / w, y1 / h);
       c.drawImage(foto, (W - w * k) / 2, (y1 - h * k) / 2, w * k, h * k);
     } else {
-      halkalar(c, y1);
+      halkalar(c, y1, bilgi.iz);
       const s = bilgi.cizim ? await resim("data:image/svg+xml;charset=utf-8," + encodeURIComponent(bilgi.cizim)).catch(() => null) : null;
-      if (s) c.drawImage(s, -97, y1 / 2 - 190, 1180, 346);
+      if (s) c.drawImage(s, 72, y1 / 2 - 225, 936, 450);
     }
     c.restore();
 

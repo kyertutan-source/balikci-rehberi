@@ -214,5 +214,5 @@ ${bugunMu() ? `<path d="M${gx(n)} ${Y0}V${Y1}" stroke="var(--g-simdi)" stroke-wi
   }
   function dur() { if (oyn) cancelAnimationFrame(oyn); const v = oyn; oyn = 0; if ($("dzoyn")) { $("dzoyn").setAttribute("aria-pressed", "false"); $("dzoyn").setAttribute("aria-label", "Günü oynat"); } if (v && S) git(Math.round(t * 4) / 4); }
 
-  window.BR_DENIZE = { kur, yaz, yerles: () => S && git(t), sahneDur: () => dur(), hiz: () => sahne && sahne.hiz() };
+  window.BR_DENIZE = { kur, yaz, git: (g, z) => { dur(); canli = false; gunSec(g); if (S && gun === g) git(z); }, yerles: () => S && git(t), sahneDur: () => dur(), hiz: () => sahne && sahne.hiz() };
 })();

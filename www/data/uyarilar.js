@@ -1,11 +1,11 @@
 // Hava ve deniz uyarıları. Open-Meteo Forecast ve Marine yanıtlarından gün gün uyarı üretir.
 // Seviye: 1 sarı (dikkat), 2 turuncu (tehlikeli), 3 kırmızı (çok tehlikeli).
-// Eşikler: Beaufort ölçeği (rüzgar), WMO deniz durumu kodu (dalga), MGM yağış sınıfları (günlük mm).
+// Eşikler: Beaufort ölçeği (rüzgâr), WMO deniz durumu kodu (dalga), MGM yağış sınıfları (günlük mm).
 (function () {
   "use strict";
 
   const ESIK = {
-    ruzgar: [[39, 1, "Kuvvetli rüzgar", "Bofor 6"], [50, 2, "Fırtınaya yakın rüzgar", "Bofor 7"], [62, 3, "Fırtına", "Bofor 8"], [89, 3, "Kuvvetli fırtına", "Bofor 10"]],
+    ruzgar: [[39, 1, "Kuvvetli rüzgâr", "Bofor 6"], [50, 2, "Fırtınaya yakın rüzgâr", "Bofor 7"], [62, 3, "Fırtına", "Bofor 8"], [89, 3, "Kuvvetli fırtına", "Bofor 10"]],
     hamle: [[60, 1], [80, 2], [100, 3]],
     dalga: [[1.25, 1, "Dalgalı deniz"], [2.5, 2, "Çok dalgalı deniz"], [4, 3, "Fırtınalı deniz"]],
     olu: [[0.8, 1], [1.5, 2]],
@@ -15,7 +15,7 @@
     sicak: [[35, 1], [40, 2]],
   };
 
-  // Türkiye'de kullanılan rüzgar adları (esen yöne göre)
+  // Türkiye'de kullanılan rüzgâr adları (esen yöne göre)
   const AD = ["Yıldız", "Poyraz", "Gündoğusu", "Keşişleme", "Kıble", "Lodos", "Batı (günbatısı)", "Karayel"];
   const ruzgarAdi = (deg) => (deg == null || isNaN(deg) ? "" : AD[Math.round((((+deg % 360) + 360) % 360) / 45) % 8]);
 
@@ -51,7 +51,7 @@
       const s = +(MH.swell_wave_height || [])[i];
       if (!(s > 0)) return;
       const g = t.slice(0, 10), w = (saat[g] && saat[g].ruzgar[t]) || 0;
-      if (w >= 20) return; // rüzgar varken gelen dalga ölü dalga sayılmaz
+      if (w >= 20) return; // rüzgâr varken gelen dalga ölü dalga sayılmaz
       const o = olu[g];
       if (!o || s > o.h) olu[g] = { h: s, p: +(MH.swell_wave_period || [])[i] || 0, t: t.slice(11, 16) };
     });
@@ -76,10 +76,10 @@
       if (deniz) {
         const h = dalga[t];
         const dl = h > 0 ? lvlOf(h, ESIK.dalga) : null;
-        if (dl) ekle(t, { lvl: dl[1], tur: "dalga", ad: dl[2], metin: `Açık denizde dalga ${h.toFixed(1)} m'ye kadar. ` + (dl[1] >= 2 ? "Tekneyle çıkma; kayalıkta dalga setleri seni alabilir." : "Küçük teknede ve kayalıkta dikkat; dalga setlerini izle.") });
+        if (dl) ekle(t, { lvl: dl[1], tur: "dalga", ad: dl[2], metin: `Açık denizde dalga ${h.toFixed(1).replace(".", ",")} m'ye kadar. ` + (dl[1] >= 2 ? "Tekneyle çıkma; kayalıkta dalga setleri seni alabilir." : "Küçük teknede ve kayalıkta dikkat; dalga setlerini izle.") });
         const o = olu[t];
         const ol = o ? lvlOf(o.h, ESIK.olu) : null;
-        if (ol) ekle(t, { lvl: ol[1], tur: "olu", ad: "Ölü dalga", metin: `Rüzgar yokken ${o.h.toFixed(1)} m${o.p ? ", " + Math.round(o.p) + " sn periyotlu" : ""} kabarma bekleniyor (en çok ${o.t} civarı). Uzun ve sessiz gelir, kayalıkta ve iskelede insanı alabilir; zıpkın dalışında görüş düşer ve kıyıya çıkış zorlaşır.` });
+        if (ol) ekle(t, { lvl: ol[1], tur: "olu", ad: "Ölü dalga", metin: `Rüzgâr yokken ${o.h.toFixed(1).replace(".", ",")} m${o.p ? ", " + Math.round(o.p) + " sn periyotlu" : ""} kabarma bekleniyor (en çok ${o.t} civarı). Uzun ve sessiz gelir, kayalıkta ve iskelede insanı alabilir; zıpkın dalışında görüş düşer ve kıyıya çıkış zorlaşır.` });
       }
       const ys = +(D.precipitation_sum || [])[i] || 0, yl = lvlOf(ys, ESIK.yagis), st = saat[t];
       const sag = st && st.yagisMax >= ESIK.saatlik;

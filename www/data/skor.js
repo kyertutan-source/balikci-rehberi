@@ -28,7 +28,7 @@
   }
 
   function bofor(k) { const L = [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103]; let i = 0; for (const l of L) { if (k < l) return i; i++; } return 11; }
-  const r1 = (x) => Math.round(x * 10) / 10;
+  const r1 = (x) => String(Math.round(x * 10) / 10).replace(".", ","); // yalnız metin için
 
   // ctx: { sezon: "ok"|"off"|"no"|"mid", deniz: bool, w: {wind,gust,rain,mm,thunder,code,hi,lo,wave,sst,p,pDelta}|null, ayEvre: 0..1, ayIsik: 0..100 }
   function hesapla(sp, ctx) {
@@ -44,10 +44,10 @@
     if (w) {
       const b = bofor(w.wind);
       if (w.thunder > 30) ekle(-20, "Gök gürültüsü riski: suyun yanında ve teknede durma.");
-      if (b >= 6) ekle(tekneTur ? -35 : -25, `Kuvvetli rüzgar (${Math.round(w.wind)} km/sa, Bofor ${b}).`);
-      else if (b === 5) ekle(tekneTur ? -18 : -10, `Sert rüzgar (${Math.round(w.wind)} km/sa).`);
+      if (b >= 6) ekle(tekneTur ? -35 : -25, `Kuvvetli rüzgâr (${Math.round(w.wind)} km/sa, Bofor ${b}).`);
+      else if (b === 5) ekle(tekneTur ? -18 : -10, `Sert rüzgâr (${Math.round(w.wind)} km/sa).`);
       else if (b <= 2) ekle(DALGA.has(id) ? 0 : 8, "Sakin hava: takım kontrolü kolay.");
-      else if (DALGA.has(id)) ekle(6, "Hafif rüzgar suyu çırpıyor; bu tür sever.");
+      else if (DALGA.has(id)) ekle(6, "Hafif rüzgâr suyu çırpıyor; bu tür sever.");
       if (ctx.deniz && w.wave != null) {
         if (DALGA.has(id)) {
           if (w.wave >= 0.5 && w.wave <= 1.6) ekle(12, `Köpüklü su (dalga ${r1(w.wave)} m): ${sp.ad.toLocaleLowerCase("tr")} yem için kıyıya yaklaşır.`);
@@ -90,15 +90,15 @@
   }
 
   // Av günü puanı (0–100): türden bağımsız, yalnız hava ve deniz koşulları. 100'den başlar, her olumsuz koşul düşürür.
-  // Eşikler: Bofor (rüzgar), WMO deniz durumu (dalga), MGM yağış sınıfları (günlük mm), uyarilar.js ile uyumlu.
+  // Eşikler: Bofor (rüzgâr), WMO deniz durumu (dalga), MGM yağış sınıfları (günlük mm), uyarilar.js ile uyumlu.
   // w: {wind, gust, rain (%), mm, thunder, code, hi, lo, wave, p (hPa ort.), pDelta (06→18 hPa)}, o: {deniz}
   function gun(w, o) {
     const E = [], ekle = (p, t) => E.push({ p, t });
     const b = bofor(w.wind), g = w.gust || 0, pr = w.rain || 0, mm = w.mm || 0;
-    if (b >= 7) ekle(-65, "fırtınaya yakın rüzgar");
-    else if (b === 6) ekle(-45, "kuvvetli rüzgar");
-    else if (b === 5) ekle(-28, "sert rüzgar");
-    else if (b === 4) ekle(-12, "orta rüzgar");
+    if (b >= 7) ekle(-65, "fırtınaya yakın rüzgâr");
+    else if (b === 6) ekle(-45, "kuvvetli rüzgâr");
+    else if (b === 5) ekle(-28, "sert rüzgâr");
+    else if (b === 4) ekle(-12, "orta rüzgâr");
     if (g >= 70) ekle(-25, "çok güçlü hamleler");
     else if (g >= 50) ekle(-15, "güçlü hamleler");
     else if (g >= 40) ekle(-6, "hamleler");

@@ -56,7 +56,7 @@
       const w = days[t], [y, a, g] = t.split("-").map(Number), sc = scoreOf(w, new Date(y, a - 1, g, 12), r);
       const k = K.hava({ w, puan: sc.sc, at, simdi: at, deniz, yon: "kiyi" });
       if (k.k === "yok") continue;
-      const n = k.neden[0] || (sc.why[0] ? sc.why[0] + "." : "Rüzgar hafif, koşullar uygun.");
+      const n = k.neden[0] || (sc.why[0] ? sc.why[0] + "." : "Rüzgâr hafif, koşullar uygun.");
       v.gunler.push({
         gun: t, k: k.k, soz: k.soz, puan: sc.sc, neden: n.charAt(0).toLocaleUpperCase("tr") + n.slice(1),
         ruzgar: `${w.dir} ${Math.round(w.wind)} km/sa`.trim(),
