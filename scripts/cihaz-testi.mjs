@@ -15,12 +15,11 @@ const sh = (...a) => adb("shell", ...a).toString().trim();
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 const resim = (ad) => { const b = adb("exec-out", "screencap", "-p"); writeFileSync(`${cikti}/${ad}.png`, b); return b; };
 
-// Ekran görüntüsünde (8 bit RGB/RGBA PNG) verilen renge yakın piksellerin yüzdesi
-function oran(png, hex) {
+// Ekran görüntüsünü (8 bit RGB/RGBA PNG) piksellere açar
+function piksel(png) {
   const w = png.readUInt32BE(16), h = png.readUInt32BE(20), k = png[25] === 6 ? 4 : 3, P = [];
   for (let i = 8; i < png.length;) { const n = png.readUInt32BE(i); if (png.toString("latin1", i + 4, i + 8) === "IDAT") P.push(png.subarray(i + 8, i + 8 + n)); i += n + 12; }
-  const d = inflateSync(Buffer.concat(P)), s = w * k, o = new Uint8Array(s * h), hedef = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  let say = 0;
+  const d = inflateSync(Buffer.concat(P)), s = w * k, o = new Uint8Array(s * h);
   for (let y = 0; y < h; y++) {
     const f = d[y * (s + 1)];
     for (let x = 0; x < s; x++) {
@@ -28,9 +27,20 @@ function oran(png, hex) {
       const pa = Math.abs(b - c), pb = Math.abs(a - c), pc = Math.abs(a + b - 2 * c);
       o[y * s + x] = d[y * (s + 1) + 1 + x] + [0, a, b, (a + b) >> 1, pa <= pb && pa <= pc ? a : pb <= pc ? b : c][f];
     }
-    for (let x = 0; x < s; x += k) if (hedef.every((v, i) => Math.abs(o[y * s + x + i] - v) <= 6)) say++;
   }
+  return { w, h, k, o };
+}
+// Verilen renge yakın piksellerin yüzdesi
+function oran(png, hex) {
+  const { w, h, k, o } = piksel(png), hedef = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  let say = 0;
+  for (let i = 0; i < o.length; i += k) if (hedef.every((v, j) => Math.abs(o[i + j] - v) <= 6)) say++;
   return (100 * say) / (w * h);
+}
+// Ekranın küçük bir örneğini günlüğe yazar (satır satır onaltılık renkler): görüntü dosyası indirilemeyince ne çizildiği anlaşılsın
+function ornek(png, n = 36) {
+  const { w, h, k, o } = piksel(png), a = w / n;
+  for (let y = 0; y < Math.floor(h / a); y++) console.log("ORNEK " + Array.from({ length: n }, (_, x) => { const i = (Math.floor((y + 0.5) * a) * w + Math.floor((x + 0.5) * a)) * k; return Buffer.from(o.subarray(i, i + 3)).toString("hex"); }).join(""));
 }
 // src/harita.js içindeki deniz (uzakta düz, yakında derinliğe göre iki koyu ton) ve kara renkleri ekranda görünmeli; ölçüm Türkiye ve Antalya görünümünde yapılır
 // Yavaş emülatörde çizim gecikebilir: 30 saniye boyunca denenir. Olmazsa ekranda ne olduğu yazılır.
@@ -142,10 +152,10 @@ await u.js(`document.getElementById("mlan").click()`); await bekle(4000); await 
 assert.match(await u.js(`document.getElementById("mlruz").textContent`), /tahmini yok/, "internet yokken rüzgâr oynatılmamalı");
 // Uydu ve hibrit görünüm de internetsiz açılmalı: düz renkli kara kaybolur, yerine fotoğraf gelir
 await u.js(`(()=>{const g=(i)=>document.getElementById(i);g("mltam").click();g("mlkat").click();document.querySelector("[data-g=hibrit]").click();g("mlkat").click();return 1})()`);
-let duz = 100;
-for (const bitis = Date.now() + 40000; Date.now() < bitis && duz > 8; await bekle(2000)) { const b = resim("2b-hibrit"); duz = oran(b, "#FBFAF4") + oran(b, "#6E6A52"); }
-console.log(`Hibrit görünümde düz renk kalan: %${duz.toFixed(1)}`);
-assert.ok(duz <= 8, "uydu görüntüsü çizilmedi");
+let duz = 100, foto;
+for (const bitis = Date.now() + 40000; Date.now() < bitis && duz > 5; await bekle(2000)) { foto = resim("2b-hibrit"); duz = oran(foto, "#6E6A52") + oran(foto, "#FBFAF4"); console.log(`Hibrit: düz kara %${oran(foto, "#6E6A52").toFixed(1)}, açık kara %${oran(foto, "#FBFAF4").toFixed(1)}`); }
+if (duz > 5) ornek(foto);
+assert.ok(duz <= 5, "uydu görüntüsü çizilmedi");
 sh("input", "keyevent", "4"); await bekle(1000);
 assert.equal(await u.js(`document.getElementById("mlbox").classList.contains("tam")`), false, "geri tuşu tam ekranı kapatmalı");
 await u.js(`document.querySelector("[data-g=harita]").click()`);
