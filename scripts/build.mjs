@@ -16,4 +16,4 @@ await build({ ...common, entryPoints: ["src/widget-arka.js"], globalName: "BRWid
 // MapLibre'nin karoları arka planda çözen işçi betiği; uygulamanın içinden, ayrı dosya olarak yüklenir
 await copyFile("node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs", "www/harita-isci.js");
 await copyFile("node_modules/maplibre-gl/dist/maplibre-gl.css", "www/harita.css");
-console.log("www/ içindeki claude, pro, konum, paylas, gorunum, geri, yedek, harita, harita-isci, karo-isci, gelgit, widget ve widget-arka betikleri hazır");
+console.log("www/ içindeki betikler hazır");
