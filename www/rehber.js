@@ -55,11 +55,12 @@
   const KARO = [["tani", "Fotoğraftan tür tanıma", "Kimliğini fotoğrafından öğren"], ["dolap", "Takım dolabım", "Kamış, makine, misina, sahte"], ["gear", "Ekipman listesi", "Çıkmadan önce işaretle"], ["wear", "Kıyafet önerisi", "Havaya göre ne giymeli"], ["safety", "Güvenlik ve ilk yardım", "Acil numaralar, sokmalar"], ["rules", "Kurallar ve yasaklar", "Boy, limit, yasak yerler"], ["ayar", "Ayarlar ve Pro", "Görünüm, bildirim, gizlilik"]];
   function giris() {
     const gun = Math.floor(Date.now() / 864e5), L = ST.LISTE.filter((k) => !ST.S[k].tatli), stil = L[gun % L.length];
-    $("rmenu").firstElementChild.innerHTML = `<div class="over">Bilgi ve araçlar</div><h2>Rehber</h2><div class="rgir giris">
+    $("rmenu").firstElementChild.innerHTML = `<div class="over">Bilgi ve araçlar</div><h2>Rehber</h2><div class="rgir giris">${BR_PROVA.kartHtml}
 <a class="rkap g" href="#stiller" data-ad="Avlanma stilleri"><span class="cv"><canvas id="rgs" aria-hidden="true"></canvas></span><span class="yz"><b>Avlanma stilleri</b><small>${ST.LISTE.length} hareketli sahne. Şu an oynayan: ${esc(ST.S[stil].ad)}</small></span><span class="oyd">${OYNA}</span></a>
 <a class="rkap" href="#okuma" data-ad="Deniz okuma"><span class="cv"><canvas id="rgo" aria-hidden="true"></canvas></span><span class="yz"><b>Deniz okuma</b><small>Set, oluk, kanal ve dip</small></span></a>
 <a class="rkap dg" href="#knots" data-ad="Düğümler"><span class="cv"><canvas id="rgd" aria-hidden="true"></canvas></span><span class="yz"><b>Düğümler</b><small>Bağlanırken izle</small></span></a>
 ${KARO.map(([id, ad, alt], i) => `<a class="rkut${i === KARO.length - 1 ? " y" : ""}" href="#${id}" data-ad="${ad}">${SM.kutu(id)}<span>${ad}<small>${alt}</small></span></a>`).join("")}</div>`;
+    gorunce($("prk"), () => BR_PROVA.ornek($("prk")));
     gorunce($("rgs"), () => {
       ST.kur($("rgs"), stil, { net: 1.75 }); ST.kur($("rgo"), "kumsal", { dalga: 1, net: 1.5 });
       BR_DUGUM_SAHNE.kur($("rgd"), "palomar", { adim: 4, net: 1.5, degis() {} });
@@ -101,7 +102,7 @@ ${KARO.map(([id, ad, alt], i) => `<a class="rkut${i === KARO.length - 1 ? " y" :
   function stilSec(k) {
     if (!ST.S[k] || ST.S[k].gizli) return; secili = k; if (oyn) oyn.birak();
     const s = ST.S[k], t = window.BR_TEKNIK.T[k], L = stilTurleri(k), kart = $("stk");
-    kart.innerHTML = `<div class="stbas"><div><h3>${esc(s.ad)}</h3><p>${esc(s.alt)}</p></div></div><div class="oyk"></div>
+    kart.innerHTML = `<div class="stbas"><div><h3>${esc(s.ad)}</h3><p>${esc(s.alt)}</p></div></div><div class="oyk"></div>${BR_PROVA.dugme(k)}
 <div class="etkt">${s.y.map((y) => `<span>${y === "kiyi" ? "Kıyıdan" : "Tekneden"}</span>`).join("")}${s.tatli ? "<span>Tatlı su</span>" : ""}</div>
 ${L.length ? `<div class="altb">Bu stille avlanan türler</div>${turSira(L)}` : ""}
 ${t ? `<details class="tkd"><summary>Takım ve ayrıntılı anlatım${o.pro() ? "" : ' <span class="protag">Pro</span>'}</summary><div class="ic">${o.pro() ? `<h5>Takım</h5><p>${esc(t.takim)}</p><h5>Nasıl yapılır</h5><ol>${t.nasil.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${t.ipucu ? `<h5>İpucu</h5><p>${esc(t.ipucu)}</p>` : ""}` : o.kilit("Takım seçimi, adım adım anlatım ve ipuçları Pro'da. Hareketli sahneler herkese açık.")}</div></details>` : ""}`;
@@ -235,7 +236,7 @@ ${TK.length ? `<button type="button" class="btn" data-ekle="" style="margin:0 0 
     saatBagla(kok, sp);
   }
   const teknikSahne = (id) => (ST.S[id] ? `<div class="shn tk"><canvas data-sahne="${id}" role="img" aria-label="${esc(ST.S[id].ad)}: hareketli sahne"></canvas></div>` : "");
-  const teknikBag = (sp) => { const T = window.BR_TEKNIK.TUR[sp.id]; if (!T) return ""; const L = [...new Set([...T[0], ...T[1]])].filter((k) => ST.S[k]); return L.length ? `<h4>Hareketli sahneler</h4><div class="stk">${L.map((k) => `<button type="button" class="hap" data-stilac="${k}">${OYNA}${esc(ST.S[k].ad)}</button>`).join("")}</div>` : ""; };
+  const teknikBag = (sp) => { const T = window.BR_TEKNIK.TUR[sp.id]; if (!T) return ""; const L = [...new Set([...T[0], ...T[1]])].filter((k) => ST.S[k]); return L.length ? `${BR_PROVA.turDugme(sp)}<h4>Hareketli sahneler</h4><div class="stk">${L.map((k) => `<button type="button" class="hap" data-stilac="${k}">${OYNA}${esc(ST.S[k].ad)}</button>`).join("")}</div>` : ""; };
 
   /* saat saat verim: gün içinde göreli, hesap skor.js içinde */
   const ss = (h) => { const k = Math.round((((h % 24) + 24) % 24) * 60); return String(Math.floor(k / 60) % 24).padStart(2, "0") + ":" + String(k % 60).padStart(2, "0"); };

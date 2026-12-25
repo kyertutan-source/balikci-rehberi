@@ -470,5 +470,5 @@
   durgun.addEventListener && durgun.addEventListener("change", () => { acik.forEach((o) => (o.kirli = true)); basla(); });
 
   const LISTE = Object.keys(S).filter((k) => !S[k].gizli);
-  window.BR_STIL = { S, LISTE, NOK, kur, durgun };
+  window.BR_STIL = { S, LISTE, NOK, kur, durgun, C: { kaya, ot, kisi, tekne, kamis, sicra, vurus, TK } };
 })();

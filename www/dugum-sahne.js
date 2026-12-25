@@ -123,10 +123,11 @@
       const L = []; K[id](L, a, durgun.matches ? 1 : kis(t / SURE, 0, 1)); L.map((x, i) => [x, i]).sort((x, y) => x[0].z - y[0].z || x[1] - y[1]).forEach(([x]) => x.f(c)); c.globalAlpha = 1;
       if (o.ilerle) o.ilerle(a, kis(t / SURE, 0, 1));
     }
-    function kare(s) { no = 0; if (!cv.isConnected) return io.disconnect(); if (!gor) return; const dt = son ? Math.min(.05, (s - son) / 1000) : 0; son = s; if (!dur) { t += dt; if (t > SURE + BEKLE) { if (a < n - 1) { a++; t = 0; o.degis(a); } else if (t > SURE + BEKLE + 1.5) { a = 0; t = 0; o.degis(0); } } } ciz(); if (!dur && !durgun.matches) no = requestAnimationFrame(kare); }
+    function kare(s) { no = 0; if (!cv.isConnected) return io.disconnect(); const pen = document.querySelector("dialog[open]"); if (!gor || (pen && !pen.contains(cv))) return; const dt = son ? Math.min(.05, (s - son) / 1000) : 0; son = s; if (!dur) { t += dt; if (t > SURE + BEKLE) { if (a < n - 1) { a++; t = 0; o.degis(a); } else if (t > SURE + BEKLE + 1.5) { a = 0; t = 0; o.degis(0); } } } ciz(); if (!dur && !durgun.matches) no = requestAnimationFrame(kare); }
     const basla = () => { if (!no) { son = 0; no = requestAnimationFrame(kare); } };
-    const io = new IntersectionObserver((E) => { gor = E[E.length - 1].isIntersecting; if (gor) basla(); }); io.observe(cv); basla();
-    return { git(i) { a = kis(i, 0, n - 1); t = 0; o.degis(a); basla(); }, get adim() { return a; }, dur(v) { dur = v; basla(); }, get duruyor() { return dur; }, birak() { io.disconnect(); cancelAnimationFrame(no); no = 0; gor = false; }, _kare(i, q) { a = i; t = q * SURE; dur = true; ciz(); } };
+    const kapandi = () => { if (cv.isConnected) basla(); else document.removeEventListener("close", kapandi, true); };
+    const io = new IntersectionObserver((E) => { gor = E[E.length - 1].isIntersecting; if (gor) basla(); }); io.observe(cv); basla(); document.addEventListener("close", kapandi, true);
+    return { git(i) { a = kis(i, 0, n - 1); t = 0; o.degis(a); basla(); }, get adim() { return a; }, dur(v) { dur = v; basla(); }, get duruyor() { return dur; }, birak() { io.disconnect(); document.removeEventListener("close", kapandi, true); cancelAnimationFrame(no); no = 0; gor = false; }, _kare(i, q) { a = i; t = q * SURE; dur = true; ciz(); } };
   }
   window.BR_DUGUM_SAHNE = { K, kur };
 })();
