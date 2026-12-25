@@ -1,5 +1,6 @@
 // Avlaklar: Türkiye genelinde bilinen kıyı ve iç su av noktaları.
-// Konumlar yaklaşıktır (harita ve yol tarifi için); yol tarifi noktanın adıyla da aranır.
+// Konumlar yaklaşıktır ve kaynağı kayıtlı değildir; bu yüzden hepsi "aday" durumundadır ve
+// uygulamada "Yaklaşık konum, doğrulanmadı" etiketiyle gösterilir. Kaynağı bulunmadan durum değiştirilmez.
 // Her nokta: [id, bölge id, ad, enlem, boylam, tip, [türler], not]
 (function () {
   "use strict";
@@ -102,6 +103,7 @@
     ["coruh", "cor", "Çoruh Nehri", 41.18, 41.82, "akarsu", ["derealabalik", "biyikli", "tatlisukefali"], "Hızlı akıntı; dikkatli ol."],
     ["vangolu", "van", "Van Gölü kıyıları ve dereler", 38.5, 43.38, "gol", ["incikefali"], "İnci kefali; üreme göçünde av yasak."],
   ];
-  const A = L.map(([id, reg, ad, lat, lon, tip, tur, not]) => ({ id, reg, ad, lat, lon, tip, tur, not }));
-  window.BR_AVLAK = { L: A, TIP };
+  const A = L.map(([id, reg, ad, lat, lon, tip, tur, not]) => ({ id, reg, ad, lat, lon, tip, tur, not, durum: "aday" }));
+  const DURUM = { aday: "Yaklaşık konum, doğrulanmadı" };
+  window.BR_AVLAK = { L: A, TIP, DURUM };
 })();

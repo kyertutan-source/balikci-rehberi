@@ -8,7 +8,7 @@
   const MEA = ["Marmara", "Ege", "Akdeniz"];
   const YOK = "Tebliğde boy yok";
   const S = (o) => Object.assign({ alt: [], yasak: [], yasakT: "Amatöre zaman yasağı yok", lim: "5 kg" }, o);
-  const IC = (o) => S(Object.assign({ su: ["gol", "akarsu"], dz: [], bolgesel: true, yasakT: "İle göre değişir: 1 Mart–31 Mayıs, 15 Mart–15 Haziran, 1 Nisan–30 Haziran ya da 15 Mayıs–15 Ağustos" }, o));
+  const IC = (o) => S(Object.assign({ su: ["gol", "akarsu"], dz: [], bolgesel: true, yasakT: "İle göre değişir: 1 Mart–31 Mayıs, 15 Mart–15 Haziran, 15 Nisan–15 Temmuz ya da 15 Mayıs–15 Ağustos", yasakF: "Teyit bekliyor: 15 Nisan–15 Temmuz grubu 2026 değişikliğinden önce 1 Nisan–30 Haziran idi. İlinin tarihini il müdürlüğünden sor." }, o));
 
   const L = [
     // ---- Mercan ailesi (Sparidae) ----
