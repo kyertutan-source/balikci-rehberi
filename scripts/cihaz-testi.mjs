@@ -4,6 +4,7 @@
 // Kullanım: node scripts/cihaz-testi.mjs <eski.apk> <yeni.apk> <ekran görüntüsü klasörü>
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { inflateSync } from "node:zlib";
 import assert from "node:assert/strict";
 
 const [eski, yeni, cikti] = process.argv.slice(2), PAKET = "com.windpace.balikcirehberi";
@@ -11,7 +12,31 @@ mkdirSync(cikti, { recursive: true });
 const adb = (...a) => execFileSync("adb", a, { maxBuffer: 1 << 27 });
 const sh = (...a) => adb("shell", ...a).toString().trim();
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
-const resim = (ad) => writeFileSync(`${cikti}/${ad}.png`, adb("exec-out", "screencap", "-p"));
+const resim = (ad) => { const b = adb("exec-out", "screencap", "-p"); writeFileSync(`${cikti}/${ad}.png`, b); return b; };
+
+// Ekran görüntüsünde (8 bit RGB/RGBA PNG) verilen renge yakın piksellerin yüzdesi
+function oran(png, hex) {
+  const w = png.readUInt32BE(16), h = png.readUInt32BE(20), k = png[25] === 6 ? 4 : 3, P = [];
+  for (let i = 8; i < png.length;) { const n = png.readUInt32BE(i); if (png.toString("latin1", i + 4, i + 8) === "IDAT") P.push(png.subarray(i + 8, i + 8 + n)); i += n + 12; }
+  const d = inflateSync(Buffer.concat(P)), s = w * k, o = new Uint8Array(s * h), hedef = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  let say = 0;
+  for (let y = 0; y < h; y++) {
+    const f = d[y * (s + 1)];
+    for (let x = 0; x < s; x++) {
+      const a = x >= k ? o[y * s + x - k] : 0, b = y ? o[(y - 1) * s + x] : 0, c = x >= k && y ? o[(y - 1) * s + x - k] : 0;
+      const pa = Math.abs(b - c), pb = Math.abs(a - c), pc = Math.abs(a + b - 2 * c);
+      o[y * s + x] = d[y * (s + 1) + 1 + x] + [0, a, b, (a + b) >> 1, pa <= pb && pa <= pc ? a : pb <= pc ? b : c][f];
+    }
+    for (let x = 0; x < s; x += k) if (hedef.every((v, i) => Math.abs(o[y * s + x + i] - v) <= 6)) say++;
+  }
+  return (100 * say) / (w * h);
+}
+// src/harita.js içindeki deniz ve kara renkleri ekranda görünmeli; ölçüm Türkiye ve Antalya görünümünde yapılır
+function cizildi(ad) {
+  const b = resim(ad), deniz = oran(b, "#0A2540"), kara = oran(b, "#2B4B68");
+  console.log(`${ad}: deniz %${deniz.toFixed(1)}, kara %${kara.toFixed(1)}`);
+  assert.ok(deniz > 5 && kara > 5, `${ad}: harita çizilmemiş`);
+}
 async function dene(ad, sn, f) {
   let son;
   for (const bitis = Date.now() + sn * 1000; Date.now() < bitis; await bekle(500)) {
@@ -70,8 +95,8 @@ const hazir = `(()=>{const g=i=>document.getElementById(i);if(!g("mapbox").hidde
 const sonuc = await dene("harita", 90, () => u.js(hazir));
 console.log("Uçak modunda sonuç:", sonuc, "ms |", await u.js("navigator.userAgent"));
 assert.match(sonuc, /^harita/, "harita motoru açılamadı, çizim haritaya düşüldü");
-await bekle(4000); resim("1-turkiye");
-await u.js(`document.getElementById("mlan").click()`); await bekle(4000); resim("2-antalya");
+await bekle(4000); cizildi("1-turkiye");
+await u.js(`document.getElementById("mlan").click()`); await bekle(4000); cizildi("2-antalya");
 await u.js(`(()=>{const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change"));return 1})()`);
 await u.js(`document.querySelector('.avli[data-av="kemer"]').click()`); await bekle(5000); resim("3-kart");
 const kart = await u.js(`document.getElementById("avsheet").open&&document.getElementById("avsheet").textContent`);
