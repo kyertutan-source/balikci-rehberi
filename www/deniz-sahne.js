@@ -316,14 +316,23 @@ void main(){
       kaya(); // önce çizilir: su altı boyaması yalnız kaya ve otlara uygulanır
       baliklar(dt); tekne(); martilar(); ruzgar(); balikci(1.18, K.kaya); samCiz(); serpinti(dt); yagis(dt); olcu();
     }
-    // Kare hızı düşerse çözünürlüğü kademeli azalt
-    let say = 0, top = 0, atla = false;
-    function hizOlc(dt) { top += dt; if (++say < 45) return; const o1 = top / say; say = top = 0; if (o1 > .026 && olcek > .5) { olcek = Math.max(.5, olcek - .2); boyut(); } else if (o1 > .034) atla = true; }
-    let tekKare = false;
+    // İlk karelerde ekran kartının süresi ölçülür: sahne düşük çözünürlükte başlar, telefon kaldırıyorsa hemen netleşir.
+    // Sonradan kare hızı düşerse çözünürlük azalır; o da yetmezse kareler seyrekleşir ki telefon ısınmasın, menü takılmasın.
+    let say = 0, top = 0, ara = 0, yokla = 0;
+    function glSure() { const t = performance.now(); glCiz(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return performance.now() - t; }
+    function yoklama() {
+      if (!gl) { yokla = 3; return; }
+      if (++yokla < 3) return; // ilk kare betiğin derlenmesini de içerir
+      const ms = Math.max(.5, glSure()); olcek = kis(.5 * Math.sqrt(10 / ms), .3, 1); boyut();
+      const son1 = ms * (olcek / .5) ** 2; if (son1 > 24) ara = Math.min(250, son1 * 2);
+    }
+    function hizOlc(dt) { top += dt; if (++say < 45) return; const o1 = top / say; say = top = 0; if (o1 > .026 && olcek > .4) { olcek = Math.max(.4, olcek - .2); boyut(); } else if (o1 > .034) ara = Math.max(ara, 48); }
     function adim(ts) {
-      raf = 0; const dt = kis((ts - son) / 1000, 0, .05); if (son) hizOlc(kis((ts - son) / 1000, 0, .2));
-      if (atla && (tekKare = !tekKare)) { raf = requestAnimationFrame(adim); return; } // yavaş telefonda iki karede bir
-      son = ts; ilerle(dt); ciz(dt); if (gorunur && !durgun.matches) raf = requestAnimationFrame(adim);
+      raf = 0; if (son && ts - son < ara) { raf = requestAnimationFrame(adim); return; }
+      const g = son ? (ts - son) / 1000 : 0, dt = kis(g, 0, ara ? .25 : .05); if (son && !ara && yokla > 2) hizOlc(kis(g, 0, .2));
+      if (!yokla && gl) { olcek = .5; boyut(); }
+      son = ts; ilerle(dt); ciz(dt); if (yokla < 3) { yoklama(); if (yokla > 2) ciz(0); }
+      if (gorunur && !durgun.matches) raf = requestAnimationFrame(adim);
     }
     function ilerle(dt) {
       T += dt; const u = 1 - Math.exp(-dt * 3.2); for (const k in C) if (k !== "gaz" && k !== "aaz" && k !== "evre") C[k] = kar(C[k], Y[k], u); C.gaz = kar(C.gaz, Y.gaz, u); C.aaz = kar(C.aaz, Y.aaz, u); C.evre = Y.evre;
@@ -349,7 +358,7 @@ void main(){
         if (aninda || !dolu) { dolu = true; for (const k in Y) C[k] = Y[k]; }
         tek();
       },
-      boyut, dur,
+      boyut, dur, hiz: () => ({ olcek: +olcek.toFixed(2), ara: Math.round(ara) }),
     };
   }
   window.BR_SAHNE = { kur };
