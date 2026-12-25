@@ -62,6 +62,7 @@ function kayitTemizle(v) {
   const e = { id: v.id };
   for (const k in METIN) e[k] = typeof v[k] === "string" ? v[k].slice(0, METIN[k]) : "";
   for (const k of ["adet", "boy", "kg", "created"]) e[k] = Number.isFinite(+v[k]) ? +v[k] : 0;
+  if (/^([01]\d|2[0-3]):[0-5]\d$/.test(v.saat)) e.saat = v.saat; // eski kayıtlarda yok
   e.birak = !!v.birak;
   e.foto = okId(v.foto) ? v.foto : "";
   return e;
