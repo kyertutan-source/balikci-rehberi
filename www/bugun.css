@@ -102,6 +102,7 @@ form.yf .yfa{position:sticky;bottom:0;margin:0 -20px;padding:12px 20px calc(14px
 }
 
 /* günlük */
+#lognote{margin-bottom:14px}#yedek{margin-top:16px}
 .boskart{display:grid;justify-items:center;gap:4px;padding:26px 20px 24px;border-radius:var(--r-k);background:var(--yuz);box-shadow:var(--kenar),var(--golge);text-align:center;grid-column:1/-1}
 .boskart b{margin-top:10px;font-size:21px;letter-spacing:-.02em}.boskart p{margin:0 0 12px;max-width:34ch;font-size:15.5px;line-height:1.5;color:var(--mut);text-wrap:balance}
 .loghead{align-items:center}.stats[hidden]{display:none}#log .stats{gap:8px}#log .stats div{border-radius:16px;background:var(--yuz2)}#log .stats b{font-size:24px}#log .stats span{font-size:13px}
