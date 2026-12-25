@@ -1,12 +1,12 @@
 // Avlak haritası: MapLibre GL JS ile, uygulamanın içindeki PMTiles dosyalarından çizilir. İnternet gerekmez.
 import { Map as MLMap, AttributionControl, NavigationControl, addProtocol, setWorkerUrl } from "maplibre-gl";
 import { PMTiles, Protocol } from "pmtiles";
-import { alanlar, merkezler, kapaliAlanlar, daire, yaricap } from "./harita-veri.js";
+import { alanlar, merkezler, kapaliAlanlar, kayitliAvlaklar, daire, yaricap } from "./harita-veri.js";
 
 const R = {
   deniz: "#0A2540", kara: "#2B4B68", kiyi: "#7D9AB5", su: "#0A2540", akarsu: "#17406A", kumsal: "#6B6A58", falez: "#8FA3B5",
   yapi: "#C9D6E2", yolAna: "#6C8BA8", yol: "#456583", metin: "#D5E1EB", metin2: "#A9BDCD", metinSu: "#6DB8F5",
-  aday: "#F5B83D", kesin: "#2ED3C6", yasak: "#FF7A75", ben: "#6DB8F5",
+  aday: "#F5B83D", kesin: "#2ED3C6", yasak: "#FF7A75", ben: "#6DB8F5", kayitli: "#FF9466",
 };
 const YAZI = ["Inter", "Roboto", "sans-serif"];
 const TR = [[25.6, 35.75], [44.85, 42.2]];
@@ -38,6 +38,11 @@ const halka = (dolu) => resim(56, (x, n) => {
   x.fillStyle = dolu ? R.kesin : "rgba(245,184,61,.22)"; x.fill();
   x.lineWidth = 5; x.strokeStyle = dolu ? "#fff" : R.aday; if (!dolu) x.setLineDash([11, 7.5]); x.stroke();
 });
+const yildiz = () => resim(64, (x, n) => {
+  x.beginPath();
+  for (let i = 0; i < 10; i++) { const r = i % 2 ? n * 0.19 : n * 0.42, t = (i * Math.PI) / 5 - Math.PI / 2; x.lineTo(n / 2 + r * Math.cos(t), n * 0.53 + r * Math.sin(t)); }
+  x.closePath(); x.lineJoin = "round"; x.lineWidth = 9; x.strokeStyle = "#fff"; x.stroke(); x.fillStyle = R.kayitli; x.fill();
+});
 const tarama = () => resim(32, (x, n) => {
   x.strokeStyle = R.yasak; x.lineWidth = 5; x.beginPath();
   for (const k of [-n, 0, n]) { x.moveTo(k - 4, n + 4); x.lineTo(k + n + 4, -4); }
@@ -63,6 +68,7 @@ function stil() {
       kapali: { type: "geojson", data: bosFC }, alan: { type: "geojson", data: bosFC },
       merkez: { type: "geojson", data: bosFC, cluster: true, clusterRadius: 34, clusterMaxZoom: 5 },
       ilce: { type: "geojson", data: bosFC }, ben: { type: "geojson", data: bosFC },
+      kayitli: { type: "geojson", data: bosFC },
     },
     layers: [
       { id: "zemin", type: "background", paint: { "background-color": R.deniz } },
@@ -103,15 +109,18 @@ function stil() {
       { id: "merkez", type: "symbol", source: "merkez", maxzoom: HALKA_BITIS, filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kesin"], 0]], layout: { "icon-image": "aday", "icon-size": 0.75, "icon-allow-overlap": true } },
       { id: "nokta", type: "symbol", source: "merkez", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kesin"], 1]], layout: { "icon-image": "kesin", "icon-size": 0.8, "icon-allow-overlap": true } },
       yazi("avlak-ad", "merkez", null, ["!", ["has", "point_count"]], 8.6, 13, "#FFE2A3", { "text-variable-anchor": ["center", "top", "bottom"], "text-radial-offset": 0.6 }),
+      { id: "kayitli", type: "symbol", source: "kayitli", layout: { "icon-image": "kayitli", "icon-size": 0.85, "icon-allow-overlap": true, "icon-ignore-placement": true } },
+      yazi("kayitli-ad", "kayitli", null, null, 8, 13, "#FFD3C0", { "text-variable-anchor": ["top", "bottom"], "text-radial-offset": 1.1 }),
     ],
   };
 }
 
-const DOKUN = ["kapali", "kapali-ad", "nokta", "kume", "merkez", "alan", "ilce"];
+const DOKUN = ["kayitli", "kapali", "kapali-ad", "nokta", "kume", "merkez", "alan", "ilce"];
 
 /**
- * Haritayı kurar; açılamazsa hata fırlatır. s: { kutu, avlaklar, kapali, ilceler, ilce, secili, avlakSec, kapaliSec, ilceSec, bosluk, kabaMi }
- * Dönen nesne: avlakGoster(id), kapaliGoster(id), sec(id), ilceGoster(id), adaylar(ac), benim(lat, lon, m), git(yer)
+ * Haritayı kurar; açılamazsa hata fırlatır. s: { kutu, avlaklar, kayitli, kapali, ilceler, ilce, secili, avlakSec, kapaliSec, ilceSec, bosluk, kabaMi, hareket, mesgul }
+ * mesgul(): yer seçerken true döner, dokunuşlar kart açmaz.
+ * Dönen nesne: kayitlilar(L), noktaGoster(lat, lon), merkez() → {lat, lon, z}, avlakGoster(id), kapaliGoster(id), sec(id), ilceGoster(id), adaylar(ac), benim(lat, lon, m), git(yer)
  */
 export async function kur(s) {
   const p = new Protocol();
@@ -129,6 +138,7 @@ export async function kur(s) {
   map.addControl(new AttributionControl({ compact: false, customAttribution: "© OpenStreetMap, Overture Maps" }));
   map.addImage("aday", halka(false), { pixelRatio: 2 });
   map.addImage("kesin", halka(true), { pixelRatio: 2 });
+  map.addImage("kayitli", yildiz(), { pixelRatio: 2 });
   map.addImage("tarama", tarama(), { pixelRatio: 2 });
   await new Promise((tamam, hata) => {
     const son = setTimeout(() => hata(new Error("Harita zamanında açılmadı")), 20000);
@@ -150,8 +160,10 @@ export async function kur(s) {
   kaynak("alan", alanlar(s.avlaklar));
   kaynak("merkez", merkezler(s.avlaklar));
   ilceVeri(s.ilce);
+  kaynak("kayitli", kayitliAvlaklar(s.kayitli || []));
 
   map.on("click", async (e) => {
+    if (s.mesgul && s.mesgul()) return;
     const { x, y } = e.point, k = 12;
     const L = map.queryRenderedFeatures([[x - k, y - k], [x + k, y + k]], { layers: DOKUN });
     // Alanın içine dokunmak yeterli; komşu alanın kenarı parmak payına girse de seçilmez
@@ -164,6 +176,7 @@ export async function kur(s) {
         const z = await map.getSource("merkez").getClusterExpansionZoom(f[0].properties.cluster_id);
         map.easeTo({ center: f[0].geometry.coordinates, zoom: z + 0.3 });
       } else if (kat.startsWith("kapali")) s.kapaliSec(f[0].properties.id);
+      else if (kat === "kayitli") s.avlakSec(f[0].properties.id);
       else if (kat === "ilce") s.ilceSec(f[0].properties.id);
       else {
         // Üst üste binen alanlarda merkezi dokunulan yere en yakın olan seçilir
@@ -179,12 +192,18 @@ export async function kur(s) {
     if (s.kabaMi) s.kabaMi(map.getZoom() >= AYRINTI_Z && !ic);
   };
   map.on("moveend", kaba);
+  if (s.hareket) map.on("move", s.hareket);
 
   const h = {
     map, sec,
     avlakGoster(id, ek) { const a = bul(id); if (!a) return; sec(id); cevre(a.lon, a.lat, yaricap(a) * 1.15, ek); },
     kapaliGoster(id) { const k = s.kapali.find((q) => q.id === id), X = k.sinir.map((q) => q[0]), Y = k.sinir.map((q) => q[1]); sigdir(Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)); },
     ilceGoster: ilceVeri,
+    kayitlilar(L) { kaynak("kayitli", kayitliAvlaklar(L)); },
+    noktaGoster(lat, lon, ek) { sec(""); cevre(lon, lat, 0.4, ek); },
+    // Dolgusuz ortalar: yer seçme artısı kutunun tam ortasında durur
+    ortala(lat, lon, z) { map.easeTo({ center: [lon, lat], zoom: Math.max(map.getZoom(), z), duration: 500 }); },
+    merkez() { const c = map.getCenter(); return { lat: c.lat, lon: c.lng, z: map.getZoom() }; },
     adaylar(ac) {
       const L = ac ? s.avlaklar : s.avlaklar.filter((a) => a.durum !== "aday");
       kaynak("alan", alanlar(L)); kaynak("merkez", merkezler(L));
@@ -198,7 +217,7 @@ export async function kur(s) {
     },
     git(yer) { map.fitBounds(yer === "antalya" ? ANTALYA : TR, { padding: 6, duration: 700 }); },
   };
-  if (s.secili) h.avlakGoster(s.secili, { duration: 0 });
+  if (s.secili && bul(s.secili)) h.avlakGoster(s.secili, { duration: 0 });
   else if (/^(ant|aln)/.test(s.ilce || "")) map.fitBounds(ANTALYA, { padding: 6, duration: 0 });
   return h;
 }
