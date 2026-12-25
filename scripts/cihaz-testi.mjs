@@ -15,12 +15,11 @@ const sh = (...a) => adb("shell", ...a).toString().trim();
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 const resim = (ad) => { const b = adb("exec-out", "screencap", "-p"); writeFileSync(`${cikti}/${ad}.png`, b); return b; };
 
-// Ekran görüntüsünde (8 bit RGB/RGBA PNG) verilen renge yakın piksellerin yüzdesi
-function oran(png, hex) {
+// Ekran görüntüsünü (8 bit RGB/RGBA PNG) piksellere açar
+function piksel(png) {
   const w = png.readUInt32BE(16), h = png.readUInt32BE(20), k = png[25] === 6 ? 4 : 3, P = [];
   for (let i = 8; i < png.length;) { const n = png.readUInt32BE(i); if (png.toString("latin1", i + 4, i + 8) === "IDAT") P.push(png.subarray(i + 8, i + 8 + n)); i += n + 12; }
-  const d = inflateSync(Buffer.concat(P)), s = w * k, o = new Uint8Array(s * h), hedef = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  let say = 0;
+  const d = inflateSync(Buffer.concat(P)), s = w * k, o = new Uint8Array(s * h);
   for (let y = 0; y < h; y++) {
     const f = d[y * (s + 1)];
     for (let x = 0; x < s; x++) {
@@ -28,16 +27,27 @@ function oran(png, hex) {
       const pa = Math.abs(b - c), pb = Math.abs(a - c), pc = Math.abs(a + b - 2 * c);
       o[y * s + x] = d[y * (s + 1) + 1 + x] + [0, a, b, (a + b) >> 1, pa <= pb && pa <= pc ? a : pb <= pc ? b : c][f];
     }
-    for (let x = 0; x < s; x += k) if (hedef.every((v, i) => Math.abs(o[y * s + x + i] - v) <= 6)) say++;
   }
+  return { w, h, k, o };
+}
+// Verilen renge yakın piksellerin yüzdesi
+function oran(png, hex) {
+  const { w, h, k, o } = piksel(png), hedef = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  let say = 0;
+  for (let i = 0; i < o.length; i += k) if (hedef.every((v, j) => Math.abs(o[i + j] - v) <= 6)) say++;
   return (100 * say) / (w * h);
 }
-// src/harita.js içindeki deniz ve kara renkleri ekranda görünmeli; ölçüm Türkiye ve Antalya görünümünde yapılır
+// Ekranın küçük bir örneğini günlüğe yazar (satır satır onaltılık renkler): görüntü dosyası indirilemeyince ne çizildiği anlaşılsın
+function ornek(png, n = 36) {
+  const { w, h, k, o } = piksel(png), a = w / n;
+  for (let y = 0; y < Math.floor(h / a); y++) console.log("ORNEK " + Array.from({ length: n }, (_, x) => { const i = (Math.floor((y + 0.5) * a) * w + Math.floor((x + 0.5) * a)) * k; return Buffer.from(o.subarray(i, i + 3)).toString("hex"); }).join(""));
+}
+// src/harita.js içindeki deniz (uzakta düz, yakında derinliğe göre iki koyu ton) ve kara renkleri ekranda görünmeli; ölçüm Türkiye ve Antalya görünümünde yapılır
 // Yavaş emülatörde çizim gecikebilir: 30 saniye boyunca denenir. Olmazsa ekranda ne olduğu yazılır.
 async function cizildi(ad) {
   let deniz = 0, kara = 0;
   for (const bitis = Date.now() + 30000; Date.now() < bitis; await bekle(2000)) {
-    const b = resim(ad); deniz = oran(b, "#CBE4EC"); kara = oran(b, "#FBFAF4");
+    const b = resim(ad); deniz = oran(b, "#CBE4EC") + oran(b, "#4E96B5") + oran(b, "#62A5C0"); kara = oran(b, "#FBFAF4");
     if (deniz > 5 && kara > 5) break;
   }
   console.log(`${ad}: deniz %${deniz.toFixed(1)}, kara %${kara.toFixed(1)}`);
@@ -139,6 +149,20 @@ console.log("Uçak modunda sonuç:", sonuc, "ms |", await u.js("navigator.userAg
 assert.match(sonuc, /^harita/, "harita motoru açılamadı, çizim haritaya düşüldü");
 await bekle(4000); await cizildi("1-turkiye");
 await u.js(`document.getElementById("mlan").click()`); await bekle(4000); await cizildi("2-antalya");
+assert.match(await u.js(`document.getElementById("mlruz").textContent`), /tahmini yok/, "internet yokken rüzgâr oynatılmamalı");
+// Uydu ve hibrit görünüm de internetsiz açılmalı: düz renkli kara kaybolur, yerine fotoğraf gelir
+await u.js(`(()=>{const g=(i)=>document.getElementById(i);g("mltam").click();g("mlkat").click();document.querySelector("[data-g=hibrit]").click();g("mlkat").click();return 1})()`);
+// Fotoğraf çizilmezse kara #6E6A52 kalır (ekranın %40'ı). Görünüm hiç değişmezse #FBFAF4 %30'dur; sistem çubukları da bu tona yakın, yaklaşık %10
+let foto, tamam = false;
+for (const bitis = Date.now() + 40000; Date.now() < bitis && !tamam; await bekle(2000)) {
+  foto = resim("2b-hibrit"); const duz = oran(foto, "#6E6A52"), acik = oran(foto, "#FBFAF4"); tamam = duz < 5 && acik < 15;
+  console.log(`Hibrit: düz kara %${duz.toFixed(1)}, açık kara %${acik.toFixed(1)}`);
+}
+if (!tamam) ornek(foto);
+assert.ok(tamam, "uydu görüntüsü çizilmedi");
+sh("input", "keyevent", "4"); await bekle(1000);
+assert.equal(await u.js(`document.getElementById("mlbox").classList.contains("tam")`), false, "geri tuşu tam ekranı kapatmalı");
+await u.js(`document.querySelector("[data-g=harita]").click()`);
 await u.js(`(()=>{const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change"));return 1})()`);
 await u.js(`document.querySelector('.avli[data-av="kemer"]').click()`); await bekle(5000); resim("3-kart");
 const kart = await u.js(`document.getElementById("avsheet").open&&document.getElementById("avsheet").textContent`);
@@ -183,5 +207,14 @@ assert.ok(yeniEkran, "arka planda yenilenmedi"); resim("7-widget-yenilendi");
 console.log("Uygulama kapalıyken yenilendi:", [...yeniEkran.matchAll(/text="([^"]+)" resource-id="com\.windpace[^"]*"/g)].map((x) => x[1]).join(" | "));
 sh("am", "start", "-n", PAKET + "/.MainActivity"); u = await ac();
 assert.equal(await u.js(GUNLUK), once, "widget günlüğü değiştirdi");
+// Haritadaki rüzgâr, gerçek tahmin servisiyle: yazı gelmeli ve çizgiler gerçekten hareket etmeli
+await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();location.hash="#harita";return 1})()`);
+const ruzgar = await dene("canlı rüzgâr", 120, () => u.js(`(()=>{const b=document.getElementById("mlruz");return !b.hidden&&!b.disabled&&b.textContent})()`));
+assert.match(ruzgar, /^Rüzgâr .*Saat \d\d:\d\d tahmini/);
+await u.js(`(()=>{const b=document.getElementById("mlruz");if(b.querySelector("svg[aria-label=Oynat]"))b.click();return 1})()`); // test telefonunda animasyonlar kapalı, elle başlatılır
+const izle = () => u.js(`(()=>{const c=document.querySelector("#mlmap canvas[aria-hidden=true]"),d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;let h=0,n=0;for(let i=3;i<d.length;i+=4)if(d[i]){n++;h=(h*31+i)|0}return n+":"+h})()`);
+await bekle(3000); const iz1 = await izle(); await bekle(1500); const iz2 = await izle(); resim("8-ruzgar");
+console.log("Rüzgâr gerçek tahminle:", ruzgar, "| çizim", iz1, iz2);
+assert.ok(parseInt(iz1) > 100 && iz1 !== iz2, "rüzgâr çizgileri hareket etmiyor");
 console.log("Dalga servisi:", await u.js(`(async()=>{const r=BR_REG.find(x=>x.id==="ant");try{const y=await fetch(BR_HAVA.adresler(r).deniz),t=await y.text();return y.status+" "+t.slice(0,300)+" … "+t.slice(-250)}catch(e){return String(e)}})()`));
 u.kapat();
