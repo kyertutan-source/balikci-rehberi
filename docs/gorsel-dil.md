@@ -17,6 +17,7 @@ Kaynak: `www/tema.css`, "Ortak görsel dil" bölümü. Beyaz zemin ve deniz mavi
 - Tür çizimi: `BR_REHBER.resim(id)` (`<img>` adresi) ya da tuvalde `BR_CIZIM.yuz(...)` (`www/data/balik-cizim.js`).
 - Av sahnesi: `BR_STIL.kur(tuval, id, ayar)` (`www/stil-sahne.js`), düğüm: `BR_DUGUM_SAHNE.kur(...)` (`www/dugum-sahne.js`).
 - Sahne görünmeyince ve üstünde pencere açıkken durur; azaltılmış harekette tek kare çizer.
+- Olta sende (av provası): kurallar `www/data/prova-motor.js` (çizimden bağımsız, `test/prova.test.mjs`), ekran `www/prova.js`. Açmak için `BR_PROVA.ac(teknik, türId)` ya da `data-prova` düğmesi. Dalga, rüzgâr ve türler gerçek tahmin ve takvimden, balığın yeri, gücü ve boyu temsilîdir; ekranda böyle yazar. Yavaş telefonda çözünürlük kendiliğinden düşer.
 - Bütün çizimler özgündür. Yeni tür eklenince çizimi de eklenmeli; `test/rehber.test.mjs` eksik çizimi yakalar.
 
 ## Bugün ve Deniz izi

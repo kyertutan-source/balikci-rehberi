@@ -509,6 +509,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 <link rel="stylesheet" href="karne.css">
 <link rel="stylesheet" href="rehber.css">
 <link rel="stylesheet" href="harita-arayuz.css">
+<link rel="stylesheet" href="prova.css">
 </head>
 <body>
 <script src="gorunum.js"></script>
@@ -904,6 +905,8 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 <script src="stil-sahne.js"></script>
 <script src="dugum-sahne.js"></script>
 <script src="simge.js"></script>
+<script src="data/prova-motor.js"></script>
+<script src="prova.js"></script>
 <script src="rehber.js"></script>
 <script src="data/turler-ek.js"></script>
 <script src="data/turler-ek2.js"></script>
@@ -1586,7 +1589,7 @@ function tekHtml(sp){
  const K=window.BR_TEKNIK?BR_TEKNIK.forSp(sp):{kiyi:[],tekne:[],ipucu:[]};
  const one=(t,i)=>`<details class="trf tek"${i===0?" open":""}><summary><span>${esc(t.ad)}</span></summary><div>${BR_REHBER.teknikSahne(t.id)}<h5>Takım</h5><p>${esc(t.takim)}</p><h5>Nasıl yapılır</h5><ol>${t.nasil.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${t.ipucu?`<p class="legend">İpucu: ${esc(t.ipucu)}</p>`:""}</div></details>`;
  const grp=(ad,L,yok)=>`<h4>${ad}</h4>${L.length?L.map(one).join(""):`<p class="legend">${yok}</p>`}`;
- return `${K.ipucu.length?`<div class="tekip"><b>${esc(sp.ad)} için ipuçları</b><ul>${K.ipucu.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${grp("Kıyıdan",K.kiyi,"Bu tür kıyıdan pek yakalanmaz.")}${grp("Tekne ve bottan",K.tekne,"Bu tür için tekne avı yaygın değil.")}`;
+ return `${BR_PROVA.turDugme(sp)}${K.ipucu.length?`<div class="tekip"><b>${esc(sp.ad)} için ipuçları</b><ul>${K.ipucu.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${grp("Kıyıdan",K.kiyi,"Bu tür kıyıdan pek yakalanmaz.")}${grp("Tekne ve bottan",K.tekne,"Bu tür için tekne avı yaygın değil.")}`;
 }
 function openSp(id,tab){
  const sp=SP.find(s=>s.id===id);if(!sp)return;
@@ -2765,6 +2768,9 @@ $("avlakl").onclick=e=>{const c=e.target.closest("[data-av]");if(c)showAvlak(c.d
 BR_DENIZE.kur({ymd,bolgeSec:pickRegion,gunes:(d,r)=>sun(d,r.lat,r.lon),gunAdi:d=>`${d.getDate()} ${MN[d.getMonth()]}, ${DNL[d.getDay()]}`,gunKisa:d=>DNL[d.getDay()],tarih:d=>`${d.getDate()} ${MN[d.getMonth()]}`,
  gunAcik:g=>{const[y,a,k]=g.split("-").map(Number),t=new Date();t.setHours(12,0,0,0);if(PRO||(new Date(y,a-1,k,12)-t)/864e5<FREE_DAYS-.5)return true;openPay();return false}});
 // Rehber (rehber.js): canlı sahneler, deniz okuma, düğümler, takım dolabı, aktif türler
+BR_PROVA.kur({esc,tur:SPX,resim:id=>BR_REHBER.resim(id),durum:sp=>status(sp,selDate())[0],hava:dayWx,deniz:()=>reg().su.includes("deniz"),oku:()=>lsg("brh-prova",{}),yaz:v=>lss("brh-prova",v),
+ yerZaman:()=>{const d=selDate();return reg().ad+", "+d.getDate()+" "+MN[d.getMonth()]},gunes:()=>{const r=reg(),s=sun(selDate(),r.lat,r.lon);return[dec(s.rise),dec(s.set)]},
+ sirali:()=>{const dt=selDate();return rankSp(reg(),dt,dayWx()).filter(x=>x.sp.su.includes("deniz")&&status(x.sp,dt)[0]==="ok")}});
 BR_REHBER.kur({esc,tur:SPX,turAc:id=>openSp(id),pro:()=>PRO,kilit:lockBox,oku:()=>lsg("brh-takim",[]),yaz:L=>lss("brh-takim",L),arama:()=>S.q,
  suTip:()=>{const r=reg();return r.su.includes("deniz")?"deniz":r.su[0]},yerZaman:()=>{const d=selDate();return reg().ad+", "+d.getDate()+" "+MN[d.getMonth()]},
  sirali:()=>{const dt=selDate();return rankSp(reg(),dt,dayWx()).filter(x=>status(x.sp,dt)[0]==="ok"&&match(x.sp))},
