@@ -14,9 +14,12 @@ public class ZeminPlugin extends Plugin {
 
     @PluginMethod
     public void sec(PluginCall call) {
-        int stil = Boolean.TRUE.equals(call.getBoolean("gece")) ? R.style.ZeminGece : R.style.ZeminAcik;
+        boolean gece = Boolean.TRUE.equals(call.getBoolean("gece")), acilis = Boolean.TRUE.equals(call.getBoolean("acilis"));
+        int stil = acilis ? R.style.ZeminAcilis : gece ? R.style.ZeminGece : R.style.ZeminAcik;
+        int renk = acilis ? R.color.acilis_zemin : gece ? R.color.zemin_gece : R.color.zemin_acik;
         getBridge().executeOnMainThread(() -> {
             getActivity().getTheme().applyStyle(stil, true);
+            getBridge().getWebView().setBackgroundColor(getContext().getColor(renk));
             call.resolve();
         });
     }

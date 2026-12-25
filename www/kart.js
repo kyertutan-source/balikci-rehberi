@@ -22,8 +22,12 @@
   function logo(c, x, y, k) {
     const L = window.BR_LOGO; if (!L) return;
     c.save(); c.translate(x, y); c.scale(k, k);
-    L.balik.forEach((d, i) => { c.fillStyle = L.balikRenk[i]; c.fill(new Path2D(d)); });
-    c.fillStyle = "#fff"; c.beginPath(); c.arc(L.goz[0], L.goz[1], 10, 0, 7); c.fill();
+    // Uygulama simgesiyle aynı: yuvarlatılmış lacivert kare içinde balık
+    const z = c.createLinearGradient(0, 0, 0, 512); z.addColorStop(0, L.zemin[0]); z.addColorStop(1, L.zemin[1]);
+    c.fillStyle = z; c.beginPath(); c.roundRect(0, 0, 512, 512, 116); c.fill();
+    const g = c.createLinearGradient(...L.yon); L.sedef.forEach(([o, r]) => g.addColorStop(o, r));
+    c.fillStyle = g; c.fill(new Path2D(L.balik));
+    c.fillStyle = L.gozRenk; c.beginPath(); c.arc(...L.goz, 0, 7); c.fill();
     c.restore();
   }
   // Fotoğraf yoksa: logodaki derinlik halkaları, ortasında türün çizimi

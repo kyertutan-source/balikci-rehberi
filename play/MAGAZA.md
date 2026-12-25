@@ -6,18 +6,22 @@ Play Console › Büyüme › Mağazadaki varlık › Ana mağaza kaydı bölüm
 Balıkçının Rehberi
 
 ## Kısa açıklama (en fazla 80 karakter)
-Bugün gidilir mi? 112 tür, avlak haritası, hava, deniz durumu ve av günlüğü
+Bugün gidilir mi? Canlı deniz sahnesi, avlak haritası, 112 tür ve av günlüğü
 
 ## Tam açıklama
 Nereye gideyim, ne zaman çıkayım, neyi avlayayım? Balıkçının Rehberi; hava, dalga, ay ve sezonu birlikte değerlendirir, günün neden iyi ya da kötü olduğunu açıkça söyler.
 
 BUGÜN
-• Günün av puanı ve nedenleri
-• "Bugün gidilir mi?" sorusuna tek sözle cevap: Uygun, Orta ya da Zayıf. Nedeni, türü, yemi ve saati yanında yazar
+• "Bugün gidilir mi?" sorusuna tek sözle cevap, nedeniyle
+• 24 saatlik kadranda günün iyi saatleri
 • Rüzgar, hamle, dalga, yağış, gün doğumu ve batımı, ay evresi
-• Uyarılar: kuvvetli lodos ve poyraz, yüksek dalga, ölü dalga, gök gürültüsü, sis, don
-• Saatlik, 10 günlük tahmin ve 30 günlük ay takvimi
-• Gelgit bilgisi: Antalya kıyısında hesaplanan saatler, diğer kıyılarda bölgenin yaklaşık su farkı
+• Uyarılar: kuvvetli lodos ve poyraz, yüksek dalga, gök gürültüsü, sis, don
+
+DENİZ
+• Denizin o saatki hâli hareketli sahnede: dalga ve balıkçı aynı ölçekte çizilir. Sahne tahminden çizilir, kamera görüntüsü değildir
+• Saati kaydır, günün nasıl değişeceğini izle
+• Dalga, rüzgâr dalgası, basınç, deniz seviyesi grafikleri ve 7 günlük dalga
+• Gelgit saatleri: Ege ve Akdeniz kıyısı
 
 AV PLANLAYICI
 • Çevrendeki ilçelerin önümüzdeki 3 gününü karşılaştırır
@@ -32,17 +36,15 @@ AV PLANLAYICI
 • Adım adım tarifler
 
 HARİTA
-• Tam ekran harita: Harita, Uydu ya da Hibrit görünüm, internetsiz de açılır. Ayrıntılı kıyı ve yakın uydu görüntüsü şimdilik Antalya'da
-• O saatin rüzgâr tahmini haritada akar (internet gerekir)
-• Derinlik katmanı: denize dokun, yaklaşık derinliği gör. Kıyıya yakın yerlerde kaba tahmindir, seyir için kullanılmaz
-• 167 avlak: 88'inin kaynağı kartında yazar. Kalan 79'unun yeri yaklaşıktır, kaynağı yoktur; uygulama bunu açıkça belirtir
-• Sınırı bilinen avcılığa kapalı alanlar haritada çizili
+• Harita, Uydu ya da Hibrit görünüm, internetsiz de açılır. En ayrıntılı uydu görüntüsü Antalya'da
+• Renkli derinlik: denize dokun, yaklaşık aralığı gör. Kıyıya yakın yerlerde kaba tahmindir, seyir için kullanılmaz
+• Rüzgâr tahmini haritada akar: şimdi, +3, +6 saat ve sabah (internet gerekir)
+• 167 avlak: 88'inin kaynağı kartında yazar. Kalan 79'unun yeri yaklaşıktır, kaynağı yoktur; uygulama bunu belirtir
+• Sınırı bilinen avcılığa kapalı alanlar çizili
 • Bilinmeyen bilgi tahminle doldurulmaz, "Bilinmiyor" yazar
-• Yakınımda: yemci, av bayisi, hastane ve eczaneyi Google Haritalar'da bul
 
 KENDİ AVLAKLARIN
-• Avlağını haritada işaretle; türlerini ve notunu ekle
-• Kayıtlı avlağın için bugün ve sonraki 3 günün kararını gör
+• Avlağını haritada işaretle, bugün ve sonraki 3 günün kararını gör
 • Avlakların telefonunda saklanır, bize ya da hava servisine gönderilmez; yedek dosyana eklenir
 
 ANA EKRAN WIDGET'I
@@ -51,12 +53,15 @@ ANA EKRAN WIDGET'I
 
 AV GÜNLÜĞÜ
 • Avlarını yer, saat, yem, hava ve fotoğrafla kaydet
-• Av karnesi: kayıtlarında hangi saat, yem, rüzgar ve ay evresi öne çıkıyor, türlerin en büyüğü hangisi
+• Deniz izi: saatini yazdığın avın dalgası ve rüzgarı kaydına işlenir; benzer bir deniz gelirken Bugün ekranında görürsün
+• Av karnesi: kayıtlarında hangi saat, yem ve rüzgar öne çıkıyor
 • Paylaşım kartı: avını tek resim olarak paylaş; avlağının adı ve bölgesi karta yazılmaz
 • Kayıtların yalnızca telefonunda saklanır; fotoğraflarıyla yedek al, geri yükle
 
 REHBER
-• Çizimli düğümler, ekipman listesi, havaya göre kıyafet, güvenlik ve ilk yardım
+• Olta sende: şamandıra, spin, yemli dip ve zoka provası. Oltayı sen at, vuruşu hisset, tasmayı vur
+• 20 hareketli avlanma sahnesi, deniz okuma, adım adım bağlanan düğümler
+• Takım dolabı, ekipman listesi, havaya göre kıyafet, güvenlik ve ilk yardım
 
 Hesap açman gerekmez, reklam yoktur.
 
@@ -73,17 +78,17 @@ Spor (alternatif: Yaşam tarzı). Etiketler: balıkçılık, hava durumu, harita
 ## Görseller
 - Uygulama simgesi (512×512): `ikon-512.png` (`scripts/ikon.mjs` üretir)
 - Öne çıkan görsel (1024×500): `tanitim-1024x500.png`
-- Telefon ekran görüntüleri (1080×1920, 8 adet): `ekran/` klasörü. Sıra: açılış, bugün, plan, harita, avlak kartı, karşılaştırma, tür puanı, türler.
+- Telefon ekran görüntüleri (1080×1920, 8 adet): `ekran/` klasörü. Sıra: bugün, deniz, olta, harita, avlak, rehber, grafik, tür.
 
-Not: Ekran görüntüleri örnek hava verisiyle alındı; haritada rüzgâr bu yüzden kapalı. Tür fotoğrafları uygulama çalışırken Wikimedia'dan geldiği için burada çizim görünüyor; istersen telefonundan gerçek fotoğraflı ekranlar alıp değiştirebilirsin.
+Not: Ekran görüntüleri örnek hava verisiyle alındı. Tür fotoğrafları uygulama çalışırken Wikimedia'dan geldiği için burada çizim görünüyor; istersen telefonundan gerçek fotoğraflı ekranlar alıp değiştirebilirsin.
 
 ## Sürüm notları (en fazla 500 karakter)
-Yepyeni görünüm, logo ve açılış.
-• Tam ekran harita: akan rüzgâr, uydu, derinlik
-• 167 avlak, 88'i kaynaklı
-• Kendi avlaklarını kaydet, avlakları karşılaştır
-• "Bugün gidilir mi?" önerisi, nedeniyle
-• Av karnesi ve paylaşım kartı
-• Gelgit bilgisi ve ana ekran widget'ı
-• Tarif sayfasında kaydırma düzeltildi
-Hata ve önerilerini bize yaz.
+Yeni logo ve açılış. Uygulama baştan sona yenilendi.
+• Deniz ekranı: dalga ve rüzgâr tahmini hareketli sahnede, saat saat
+• Bugün: 24 saatlik kadran ve tek sözlük karar
+• Olta sende: oltayı kendin at, dene
+• 20 hareketli avlanma sahnesi, deniz okuma, düğümler
+• Haritada renkli derinlik ve bütün kıyılarda uydu
+• Deniz izi: avının denizi kaydına işlenir
+• Takım dolabı ve gece görünümü
+Günlüğün ve avlakların olduğu gibi kalır.
