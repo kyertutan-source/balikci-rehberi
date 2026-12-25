@@ -37,10 +37,10 @@ function oran(png, hex) {
   for (let i = 0; i < o.length; i += k) if (hedef.every((v, j) => Math.abs(o[i + j] - v) <= 6)) say++;
   return (100 * say) / (w * h);
 }
-// Renkli derinlik açık maviden laciverte gider: mavisi kırmızısından belirgin fazla olan piksellerin yüzdesi
-function mavi(png) {
+// Renkli derinliğin derin uçtaki moru: kırmızısı yeşilinden fazla koyu mavi. Arayüzde ve verisiz denizde bu ton yok, katman çizilmezse yok olur (piksel yüzdesi)
+function derinMor(png) {
   const { w, h, k, o } = piksel(png); let say = 0;
-  for (let i = 0; i < o.length; i += k) if (o[i + 2] - o[i] > 45) say++;
+  for (let i = 0; i < o.length; i += k) if (o[i] > o[i + 1] && o[i + 2] - o[i] > 35 && o[i + 2] < 160) say++;
   return (100 * say) / (w * h);
 }
 // Ekranın küçük bir örneğini günlüğe yazar (satır satır onaltılık renkler): görüntü dosyası indirilemeyince ne çizildiği anlaşılsın
@@ -53,11 +53,12 @@ function ornek(png, n = 36) {
 async function cizildi(ad) {
   let deniz = 0, kara = 0;
   for (const bitis = Date.now() + 30000; Date.now() < bitis; await bekle(2000)) {
-    const b = resim(ad); deniz = mavi(b); kara = oran(b, "#FBFAF4");
-    if (deniz > 12 && kara > 5) break;
+    const b = resim(ad); deniz = derinMor(b); kara = oran(b, "#FBFAF4");
+    if (deniz > 1 && kara > 5) break;
   }
   console.log(`${ad}: deniz %${deniz.toFixed(1)}, kara %${kara.toFixed(1)}`);
-  if (deniz > 12 && kara > 5) return;
+  if (deniz > 1 && kara > 5) return;
+  ornek(resim(ad));
   console.log("Öndeki pencere:", sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'"));
   console.log("Yanıt vermeyen ya da çöken:", sh("logcat -d | grep -E 'ANR in|FATAL EXCEPTION|Render process.*(gone|crash)' | tail -10; true"));
   assert.fail(`${ad}: harita çizilmemiş`);

@@ -19,6 +19,7 @@ export { hex, yer, gecis } from "./derinlik-renk.js";
 export { svg } from "./simge.js";
 // Haritada çizgisi ve ölçekte yazısı olan derinlikler; scripts/harita/derinlik.py ile aynıdır
 export const ESIK = [0, 20, 50, 100, 200, 500, 1000, 2000];
+const VERISIZ = "#2B4C85"; // renkli derinlik açıkken verinin dışında kalan deniz: düz mavi
 const SIG = hex(4); // renkli derinlikte kıyının dibinde kalan ton
 const DENIZ_FOTO = "#081230", KARA_FOTO = "#6E6A52"; // uydu görüntüsünün olmadığı yerde görünen düz renkler
 const YAZI = ["Archivo", "Roboto", "sans-serif"];
@@ -234,7 +235,7 @@ export async function kur(s) {
     // Renk sönene kadar katman açık kalır, sonra karo hazırlamasın diye kapanır
     sonme = setTimeout(() => goster(DERIN_RENK.filter((id) => !(derin && (id === "d-renk-foto") === foto)), false), 950);
     goster(YOLLAR, gor !== "uydu"); goster(ADLAR, gor !== "uydu"); goster(ALTLIK, !foto);
-    for (const id of ["zemin", "an-deniz"]) map.setPaintProperty(id, id === "zemin" ? "background-color" : "fill-color", foto ? DENIZ_FOTO : derin ? ["interpolate", ["linear"], ["zoom"], 7, R.deniz, 8.5, SIG] : R.deniz);
+    for (const id of ["zemin", "an-deniz"]) map.setPaintProperty(id, id === "zemin" ? "background-color" : "fill-color", foto ? DENIZ_FOTO : derin ? ["interpolate", ["linear"], ["zoom"], 6, VERISIZ, 8.5, SIG] : R.deniz);
     map.setPaintProperty("tr-kara", "fill-color", foto ? KARA_FOTO : R.kara); map.setPaintProperty("tr-su", "fill-color", foto ? DENIZ_FOTO : R.su);
     for (const [id, renk] of asil) { map.setPaintProperty(id, "text-color", foto ? F.metin : renk); map.setPaintProperty(id, "text-halo-color", foto ? F.hale : R.hale); }
     const kr = ["case", ["==", ["get", "kaynakli"], 1], foto ? F.kesin : R.kesin, foto ? F.aday : R.aday];
