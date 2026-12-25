@@ -1,12 +1,13 @@
 // Avlaklar: Türkiye genelinde bilinen kıyı ve iç su av noktaları.
-// Konumlar yaklaşıktır ve kaynağı kayıtlı değildir; bu yüzden hepsi "aday" durumundadır ve
+// Bu dosyadakilerin konumu yaklaşıktır ve kaynağı kayıtlı değildir; bu yüzden hepsi "aday" durumundadır ve
 // uygulamada "Yaklaşık konum, doğrulanmadı" etiketiyle gösterilir. Kaynağı bulunmadan durum değiştirilmez.
+// Kaynaklı avlaklar avlaklar-kaynakli.js dosyasındadır ve listenin başına eklenir.
 // Her nokta: [id, bölge id, ad, enlem, boylam, tip, [türler], not]
 (function () {
   "use strict";
   const TIP = {
     mendirek: "Mendirek", iskele: "İskele", burun: "Burun ve kayalık", kumsal: "Kumsal",
-    agiz: "Nehir ağzı", gol: "Göl kıyısı", baraj: "Baraj", akarsu: "Akarsu", sig: "Tekne: sığlık", liman: "Liman ve barınak",
+    agiz: "Nehir ağzı", gol: "Göl kıyısı", baraj: "Baraj", akarsu: "Akarsu", sig: "Tekne: sığlık", liman: "Liman ve barınak", tekne: "Tekneden av",
   };
   const L = [
     // İstanbul ve Marmara
@@ -49,15 +50,13 @@
     // Akdeniz
     ["kas", "ant_kas", "Kaş kayalıkları", 36.2, 29.64, "burun", ["sargoz", "akya", "aslan", "sarikuyruk", "tekir", "sokar"], "Derin ve berrak; aslan balığı avla."],
     ["kekova", "ant_demre", "Kekova çevresi", 36.19, 29.86, "sig", ["sargoz", "akya", "aslan"], "Koruma alanı kurallarına uy."],
-    ["finike", "ant_finike", "Finike limanı mendireği", 36.29, 30.15, "mendirek", ["levrek", "sargoz", "lambuka", "aslan"], "Mendirek dışı açık su."],
     ["kemer", "ant_kemer", "Kemer marina mendireği", 36.6, 30.57, "mendirek", ["levrek", "sargoz", "akya", "lambuka", "aslan", "iskarmoz"], "Akşamüstü spin; derin kıyı."],
     ["beldibi", "ant_kemer", "Beldibi kayalıkları", 36.71, 30.57, "burun", ["sargoz", "akya", "kalamar"], "Kayalık ve derin."],
-    ["konyaalti", "ant", "Konyaaltı plajı ve Boğaçay ağzı", 36.86, 30.63, "agiz", ["levrek", "cipura", "akya", "lufer", "yaladerma"], "Çay ağzında yağmur sonrası levrek."],
-    ["antalyaliman", "ant", "Antalya limanı dış mendirek", 36.835, 30.61, "mendirek", ["akya", "lambuka", "levrek", "sargoz"], "Akya ve lambuka için bilinen nokta."],
-    ["lara", "ant_lara", "Lara falezleri", 36.85, 30.79, "burun", ["sargoz", "akya", "levrek"], "Yüksek kayalık; güvenli inişi seç."],
-    ["aksu", "ant_serik", "Aksu Çayı ağzı", 36.83, 30.91, "agiz", ["levrek", "cipura", "kefal", "mavi_yengec"], "Bulanık su ve akıntı hattı."],
-    ["kopru", "ant_serik", "Köprüçay ağzı (Belek)", 36.83, 31.17, "agiz", ["levrek", "kefal", "akya"], "Kumluk ve nehir ağzı."],
-    ["manavgat", "ant_manavgat", "Manavgat Irmağı ağzı", 36.74, 31.48, "agiz", ["levrek", "kefal", "cipura", "mavi_yengec"], "Nehrin denize döküldüğü kum dili."],
+    ["antalyaliman", "ant", "Antalya limanı dış mendirek", 36.829, 30.6112, "mendirek", ["akya", "lambuka", "levrek", "sargoz"], "Akya ve lambuka için bilinen nokta."],
+    ["lara", "ant_lara", "Lara falezleri", 36.8525, 30.7904, "burun", ["sargoz", "akya", "levrek"], "Yüksek kayalık; güvenli inişi seç."],
+    ["aksu", "ant_serik", "Aksu Çayı ağzı", 36.8539, 30.9214, "agiz", ["levrek", "cipura", "kefal", "mavi_yengec"], "Bulanık su ve akıntı hattı."],
+    ["kopru", "ant_serik", "Köprüçay ağzı (Belek)", 36.8293, 31.1723, "agiz", ["levrek", "kefal", "akya"], "Kumluk ve nehir ağzı."],
+    ["manavgat", "ant_manavgat", "Manavgat Irmağı ağzı", 36.7368, 31.494, "agiz", ["levrek", "kefal", "cipura", "mavi_yengec"], "Nehrin denize döküldüğü kum dili."],
     ["side", "ant_manavgat", "Side antik limanı", 36.767, 31.385, "burun", ["sargoz", "levrek", "kalamar"], "Kayalık yarımada ucu."],
     ["alanya", "aln", "Alanya iskele ve kale altı", 36.535, 32.0, "burun", ["sargoz", "akya", "lambuka", "aslan", "sokar", "balon"], "Kale kayalıkları derin."],
     ["gazipasa", "ant_gazipasa", "Gazipaşa kıyıları", 36.27, 32.3, "burun", ["sargoz", "akya", "levrek"], "Sakin kayalık."],
@@ -106,9 +105,7 @@
   // Aday kayıt iğneyle değil, bu yarıçapta (km) alanla çizilir. Antalya'daki 14 kaydın denetiminde ölçülen
   // en büyük kayma 2,8 km (Aksu Çayı ağzı); gerçek yer alanın dışında da olabilir ve kart bunu söyler.
   const ADAY_KM = 3;
-  // Kaynaklanan kayda eklenecek alanlar: durum "kaynakli" | "sahada", hassas "nokta" | "yakin" | "bolge",
-  // kaynak {ad, url}, yasal {d, kaynak}, bilgi {kiyi|dip|derinlik|...: {d, kaynak}}, turKaynak {ad, url}.
-  const A = L.map(([id, reg, ad, lat, lon, tip, tur, not]) => ({ id, reg, ad, lat, lon, tip, tur, not, durum: "aday", hassas: "bolge", km: ADAY_KM }));
+  const A = (window.BR_KAYNAKLI || []).concat(L.map(([id, reg, ad, lat, lon, tip, tur, not]) => ({ id, reg, ad, lat, lon, tip, tur, not, durum: "aday", hassas: "bolge", km: ADAY_KM })));
   const DURUM = { aday: "Yaklaşık konum, doğrulanmadı" };
   window.BR_AVLAK = { L: A, TIP, DURUM };
 })();

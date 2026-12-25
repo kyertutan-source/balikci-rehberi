@@ -12,6 +12,7 @@ const YAZI = ["Inter", "Roboto", "sans-serif"];
 const TR = [[25.6, 35.75], [44.85, 42.2]];
 const ANTALYA = [[29.25, 35.95], [32.65, 37.0]];
 const AYRINTI_Z = 11;
+const KAYNAK_RENK = ["case", ["==", ["get", "kaynakli"], 1], R.kesin, R.aday]; // kaynaklı alan turkuaz, aday alan sarı
 const HALKA_BITIS = 8; // buradan sonra halka simgesi yerine gerçek ölçekli alan çizilir
 const bosFC = { type: "FeatureCollection", features: [] };
 
@@ -33,10 +34,10 @@ function resim(n, ciz) {
   const x = c.getContext("2d"); ciz(x, n);
   return x.getImageData(0, 0, n, n);
 }
-const halka = (dolu) => resim(56, (x, n) => {
+const halka = (dolu, renk = R.aday) => resim(56, (x, n) => {
   x.beginPath(); x.arc(n / 2, n / 2, n / 2 - 6, 0, 7);
-  x.fillStyle = dolu ? R.kesin : "rgba(245,184,61,.22)"; x.fill();
-  x.lineWidth = 5; x.strokeStyle = dolu ? "#fff" : R.aday; if (!dolu) x.setLineDash([11, 7.5]); x.stroke();
+  x.fillStyle = dolu ? R.kesin : renk + "38"; x.fill();
+  x.lineWidth = 5; x.strokeStyle = dolu ? "#fff" : renk; if (!dolu) x.setLineDash([11, 7.5]); x.stroke();
 });
 const yildiz = () => resim(64, (x, n) => {
   x.beginPath();
@@ -90,8 +91,8 @@ function stil() {
       cizgi("an-falez", "antalya", "falez", R.falez, zum(12, 1, 16, 3), { minzoom: 12 }),
       { id: "an-yapi", type: "fill", ...an, "source-layer": "yapi", filter: ["==", ["geometry-type"], "Polygon"], paint: { "fill-color": R.yapi } },
       cizgi("an-yapi-c", "antalya", "yapi", R.yapi, zum(12, 1, 16, 5), { minzoom: 12, filter: ["==", ["geometry-type"], "LineString"] }),
-      { id: "alan", type: "fill", source: "alan", minzoom: HALKA_BITIS, paint: { "fill-color": R.aday, "fill-opacity": 0.13 } },
-      { id: "alan-c", type: "line", source: "alan", minzoom: HALKA_BITIS, paint: { "line-color": R.aday, "line-width": 2, "line-dasharray": [3, 2] } },
+      { id: "alan", type: "fill", source: "alan", minzoom: HALKA_BITIS, paint: { "fill-color": KAYNAK_RENK, "fill-opacity": 0.13 } },
+      { id: "alan-c", type: "line", source: "alan", minzoom: HALKA_BITIS, paint: { "line-color": KAYNAK_RENK, "line-width": 2, "line-dasharray": [3, 2] } },
       { id: "alan-sec", type: "line", source: "alan", minzoom: HALKA_BITIS, filter: ["==", ["get", "id"], ""], paint: { "line-color": "#fff", "line-width": 3 } },
       { id: "kapali", type: "fill", source: "kapali", paint: { "fill-pattern": "tarama", "fill-opacity": 0.6 } },
       { id: "kapali-c", type: "line", source: "kapali", paint: { "line-color": R.yasak, "line-width": 2 } },
@@ -106,7 +107,7 @@ function stil() {
       yazi("an-yer", "antalya", "yer", null, 12, 12, R.metin2),
       yazi("kapali-ad", "kapali", null, null, 9, 13, R.yasak, { "text-field": ["concat", "Yasak: ", ["get", "ad"]], "text-allow-overlap": true, "text-offset": [0, 1.8] }, { "text-color": "#FFC9C6", "text-halo-width": 2.5 }),
       { id: "kume", type: "symbol", source: "merkez", maxzoom: HALKA_BITIS, filter: ["has", "point_count"], layout: { "icon-image": "aday", "icon-size": 1.25, "icon-allow-overlap": true, "text-field": ["to-string", ["get", "point_count"]], "text-font": YAZI, "text-size": 13, "text-allow-overlap": true }, paint: { "text-color": "#fff", "text-halo-color": R.deniz, "text-halo-width": 1.4 } },
-      { id: "merkez", type: "symbol", source: "merkez", maxzoom: HALKA_BITIS, filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kesin"], 0]], layout: { "icon-image": "aday", "icon-size": 0.75, "icon-allow-overlap": true } },
+      { id: "merkez", type: "symbol", source: "merkez", maxzoom: HALKA_BITIS, filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kesin"], 0]], layout: { "symbol-sort-key": ["get", "kaynakli"], "icon-image": ["case", ["==", ["get", "kaynakli"], 1], "kaynakli", "aday"], "icon-size": 0.75, "icon-allow-overlap": true } },
       { id: "nokta", type: "symbol", source: "merkez", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kesin"], 1]], layout: { "icon-image": "kesin", "icon-size": 0.8, "icon-allow-overlap": true } },
       yazi("avlak-ad", "merkez", null, ["!", ["has", "point_count"]], 8.6, 13, "#FFE2A3", { "text-variable-anchor": ["center", "top", "bottom"], "text-radial-offset": 0.6 }),
       { id: "kayitli", type: "symbol", source: "kayitli", layout: { "icon-image": "kayitli", "icon-size": 0.85, "icon-allow-overlap": true, "icon-ignore-placement": true } },
@@ -137,6 +138,7 @@ export async function kur(s) {
   map.addControl(new NavigationControl({ showCompass: false }), "top-right");
   map.addControl(new AttributionControl({ compact: false, customAttribution: "© OpenStreetMap, Overture Maps" }));
   map.addImage("aday", halka(false), { pixelRatio: 2 });
+  map.addImage("kaynakli", halka(false, R.kesin), { pixelRatio: 2 });
   map.addImage("kesin", halka(true), { pixelRatio: 2 });
   map.addImage("kayitli", yildiz(), { pixelRatio: 2 });
   map.addImage("tarama", tarama(), { pixelRatio: 2 });

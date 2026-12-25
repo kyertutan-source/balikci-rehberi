@@ -165,7 +165,7 @@ h4{margin:0 0 6px;font:700 18px/1.1 Inter,system-ui,sans-serif;color:var(--hd)}
 #mlbox .maplibregl-ctrl-attrib{background:rgba(7,26,44,.8);color:#A9BDCD;font-size:11px}
 .hlej{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 18px;font-size:13px;color:var(--mut)}
 .hlej span{display:flex;align-items:center;gap:6px}.hlej i{flex:none;width:16px;height:16px;border-radius:50%;box-sizing:border-box}
-.hlej .a{border:2px dashed #9A6700;background:rgba(245,184,61,.25)}.hlej .y{border:1.5px solid #C4302B;border-radius:3px;background:repeating-linear-gradient(135deg,#C4302B 0 2px,transparent 2px 5px)}.hlej .i{width:9px;height:9px;background:#4E6377}
+.hlej .k{border:2px dashed #0B7F77;background:rgba(46,211,198,.25)}.hlej .a{border:2px dashed #9A6700;background:rgba(245,184,61,.25)}.hlej .y{border:1.5px solid #C4302B;border-radius:3px;background:repeating-linear-gradient(135deg,#C4302B 0 2px,transparent 2px 5px)}.hlej .i{width:9px;height:9px;background:#4E6377}
 #avsheet{position:fixed;inset:auto 0 0 0;z-index:25;width:100%;max-width:640px;margin:0 auto;border:0;border-radius:22px 22px 0 0;padding:0 16px calc(96px + env(safe-area-inset-bottom));background:var(--card);color:var(--ink);max-height:46vh;overflow-y:auto;opacity:.999;/* tam opak olunca bazı Chromium sürümleri haritanın üst şeridini çizmiyor */overscroll-behavior:contain;box-shadow:0 -6px 24px rgba(0,0,0,.18);box-sizing:border-box}
 #avsheet.tam{max-height:calc(100vh - 80px - env(safe-area-inset-top))}
 #avsheet:focus{outline:none}
@@ -581,9 +581,9 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 </header>
 
 <section id="rmenu" class="band"><div class="wrap"><div class="over">Bilgi ve araçlar</div><h2>Rehber</h2><div class="tiles"><a href="#tani"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3"/></svg><span>Fotoğraftan tür tanıma</span></a><a href="#safety"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6L12 3z"/></svg><span>Güvenlik ve ilk yardım</span></a><a href="#wear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3.5 6 5.5 10 8 9v12h8V9l2.5 1 2-4L16 3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></svg><span>Kıyafet önerisi</span></a><a href="#knots"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-3 2.5-5 5-5s4 2 3 5-2 5 1 5 5-2 9-5"/><circle cx="8" cy="12" r="2.5"/></svg><span>Düğümler</span></a><a href="#gear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Ekipman listesi</span></a><a href="#rules"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6h5L5 8zM19 8l-2.5 6h5L19 8z"/></svg><span>Kurallar ve yasaklar</span></a><a href="#ayar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Ayarlar ve Pro</span></a></div></div></section>
-<section id="harita" class="band"><div class="wrap"><div class="over" id="regcount">Bölgeler</div><h2>Avlak haritası</h2><p class="sub">88 avlağın yeri yaklaşıktır ve henüz doğrulanmadı. Bu yüzden iğne değil, alan görürsün. Bir alana dokun, bilgi kartı açılsın.</p>
+<section id="harita" class="band"><div class="wrap"><div class="over" id="regcount">Bölgeler</div><h2>Avlak haritası</h2><p class="sub" id="avsay">Avlakların yeri yaklaşıktır. Bu yüzden iğne değil, alan görürsün. Bir alana dokun, bilgi kartı açılsın.</p>
 <div id="mlbox" hidden><div id="mlmap"></div><div class="mlb"><button type="button" id="mltr">Türkiye</button><button type="button" id="mlan">Antalya</button><button type="button" id="mlad" aria-pressed="true">Avlaklar</button></div><button type="button" id="mlben" aria-label="Konumumu göster"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><p class="mln" id="mln" role="status" hidden></p><button type="button" id="mlbas">+ Avlağımı ekle</button><svg id="mlart" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 3v14M23 29v14M3 23h14M29 23h14" stroke="#071A2C" stroke-width="6" stroke-linecap="round"/><path d="M23 3v14M23 29v14M3 23h14M29 23h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="23" r="2.6" fill="#FF9466" stroke="#fff"/></svg><div id="mlyer" role="group" aria-label="Avlağının yerini seç"><div id="yerm" role="status"></div><div class="row"><button type="button" id="yervaz">Vazgeç</button><button type="button" id="yerkoy">Buraya koy</button></div></div></div>
-<div class="hlej" id="hlej" hidden><span><i class="ben">★</i>Kendi avlağın</span><span><i class="a"></i>Yaklaşık avlak alanı</span><span><i class="y"></i>Avcılığa kapalı alan</span><span><i class="i"></i>İlçe: dokun, havası seçilsin</span><span>Çizili olmayan başka yasak alanlar da var. Ayrıntılı kıyı şimdilik yalnız Antalya'da.</span></div>
+<div class="hlej" id="hlej" hidden><span><i class="ben">★</i>Kendi avlağın</span><span><i class="k"></i>Kaynaklı avlak</span><span><i class="a"></i>Yaklaşık avlak alanı, doğrulanmadı</span><span><i class="y"></i>Avcılığa kapalı alan</span><span><i class="i"></i>İlçe: dokun, havası seçilsin</span><span>Çizili olmayan başka yasak alanlar da var. Ayrıntılı kıyı şimdilik yalnız Antalya'da.</span></div>
 <div id="benim"></div>
 <div id="mapslot"></div></div><dialog id="avsheet" tabindex="-1" aria-labelledby="avad"></dialog></section>
 <nav id="nav" class="band" aria-label="Bölümler"><div class="scroll">
@@ -876,6 +876,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 <script src="data/dugumler.js"></script>
 <script src="data/turler-ek.js"></script>
 <script src="data/turler-ek2.js"></script>
+<script src="data/avlaklar-kaynakli.js"></script>
 <script src="data/avlaklar.js"></script>
 <script src="data/kapali.js"></script>
 <script src="data/skor.js"></script>
@@ -1632,6 +1633,8 @@ const avDurum=a=>MY.includes(a)?"Kendi avlağın":BR_AVLAK.DURUM[a.durum]||"";
 const avDurumH=a=>avDurum(a)?`<span class="avdur">${esc(avDurum(a))}</span>`:"";
 const avlakBul=id=>MY.find(x=>x.id===id)||window.BR_AVLAK&&BR_AVLAK.L.find(x=>x.id===id);
 const avKesin=a=>a.durum==="kaynakli"||a.durum==="sahada";
+if(window.BR_AVLAK){const n=BR_AVLAK.L.filter(avKesin).length,m=BR_AVLAK.L.length;$("avsay").textContent=`${m} avlağın ${n} tanesinin kaynağı var, hepsi Antalya'da. Kalan ${m-n} avlağın yeri yaklaşıktır ve doğrulanmadı. Bir alana dokun, bilgi kartı açılsın.`}
+const avKm=k=>k<1?Math.round(k*1000)+" m":String(k).replace(".",",")+" km";
 // Harita motoru ilk açılışta yüklenir; açılamazsa alttaki çizim harita kalır
 let ML=null,MLP=null,KPSEL=null;
 const mlNot=t=>{const n=$("mln");n.textContent=t||"";n.hidden=!t};
@@ -1679,12 +1682,13 @@ function avlakKart(a){
  const r=REG.find(x=>x.id===a.reg)||reg(),kes=avKesin(a),dt=selDate(),B=a.bilgi||{},il=r.il&&!r.ad.includes(r.il)?r.ad+", "+r.il:r.ad;
  const T=a.tur.map(id=>SP.find(x=>x.id===id)).filter(Boolean);
  const yer=YERYASAK[a.reg]||"";
- return avBas(`${esc(AVTIP()[a.tip]||"")} · ${esc(il)}`,a.ad,`<div class="avet"><span class="${kes?"":"ad"}">${kes?(a.durum==="sahada"?"Sahada doğrulandı":"Kaynaklı"):esc(avDurum(a))}</span></div>`)+
- (kes?`<div class="avk"><b>Kaynak</b><p>${KAPLINK(a.kaynak)}</p></div>`:"")+
+ return avBas(`${esc(AVTIP()[a.tip]||"")} · ${esc(a.yer||il)}`,a.ad,`<div class="avet"><span class="${kes?"":"ad"}">${kes?(a.durum==="sahada"?"Sahada doğrulandı":"Kaynaklı"):esc(avDurum(a))}</span></div>`)+
+ (kes?`<div class="avk"><b>Kaynak</b><p>${KAPLINK(a.kaynak)}.${a.durum==="sahada"?"":" Sahada görülmedi."}</p></div>`:"")+
+ (kes&&a.hassas!=="nokta"?`<div class="avk"><b>Konum</b><p>${a.hassas==="yakin"?"İşaretin yaklaşık 250 m çevresinde":`Tek nokta değil, yaklaşık ${avKm(a.km)} yarıçaplı alan`}.${a.konum?" "+KAPLINK(a.konum)+".":""}</p></div>`:"")+
  (kes?"":`<div class="avk"><b>Yeri kesin değil</b><p>${ML?`Çizilen daire yaklaşık ${a.km} km yarıçaplı. Gerçek yer bunun dışında da olabilir.`:"Haritadaki işaret gerçek yerden birkaç kilometre sapabilir."} Bu avlağın kaynağı da henüz bulunmadı.</p></div>`)+
  `<div class="avk"><b>Yasak durumu: ${a.yasal?esc(a.yasal.d):"Kontrol edilemedi"}</b><p>${a.yasal?KAPLINK(a.yasal.kaynak):`${yer?esc(yer)+" ":""}Gitmeden önce <a href="#rules">Kurallar</a> sayfasına ve yerel tabelalara bak.`}</p></div>`+
  (avKonumlu(a)?kararHtml(a):`<div class="avk"><b>Bugün gidilir mi: Değerlendirilemiyor</b><p>${kes?"Yeri yalnız bölge olarak biliniyor; tam yeri bilinmeyen avlağa karar verilmez.":"Yeri ve kaynağı doğrulanmamış avlağa karar ve puan verilmez."}</p></div>`+avHava(r))+
- `<h4>Balık türleri</h4><p class="legend" style="margin:0 0 8px">${a.turKaynak?KAPLINK(a.turKaynak):"Uygulamanın eski listesinden, kaynağı yok. Bu türlerin burada tutulacağı anlamına gelmez."}</p><div class="avt">${T.map(sp=>{const y=status(sp,dt)[0]==="no";return `<button type="button" data-id="${sp.id}" class="${y?"yd":""}">${esc(sp.ad)}${y?" · yasak dönemde":""}</button>`}).join("")}</div>`+
+ `<h4>Balık türleri</h4><p class="legend" style="margin:0 0 8px">${a.turKaynak?`Kaynakta adı geçenler: ${KAPLINK(a.turKaynak)}`:kes?"Bilinmiyor. Kaynakta tür adı yok ya da uygulamadaki bir türle eşleşmiyor.":"Uygulamanın eski listesinden, kaynağı yok. Bu türlerin burada tutulacağı anlamına gelmez."}</p><div class="avt">${T.map(sp=>{const y=status(sp,dt)[0]==="no";return `<button type="button" data-id="${sp.id}" class="${y?"yd":""}">${esc(sp.ad)}${y?" · yasak dönemde":""}</button>`}).join("")}</div>`+
  `<h4>Avlak bilgileri</h4><dl class="avb">${AVALAN.map(([k,ad])=>{const v=B[k];return `<div><dt>${ad}</dt>${v&&v.d&&v.kaynak?`<dd>${esc(v.d)}<small>${KAPLINK(v.kaynak)}</small></dd>`:`<dd class="yok">Bilinmiyor</dd>`}</div>`}).join("")}</dl>`+
  (a.not?`<h4>Eski not, kaynağı yok</h4><p class="legend" style="margin:0">${esc(a.not)}</p>`:"")+
  `<div class="row avr">${kes&&a.hassas!=="bolge"?`<a href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}" target="_blank" rel="noopener">Yol tarifi</a>`:`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.ad+", "+(r.il||r.ad))}" target="_blank" rel="noopener">Google Haritalar'da adını ara</a>`}</div>`;
@@ -1692,7 +1696,7 @@ function avlakKart(a){
 // Resmî metinde veya Kurallar sayfasında ilçe için geçen yer yasakları
 const YERYASAK={ant_kemer:"Kemer'de Tekirova açığındaki Üç Adalar avcılığa kapalı.",ant_kas:"Kaş–Kekova özel çevre koruma bölgesinde avcılığa kapalı alanlar var.",ant_demre:"Kaş–Kekova özel çevre koruma bölgesinde avcılığa kapalı alanlar var."};
 function kapaliKart(k){return avBas(esc(k.yer),k.ad,`<div class="avet"><span class="ys">Yasak</span></div>`)+
- `<div class="avk ys"><b>Bu alanda amatör avcılık yasak</b><p>Haritadaki sınır, resmî metindeki dört köşe koordinatından çizildi. Seyir için kullanma.</p></div><div class="avk"><b>Kaynak</b><p>${KAPLINK(k.kaynak)}, ${esc(k.bent)}. Kontrol tarihi ${esc(k.kaynak.kontrol)}.</p></div>`}
+ `<div class="avk ys"><b>Bu alanda amatör avcılık yasak</b><p>Haritadaki sınır, resmî metindeki ${k.sinir.length} köşe koordinatından çizildi. Seyir için kullanma.</p></div><div class="avk"><b>Kaynak</b><p>${KAPLINK(k.kaynak)}, ${esc(k.bent)}. Kontrol tarihi ${esc(k.kaynak.kontrol)}.</p></div>`}
 function renderAvlakCard(){
  const c=$("avsheet"),a=AVSEL&&avlakBul(AVSEL),k=KPSEL&&(window.BR_KAPALI||[]).find(x=>x.id===KPSEL);
  if(!a&&!k)return;const y=c.scrollTop;
@@ -1805,7 +1809,7 @@ function kNeden(o){
  if(o.w&&(o.K.k==="orta"||o.K.k==="zayif")){const d=BR_SKOR.gun(o.w,{deniz:o.deniz}).etk.filter(x=>x.p<=-10).map(x=>x.t);if(d.length)n.push("Hava puanını düşüren: "+d.join(", ")+".")}
  return n.length?n.join(" "):o.deniz?"Rüzgâr, yağış ve dalga için uyarı yok.":"Rüzgâr ve yağış için uyarı yok.";
 }
-const turKart=(x,yon)=>`<div class="krt"><b>${esc(x.sp.ad)}</b><dl><div><dt>Yem</dt><dd>${esc(x.sp.yem.slice(0,2).join(", "))}</dd></div><div><dt>Nasıl</dt><dd>${esc(x.sp.y[yon])}</dd></div>${x.sk.pen?`<div><dt>Saat</dt><dd>${esc(x.sk.pen.metin)}, ${esc(x.sk.pen.ad)}</dd></div>`:""}<div><dt>Kural</dt><dd>${/yok|belirtilmemiş/i.test(x.sp.boy)?"Boy sınırı: "+esc(x.sp.boy.toLocaleLowerCase("tr")):"En az boy: "+esc(x.sp.boy)}. Günlük sınır: ${esc(x.sp.lim)}.</dd></div><div><dt>Neden</dt><dd>${esc((x.sk.etk.filter(e=>e.p>0).slice(0,2).map(e=>e.t).join(" "))||"Mevsimi uygun.")}</dd></div></dl><button type="button" data-tur="${x.sp.id}">Tür ve teknik ›</button></div>`;
+const turKart=(x,yon)=>`<div class="krt"><b>${esc(x.sp.ad)}</b><dl><div><dt>Yem</dt><dd>${esc(x.sp.yem.slice(0,2).join(", "))}</dd></div><div><dt>Genelde nasıl</dt><dd>${esc(x.sp.y[yon])}</dd></div>${x.sk.pen?`<div><dt>Saat</dt><dd>${esc(x.sk.pen.metin)}, ${esc(x.sk.pen.ad)}</dd></div>`:""}<div><dt>Kural</dt><dd>${/yok|belirtilmemiş/i.test(x.sp.boy)?"Boy sınırı: "+esc(x.sp.boy.toLocaleLowerCase("tr")):"En az boy: "+esc(x.sp.boy)}. Günlük sınır: ${esc(x.sp.lim)}.</dd></div><div><dt>Neden</dt><dd>${esc((x.sk.etk.filter(e=>e.p>0).slice(0,2).map(e=>e.t).join(" "))||"Mevsimi uygun.")}</dd></div></dl><button type="button" data-tur="${x.sp.id}">Tür ve teknik ›</button></div>`;
 function dayanakHtml(a,o){
  const w=o.w,hed=a.hedef&&SP.find(x=>x.id===a.hedef),R=[];
  R.push(["Hava",w?`${o.b.r.ad} tahmini, avlağa ${Math.round(o.b.km)} km. Rüzgâr ${w.dir} ${Math.round(w.wind)} km/sa, hamle ${Math.round(w.gust)}, yağış %${Math.round(w.rain)}. Alındığı saat ${hm(new Date(o.c.at))}. Kuytu ya da açık olması hesaba katılmaz.`:""]);
@@ -1928,17 +1932,18 @@ function renderOneri(){
   B.innerHTML=`<h3>Avlaklarına göre öneri</h3><p class="sub">Kendi avlağını kaydet; bugün hangisine gidilir, hangi balık ve hangi yem denenir burada görünsün.</p><button type="button" class="btn" data-yeni="1">Avlağımı kaydet</button>`;
   H.innerHTML=`<button type="button" class="onk" data-yeni="1"><span><b>Bugün gidilir mi?</b><small>Kendi avlağını kaydet, sana söyleyelim.</small></span><span class="chev" aria-hidden="true">›</span></button>`;return}
  const rozet=o=>`<span class="krs k-${o.K.k}">${esc(o.K.k==="yok"?"Bilinmiyor":o.K.soz)}</span>`;
- if(bek&&!iyi){B.innerHTML=`<h3>${gunAd(g)} nereye?</h3><p class="sub">Avlaklarının havası alınıyor…</p>`;H.innerHTML=`<div class="onk"><span><b>${gunAd(g)} nereye?</b><small>Avlaklarının havası alınıyor…</small></span></div>`;return}
+ if(bek&&!iyi){B.innerHTML=`<h3>${gunAd(g)} nereye?</h3><p class="sub">Avlakların havası alınıyor…</p>`;H.innerHTML=`<div class="onk"><span><b>${gunAd(g)} nereye?</b><small>Avlakların havası alınıyor…</small></span></div>`;return}
  let bas,alt="";
  if(iyi)bas=`${gunAd(g)} öneri: ${en.a.ad}`;
- else if(L.every(x=>x.o.K.k==="yok"||x.o.K.k==="yasak")){bas="Şu an öneri veremiyoruz";alt=L.find(x=>x.o.K.k==="yok")?L.find(x=>x.o.K.k==="yok").o.K.neden[0]:"Kayıtlı avlakların yasak alanda."}
- else{bas=`${gunAd(g)} avlaklarına gitme`;
+ else if(L.every(x=>x.o.K.k==="yok"||x.o.K.k==="yasak")){bas="Şu an öneri veremiyoruz";alt=L.find(x=>x.o.K.k==="yok")?L.find(x=>x.o.K.k==="yok").o.K.neden[0]:"Yakındaki avlaklar yasak alanda."}
+ else{bas=`${gunAd(g)} ${MY.length?"avlaklarına":"yakındaki avlaklara"} gitme`;
   for(let i=g+1;i<4&&!alt;i++){const x=oneriSira(i).L[0];if(KSIRA[x.o.K.k]<2)alt=`En yakın elverişli gün: ${gunAd(i)}, ${x.a.ad}.`}
   if(!alt)alt="Önümüzdeki günlerde de elverişli görünmüyor."}
  B.innerHTML=`<h3>${esc(bas)}</h3>`+(alt?`<p class="sub">${esc(alt)}</p>`:"")+
  (iyi?`<div class="kr k-${en.o.K.k}"><span class="krs">${esc(en.o.K.soz)}</span><b class="krb">${esc(kBas(en.o,g))}</b><p>${esc(kNeden(en.o))}</p></div>${en.o.tur&&en.o.tur.length?turKart(en.o.tur[0],en.o.yon):""}`:"")+
  L.map(({a,o})=>`<button type="button" class="avli" data-av="${a.id}"><span><b>${esc(a.ad)}</b><small>${esc(turOz(o)||(MY.includes(a)?SUY(a):AVTIP()[a.tip]||""))}</small></span>${rozet(o)}<span class="chev">›</span></button>`).join("")+
- `<p class="legend">${hepsi>L.length?`En yakın ${L.length} avlak karşılaştırıldı. `:""}Hava, dalga, mevsim ve yasaklara göre. Balık tutacağının garantisi değildir. Dayanağı görmek için avlağa dokun.</p>`;
+ `<p class="legend">${hepsi>L.length?`En yakın ${L.length} avlak karşılaştırıldı. `:""}Hava, dalga, mevsim ve yasaklara göre. Balık tutacağının garantisi değildir. Dayanağı görmek için avlağa dokun.</p>`+
+ (MY.length?"":`<p class="sub">Bunlar kaynağı bilinen avlaklar. Kendi avlağını da kaydedersen birlikte karşılaştırılır.</p><button type="button" class="btn" data-yeni="1">Avlağımı kaydet</button>`);
  H.innerHTML=`<button type="button" class="onk" data-pl="1"><span><b>${esc(bas)}</b><small>${esc(alt||turOz(en.o)||"Neye dayandığını gör")}</small></span>${iyi?rozet(en.o):""}<span class="chev" aria-hidden="true">›</span></button>`;
 }
 ["oneri","oneriK"].forEach(id=>$(id).addEventListener("click",e=>{

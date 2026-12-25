@@ -30,7 +30,7 @@ AV PLANLAYICI
 
 HARİTA
 • İnternetsiz açılan kıyı haritası; ayrıntılı kıyı şimdilik Antalya
-• Kıyı, göl, baraj ve akarsulardan 88 avlak. Yerleri yaklaşıktır ve henüz doğrulanmadı; uygulama bunu her avlakta açıkça yazar
+• Kıyı, göl, baraj ve akarsulardan 101 avlak. Antalya'daki 15 avlağın kaynağı kartında yazar. Kalan 86 avlağın yeri yaklaşıktır ve henüz doğrulanmadı; uygulama bunu açıkça belirtir
 • Bilinmeyen bilgi tahminle doldurulmaz, "Bilinmiyor" yazar
 • Yakınımda: yemci, av bayisi, hastane ve eczaneyi Google Haritalar'da bul
 
@@ -63,4 +63,4 @@ Spor (alternatif: Yaşam tarzı). Etiketler: balıkçılık, hava durumu, harita
 Not: Ekran görüntüleri örnek hava verisiyle alındı. Tür fotoğrafları uygulama çalışırken Wikimedia'dan geldiği için burada çizim görünüyor; istersen telefonundan gerçek fotoğraflı ekranlar alıp değiştirebilirsin.
 
 ## Sürüm notları (1.0.49)
-Yenilikler: internetsiz açılan avlak haritası, av günlüğü için fotoğraflı yedek alma ve geri yükleme, güncel av kuralları, 112 tür. Hata ve önerilerini bize yaz.
+Yenilikler: internetsiz açılan avlak haritası, Antalya'da 15 kaynaklı avlak, av günlüğü için fotoğraflı yedek alma ve geri yükleme, güncel av kuralları, 112 tür. Hata ve önerilerini bize yaz.
