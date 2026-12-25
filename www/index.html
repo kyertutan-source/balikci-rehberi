@@ -317,7 +317,6 @@ footer a{color:inherit}
 #pdlg .plan small{display:block;color:var(--mut)}
 #pdlg .fine{font-size:13px;color:var(--mut);margin-top:12px}
 #perr{color:var(--bad);font-size:14px;min-height:1em;margin-top:8px}
-#spots ol{padding-left:20px}
 .rep{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:0;margin-top:8px}
 
 /* gelgit */
@@ -525,6 +524,8 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 #mapbox .mapout{position:absolute;top:16px;left:16px;min-height:36px;padding:0 12px;border:0;border-radius:18px;background:rgba(255,255,255,.92);color:#0B4672;font:600 14px/1 Archivo,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer}
 </style>
 <link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="karsilastir.css">
+<link rel="stylesheet" href="karne.css">
 </head>
 <body>
 <header id="appbar"><span class="brand">Balıkçının Rehberi</span><span class="barr"><button type="button" id="barcam" class="barcam" aria-label="Fotoğrafla tür tanı"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4A1.5 1.5 0 0 1 9.9 5h4.2a1.5 1.5 0 0 1 1.3.6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></button><a href="#ayar" id="barpro"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></svg>Pro</a></span></header><input type="file" id="camfile" accept="image/*" capture="environment" hidden>
@@ -588,7 +589,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 <div id="benim"></div>
 <div id="mapslot"></div></div><dialog id="avsheet" tabindex="-1" aria-labelledby="avad"></dialog></section>
 <nav id="nav" class="band" aria-label="Bölümler"><div class="scroll">
- <a href="#fc">Hava tahmini</a><a href="#turler">Türler</a><a href="#tani">Tür tanıma</a><a href="#log">Av günlüğü</a><a href="#galeri">Galeri</a><a href="#safety">Güvenlik ve sağlık</a><a href="#wear">Kıyafet</a><a href="#knots">Düğümler</a><a href="#gear">Ekipman listesi</a><a href="#rules">Kurallar</a><a href="#ayar">Ayarlar</a><a href="#ayar" id="navpro">Pro</a>
+ <a href="#fc">Hava tahmini</a><a href="#turler">Türler</a><a href="#tani">Tür tanıma</a><a href="#log">Av günlüğü</a><a href="#karne">Av karnem</a><a href="#galeri">Galeri</a><a href="#safety">Güvenlik ve sağlık</a><a href="#wear">Kıyafet</a><a href="#knots">Düğümler</a><a href="#gear">Ekipman listesi</a><a href="#rules">Kurallar</a><a href="#ayar">Ayarlar</a><a href="#ayar" id="navpro">Pro</a>
 </div></nav>
 
 <section id="plan" class="band">
@@ -661,9 +662,8 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
    <div><b id="s1">0</b><span>Av çıkışı kaydı</span></div>
    <div><b id="s2">0</b><span>Toplam balık</span></div>
    <div><b id="s3">–</b><span id="s3l">En büyük balık</span></div>
-   <div><b id="s4">–</b><span>En verimli yem</span></div>
+   <div><b id="s4">–</b><span>En çok av yazdığın yem</span></div>
   </div>
-  <div id="spots"></div>
   <div id="entries"></div>
   <div id="yedek" class="yedek">
    <h3>Yedekle ve geri yükle</h3>
@@ -673,6 +673,14 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
    <input type="file" id="ydosya" hidden aria-label="Yedek dosyası">
    <div id="ynot" role="status"></div>
   </div>
+ </div>
+</section>
+
+<section id="karne" class="band">
+ <div class="wrap">
+  <h2>Av karnem<span class="protag">Pro</span></h2>
+  <p class="sub">Balığı en çok hangi saatte, yemle ve havada yazdığını kendi günlüğünden çıkarır. Sana özeldir, telefonundan çıkmaz.</p>
+  <div id="karneout"></div>
  </div>
 </section>
 
@@ -811,7 +819,8 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
  <div class="dh"><h2 id="ft">Yeni av</h2><button class="x" id="fx" aria-label="Kapat" type="button">×</button></div>
  <form class="fg" id="form">
   <label for="f-date">Tarih<input type="date" id="f-date" required></label>
-  <label for="f-reg">Bölge<select id="f-reg"></select></label>
+  <label for="f-saat">Balığın vurduğu saat (istersen)<input type="time" id="f-saat"></label>
+  <label class="full" for="f-reg">Bölge<select id="f-reg"></select></label>
   <label class="full" for="f-yer">Yer (koy, iskele, mevki)<input id="f-yer" maxlength="80" placeholder="Örneğin Rumeli Feneri mendireği"></label>
   <label for="f-tur">Tür<select id="f-tur"></select></label>
   <label for="f-yon">Avlanma şekli<select id="f-yon"><option value="kiyi">Kıyıdan</option><option value="tekne">Tekneden</option><option value="zipkin">Zıpkınla</option></select></label>
@@ -826,6 +835,15 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
   <div class="full row"><button type="button" class="btn g" id="fcancel">Vazgeç</button><button type="submit" class="btn" id="fsave">Kaydet</button></div>
  </form>
  <datalist id="yeml"></datalist>
+</dialog>
+<dialog id="kdlg" aria-labelledby="kt">
+ <div class="dh"><h2 id="kt">Avını paylaş</h2><button class="x" id="kx" aria-label="Kapat" type="button">×</button></div>
+ <div class="kb">
+  <img id="kimg" alt="Paylaşım kartının önizlemesi" width="1080" height="1350">
+  <div class="kac" id="kac" role="group" aria-label="Kartta görünsün"></div>
+  <p class="legend" id="kuy"></p>
+  <button class="btn" id="kgo" type="button">Kartı paylaş</button>
+ </div>
 </dialog>
 <dialog id="adlg" aria-labelledby="at">
  <div class="dh"><h2 id="at">Yeni avlak</h2><button class="x" id="a-x" aria-label="Kapat" type="button">×</button></div>
@@ -852,7 +870,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
    <li>Saatlik ve 10 günlük hava ve dalga tahmini</li>
    <li>30 günlük ay takvimi ve 3 aylık eğilim</li>
    <li>İyi av günü bildirimleri</li>
-   <li>Sınırsız fotoğraflı av günlüğü, galeri ve en verimli noktaların</li>
+   <li>Sınırsız fotoğraflı av günlüğü, galeri ve av karnen</li>
   </ul>
   <div class="plans">
    <button class="plan" data-plan="annual" aria-pressed="true" type="button"><span><b>Yıllık</b><small id="pa-note">En avantajlı</small></span><b id="pa-price"></b></button>
@@ -885,7 +903,10 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 <script src="data/skor.js"></script>
 <script src="data/uyarilar.js"></script>
 <script src="data/karar.js"></script>
+<script src="data/karne.js"></script>
+<script src="kart.js"></script>
 <script src="data/hava.js"></script>
+<script src="karsilastir.js"></script>
 <script src="data/gelgit-veri.js"></script>
 <script src="gelgit.js"></script>
 <script src="widget.js"></script>
@@ -1636,7 +1657,7 @@ const avDurum=a=>MY.includes(a)?"Kendi avlağın":BR_AVLAK.DURUM[a.durum]||"";
 const avDurumH=a=>avDurum(a)?`<span class="avdur">${esc(avDurum(a))}</span>`:"";
 const avlakBul=id=>MY.find(x=>x.id===id)||window.BR_AVLAK&&BR_AVLAK.L.find(x=>x.id===id);
 const avKesin=a=>a.durum==="kaynakli"||a.durum==="sahada";
-if(window.BR_AVLAK){const n=BR_AVLAK.L.filter(avKesin).length,m=BR_AVLAK.L.length;$("avsay").textContent=`${m} avlağın ${n} tanesinin kaynağı var, hepsi Antalya'da. Kalan ${m-n} avlağın yeri yaklaşıktır ve doğrulanmadı. Bir alana dokun, bilgi kartı açılsın.`}
+if(window.BR_AVLAK){const n=BR_AVLAK.L.filter(avKesin).length,m=BR_AVLAK.L.length;$("avsay").textContent=`${m} avlağın ${n} tanesinin kaynağı var. Kalan ${m-n} avlağın yeri yaklaşıktır ve doğrulanmadı. Bir alana dokun, bilgi kartı açılsın.`}
 const avKm=k=>k<1?Math.round(k*1000)+" m":String(k).replace(".",",")+" km";
 // Harita motoru ilk açılışta yüklenir; açılamazsa alttaki çizim harita kalır
 let ML=null,MLP=null,KPSEL=null;
@@ -1723,12 +1744,12 @@ function avlakKart(a){
  `<h4>Balık türleri</h4><p class="legend" style="margin:0 0 8px">${a.turKaynak?`Kaynakta adı geçenler: ${KAPLINK(a.turKaynak)}`:kes?"Bilinmiyor. Kaynakta tür adı yok ya da uygulamadaki bir türle eşleşmiyor.":"Uygulamanın eski listesinden, kaynağı yok. Bu türlerin burada tutulacağı anlamına gelmez."}</p><div class="avt">${T.map(sp=>{const y=status(sp,dt)[0]==="no";return `<button type="button" data-id="${sp.id}" class="${y?"yd":""}">${esc(sp.ad)}${y?" · yasak dönemde":""}</button>`}).join("")}</div>`+
  `<h4>Avlak bilgileri</h4><dl class="avb">${AVALAN.map(([k,ad])=>{const v=B[k];return `<div><dt>${ad}</dt>${v&&v.d&&v.kaynak?`<dd>${esc(v.d)}<small>${KAPLINK(v.kaynak)}</small></dd>`:`<dd class="yok"${k==="derinlik"?' data-derin="1"':""}>Bilinmiyor</dd>`}</div>`}).join("")}</dl>`+
  (a.not?`<h4>Eski not, kaynağı yok</h4><p class="legend" style="margin:0">${esc(a.not)}</p>`:"")+
- `<div class="row avr">${kes&&a.hassas!=="bolge"?`<a href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}" target="_blank" rel="noopener">Yol tarifi</a>`:`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.ad+", "+(r.il||r.ad))}" target="_blank" rel="noopener">Google Haritalar'da adını ara</a>`}</div>`;
+ `<div class="row avr">${kes&&a.hassas!=="bolge"?`<a href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}" target="_blank" rel="noopener">Yol tarifi</a>`:`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.ad+", "+(r.il||r.ad))}" target="_blank" rel="noopener">Google Haritalar'da adını ara</a>`}${kes?'<button type="button" data-kars="1">Karşılaştır</button>':""}</div>`;
 }
 // Resmî metinde veya Kurallar sayfasında ilçe için geçen yer yasakları
 const YERYASAK={ant_kemer:"Kemer'de Tekirova açığındaki Üç Adalar avcılığa kapalı.",ant_kas:"Kaş–Kekova özel çevre koruma bölgesinde avcılığa kapalı alanlar var.",ant_demre:"Kaş–Kekova özel çevre koruma bölgesinde avcılığa kapalı alanlar var."};
 function kapaliKart(k){return avBas(esc(k.yer),k.ad,`<div class="avet"><span class="ys">Yasak</span></div>`)+
- `<div class="avk ys"><b>Bu alanda amatör avcılık yasak</b><p>Haritadaki sınır, resmî metindeki ${k.sinir.length} köşe koordinatından çizildi. Seyir için kullanma.</p></div><div class="avk"><b>Kaynak</b><p>${KAPLINK(k.kaynak)}, ${esc(k.bent)}. Kontrol tarihi ${esc(k.kaynak.kontrol)}.</p></div>`}
+ `<div class="avk ys"><b>Bu alanda amatör avcılık yasak</b><p>${k.kiyi?"Batı sınırı resmî metindeki hattır, kıyı çizgisi OpenStreetMap'ten alındı.":`Haritadaki sınır, resmî metindeki ${k.sinir.length} köşe koordinatından çizildi.`} Seyir için kullanma.</p></div><div class="avk"><b>Kaynak</b><p>${KAPLINK(k.kaynak)}, ${esc(k.bent)}. Kontrol tarihi ${esc(k.kaynak.kontrol)}.</p></div>`}
 function renderAvlakCard(){
  const c=$("avsheet"),a=AVSEL&&avlakBul(AVSEL),k=KPSEL&&(window.BR_KAPALI||[]).find(x=>x.id===KPSEL);
  if(!a&&!k)return;const y=c.scrollTop;
@@ -1870,6 +1891,7 @@ function kararHtml(a){
 }
 function kartBagla(c,a){
  c.querySelectorAll("[data-tur]").forEach(b=>b.onclick=()=>openSp(b.dataset.tur));
+ c.querySelectorAll("[data-kars]").forEach(b=>b.onclick=()=>BR_KARSI.ac(a.id));
  c.querySelectorAll("[data-gun]").forEach(b=>b.onclick=()=>{$("day").value=b.dataset.gun;$("day").dispatchEvent(new Event("change",{bubbles:true}));const n=c.querySelector(`[data-gun="${b.dataset.gun}"]`);if(n)n.focus({preventScroll:true})});
  const y=c.querySelector("[data-yenile]");if(y)y.onclick=()=>{const b=havaBolge(a);if(b)delete KW[b.r.id];renderAvlakCard()};
  c.querySelectorAll("[data-ben]").forEach(b=>b.onclick=()=>{
@@ -1892,7 +1914,7 @@ function myKaydet(L){
 }
 function benimKart(a){
  return avBas(esc("Kendi avlağım · "+SUY(a)),a.ad,"")+kararHtml(a)+`<dl class="avb"><div><dt>Derinlik</dt><dd class="yok" data-derin="1">Bilinmiyor</dd></div></dl>`+(a.not?`<h4>Notun</h4><p style="margin:0;font-size:15px;white-space:pre-wrap">${esc(a.not)}</p>`:"")+
- `<div class="row avr">${MYDEL===a.id?`<button type="button" class="d" data-ben="silevet">Evet, sil</button><button type="button" data-ben="silme">Vazgeç</button>`:`<a href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}" target="_blank" rel="noopener">Yol tarifi</a><button type="button" data-ben="av">Burada av kaydet</button><button type="button" data-ben="duzenle">Düzenle</button><button type="button" class="d" data-ben="sil">Sil</button>`}</div>`+
+ `<div class="row avr">${MYDEL===a.id?`<button type="button" class="d" data-ben="silevet">Evet, sil</button><button type="button" data-ben="silme">Vazgeç</button>`:`<a href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}" target="_blank" rel="noopener">Yol tarifi</a><button type="button" data-ben="av">Burada av kaydet</button><button type="button" data-kars="1">Karşılaştır</button><button type="button" data-ben="duzenle">Düzenle</button><button type="button" class="d" data-ben="sil">Sil</button>`}</div>`+
  `<p class="legend">Yeri bu telefonda saklanır, bize gönderilmez. "Yol tarifi" yeri Google Haritalar'a açar.</p>`;
 }
 function renderMy(){
@@ -1965,6 +1987,7 @@ function oneriSira(i){
 }
 const turOz=o=>o.tur&&o.tur[0]?`${o.tur[0].sp.ad}, yem: ${o.tur[0].sp.yem[0]}`:"";
 function renderOneri(){
+ BR_KARSI.ciz();
  const g=dec(new Date())>=20?1:0,{hepsi,L}=oneriSira(g),bek=L.some(x=>x.o.bekle),en=L[0],iyi=en&&KSIRA[en.o.K.k]<2,B=$("oneri"),H=$("oneriK");
  if(!L.length){
   B.innerHTML=`<h3>Avlaklarına göre öneri</h3><p class="sub">Kendi avlağını kaydet; bugün hangisine gidilir, hangi balık ve hangi yem denenir burada görünsün.</p><button type="button" class="btn" data-yeni="1">Avlağımı kaydet</button>`;
@@ -1980,17 +2003,28 @@ function renderOneri(){
  B.innerHTML=`<h3>${esc(bas)}</h3>`+(alt?`<p class="sub">${esc(alt)}</p>`:"")+
  (iyi?`<div class="kr k-${en.o.K.k}"><span class="krs">${esc(en.o.K.soz)}</span><b class="krb">${esc(kBas(en.o,g))}</b><p>${esc(kNeden(en.o))}</p></div>${en.o.tur&&en.o.tur.length?turKart(en.o.tur[0],en.o.yon):""}`:"")+
  L.map(({a,o})=>`<button type="button" class="avli" data-av="${a.id}"><span><b>${esc(a.ad)}</b><small>${esc(turOz(o)||(MY.includes(a)?SUY(a):AVTIP()[a.tip]||""))}</small></span>${rozet(o)}<span class="chev">›</span></button>`).join("")+
- `<p class="legend">${hepsi>L.length?`En yakın ${L.length} avlak karşılaştırıldı. `:""}Hava, dalga, mevsim ve yasaklara göre. Balık tutacağının garantisi değildir. Dayanağı görmek için avlağa dokun.</p>`+
+ `<p class="legend">${hepsi>L.length?`En yakın ${L.length} avlak karşılaştırıldı. `:""}Hava, dalga, mevsim ve yasaklara göre. Balık tutacağının garantisi değildir. Dayanağı görmek için avlağa dokun.</p><button type="button" class="btn g" data-kars="1">Avlakları yan yana karşılaştır</button>`+
  (MY.length?"":`<p class="sub">Bunlar kaynağı bilinen avlaklar. Kendi avlağını da kaydedersen birlikte karşılaştırılır.</p><button type="button" class="btn" data-yeni="1">Avlağımı kaydet</button>`);
  H.innerHTML=`<button type="button" class="onk" data-pl="1"><span><b>${esc(bas)}</b><small>${esc(alt||turOz(en.o)||"Neye dayandığını gör")}</small></span>${iyi?rozet(en.o):""}<span class="chev" aria-hidden="true">›</span></button>`;
 }
 ["oneri","oneriK"].forEach(id=>$(id).addEventListener("click",e=>{
  const t=e.target.closest("[data-tur]");if(t){openSp(t.dataset.tur);return}
  if(e.target.closest("[data-pl]")){location.hash="#plan";return}
+ if(e.target.closest("[data-kars]")){BR_KARSI.ac();return}
  const a=e.target.closest("[data-av]");
  if(a){location.hash="#harita";setTimeout(()=>showAvlak(a.dataset.av),80);return}
  if(e.target.closest("[data-yeni]")){location.hash="#harita";setTimeout(async()=>{await haritaAc();yerBasla({})},80)}
 }));
+// Yan yana karşılaştırma (karsilastir.js): karar yine avKarar'dan gelir
+BR_KARSI.kur({esc,karar:avKarar,neden:(o,a)=>avKonumlu(a)?kNeden(o):"Yeri yalnız bölge olarak biliniyor; tam yeri bilinmeyen avlağa karar verilmez.",bul:avlakBul,gunAd,gun:()=>S.day,oku:lsg,yaz:lss,alanlar:AVALAN,
+ uygunMu:a=>MY.includes(a)||avKesin(a),saat:t=>hm(new Date(t)),
+ gunSec:g=>{$("day").value=g;$("day").dispatchEvent(new Event("change",{bubbles:true}))},
+ nereden:a=>MY.includes(a)||a.yon?YON[avYon(a)]:avYon(a)==="tekne"?"Tekneden":avKonumlu(a)?"Bilinmiyor; karar kıyıya göre":"",
+ yasak:(a,o)=>o.K.k==="yasak"?"Avcılığa kapalı":a.yasal?a.yasal.d:o.kosul||"Kontrol edilmedi. Yerel tabelaya ve il müdürlüğüne bak.",
+ goster:id=>{location.hash="#harita";setTimeout(()=>showAvlak(id),80)},
+ yenile:L=>{L.forEach(a=>{const b=havaBolge(a);if(b)delete KW[b.r.id]});BR_KARSI.ciz()},
+ adaylar:()=>{const r=reg(),uz=a=>kmOf(r.lat,r.lon,a.lat,a.lon),il=a=>(REG.find(x=>x.id===a.reg)||{}).ad;
+  return[...MY.map(a=>({a,alt:"Kendi avlağın · "+SUY(a)})),...BR_AVLAK.L.filter(avKesin).sort((a,b)=>avKonumlu(b)-avKonumlu(a)||uz(a)-uz(b)).map(a=>({a,alt:[AVTIP()[a.tip],il(a),avKonumlu(a)?"":"yeri yalnız bölge olarak biliniyor"].filter(Boolean).join(" · ")}))]}});
 // gün paneli
 let WX=null;
 function dayWx(){const r=reg();return WX&&WX.key===r.key?WX.days[ymd(selDate())]:null}
@@ -2161,14 +2195,13 @@ function renderLog(){
  $("s2").textContent=xs.reduce((a,e)=>a+(+e.adet||0),0);
  const big=xs.reduce((m,e)=>(+e.boy||0)>(m?+m.boy||0:0)?e:m,null);
  $("s3").textContent=big&&+big.boy?big.boy+" cm":"–";$("s3l").textContent=big&&+big.boy?"En büyük: "+spName(big.tur):"En büyük balık";
- const yc={};xs.forEach(e=>{const y=String(e.yem||"").trim().toLocaleLowerCase("tr");if(y)yc[y]=(yc[y]||0)+(+e.adet||1)});
- const top=Object.entries(yc).sort((a,b)=>b[1]-a[1])[0];$("s4").textContent=top?top[0]:"–";
+ const yem=BR_KARNE.hesapla(xs).yem.onde;$("s4").textContent=yem?yem.ad:"–";
  $("entries").innerHTML=xs.length?xs.map(e=>{
   const sp=SP.find(s=>s.id===e.tur),src=imgSrc(e.foto),d=String(e.tarih||"").split("-");
   const del=DELP===e.id;
   return `<article class="ent"><div class="ph">${src?`<img src="${src}" alt="${esc(spName(e.tur))} fotoğrafı" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:sp?fish(sp.f,96,96):""}</div>
   <div><h3>${esc(spName(e.tur))}${+e.adet?` × ${esc(e.adet)}`:""}${e.birak?' <span class="st ok">Bırakıldı</span>':""}</h3>
-  <div class="meta">${d.length===3?esc(+d[2]+" "+MN[+d[1]-1]+" "+d[0]):""} · ${esc([regName(e.reg),e.yer].filter(Boolean).join(", "))} · ${esc(YON[e.yon]||"")}</div>
+  <div class="meta">${d.length===3?esc(+d[2]+" "+MN[+d[1]-1]+" "+d[0]):""}${BR_KARNE.saatGecerli(e.saat)?" "+esc(e.saat):""} · ${esc([regName(e.reg),e.yer].filter(Boolean).join(", "))} · ${esc(YON[e.yon]||"")}</div>
   <div class="meta">${+e.boy?`Boy <b>${esc(e.boy)} cm</b> · `:""}${+e.kg?`<b>${esc(e.kg)} kg</b> · `:""}${e.yem?`Yem <b>${esc(e.yem)}</b>`:""}${e.ay?` · ${esc(e.ay)}`:""}${e.hava?` · ${esc(e.hava)}`:""}</div>
   ${e.not?`<p style="margin:6px 0 0">${esc(e.not)}</p>`:""}</div>
   <div class="acts">${del?`<button data-a="delok" data-id="${esc(e.id)}" class="d">Evet, sil</button><button data-a="delno">Vazgeç</button>`:`<button data-a="share" data-id="${esc(e.id)}" class="sh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Paylaş</button><button data-a="edit" data-id="${esc(e.id)}">Düzenle</button><button data-a="del" data-id="${esc(e.id)}" class="d">Sil</button>`}</div></article>`}).join(""):`<div class="empty" style="background:var(--card);border-radius:12px">Henüz kayıt yok. İlk avını "Yeni av ekle" ile kaydet; yer, yem ve hava notların zamanla en iyi noktalarını gösterir.</div>`;
@@ -2177,31 +2210,52 @@ function renderLog(){
 }
 $("entries").addEventListener("click",async e=>{
  const b=e.target.closest("button[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;
- if(a==="share")shareEntry(LOG.find(x=>x.id===id),b);
+ if(a==="share")shareEntry(LOG.find(x=>x.id===id));
  else if(a==="edit")openForm(LOG.find(x=>x.id===id));
  else if(a==="del"){DELP=id;renderLog()}
  else if(a==="delno"){DELP=null;renderLog()}
  else if(a==="delok"){DELP=null;try{await removeEntry(id)}catch(err){$("lognote").textContent="Silinemedi, tekrar dene."}renderLog();refreshAll()}
 });
-// paylaş
-function shareText(e){
- const d=String(e.tarih||"").split("-"),tarih=d.length===3?+d[2]+" "+MN[+d[1]-1]+" "+d[0]:"";
- const l1=[spName(e.tur)+(+e.adet>1?" × "+e.adet:""),+e.boy?e.boy+" cm":"",+e.kg?String(e.kg).replace(".",",")+" kg":""].filter(Boolean).join(" · ");
- const l2=[[regName(e.reg),e.yer].filter(Boolean).join(", "),tarih].filter(Boolean).join(" · ");
- return [l1,l2,e.yem?"Yem: "+e.yem:"",e.birak?"Suya geri bıraktım.":"","Balıkçının Rehberi ile kaydettim."].filter(Boolean).join("\n");
+// Paylaşım kartı. Yer adı, bölge, not ve saat ne karta ne de eşlik eden metne girer.
+const sayi=v=>String(v).replace(".",",");
+function kartBilgi(e,o){
+ const d=String(e.tarih||"").split("-"),tarih=o.tarih&&d.length===3?+d[2]+" "+MN[+d[1]-1]+" "+d[0]:"",sp=SP.find(x=>x.id===e.tur);
+ return{ad:e.tur==="diger"?"Av":spName(e.tur),
+  degerler:[+e.boy&&[+e.adet>1?"En büyüğü":"Boy",sayi(e.boy)+" cm"],+e.kg&&[+e.adet>1?"Toplam ağırlık":"Ağırlık",sayi(e.kg)+" kg"],+e.adet>1&&["Adet",String(e.adet)]].filter(Boolean),
+  alt:[tarih,o.yem&&e.yem?"Yem: "+e.yem:""].filter(Boolean).join("  ·  "),
+  rozetler:[BR_KARNE.rekor(LOG,e)&&"Kişisel rekor",e.birak&&"Suya geri bırakıldı"].filter(Boolean),
+  foto:o.foto?imgSrc(e.foto):"",cizim:sp?fish(sp.f,900,264).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" '):""};
 }
-async function shareEntry(e,btn){
- if(!e)return;const t=shareText(e);if(btn)btn.disabled=true;
+const kartMetni=b=>[[b.ad,...b.degerler.map(([k,v])=>k==="Adet"?v+" adet":v)].join(" · "),b.alt,...b.rozetler,"Balıkçının Rehberi ile kaydettim."].filter(Boolean).join("\n");
+let KART=null;
+function shareEntry(e){
+ if(!e)return;
+ KART={e,o:{foto:!!imgSrc(e.foto),yem:!!e.yem,tarih:true},no:0,blob:null};
+ $("kimg").removeAttribute("src");$("kdlg").showModal();kartCiz();
+}
+async function kartCiz(){
+ const K=KART,no=++K.no;K.blob=null;$("kgo").disabled=true;
+ $("kac").innerHTML=[imgSrc(K.e.foto)&&["foto","Fotoğraf"],["tarih","Tarih"],K.e.yem&&["yem","Yem"]].filter(Boolean).map(([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${K.o[k]}">${l}</button>`).join("");
+ $("kuy").textContent="Avlağının adı, bölgesi ve notun karta yazılmaz."+(K.o.foto?" Fotoğrafın arkasındaki kıyı ya da yapılar yerini yine de belli edebilir.":"");
  try{
-  let blob=null;const src=imgSrc(e.foto);
-  if(src){try{blob=await (await fetch(src)).blob()}catch(err){blob=null}}
-  const r=window.BRPaylas?await BRPaylas.share({title:spName(e.tur),text:t,blob,name:(e.tur||"av")+"-"+(e.tarih||"")}):(await navigator.clipboard.writeText(t),"copied");
-  if(r==="copied")toast("Paylaşım metni panoya kopyalandı.");
- }catch(err){toast("Paylaşılamadı.")}finally{if(btn)btn.disabled=false}
+  const b=kartBilgi(K.e,K.o),blob=await BRKart.ciz(b);
+  if(K!==KART||no!==K.no)return;
+  K.blob=blob;K.metin=kartMetni(b);
+  if(kartCiz.u)URL.revokeObjectURL(kartCiz.u);$("kimg").src=kartCiz.u=URL.createObjectURL(blob);$("kgo").disabled=false;
+ }catch(err){if(K===KART&&no===K.no)$("kuy").textContent="Kart hazırlanamadı. Pencereyi kapatıp tekrar dene."}
 }
+$("kac").onclick=e=>{const b=e.target.closest("[data-k]");if(!b||!KART)return;const k=b.dataset.k;KART.o[k]=!KART.o[k];kartCiz().then(()=>{});const y=$("kac").querySelector(`[data-k="${k}"]`);if(y)y.focus()};
+$("kx").onclick=()=>$("kdlg").close();
+$("kgo").onclick=async()=>{
+ const K=KART;if(!K||!K.blob)return;$("kgo").disabled=true;
+ try{
+  const r=await BRPaylas.share({title:"Avım",text:K.metin,blob:K.blob,name:"av-karti"});
+  if(r==="copied")toast("Bu tarayıcı resim paylaşamıyor. Metin panoya kopyalandı.");
+ }catch(err){toast("Paylaşılamadı.")}finally{$("kgo").disabled=!KART.blob}
+};
 function toast(m){let el=$("toast");if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=m;el.className="on";clearTimeout(toast.t);toast.t=setTimeout(()=>el.className="",2600)}
 let GALE=null;
-$("ish").onclick=e=>shareEntry(GALE,e.currentTarget);
+$("ish").onclick=()=>shareEntry(GALE);
 $("gal").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;const en=LOG.find(x=>x.id===b.dataset.id);if(!en)return;GALE=en;$("bigimg").src=imgSrc(en.foto);$("bigimg").alt=spName(en.tur);$("it").textContent=spName(en.tur)+(+en.boy?" · "+en.boy+" cm":"");$("idlg").showModal()});
 $("ix").onclick=()=>$("idlg").close();
 $("f-reg").innerHTML=REG.map(r=>`<option value="${r.id}">${esc(r.ad)}</option>`).join("")+`<option value="">Diğer</option>`;
@@ -2212,6 +2266,7 @@ function openForm(en,tur,file,boy){
  EDIT=en||null;PEND=file||null;$("ferr").textContent="";
  $("ft").textContent=en?"Kaydı düzenle":"Yeni av";
  $("f-date").value=en?en.tarih:ymd(selDate());
+ $("f-saat").value=en&&BR_KARNE.saatGecerli(en.saat)?en.saat:"";
  $("f-reg").value=en?(en.reg||""):S.reg;
  $("f-yer").value=en?en.yer||"":"";
  $("f-tur").value=en?en.tur:(tur||"lufer");
@@ -2239,9 +2294,10 @@ $("form").addEventListener("submit",async e=>{
  e.preventDefault();$("ferr").textContent="";$("fsave").disabled=true;
  const dt=$("f-date").value;
  const [yy,mm,dd]=dt.split("-").map(Number),d=new Date(yy,mm-1,dd,12);
- const en={tarih:dt,reg:$("f-reg").value,yer:$("f-yer").value.trim(),tur:$("f-tur").value,yon:$("f-yon").value,adet:+$("f-adet").value||0,boy:+$("f-boy").value||0,kg:+$("f-kg").value||0,yem:$("f-yem").value.trim(),not:$("f-not").value.trim(),birak:$("f-birak").checked,ay:isNaN(d)?"":moon(d).nm,foto:EDIT?EDIT.foto||"":"",created:EDIT?EDIT.created||Date.now():Date.now()};
+ const en={tarih:dt,saat:$("f-saat").value.slice(0,5),reg:$("f-reg").value,yer:$("f-yer").value.trim(),tur:$("f-tur").value,yon:$("f-yon").value,adet:+$("f-adet").value||0,boy:+$("f-boy").value||0,kg:+$("f-kg").value||0,yem:$("f-yem").value.trim(),not:$("f-not").value.trim(),birak:$("f-birak").checked,ay:isNaN(d)?"":moon(d).nm,foto:EDIT?EDIT.foto||"":"",created:EDIT?EDIT.created||Date.now():Date.now()};
  const r=REG.find(x=>x.id===en.reg),w=WX&&r&&WX.key===r.key?WX.days[dt]:null;
- en.hava=EDIT&&EDIT.hava?EDIT.hava:(w?`${Math.round(w.hi)}°, rüzgar ${w.dir} ${Math.round(w.wind)} km/sa`:"");
+ // Tarih ya da bölge değiştiyse eski günün havası kayıtta kalmamalı
+ en.hava=EDIT&&EDIT.hava&&EDIT.tarih===dt&&EDIT.reg===en.reg?EDIT.hava:(w?`${Math.round(w.hi)}°, rüzgar ${w.dir} ${Math.round(w.wind)} km/sa`:"");
  let yeniFoto=null;
  try{
   const f=$("f-foto").files[0]||PEND;
@@ -2518,7 +2574,7 @@ async function initPro(){
  await BRPro.init();
  if(!initPro.done){initPro.done=1;PRO=!!BRPro.get().pro;applyPro()}
 }
-// Kilitler: tahmin sekmeleri, galeri, en verimli noktalar
+// Kilitler: tahmin sekmeleri, galeri, av karnesi
 const _renderFc=renderFc;
 renderFc=function(){
  _renderFc();
@@ -2530,18 +2586,41 @@ renderFc=function(){
 const _renderLog=renderLog;
 renderLog=function(){
  _renderLog();renderYedekSon();
- if(!PRO){$("gal").innerHTML=lockBox("Fotoğraflı av kayıtların ve galerin Pro'da.");$("spots").innerHTML=LOG.length>=3?lockBox("Günlüğünden en verimli noktalarını, yemlerini ve saatlerini çıkarma Pro'da."):"";
+ if(!PRO){$("gal").innerHTML=lockBox("Fotoğraflı av kayıtların ve galerin Pro'da.");$("karneout").innerHTML=lockBox("Günlüğünden en çok av yazdığın saatleri, yemleri, havayı ve yerleri çıkarma Pro'da.");
   if(LOG.length>=FREE_LOG-3)$("lognote").textContent=`Ücretsiz sürümde ${FREE_LOG} kayda kadar. Şu an ${LOG.length} kayıt var.`;return}
- renderSpots();
+ renderKarne();
 };
-function renderSpots(){
- if(LOG.length<3){$("spots").innerHTML="";return}
- const g={};
- for(const e of LOG){const k=(e.reg||"")+"|"+String(e.yer||"").trim().toLocaleLowerCase("tr");const o=g[k]||(g[k]={reg:e.reg,yer:String(e.yer||"").trim(),n:0,adet:0,tur:{},yem:{},ay:{}});o.n++;o.adet+=+e.adet||0;o.tur[e.tur]=(o.tur[e.tur]||0)+(+e.adet||1);if(e.yem)o.yem[e.yem]=(o.yem[e.yem]||0)+(+e.adet||1);if(e.ay)o.ay[e.ay]=(o.ay[e.ay]||0)+(+e.adet||1)}
- const top=o=>{const x=Object.entries(o).sort((a,b)=>b[1]-a[1])[0];return x?x[0]:""};
- const xs=Object.values(g).sort((a,b)=>b.adet/b.n-a.adet/a.n).slice(0,5);
- $("spots").innerHTML=`<h3>En verimli noktaların</h3><ol>${xs.map(o=>`<li><b>${esc(o.yer||regName(o.reg)||"Yer belirtilmemiş")}</b>${o.yer?" · "+esc(regName(o.reg)):""}: çıkış başına ${(o.adet/o.n).toFixed(1)} balık, ${o.n} çıkış. En çok ${esc(spName(top(o.tur)))}${top(o.yem)?", en iyi yem "+esc(top(o.yem)):""}${top(o.ay)?", en verimli ay evresi "+esc(top(o.ay)):""}.</li>`).join("")}</ol>`;
+// Av karnesi: hesap data/karne.js içinde. Az kayıtta sonuç yazılmaz, kaç kayıt gerektiği söylenir.
+let KTUR="";
+function renderKarne(){
+ const EN=BR_KARNE.EN_AZ,T=BR_KARNE.hesapla(LOG),out=$("karneout");
+ const sec=T.turler.filter(t=>t.kayit>=EN&&t.tur);
+ if(KTUR&&!sec.some(t=>t.tur===KTUR))KTUR="";
+ if(!T.kayit){out.innerHTML=`<div class="empty krbos"><b>Karnen boş</b><p>Günlüğüne av yazdıkça burası dolar. Saati ve yemi de yazarsan ikisi için ayrı sonuç görürsün.</p><button class="btn" type="button" data-yeni>Yeni av ekle</button></div>`;return}
+ const K=KTUR?BR_KARNE.hesapla(LOG,KTUR):T;
+ const cubuk=(L,dik,onde)=>{const m=Math.max(1,...L.map(x=>x.adet));return `<ul class="${dik?"kdik":"kyat"}">${L.map(x=>`<li${x.adet&&x===onde?' class="on"':""}><span>${esc(x.ad)}</span><i style="--p:${Math.round(x.adet/m*100)}%"></i><b>${x.adet}</b></li>`).join("")}</ul>`};
+ const bolum=(ad,D,bilgi,onde,dik,not)=>{
+  if(!D.yeter)return `<section class="kbol"><h3>${ad}</h3><p class="kaz">${D.n?`${D.n} kayıtta ${bilgi} var.`:`Hiçbir kayıtta ${bilgi} yok.`} Sonuç için en az ${EN} kayıt gerekiyor.</p></section>`;
+  const L=dik?D.liste:D.liste.slice(0,5),o=D.onde&&D.liste.find(x=>x.ad===D.onde.ad);
+  return `<section class="kbol"><h3>${ad}</h3><p class="kson">${o?`<b>${onde(esc(o.ad))}</b> ${D.n} kaydın ${o.adet} tanesi`:`<b>Öne çıkan yok</b> ${D.n} kayıt, en üsttekiler eşit`}</p>${cubuk(L,dik,o)}${not?`<p class="legend">${not}</p>`:""}</section>`};
+ const tarih=t=>{const d=t.split("-");return d.length===3?+d[2]+" "+MN[+d[1]-1]+" "+d[0]:""};
+ out.innerHTML=(sec.length&&T.turler.length>1?`<div class="ktur" role="group" aria-label="Türe göre">${[{tur:""},...sec].map(t=>`<button class="chip" type="button" data-ktur="${esc(t.tur)}" aria-pressed="${KTUR===t.tur}">${t.tur?esc(spName(t.tur)):"Hepsi"}</button>`).join("")}</div>`:"")+
+  `<p class="kozet"><b>${K.kayit}</b> av kaydı, <b>${K.balik}</b> balık${K.bos?`, ${K.bos} balıksız kayıt`:""}.${K.az?" Kayıt henüz az: bunları kesin sonuç değil, ipucu say.":""}</p>
+  <div class="kizg">`+
+  bolum("Saat",K.saat,"saat",a=>a+" arası",true)+
+  bolum("Yem",K.yem,"yem",a=>a,false)+
+  bolum("Rüzgar (km/sa)",K.ruzgar,"hava",a=>a+" km/sa",false,"O gün bölge için tahmin edilen en yüksek rüzgar; avlağındaki ölçüm değil.")+
+  bolum("Ay evresi",K.ay,"ay evresi",a=>a,false,"Evreler eşit uzunlukta değildir; hilal ve şişkin ay daha çok güne denk gelir.")+
+  (K.kayit>=EN?`<section class="kbol"><h3>Aylara göre kayıt</h3>${cubuk(K.aylar.map((n,i)=>({ad:MN[i],adet:n})),true)}</section>`:"")+
+  (K.yerler.length?`<section class="kbol"><h3>En çok av yazdığın yerler</h3><ol class="kyer">${K.yerler.map(y=>`<li><b>${esc(y.yer)}</b><span>${esc([regName(y.reg),y.kayit+" kayıt",y.turler.map(spName).join(", ")].filter(Boolean).join(" · "))}</span></li>`).join("")}</ol></section>`:"")+
+  `<section class="kbol"><h3>${KTUR?"En büyüğü":"Türlerin ve en büyükleri"}</h3><ol class="kyer">${K.turler.slice(0,8).map(t=>`<li><b>${esc(spName(t.tur))}</b><span>${t.kayit} kayıt${t.balik?`, ${t.balik} balık`:""}${t.boy?` · en büyüğü ${sayi(t.boy)} cm${tarih(t.tarih)?", "+esc(tarih(t.tarih)):""}`:" · boy yazılmamış"}</span></li>`).join("")}</ol></section>
+  </div><p class="legend">Karne günlüğüne yazdığın avları sayar, başarı oranı değildir: sık çıktığın saat ve sık kullandığın yem kendiliğinden öne geçer.</p>`;
 }
+$("karneout").addEventListener("click",e=>{
+ const b=e.target.closest("[data-ktur],[data-yeni]");if(!b)return;
+ if("yeni" in b.dataset){openForm(null);return}
+ KTUR=b.dataset.ktur;renderKarne();const y=[...document.querySelectorAll("[data-ktur]")].find(x=>x.dataset.ktur===KTUR);if(y)y.focus();
+});
 $("day").addEventListener("change",e=>{if(!PRO&&+e.target.value>=FREE_DAYS){S.day=0;e.target.value=0;openPay()}},true);
 // kontroller
 function refreshAll(){renderOneri();renderPins();renderList();renderToday();renderDay();renderFc();if(NEAR)loadNear();renderGm()}
@@ -2581,8 +2660,8 @@ $("keydel").onclick=()=>{try{localStorage.removeItem("brh-key")}catch(e){}$("api
 <script>
 // Sekmeli gezinme: beş görünüm, her görünümde tek sayfa; hiçbir ekran alt alta uzamaz
 (()=>{
- const V={bugun:["hero","plan","fc"],turler:["flt","turler"],harita:["harita","satici"],gunluk:["log","galeri"],rehber:["rmenu","tani","safety","wear","knots","gear","rules","ayar"]};
- const SEG={bugun:[["hero","Bugün"],["plan","Av Planı"],["fc","Hava Tahmini"]],harita:[["harita","Harita"],["satici","Yakınımda"]],gunluk:[["log","Kayıtlar"],["galeri","Galeri"]]};
+ const V={bugun:["hero","plan","fc"],turler:["flt","turler"],harita:["harita","satici"],gunluk:["log","karne","galeri"],rehber:["rmenu","tani","safety","wear","knots","gear","rules","ayar"]};
+ const SEG={bugun:[["hero","Bugün"],["plan","Av Planı"],["fc","Hava Tahmini"]],harita:[["harita","Harita"],["satici","Yakınımda"]],gunluk:[["log","Kayıtlar"],["karne","Karne"],["galeri","Galeri"]]};
  const foot=document.querySelector("body>footer"),anchor=document.getElementById("tabbar"),box={},page={};
  for(const k in V){const d=document.createElement("div");d.className="view";d.id="v-"+k;
   if(SEG[k]){const sg=document.createElement("div");sg.className="seg band";sg.setAttribute("role","tablist");

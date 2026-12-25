@@ -7,13 +7,11 @@
   "use strict";
   const TIP = {
     mendirek: "Mendirek", iskele: "İskele", burun: "Burun ve kayalık", kumsal: "Kumsal",
-    agiz: "Nehir ağzı", gol: "Göl kıyısı", baraj: "Baraj", akarsu: "Akarsu", sig: "Tekne: sığlık", liman: "Liman ve barınak", tekne: "Tekneden av",
+    agiz: "Nehir ağzı", gol: "Göl kıyısı", baraj: "Baraj", akarsu: "Akarsu", sig: "Tekne: sığlık", liman: "Liman ve barınak", tekne: "Tekneden av", rihtim: "Sahil ve rıhtım",
   };
   const L = [
     // İstanbul ve Marmara
     ["rumelifeneri", "ist", "Rumeli Feneri mendireği", 41.234, 29.113, "mendirek", ["lufer", "levrek", "istavrit", "kolyoz", "palamut"], "Boğaz'ın Karadeniz ağzı; akıntı ve poyrazda lüfer ve levrek."],
-    ["sariyer", "ist", "Sarıyer–Yeniköy sahili", 41.12, 29.06, "kumsal", ["lufer", "istavrit", "cipura", "kalamar"], "Akıntı döngülerinde lüfer; gece ışık altında kalamar."],
-    ["galata", "ist", "Galata Köprüsü", 41.02, 28.973, "iskele", ["istavrit", "lufer", "zargana", "kefal"], "Çapariyle istavrit; sonbaharda lüfer."],
     ["sarayburnu", "ist", "Sarayburnu", 41.016, 28.985, "burun", ["lufer", "levrek", "palamut", "istavrit"], "Akıntının kırıldığı burun; sabah erken verimli."],
     ["moda", "ist_kadikoy", "Moda Burnu", 40.98, 29.026, "burun", ["levrek", "lufer", "istavrit", "kalamar", "subye"], "Kayalık burun; akşamüstü spin."],
     ["fenerbahce", "ist_kadikoy", "Fenerbahçe Feneri", 40.967, 29.04, "burun", ["levrek", "cipura", "kalamar", "istavrit"], "Kayalıkta levrek; gece egi."],
@@ -74,20 +72,15 @@
     ["akcakoca", "dzc_akcakoca", "Akçakoca mendireği", 41.09, 31.12, "mendirek", ["levrek", "istavrit", "mezgit", "kalkan"], "Kışın mezgit ve istavrit."],
     ["zonguldak", "zon", "Zonguldak limanı", 41.46, 31.78, "mendirek", ["istavrit", "levrek", "mezgit", "lufer"], "Liman dalgakıranı."],
     ["amasra", "brt_amasra", "Amasra adası ve köprü", 41.75, 32.39, "burun", ["levrek", "lufer", "istavrit", "mezgit", "kalkan"], "Adalar arası akıntı."],
-    ["cide", "kas_cide", "Cide sahili", 41.89, 33.0, "kumsal", ["levrek", "kefal", "istavrit"], "Çakıllı sahil; surf."],
     ["inebolu", "kas_inebolu", "İnebolu mendireği", 41.98, 33.76, "mendirek", ["levrek", "istavrit", "mezgit"], "Poyrazda dalgalı."],
-    ["sinop", "sin", "Sinop İnceburun ve liman", 42.02, 35.15, "burun", ["lufer", "levrek", "palamut", "istavrit", "kalkan"], "Yarımadanın iki yakası; rüzgara göre taraf seç."],
     ["kizilirmak", "sam_bafra", "Kızılırmak ağzı", 41.73, 35.96, "agiz", ["levrek", "kefal", "sazan", "tirsi"], "Delta ve lagünler."],
     ["samsun", "sam", "Samsun mendirekleri", 41.3, 36.34, "mendirek", ["istavrit", "levrek", "lufer", "mezgit"], "Şehir mendirekleri."],
     ["unye", "ord_unye", "Ünye kalesi altı", 41.13, 37.29, "burun", ["levrek", "istavrit", "barbun"], "Kayalık koylar."],
-    ["ordu", "ord", "Ordu Boztepe altı sahil", 40.98, 37.88, "mendirek", ["istavrit", "hamsi", "levrek", "mezgit"], "Kışın hamsi ve istavrit."],
     ["giresun", "gir", "Giresun adası karşısı", 40.92, 38.39, "mendirek", ["istavrit", "levrek", "mezgit", "hamsi"], "Mendirek ve kayalık."],
-    ["trabzon", "trb", "Trabzon Akçaabat–Moloz sahili", 41.0, 39.72, "mendirek", ["istavrit", "hamsi", "levrek", "mezgit", "kalkan"], "Kışın hamsi sürüleri."],
     ["rize", "riz", "Rize sahil dolgusu", 41.03, 40.52, "mendirek", ["istavrit", "hamsi", "mezgit", "levrek"], "Dalgakıran dışı."],
     ["hopa", "art_hopa", "Hopa limanı", 41.4, 41.42, "mendirek", ["istavrit", "hamsi", "levrek"], "Doğu Karadeniz'in son noktası."],
     // Göller, barajlar, akarsular
     ["meric", "edi", "Meriç Nehri", 41.68, 26.56, "akarsu", ["sazan", "yayin", "turna", "sudak"], "Sınır bölgesi kurallarına uy."],
-    ["sapanca", "sap", "Sapanca Gölü kuzey kıyısı", 40.71, 30.26, "gol", ["sazan", "kizilkanat", "turna", "tatlisulevregi"], "Sazan ve kızılkanat."],
     ["iznik", "izn", "İznik Gölü", 40.43, 29.72, "gol", ["sazan", "sudak", "yayin", "kizilkanat"], "Geniş göl; rüzgarda dalgalanır."],
     ["uluabat", "ulu", "Uluabat Gölü (Gölyazı)", 40.17, 28.6, "gol", ["sazan", "turna", "sudak", "kizilgoz"], "Sazlık kenarlar."],
     ["bafa", "baf", "Bafa Gölü", 37.5, 27.47, "gol", ["kefal", "levrek", "sazan"], "Tuzlu-tatlı karışık göl."],
@@ -105,7 +98,9 @@
   // Aday kayıt iğneyle değil, bu yarıçapta (km) alanla çizilir. Antalya'daki 14 kaydın denetiminde ölçülen
   // en büyük kayma 2,8 km (Aksu Çayı ağzı); gerçek yer alanın dışında da olabilir ve kart bunu söyler.
   const ADAY_KM = 3;
-  const A = (window.BR_KAYNAKLI || []).concat(L.map(([id, reg, ad, lat, lon, tip, tur, not]) => ({ id, reg, ad, lat, lon, tip, tur, not, durum: "aday", hassas: "bolge", km: ADAY_KM })));
+  // Kapalı alanın içinde kalan aday kayıt: kart yasağı açıkça söyler
+  const YASAK = { kordon: { d: "Yasak: İzmir iç körfezi amatör avcılığa kapalı", kaynak: { ad: "Amatör Tebliğ 2024/21, madde 17", url: "https://www.lexpera.com.tr/resmi-gazete/metin/6-2-numarali-amator-amacli-su-urunleri-avciliginin-duzenlenmesi-hakkinda-teblig-no-2024-21-32629" } } };
+  const A = (window.BR_KAYNAKLI || []).concat(L.map(([id, reg, ad, lat, lon, tip, tur, not]) => ({ id, reg, ad, lat, lon, tip, tur, not, durum: "aday", hassas: "bolge", km: ADAY_KM, ...(YASAK[id] && { yasal: YASAK[id] }) })));
   const DURUM = { aday: "Yaklaşık konum, doğrulanmadı" };
   window.BR_AVLAK = { L: A, TIP, DURUM };
 })();
