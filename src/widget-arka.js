@@ -19,7 +19,9 @@ export async function calis(bolgeId) {
   const r = window.BR_REG.find((x) => x.id === bolgeId);
   if (!r) throw new Error("bölge yok");
   const u = window.BR_HAVA.adresler(r);
-  const [f, m] = await Promise.all([al(u.hava), u.deniz ? al(u.deniz).catch(() => null) : null]);
+  // Deniz kıyısında dalga alınamazsa bir kez daha denenir, yine olmazsa sonuç yazılmaz: dalgasız hesap ölü dalga uyarısını
+  // kaçırır ve günü olduğundan iyi gösterir. Widget o sürede önceki tahmini, saatiyle birlikte gösterir.
+  const [f, m] = await Promise.all([al(u.hava), u.deniz ? al(u.deniz).catch(() => al(u.deniz)) : null]);
   const o = window.BR_HAVA.ozet(r, f, m, Date.now());
   if (!o.gunler.length) throw new Error("tahmin eksik");
   return o;

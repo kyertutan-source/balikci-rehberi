@@ -78,6 +78,7 @@ public class AvWidget extends AppWidgetProvider {
                 .setPeriodic(6 * 3600_000L)
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                 .setRequiresBatteryNotLow(true)
+                .setBackoffCriteria(30 * 60_000L, JobInfo.BACKOFF_POLICY_EXPONENTIAL)
                 .build());
         }
         c.getSystemService(AlarmManager.class).setInexactRepeating(AlarmManager.RTC,

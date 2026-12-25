@@ -51,7 +51,7 @@ public class WidgetIsi extends JobService {
                 }
             });
             web.loadDataWithBaseURL("https://localhost/", "<!DOCTYPE html><title>widget</title>", "text/html", "utf-8", null);
-            ana.postDelayed(this::bitir, SURE);
+            ana.postDelayed(() -> bitir(true), SURE);
             return true;
         } catch (IOException | RuntimeException e) {
             // WebView güncelleniyor ya da yok: widget son tahminin saatini göstermeye devam eder
@@ -68,9 +68,10 @@ public class WidgetIsi extends JobService {
         return false;
     }
 
-    private void bitir() {
+    /** yeniden: tahmin alınamadıysa Android bir süre sonra tekrar dener (aralık AvWidget.planla içinde) */
+    private void bitir(boolean yeniden) {
         kapat();
-        if (is != null) jobFinished(is, false);
+        if (is != null) jobFinished(is, yeniden);
         is = null;
     }
 
@@ -94,7 +95,7 @@ public class WidgetIsi extends JobService {
                 if (is == null) return;
                 // Bu sırada uygulamada başka bölge seçildiyse sonucu at
                 if (!veri.isEmpty() && bolge.equals(WidgetDurum.bolgeId(AvWidget.oku(WidgetIsi.this)))) AvWidget.kaydet(WidgetIsi.this, veri);
-                bitir();
+                bitir(veri.isEmpty());
             });
         }
     }

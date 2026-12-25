@@ -50,3 +50,22 @@ test("arka plan sorgusu seçili bölgeyi ve puanın kullandığı bütün alanla
     for (const k of ["daily", "hourly"]) assert.deepEqual(q.get(k).split(",").sort(), Object.keys(y[k]).filter((x) => x !== "time").sort());
   }
 });
+
+test("arka planda dalga alınamazsa bir kez daha denenir, yine olmazsa sonuç yazılmaz", async () => {
+  globalThis.window = globalThis;
+  const { calis } = await import("../src/widget-arka.js"), { f, m } = yanit(), asil = globalThis.fetch;
+  let hata = 1, istek = 0;
+  globalThis.fetch = async (u) => {
+    if (!u.includes("marine")) return { ok: true, json: async () => f };
+    istek++;
+    return hata-- > 0 ? { ok: false, status: 502 } : { ok: true, json: async () => m };
+  };
+  try {
+    assert.equal((await calis("ant")).gunler[0].dalga, "0,4 m");
+    assert.equal(istek, 2);
+    hata = 9;
+    await assert.rejects(calis("ant"));
+    assert.equal((await calis("ank")).gunler.length, 2); // gölde dalga istenmez
+    assert.equal(istek, 4);
+  } finally { globalThis.fetch = asil; }
+});
