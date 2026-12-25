@@ -1,0 +1,15 @@
+// Görünüm: açık (varsayılan), gece ya da telefonun ayarına uy. Telefonun üst ve alt çubuğundaki yazılar da buna göre renk değiştirir.
+import { Capacitor, SystemBars, SystemBarsStyle } from "@capacitor/core";
+
+const AD = "brh-gorunum", koyu = matchMedia("(prefers-color-scheme: dark)");
+export const oku = () => { try { const v = localStorage.getItem(AD); return v === "gece" || v === "oto" ? v : "acik"; } catch (e) { return "acik"; } };
+export function uygula() {
+  const v = oku(), gece = v === "gece" || (v === "oto" && koyu.matches);
+  document.documentElement.toggleAttribute("data-gece", gece);
+  const m = document.querySelector("meta[name=theme-color]");
+  if (m) m.content = gece ? "#071726" : "#FFFFFF";
+  if (Capacitor.isNativePlatform()) SystemBars.setStyle({ style: gece ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
+}
+export function sec(v) { try { localStorage.setItem(AD, v); } catch (e) { /* saklanamazsa bu açılışta geçerli */ } uygula(); }
+koyu.addEventListener("change", uygula);
+uygula();

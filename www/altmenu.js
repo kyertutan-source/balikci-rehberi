@@ -15,6 +15,6 @@
     requestAnimationFrame(() => isik.classList.add("hazir")); // ilk yerleşme kaymadan olsun
   }
   new MutationObserver(yerles).observe(bar, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
-  addEventListener("resize", yerles);
+  new ResizeObserver(yerles).observe(bar);
   yerles();
 })();

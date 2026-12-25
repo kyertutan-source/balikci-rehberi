@@ -176,3 +176,31 @@ h4{color:var(--ink);font-size:16px}
 /* yüzen menünün altında sayfa yumuşakça biter */
 body::after{content:"";position:fixed;z-index:29;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(transparent,var(--bg) 70%)}
 body.mltam::after{display:none}
+.segin.gor{margin-top:10px}.segin.gor button{flex:1;min-height:44px;border:0;border-radius:9px;background:none;color:var(--ink);font:500 14.5px/1 Archivo,system-ui,sans-serif;cursor:pointer}.segin.gor button[aria-checked=true]{background:var(--dgm);color:#fff;font-weight:600}
+/* seçili sekme, çip ve küçük düğmeler: gecede de okunur kalsın diye yazı ve zemin birlikte tanımlı */
+.segin a[aria-selected=true],.satk button[aria-selected=true],.chip[aria-pressed=true],.knpick button[aria-selected=true],.sp-tabs button[aria-selected=true],#barpro,.camcta{background:var(--dgm);color:#fff}
+
+/* gece: değişkenle dönmeyen eski kurallar */
+[data-gece] #appbar,[data-gece] .seg,[data-gece] .backbar,[data-gece] #flt{background:rgba(7,23,38,.95)}
+[data-gece] .knstage,[data-gece] .plc.top{background:var(--yuz2)}
+[data-gece] .knstage{background:#DCE8EE}
+[data-gece] #avsheet,[data-gece] .avtop,[data-gece] #mlpan,[data-gece] .mlg button,[data-gece] .mly,[data-gece] #mlben,[data-gece] #mlbox .mlb button,[data-gece] #mlbox .mln,[data-gece] #mlbas,[data-gece] #mlbox.yer #mlyer,[data-gece] #mlbox .maplibregl-ctrl-group,[data-gece] #mapbox .mapout{background:var(--yuz);color:var(--ink);border-color:var(--line)}
+[data-gece] #mlruz{background:rgba(15,37,57,.94);border-color:var(--line)}[data-gece] #mlbox .maplibregl-ctrl-icon{filter:invert(1)}
+[data-gece] #mlbox .mlb button[aria-pressed=true],[data-gece] .mlg button[aria-pressed=true],[data-gece] .mly[aria-pressed=true],[data-gece] .mly[aria-expanded=true],[data-gece] #mlyer #yerkoy{background:#1C669E;color:#fff;border-color:#1C669E}
+[data-gece] #mlbox{box-shadow:0 0 0 1.5px var(--line)}[data-gece] .avk{background:var(--yuz2)}
+[data-gece] #mlbox .maplibregl-ctrl-attrib{background:rgba(7,23,38,.85);color:#B9CEDB}[data-gece] .mlder .maplibregl-popup-content{background:var(--yuz)}
+[data-gece] .warn,[data-gece] .knip,[data-gece] .avet .ad{background:#3A2A10;color:#FFD79A}[data-gece] .knip b{color:#F3B65C}
+[data-gece] .avk.ys,[data-gece] .avet .ys,[data-gece] .avt .yd,[data-gece] .acil a,[data-gece] .acilt{background:#45201F;color:#FFC2BB}
+[data-gece] #score[data-d="0"]::before{background-image:url(tema/derinlik-gece-0.svg)}[data-gece] #score[data-d="1"]::before{background-image:url(tema/derinlik-gece-1.svg)}[data-gece] #score[data-d="2"]::before{background-image:url(tema/derinlik-gece-2.svg)}[data-gece] #score[data-d="3"]::before{background-image:url(tema/derinlik-gece-3.svg)}[data-gece] #score::before{background-image:url(tema/derinlik-gece-0.svg)}
+[data-gece] #score .big,[data-gece] #score .tag{color:#fff!important}[data-gece] .sos b{color:#fff}
+[data-gece] .cal>div.hot{background:#1B4566}[data-gece] .months div.on,[data-gece] .sp-pane .months div.on{background:#1C669E}[data-gece] .months div.on.now{background:#5BB4E6;color:#06263F}[data-gece] .months div.ban{color:#4A0F0A}
+[data-gece] .k-uygun{--k:#2B83C2}[data-gece] .k-orta{--k:#4A8CA6}[data-gece] .k-zayif{--k:#5E7787}[data-gece] .k-yasak{--k:#C2473C}[data-gece] .krg small{color:var(--mut)}
+[data-gece] .alrt.l1 .lv{color:#F3B65C}[data-gece] .alrt.l2 .lv{color:#FF9D63}[data-gece] .alrt.l3 .lv,[data-gece] .etk li.dn b{color:#FF8A7E}
+[data-gece] .sos div,[data-gece] .st.no{background:#A9332A}[data-gece] #list .row .th,[data-gece] .sp-top,[data-gece] .ent .ph,[data-gece] #gal button{background:#CFE1EA}
+[data-gece] #map #sea stop{stop-color:#12304A}[data-gece] #toast{background:#EAF3F8;color:#06263F}[data-gece] .drop{border-color:#3B6684}
+[data-gece] input,[data-gece] select,[data-gece] textarea{color-scheme:dark}
+[data-gece] ::placeholder{color:#8AA3B3}[data-gece] #welcome{color-scheme:light}
+[data-gece] .krs,[data-gece] .tsk .tn{color:#fff}
+/* Bugün: derinlik halkaları yavaşça nefes alır */
+#score{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){#score::before{animation:nefes 9s ease-in-out infinite alternate}@keyframes nefes{from{transform:scale(1)}to{transform:scale(1.045) rotate(1.2deg)}}}
