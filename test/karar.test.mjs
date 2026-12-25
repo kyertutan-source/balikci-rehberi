@@ -32,6 +32,14 @@ test("uyarı puanı ne olursa olsun kararı düşürür", () => {
   assert.deepEqual([70, 69, 45, 44].map((puan) => H({}, { puan }).k), ["uygun", "orta", "orta", "zayif"]);
 });
 
+test("sert rüzgarda tekneye çıkılmaz, kıyıda neden yazılır", () => {
+  assert.equal(H({ wind: 29 }, { yon: "tekne" }).k, "zayif");
+  assert.equal(H({ wind: 28 }, { yon: "tekne" }).k, "uygun");
+  assert.equal(H({ wind: 30 }, { yon: "tekne", deniz: false }).k, "zayif");
+  assert.match(H({ wind: 30 }).neden.join(" "), /Sert rüzgar \(30 km\/sa\)/);
+  assert.equal(H({ wind: 45, alerts: [{ lvl: 1, tur: "ruzgar", ad: "Kuvvetli rüzgar" }] }).neden.length, 1);
+});
+
 test("ham tahminde boş alan varsa gün eksik sayılır", () => {
   const f = { daily: { time: ["2026-12-25"], weather_code: [1], temperature_2m_max: [20], temperature_2m_min: [12], wind_speed_10m_max: [8], wind_gusts_10m_max: [14], precipitation_sum: [0] } };
   assert.equal(tam(f, "2026-12-25"), true);

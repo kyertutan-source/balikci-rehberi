@@ -3,7 +3,7 @@
 // tahmini eskimiş gün "Değerlendirilemiyor" olur. Karar av garantisi değildir.
 (function () {
   "use strict";
-  const UYGUN = 70, ORTA = 45, ESKI_SAAT = 12;
+  const UYGUN = 70, ORTA = 45, ESKI_SAAT = 12, SERT = 29; // SERT: km/sa, Bofor 5
   const SOZ = { uygun: "Uygun", orta: "Orta", zayif: "Zayıf", yasak: "Yasak", yok: "Değerlendirilemiyor" };
   const SIRA = { uygun: 0, orta: 1, zayif: 2 };
   const enAz = (k, alt) => (SIRA[alt] > SIRA[k] ? alt : k);
@@ -34,6 +34,11 @@
       const agir = a.lvl >= 2 || (tekne && ["ruzgar", "dalga", "olu", "sis"].includes(a.tur));
       k = enAz(k, agir ? "zayif" : "orta");
       neden.push(a.ad + (agir && a.lvl < 2 ? " (tekne için riskli)" : "") + ".");
+    }
+    // Bofor 5 uyarı eşiğinin altında kalır, ama Bugün ekranı bu rüzgarda "tekneye çıkma" der; karar da aynı şeyi söylemeli
+    if (w.wind >= SERT && !(w.alerts || []).some((a) => a.tur === "ruzgar")) {
+      if (tekne) k = "zayif";
+      neden.push(`Sert rüzgar (${Math.round(w.wind)} km/sa). ${tekne ? "Tekneye çıkma." : "Korunaklı yer seç."}`);
     }
     if (o.deniz && w.wave == null) {
       if (tekne && k !== "zayif") return sonuc("yok", ["Dalga tahmini yok. Tekne için dalgayı bilmeden karar verilmez."]);
