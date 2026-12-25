@@ -11,7 +11,7 @@
     dip: { ad: "Yemli dip", alt: "Kurşunu seç, oluğu bul, ucu izle", tur: "mirmir", basla: "Kurşunu seç, sonra geriye çek ve bırak" },
     jig: { ad: "Zoka", alt: "Dibe indir, kaldır ve düşür", tur: "mercan", basla: "Zokayı bırak, dibe insin" },
   };
-  const IPUCU = { derin: "Vuruş yok. Balık daha derinde olabilir, ipi uzat.", yuzey: "Vuruş yok. Balık daha yukarıda olabilir, ipi kısalt.", duraksa: "Hep aynı hızda sarıyorsun. Bir an dur.", sar: "Çok bekledin, yem dibe iniyor. Sar.", batir: "Yem yüzeye yakın. Dur, biraz batsın.", kaldir: "Yem dibe yakın. Sararak yükselt.", agir: "Kurşun hafif kaldı, takım sürükleniyor. Topla, ağırını seç.", oluk: "Burası boş. Topla, kıyı ile set arasındaki çukura at.", oynat: "Zoka dipte duruyor. Kaldır ve bırak, düşsün." };
+  const IPUCU = { derin: "Vuruş yok. Balık daha derinde olabilir, ipi uzat.", yuzey: "Vuruş yok. Balık daha yukarıda olabilir, ipi kısalt.", duraksa: "Hep aynı hızda sarıyorsun. Bir an dur.", sar: "Çok bekledin, yem dibe iniyor. Sar.", batir: "Yem yüzeye yakın. Dur, biraz batsın.", kaldir: "Yem dibe yakın. Sararak yükselt.", agir: "Kurşun hafif kaldı, takım sürükleniyor. Topla, ağırını seç.", oluk: "Balık çukurda gezer. Topla, kıyı ile set arasındaki çukura at.", oynat: "Zoka dipte duruyor. Kaldır ve bırak, düşsün." };
   const NEDEN = {
     erken: ["Erken davrandın", "Tıklamalar yoklamaydı, yem henüz ağzında değildi. Hareket netleşene kadar bekle."],
     gec: ["Geç kaldın", "Balık yemi aldı ve bıraktı. Hareket netleşince beklemeden davran."],
@@ -141,7 +141,7 @@
     if (e === "at") { v.kaldir = girdi.kaldir = 0; A.innerHTML = `${kursunSec()}<button type="button" class="prx" data-b="${jig ? "indir" : "at"}">${jig ? "Zokayı bırak" : "Basılı tut, bırakınca at"}</button>`; soyle(TEK[sec.tek].basla); }
     else if (e === "ucus") A.innerHTML = "";
     else if (e === "av" || e === "vurus") { if (!(A.dataset.av === sec.tek && A.firstChild && !A.querySelector("[data-b=at],[data-b=indir]"))) { A.innerHTML = spin ? '<button type="button" class="prx" data-b="sar">Basılı tut: sar</button>' : `<button type="button" class="prx" data-b="tasma">${jig ? "Bas: kaldır, bırak: düşsün" : "Kaldır"}</button>${jig ? "" : '<button type="button" class="prz" data-b="sar">Topla</button>'}`; } A.dataset.av = sec.tek; if (e === "av") soyle({ samandira: "Sağdaki çubukla yemi derinleştir", spin: "Bir sar, bir dur", dip: "Bekle ve kamış ucunu izle", jig: "Dibe insin, sonra kaldırıp düşür" }[sec.tek]); }
-    else if (e === "mucadele") { delete A.dataset.av; A.innerHTML = '<button type="button" class="prx" data-b="sar">Basılı tut: sar</button>'; soyle("Balık kaçarken bırak, yorulunca sar"); }
+    else if (e === "mucadele") { delete A.dataset.av; A.innerHTML = '<button type="button" class="prx" data-b="sar">Basılı tut: sar</button>'; soyle("Kaçarken bırak, yorulunca sar"); }
     A.querySelectorAll("[data-b]").forEach((b) => { b.onpointerdown = (z) => { try { b.setPointerCapture(z.pointerId); } catch (x) { /* yok */ } dug(b.dataset.b, true); }; b.onpointerup = b.onpointercancel = () => dug(b.dataset.b, false); b.oncontextmenu = (z) => z.preventDefault(); b.onkeydown = (z) => { if ((z.key === " " || z.key === "Enter") && !z.repeat) { z.preventDefault(); dug(b.dataset.b, true); } }; b.onkeyup = (z) => { if (z.key === " " || z.key === "Enter") dug(b.dataset.b, false); }; });
   }
   function dug(b, bas) {

@@ -85,7 +85,7 @@
       } else if (s.evre === "mucadele") {
         tKac -= dt; if (tKac <= 0) { s.kac = !s.kac; tKac = s.kac ? .8 + r() * .9 : 1.3 + r() * 1.4; if (s.kac) ol("kacis"); }
         const h = g.bas ? (s.kac ? 1.18 : .56) : s.kac ? .5 : .04; s.ger += (h - s.ger) * (1 - Math.exp(-1.9 * dt)); ucH = kis(s.ger, 0, 1); if (s.kac) s.titre = Math.max(s.titre, .5);
-        s.kalan = kis(s.kalan + (g.bas ? (s.kac ? -.015 : -.115) : s.kac ? .05 : 0) * dt, 0, 1.15);
+        s.kalan = kis(s.kalan + (g.bas ? (s.kac ? -.015 : -.19) : s.kac ? .05 : 0) * dt, 0, 1.15);
         const ex = tek === "jig" ? UC.jig : 135, q = kis(s.kalan, 0, 1); Y.x = kar(ex, x1, q) + (tek === "jig" ? 14 * Math.sin(s.t * 2) * q : 0); Y.d = kis(kar(6, d1, Math.pow(q, .8)) + (s.kac ? 10 : 0) * Math.sin(s.t * 5), 5, dip(Y.x) - 8); s.balik.x = Y.x; s.balik.d = Y.d; s.balik.yon = -1;
         tBos = s.ger < .14 ? tBos + dt : 0;
         if (s.ger >= 1) bitir(false, "koptu"); else if (tBos > 1.3) bitir(false, "bosluk"); else if (s.kalan <= 0) bitir(true, "");
