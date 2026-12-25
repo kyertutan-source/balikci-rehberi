@@ -117,7 +117,8 @@ await bekle(2000);
 u = await ac();
 assert.equal(await u.js(GUNLUK), once, "güncellemeden sonra günlük değişti");
 console.log("Günlük ve fotoğraf güncellemeden sonra aynı.");
-assert.equal(await u.js(`fetch("https://api.open-meteo.com/v1/forecast?latitude=36&longitude=30").then(()=>"var",()=>"yok")`), "yok", "internet kapalı olmalıydı");
+// Uçak modu komutu döndükten sonra ağ bir süre daha açık kalabiliyor; harita ancak internet gerçekten kesilince denenir
+await dene("internetin kesilmesi", 40, () => u.js(`fetch("https://api.open-meteo.com/v1/forecast?latitude=36&longitude=30",{cache:"no-store"}).then(()=>false,()=>true)`));
 
 await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();window.__t=performance.now();location.hash="#harita";return 1})()`);
 const hazir = `(()=>{const g=i=>document.getElementById(i);if(!g("mapbox").hidden&&/açılamadı/.test(g("maphint").textContent))return "çizim";return !g("mlbox").hidden&&g("mln").hidden&&g("mlmap").querySelector("canvas")?"harita "+Math.round(performance.now()-window.__t):""})()`;
