@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget'ın bütün renkleri burada (Derinlik teması); uygulamanın teması değişince yalnız bu dosya değişir. -->
+<resources>
+    <color name="widget_zemin_ust">#FFFFFF</color>
+    <color name="widget_zemin_alt">#F1F8FA</color>
+    <color name="widget_metin">#06263F</color>
+    <color name="widget_soluk">#456074</color>
+    <color name="widget_halka">#CBE4EC</color>
+    <color name="widget_uygun">#1F7A3E</color>
+    <color name="widget_orta">#9A6700</color>
+    <color name="widget_zayif">#C4302B</color>
+</resources>
