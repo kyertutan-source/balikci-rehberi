@@ -204,11 +204,22 @@ const yaz = (bolgeId, bolge, yas) => {
 };
 await yaz("bod", "Muğla · Bodrum", 0);
 await u.js("BRWidget.ekle().then(()=>1)");
-const dugme = await dene("ekleme penceresi", 30, () => ekran().match(/<node[^>]*text="Add to home screen"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/i));
+const ekleDugmesi = () => ekran().match(/<node[^>]*text="Add to home screen"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/i);
+let dugme = await dene("ekleme penceresi", 30, ekleDugmesi);
 resim("4-widget-ekle");
-sh("input", "tap", String((+dugme[1] + +dugme[3]) / 2), String((+dugme[2] + +dugme[4]) / 2));
-await bekle(3000); sh("input", "keyevent", "3");
-const widget = (ad, ...metin) => dene(ad, 90, () => { const e = ekran(); return metin.every((m) => e.includes(m)) && e; });
+// Pencere hâlâ kayarak açılıyorsa dokunuş düğmeyi ıskalayabilir: pencere açık kaldıysa düğmenin yeni yerine yeniden dokunulur
+for (let i = 1; dugme && i <= 3; i++) {
+  if (i > 1) console.log(`Ekleme penceresi açık kaldı, ${i}. dokunuş`);
+  sh("input", "tap", String((+dugme[1] + +dugme[3]) / 2), String((+dugme[2] + +dugme[4]) / 2));
+  await bekle(3000); dugme = ekleDugmesi();
+}
+sh("input", "keyevent", "3");
+// Beklenen yazı gelmezse ekranda ne olduğu ve widget'ın eklenip eklenmediği yazılır
+const widget = (ad, ...metin) => dene(ad, 90, () => { const e = ekran(); return metin.every((m) => e.includes(m)) && e; }).catch((h) => {
+  console.log("Ekrandaki yazılar:", [...ekran().matchAll(/ text="([^"]+)"/g)].map((x) => x[1]).join(" | ") || "okunamadı");
+  console.log("Ekli widget'lar:\n" + sh(`dumpsys appwidget | grep -A6 -i "${PAKET}" | head -40; true`));
+  throw h;
+});
 await widget("taze widget", "Bodrum", "Uygun", "88", "Tahmin: bugün"); resim("5-widget-taze");
 await yaz("ant", "Antalya · Konyaaltı", 13);
 const eskiEkran = await widget("eski tahminli widget", "Konyaaltı", "Değerlendirilemiyor", "Son tahmin"); resim("6-widget-eski");
