@@ -1,7 +1,8 @@
-// Android emülatöründe üç şeyi sınar:
+// Android emülatöründe dört şeyi sınar:
 // 1) Yayındaki sürümün üstüne kurulunca av günlüğü ve fotoğraflar aynen kalıyor mu?
 // 2) Uçak modunda avlak haritası ve avlak kartı açılıyor mu?
 // 3) Ana ekran widget'ı ekleniyor, eski tahminle puan göstermiyor ve uygulama kapalıyken kendini yeniliyor mu?
+// 4) Deniz ekranı gerçek tahminle doluyor, sahne WebGL ile çiziliyor ve hareket ediyor mu?
 // Kullanım: node scripts/cihaz-testi.mjs <eski.apk> <yeni.apk> <ekran görüntüsü klasörü>
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -217,4 +218,19 @@ await bekle(3000); const iz1 = await izle(); await bekle(1500); const iz2 = awai
 console.log("Rüzgâr gerçek tahminle:", ruzgar, "| çizim", iz1, iz2);
 assert.ok(parseInt(iz1) > 100 && iz1 !== iz2, "rüzgâr çizgileri hareket etmiyor");
 console.log("Dalga servisi:", await u.js(`(async()=>{const r=BR_REG.find(x=>x.id==="ant");try{const y=await fetch(BR_HAVA.adresler(r).deniz),t=await y.text();return y.status+" "+t.slice(0,300)+" … "+t.slice(-250)}catch(e){return String(e)}})()`));
+
+// Deniz ekranı, gerçek tahmin servisiyle. Test telefonunda animasyonlar kapalıdır; hareketi görmek için açılır.
+sh("settings", "put", "global", "animator_duration_scale", "1"); sh("settings", "put", "global", "transition_animation_scale", "1"); sh("settings", "put", "global", "window_animation_scale", "1");
+await u.js(`(()=>{const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change",{bubbles:true}));location.hash="#deniz";scrollTo(0,0);return 1})()`);
+const deniz = await dene("deniz tahmini", 90, () => u.js(`(()=>{const t=document.getElementById("dzsoz").textContent;return /^(Dalga|Deniz)/.test(t)&&t})()`));
+await bekle(6000); resim("9-deniz");
+console.log("Deniz:", deniz, "|", await u.js(`[...document.querySelectorAll("#dzkosl .olcu:not(.pus)")].map(x=>x.innerText.replace(/\\n/g," ")).join(", ")`));
+assert.equal(await u.js(`document.querySelectorAll("#dzkosl .yok").length`), 0, "servisin göndermediği deniz alanı var");
+const sahne = await u.js(`(async()=>{let n=0;const t=performance.now();await new Promise(ok=>{const f=()=>{n++;performance.now()-t<4000?requestAnimationFrame(f):ok()};requestAnimationFrame(f)});const c=document.querySelectorAll("#dzsahne canvas");return JSON.stringify({kare:Math.round(n/4),azalt:matchMedia("(prefers-reduced-motion: reduce)").matches,tuval:c.length,boyut:c[0].width+"x"+c[0].height,webgl:!!c[0].getContext("webgl")&&!c[0].getContext("webgl").isContextLost()})})()`);
+console.log("Sahne:", sahne);
+assert.ok(JSON.parse(sahne).webgl && JSON.parse(sahne).tuval === 2, "sahne WebGL ile açılmadı");
+const sah = () => u.js(`(()=>{const c=document.querySelectorAll("#dzsahne canvas")[1],d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;let h=0;for(let i=0;i<d.length;i+=16)h=(h*31+d[i])|0;return h})()`);
+const s1 = await sah(); await bekle(1200); assert.notEqual(await sah(), s1, "deniz sahnesi hareket etmiyor");
+await u.js(`BRGorunum.sec("gece")`); await bekle(1500); resim("10-deniz-gece"); await u.js(`scrollTo(0,900)`); await bekle(2500); resim("11-deniz-grafik"); await u.js(`BRGorunum.sec("acik")`);
+cokme();
 u.kapat();
