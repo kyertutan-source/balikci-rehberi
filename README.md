@@ -36,7 +36,7 @@ Uygulama [Capacitor](https://capacitorjs.com/) ile paketlenmiş bir web uygulama
 - Hava ve dalga: [Open-Meteo](https://open-meteo.com/) Forecast ve Marine API (anahtarsız, CC BY 4.0).
 - Av günlüğü: telefonda `localStorage`; fotoğraflar IndexedDB'de. Yedek dosyası (`src/yedek.js`, biçimi `src/yedek-bicim.js`) Belgeler › BalikcininRehberi klasörüne yazılır ya da paylaşım menüsüyle gönderilir; geri yükleme yalnızca ekler, var olan kaydı değiştirmez.
 - Avlaklar: 88 noktanın kaynağı kayıtlı değildir, hepsi `durum: "aday"` ve "Yaklaşık konum, doğrulanmadı" etiketiyle gösterilir.
-- Teyit bekleyen kurallar: `boyF` ve `yasakF` kartta turuncu not, `kontrol` ise "Yasak olabilir" dönemidir.
+- Kurallar: 6/2 Tebliğ (2024/21) ve 2026/26 değişikliği (RG 16.09.2026, 33372). `boyF` ve `yasakF` kartta turuncu açıklama notudur.
 - Tür tanıma: `claude-opus-5-5`. Pro'da istek `server/` üzerinden gider; Claude API anahtarı yalnızca Cloudflare secret olarak durur. Test modunda kullanıcı kendi anahtarını Ayarlar'a girer.
 
 ## Geliştirme

@@ -30,7 +30,7 @@
   function bofor(k) { const L = [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103]; let i = 0; for (const l of L) { if (k < l) return i; i++; } return 11; }
   const r1 = (x) => Math.round(x * 10) / 10;
 
-  // ctx: { sezon: "ok"|"off"|"no"|"mid"|"kontrol", deniz: bool, w: {wind,gust,rain,mm,thunder,code,hi,lo,wave,sst,p,pDelta}|null, ayEvre: 0..1, ayIsik: 0..100 }
+  // ctx: { sezon: "ok"|"off"|"no"|"mid", deniz: bool, w: {wind,gust,rain,mm,thunder,code,hi,lo,wave,sst,p,pDelta}|null, ayEvre: 0..1, ayIsik: 0..100 }
   function hesapla(sp, ctx) {
     const E = [], id = sp.id;
     const ekle = (p, t) => { if (p) E.push({ p, t }); };
@@ -38,7 +38,6 @@
     let puan = 40;
     if (ctx.sezon === "ok") ekle(20, "Sezonunda: bu ay en verimli aylarından.");
     else if (ctx.sezon === "mid") ekle(5, "Sezonunda, ama ilin yasak dönemini kontrol et.");
-    else if (ctx.sezon === "kontrol") ekle(-20, "Yasak dönemi olabilir: tarih teyit bekliyor, il müdürlüğüne sor.");
     else ekle(-20, "Sezon dışı: rastlanır ama az.");
 
     const w = ctx.w, tekneTur = !sp.y.kiyi;

@@ -1,5 +1,5 @@
 // Ek türler 2 (Aralık 2026): mercan ailesi, deve balığı, barbun türleri, Akdeniz/Ege, Karadeniz ve tatlı su.
-// Boy, limit ve yasaklar: 6/2 Amatör Tebliğ (2024/21, 1.9.2024–31.8.2028) Çizelge 5, 6 ve 7.
+// Boy, limit ve yasaklar: 6/2 Amatör Tebliğ (2024/21, 1.9.2024–31.8.2028) Çizelge 5, 6 ve 7; 2026/26 değişikliği (RG 16.9.2026, 33372) işlendi.
 // Tebliğde adı geçmeyen türlerde boy yoktur, toplam 5 kg sınırı geçerlidir (denizde ve iç sularda "diğer türler").
 // boyF: emin olunmayan ya da tebliğin başka türe koyduğu kuralı benzer türe öneren notlar.
 (function () {
@@ -8,7 +8,7 @@
   const MEA = ["Marmara", "Ege", "Akdeniz"];
   const YOK = "Tebliğde boy yok";
   const S = (o) => Object.assign({ alt: [], yasak: [], yasakT: "Amatöre zaman yasağı yok", lim: "5 kg" }, o);
-  const IC = (o) => S(Object.assign({ su: ["gol", "akarsu"], dz: [], bolgesel: true, yasakT: "İle göre değişir: 1 Mart–31 Mayıs, 15 Mart–15 Haziran, 15 Nisan–15 Temmuz ya da 15 Mayıs–15 Ağustos", yasakF: "Teyit bekliyor: 15 Nisan–15 Temmuz grubu 2026 değişikliğinden önce 1 Nisan–30 Haziran idi. İlinin tarihini il müdürlüğünden sor." }, o));
+  const IC = (o) => S(Object.assign({ su: ["gol", "akarsu"], dz: [], bolgesel: true, yasakT: "İle göre değişir: 1 Mart–31 Mayıs, 15 Mart–15 Haziran, 15 Nisan–15 Temmuz ya da 15 Mayıs–15 Ağustos" }, o));
 
   const L = [
     // ---- Mercan ailesi (Sparidae) ----
@@ -68,7 +68,7 @@
       tak: "İnce dip takımı, 2–3 iğne, 8–10 numara iğne, 0,18–0,20 köstek, hafif kurşun.",
       ay: [4, 5, 6, 7, 8, 9, 10], saat: "Gündüz; sabah ve öğleden sonra.",
       y: { kiyi: "Kayalık-kumluk geçişlerine hafif dip takımı.", tekne: "10–40 m taşlık-kumluk karışık dipte bolentino.", zipkin: "Kayalık ve çayırlıkta dipte eşelenirken kolay hedef." },
-      boy: "12 cm", boyF: "Bazı kaynaklar 2026 değişikliğiyle 11 cm diyor; il müdürlüğünden teyit et",
+      boy: "12 cm", 
       tarif: { ad: "Tekir tava", m: ["Pullarını al, içini temizle, tuzla.", "Una bula, kızgın zeytinyağında çıtır olana kadar kızart.", "Limon ve roka ile servis et."] } }),
     S({ id: "pasabarbunu", ad: "Paşa barbunu", lat: "Upeneus moluccensis", su: ["deniz"], dz: ["Akdeniz", "Ege"], f: { c: "#d9806a", b: "#f7e3da", s: "#e4b32c", t: "fish" },
       yer: "Kızıldeniz kökenli göçmen tür. Akdeniz kıyılarında (Mersin, İskenderun, Antalya) 10–80 m kumluk-çamurlu diplerde, güney Ege'ye kadar.",
