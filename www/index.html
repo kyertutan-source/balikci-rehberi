@@ -527,6 +527,8 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 <link rel="stylesheet" href="deniz.css">
 <link rel="stylesheet" href="karsilastir.css">
 <link rel="stylesheet" href="karne.css">
+<link rel="stylesheet" href="rehber.css">
+<link rel="stylesheet" href="prova.css">
 <link rel="stylesheet" href="harita-arayuz.css">
 </head>
 <body>
@@ -581,7 +583,10 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 </header>
 
 <section id="deniz" class="band"><div class="wrap"></div></section>
-<section id="rmenu" class="band"><div class="wrap"><div class="over">Bilgi ve araçlar</div><h2>Rehber</h2><div class="tiles"><a href="#tani"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3"/></svg><span>Fotoğraftan tür tanıma</span></a><a href="#safety"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6L12 3z"/></svg><span>Güvenlik ve ilk yardım</span></a><a href="#wear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3.5 6 5.5 10 8 9v12h8V9l2.5 1 2-4L16 3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></svg><span>Kıyafet önerisi</span></a><a href="#knots"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-3 2.5-5 5-5s4 2 3 5-2 5 1 5 5-2 9-5"/><circle cx="8" cy="12" r="2.5"/></svg><span>Düğümler</span></a><a href="#gear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Ekipman listesi</span></a><a href="#rules"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6h5L5 8zM19 8l-2.5 6h5L19 8z"/></svg><span>Kurallar ve yasaklar</span></a><a href="#ayar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Ayarlar ve Pro</span></a></div></div></section>
+<section id="rmenu" class="band"><div class="wrap"></div></section>
+<section id="stiller" class="band"><div class="wrap"></div></section>
+<section id="okuma" class="band"><div class="wrap"></div></section>
+<section id="dolap" class="band"><div class="wrap"></div></section>
 <section id="harita" class="band"><div class="wrap"><div class="over" id="regcount">Bölgeler</div><h2>Avlak haritası</h2>
 <div id="mlbox" hidden><div id="mlmap"></div>
 <button type="button" id="mlruz" hidden></button>
@@ -641,7 +646,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
  </div>
 </nav>
 
-<main id="turler" class="band"><div class="wrap"><div id="list"></div></div></main>
+<main id="turler" class="band"><div class="wrap"><div id="aktif" hidden></div><div id="list"></div></div></main>
 
 <section id="tani" class="band" style="background:var(--foam)">
  <div class="wrap">
@@ -808,7 +813,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
   <div id="wdgnote" role="status"></div>
   </div>
   <h3 style="margin-top:22px">Verilerin</h3>
-  <p class="sub">Av günlüğün, kaydettiğin avlaklar ve fotoğrafların bu telefonda saklanır, bize gönderilmez. Telefonunda Google yedeklemesi açıksa Android bunları senin Google hesabına da yedekleyebilir. Uygulamayı silersen ya da verilerini temizlersen kayıtlar da silinir; önce <a href="#log">Av günlüğüm</a> sayfasının altından yedek al.</p>
+  <p class="sub">Av günlüğün, takım dolabın, kaydettiğin avlaklar ve fotoğrafların bu telefonda saklanır, bize gönderilmez. Telefonunda Google yedeklemesi açıksa Android bunları senin Google hesabına da yedekleyebilir. Uygulamayı silersen ya da verilerini temizlersen kayıtlar da silinir; önce <a href="#log">Av günlüğüm</a> sayfasının altından yedek al.</p>
   <p class="sub"><a href="privacy.html">Gizlilik politikası</a></p>
  </div>
 </section>
@@ -906,6 +911,13 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 <script src="data/tarifler.js"></script>
 <script src="data/teknikler.js"></script>
 <script src="data/dugumler.js"></script>
+<script src="data/balik-cizim.js"></script>
+<script src="stil-sahne.js"></script>
+<script src="dugum-sahne.js"></script>
+<script src="simge.js"></script>
+<script src="data/prova-motor.js"></script>
+<script src="prova.js"></script>
+<script src="rehber.js"></script>
 <script src="data/turler-ek.js"></script>
 <script src="data/turler-ek2.js"></script>
 <script src="data/avlaklar-kaynakli.js"></script>
@@ -956,7 +968,7 @@ const PHOTO=(()=>{
  function pump(){while(run<3&&Q.length){run++;Q.shift()().finally(()=>{run--;pump()})}}
  function fill(root){
   root.querySelectorAll("[data-ph]").forEach(el=>{const sp=SPX(el.dataset.ph);if(!sp)return;
-   get(sp).then(r=>{if(!r||!el.isConnected)return;const im=new Image();im.alt=sp.ad;im.decoding="async";im.onload=()=>{el.textContent="";el.appendChild(im);el.classList.add("has")};im.src=r.u})});
+   get(sp).then(r=>{if(!r||!el.isConnected)return;const im=new Image();im.alt=sp.ad;im.decoding="async";im.onload=()=>{const kt=el.closest("[data-fotok]");if(kt)kt.hidden=false;el.textContent="";el.appendChild(im);el.classList.add("has")};im.src=r.u})});
   root.querySelectorAll("[data-credit]").forEach(el=>{const sp=SPX(el.dataset.credit);if(!sp)return;
    get(sp).then(r=>{if(!r||!el.isConnected)return;el.innerHTML="";const a=document.createElement("a");a.href=r.p;a.target="_blank";a.rel="noopener";a.textContent="Foto: "+r.a+" · "+r.l+" · Wikimedia Commons";el.appendChild(a)})})}
  return{get,fill}})();
@@ -1537,8 +1549,8 @@ function match(sp){
 function renderList(){
  const dt=selDate(),xs=SP.filter(match);
  $("count").textContent=xs.length+" / "+SP.length+" tür";
- $("list").innerHTML=xs.length?xs.map(sp=>{const[k,l]=status(sp,dt);return `<button class="row" data-id="${sp.id}"><span class="th" data-ph="${sp.id}">${fish(sp.f,72,30)}</span><span class="rb"><b>${esc(sp.ad)}</b><i>${esc(sp.lat)}</i><small>${sp.su.map(x=>SUL[x]).join(", ")} · Boy ${esc(sp.boy)}</small></span><span class="st ${k}">${esc(l)}</span></button>`}).join(""):`<div class="empty">Bu filtrelerle tür yok. Bir filtreyi kaldırmayı dene.</div>`;
- PHOTO.fill($("list"));
+ $("list").innerHTML=xs.length?xs.map(sp=>{const[k,l]=status(sp,dt);return `<button class="row" data-id="${sp.id}"><span class="th">${BR_REHBER.resim(sp.id)?`<img src="${BR_REHBER.resim(sp.id)}" alt="" loading="lazy" decoding="async">`:fish(sp.f,72,30)}</span><span class="rb"><b>${esc(sp.ad)}</b><i>${esc(sp.lat)}</i><small>${sp.su.map(x=>SUL[x]).join(", ")} · Boy ${esc(sp.boy)}</small></span><span class="st ${k}">${esc(l)}</span></button>`}).join(""):`<div class="empty">Bu filtrelerle tür yok. Bir filtreyi kaldırmayı dene.</div>`;
+ BR_REHBER.aktif();
 }
 // türe özel skor
 const dec=d=>{const[h,m]=hm(d).split(":").map(Number);return h+m/60};
@@ -1550,7 +1562,7 @@ function spScore(sp,dt,r,w,simdi){
  return res;
 }
 const skCol=v=>v>=70?"#0B4672":v>=50?"#2A7799":"#647C8A"; // koyuluk hep daha iyi demek
-function skRing(v,n=44){const c=2*Math.PI*18;return `<svg class="skr" width="${n}" height="${n}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#DCEAEF" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="${skCol(v)}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}" transform="rotate(-90 22 22)"/><text x="22" y="27" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="14" font-weight="700" fill="#1D1D1F">${v}</text></svg>`}
+function skRing(v,n=44){const c=2*Math.PI*18;return `<svg class="skr" width="${n}" height="${n}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="${skCol(v)}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}" transform="rotate(-90 22 22)"/><text x="22" y="27" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="14" font-weight="700" fill="var(--ink)">${v}</text></svg>`}
 function skHtml(sk,full){
  if(!sk)return "";
  const E=full?sk.etk:sk.etk.slice(0,3);
@@ -1573,9 +1585,9 @@ function trfHtml(sp){
 }
 function tekHtml(sp){
  const K=window.BR_TEKNIK?BR_TEKNIK.forSp(sp):{kiyi:[],tekne:[],ipucu:[]};
- const one=(t,i)=>`<details class="trf tek"${i===0?" open":""}><summary><span>${esc(t.ad)}</span></summary><div><h5>Takım</h5><p>${esc(t.takim)}</p><h5>Nasıl yapılır</h5><ol>${t.nasil.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${t.ipucu?`<p class="legend">İpucu: ${esc(t.ipucu)}</p>`:""}</div></details>`;
+ const one=(t,i)=>`<details class="trf tek"${i===0?" open":""}><summary><span>${esc(t.ad)}</span></summary><div>${BR_REHBER.teknikSahne(t.id)}<h5>Takım</h5><p>${esc(t.takim)}</p><h5>Nasıl yapılır</h5><ol>${t.nasil.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${t.ipucu?`<p class="legend">İpucu: ${esc(t.ipucu)}</p>`:""}</div></details>`;
  const grp=(ad,L,yok)=>`<h4>${ad}</h4>${L.length?L.map(one).join(""):`<p class="legend">${yok}</p>`}`;
- return `${K.ipucu.length?`<div class="tekip"><b>${esc(sp.ad)} için ipuçları</b><ul>${K.ipucu.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${grp("Kıyıdan",K.kiyi,"Bu tür kıyıdan pek yakalanmaz.")}${grp("Tekne ve bottan",K.tekne,"Bu tür için tekne avı yaygın değil.")}`;
+ return `${BR_PROVA.turDugme(sp)}${K.ipucu.length?`<div class="tekip"><b>${esc(sp.ad)} için ipuçları</b><ul>${K.ipucu.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${grp("Kıyıdan",K.kiyi,"Bu tür kıyıdan pek yakalanmaz.")}${grp("Tekne ve bottan",K.tekne,"Bu tür için tekne avı yaygın değil.")}`;
 }
 function openSp(id,tab){
  const sp=SP.find(s=>s.id===id);if(!sp)return;
@@ -1591,16 +1603,16 @@ function openSp(id,tab){
   3:'<path d="M4 11h16v2a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M2.5 11h19"/><path d="M9 7.5c0-1.5 1-1.5 1-3M14 7.5c0-1.5 1-1.5 1-3"/>',
   4:'<path d="M6 3.5h11.5a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6a1.5 1.5 0 0 1-1.5-1.5v-14A1.5 1.5 0 0 1 6 3.5z"/><path d="M8.5 3.5v17M11.5 8.5h4M11.5 12h4"/>'};
  const tIco=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TI[i]}</svg>`;
- $("dlg").innerHTML=`<div class="sp-bar"><b aria-hidden="true">${esc(sp.ad)}</b><button class="x" id="x" aria-label="Kapat">×</button></div><div class="sp-top"><div class="sp-ph" data-ph="${sp.id}">${fish(sp.f,300,84)}</div></div>
- <div class="sp-head"><div class="over">${sp.su.map(x=>SUL[x]).join(" · ")}</div><h2 id="dt">${esc(sp.ad)}</h2><div class="lat">${esc(sp.lat)}</div><div class="sp-credit" data-credit="${sp.id}"></div>
+ $("dlg").innerHTML=`<div class="sp-bar"><b aria-hidden="true">${esc(sp.ad)}</b><button class="x" id="x" aria-label="Kapat">×</button></div><div class="sp-top">${BR_REHBER.turUst(sp)||`<div class="sp-ph">${fish(sp.f,300,84)}</div>`}</div>
+ <div class="sp-head"><div class="over">${sp.su.map(x=>SUL[x]).join(" · ")}</div><h2 id="dt">${esc(sp.ad)}</h2><div class="lat">${esc(sp.lat)}</div>
   <div class="sp-facts"><div><span>${dt.getDate()} ${MN[m-1]}</span><b class="st ${k}">${esc(l)}</b></div><div><span>Asgari boy</span><b>${esc(sp.boy)}</b></div><div><span>Günlük limit</span><b>${esc(sp.lim)}</b></div></div></div>
  <div class="sp-tabwrap"><div class="sp-tabs" role="tablist" aria-label="Tür bilgileri">${TB.map(([t,i])=>`<button role="tab" type="button" data-t="${i}" aria-selected="${i===0}">${tIco(i)}<span>${t}</span>${(i===3||i===5)&&!PRO?'<span class="pt">Pro</span>':""}</button>`).join("")}</div></div>
  <div class="sp-body">
-  <div class="sp-pane" data-p="0">${(()=>{const r=reg(),sk=inRegion(sp,r)?spScore(sp,dt,r,dayWx()):null;if(!sk)return `<p class="legend" style="margin:0 0 12px">${esc(r.ad)} bu türün yaşam alanında değil.</p>`;return `<div class="skbox"><div class="skh">${skRing(sk.puan,56)}<div><b>${S.day===0?"Bugün":S.day===1?"Yarın":dt.getDate()+" "+MN[m-1]} · ${esc(r.ad)}</b><span>${sk.yasak?"Yasak dönem":sk.pen?"En iyi saat "+sk.pen.metin+" ("+sk.pen.ad+")":""}</span></div></div>${skHtml(sk,true)}<p class="legend" style="margin:8px 0 0">${dayWx()?"Hava, dalga, basınç, su sıcaklığı, ay ve sezondan hesaplanır.":"Hava verisi gelmediği için sezon, ay ve mevsim ortalamasıyla hesaplandı."}</p></div>`})()}${sp.uyari?`<div class="warn" style="margin:0 0 12px">${esc(sp.uyari)}</div>`:""}<h4>Nerede bulunur</h4><p>${esc(sp.yer)}</p><h4>Ne zaman</h4><div class="months">${MN.map((n,i)=>`<div class="${banM(i+1)?"ban":sp.ay.includes(i+1)?"on":""} ${i+1===m?"now":""}">${n}</div>`).join("")}</div><div class="legend">Uzun mavi aylar en verimli, kırmızı yasak, kalın yazılı ay seçili gün. En iyi saatler: ${esc(sp.saat)}</div><h4>Avlanma şekli</h4><div class="meth">${meth}</div>${sp.uyari?`<p class="knip" style="margin-top:12px"><b>Dikkat</b> ${esc(sp.uyari)}</p>`:""}</div>
+  <div class="sp-pane" data-p="0">${(()=>{const r=reg(),sk=inRegion(sp,r)?spScore(sp,dt,r,dayWx()):null;if(!sk)return `<p class="legend" style="margin:0 0 12px">${esc(r.ad)} bu türün yaşam alanında değil.</p>`;return `<div class="skbox"><div class="skh">${skRing(sk.puan,56)}<div><b>${S.day===0?"Bugün":S.day===1?"Yarın":dt.getDate()+" "+MN[m-1]} · ${esc(r.ad)}</b><span>${sk.yasak?"Yasak dönem":sk.pen?"En iyi saat "+sk.pen.metin+" ("+sk.pen.ad+")":""}</span></div></div>${skHtml(sk,true)}<p class="legend" style="margin:8px 0 0">${dayWx()?"Hava, dalga, basınç, su sıcaklığı, ay ve sezondan hesaplanır.":"Hava verisi gelmediği için sezon, ay ve mevsim ortalamasıyla hesaplandı."}</p></div>${sk.yasak?"":BR_REHBER.saatlik(sp)}`})()}${sp.uyari?`<div class="warn" style="margin:0 0 12px">${esc(sp.uyari)}</div>`:""}<h4>Nerede bulunur</h4><p>${esc(sp.yer)}</p><h4>Ne zaman</h4><div class="months">${MN.map((n,i)=>`<div class="${banM(i+1)?"ban":sp.ay.includes(i+1)?"on":""} ${i+1===m?"now":""}">${n}</div>`).join("")}</div><div class="legend">Uzun mavi aylar en verimli, kırmızı yasak, kalın yazılı ay seçili gün. En iyi saatler: ${esc(sp.saat)}</div><h4>Avlanma şekli</h4><div class="meth">${meth}</div>${sp.uyari?`<p class="knip" style="margin-top:12px"><b>Dikkat</b> ${esc(sp.uyari)}</p>`:""}<div class="sp-foto" data-fotok hidden><h4>Gerçek fotoğraf</h4><span class="ph" data-ph="${sp.id}"></span><div class="sp-credit" data-credit="${sp.id}"></div></div><p class="legend" style="margin:12px 0 0">Üstteki çizim türün genel biçimini gösterir. Tanımak için fotoğrafına bak.</p></div>
   <div class="sp-pane" data-p="1" hidden><h4>Yem</h4><ul>${sp.yem.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>Bulamazsan alternatif yemler</h4>${sp.alt.length?`<ul>${sp.alt.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"<p>Belirgin bir alternatif yok.</p>"}<h4>Takım ve ekipman</h4><p>${esc(sp.tak)}</p></div>
   <div class="sp-pane" data-p="2" hidden><div class="law"><dl><dt>Asgari boy</dt><dd>${esc(sp.boy)}${sp.boyF?` <span class="flag">${esc(sp.boyF)}</span>`:""}</dd><dt>Günlük limit</dt><dd>${esc(sp.lim)}</dd><dt>Yasak dönem</dt><dd>${esc(sp.yasakT)}${sp.yasakF?` <span class="flag">${esc(sp.yasakF)}</span>`:""}</dd></dl></div></div>
   <div class="sp-pane" data-p="3" hidden>${PRO?trfHtml(sp):lockBox(trfList(sp).length+" tarif: malzemeler, adım adım yapılış ve ipuçları Pro'da.")}</div>
-  <div class="sp-pane" data-p="5" hidden>${PRO?tekHtml(sp):lockBox("Kıyıdan ve tekneden av teknikleri, takım önerileri ve türe özel ipuçları Pro'da.")}</div>
+  <div class="sp-pane" data-p="5" hidden>${PRO?tekHtml(sp):lockBox("Kıyıdan ve tekneden av teknikleri, takım önerileri ve türe özel ipuçları Pro'da.")+BR_REHBER.teknikBag(sp)}</div>
   <div class="sp-pane" data-p="4" hidden><p>${mine.length?`${mine.length} kayıt, toplam ${mine.reduce((a,e)=>a+(+e.adet||0),0)} balık. En büyüğü ${Math.max(0,...mine.map(e=>+e.boy||0))||"–"} cm.`:"Henüz bu türden kaydın yok."}</p><button class="btn" id="logsp">Bu türü günlüğe ekle</button></div>
  </div>`;
  $("dlg").querySelector(".sp-tabs").onclick=e=>{const t=e.target.closest("[data-t]");if(!t)return;const n=t.dataset.t;
@@ -1608,7 +1620,7 @@ function openSp(id,tab){
   $("dlg").querySelectorAll(".sp-pane").forEach(x=>x.hidden=x.dataset.p!==n);
   // Seçilen bölüm sayfanın başından okunsun: sekmeler üste gelir
   const D=$("dlg"),h=D.querySelector(".sp-head");D.scrollTop=h.offsetTop+h.offsetHeight-D.querySelector(".sp-bar").offsetHeight};
- PHOTO.fill($("dlg"),true);
+ PHOTO.fill($("dlg"),true);BR_REHBER.turKur($("dlg"),sp);
  const D=$("dlg");if(!D.open)D.showModal();D.scrollTop=0;D.classList.remove("kay");
  D.onscroll=()=>D.classList.toggle("kay",D.scrollTop>D.querySelector(".sp-top").offsetHeight-D.querySelector(".sp-bar").offsetHeight);$("x").onclick=()=>D.close();
  $("logsp").onclick=()=>{D.close();openForm(null,sp.id)};
@@ -2205,27 +2217,6 @@ function renderWear(){
  $("wearout").innerHTML=[["Üst",up],["Alt",low],["Baş ve el",head],["Ayak",feet],["Ek",extra]].filter(x=>x[1].length).map(([h,l])=>`<div><h4>${h}</h4><ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 }
 document.querySelectorAll("[data-w]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.w===S.wear);b.onclick=()=>{S.wear=b.dataset.w;document.querySelectorAll("[data-w]").forEach(x=>x.setAttribute("aria-pressed",x===b));save();renderWear()}});
-// düğümler
-// düğümler: adım adım çizimli
-(function(){
- if(!window.BR_DUGUM)return;
- const K=BR_DUGUM.D;let ki=0,st=0;
- $("knpick").innerHTML=K.map((k,i)=>`<button type="button" role="tab" data-k="${i}" aria-selected="${i===0}">${esc(k.ad.replace(/ \(.*\)/,""))}</button>`).join("");
- function draw(){
-  const k=K[ki],a=k.adim[st];
-  $("kncard").innerHTML=`<div class="knh"><h3>${esc(k.ad)}</h3><p>${esc(k.ne)}</p><div class="knb"><span>${esc(k.misina)}</span><span>Sağlamlık ${esc(k.guc)}</span><span>Zorluk <i class="z${k.zor}"></i></span></div></div>
-  <div class="knstage" id="knstage">${BR_DUGUM.svg(a.s)}</div>
-  <div class="knstep"><div class="kno">${st+1}</div><p>${esc(a.t)}</p></div>
-  <div class="knnav"><button type="button" class="btn g" id="knprev" ${st===0?"disabled":""} aria-label="Önceki adım">‹</button><div class="kndots">${k.adim.map((_,i)=>`<i class="${i===st?"on":""}"></i>`).join("")}</div><button type="button" class="btn" id="knnext" aria-label="${st===k.adim.length-1?"Baştan":"Sonraki adım"}">${st===k.adim.length-1?"Baştan":"›"}</button></div>
-  ${st===k.adim.length-1?`<p class="knip"><b>İpucu</b> ${esc(k.ip)}</p>`:""}`;
-  $("knprev").onclick=()=>{if(st>0){st--;draw()}};
-  $("knnext").onclick=()=>{st=st<k.adim.length-1?st+1:0;draw()};
-  let x0=null;const g=$("knstage");
-  g.onpointerdown=e=>{x0=e.clientX};g.onpointerup=e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)<40)return;if(dx<0&&st<k.adim.length-1)st++;else if(dx>0&&st>0)st--;else return;draw()};
- }
- $("knpick").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;ki=+b.dataset.k;st=0;$("knpick").querySelectorAll("[data-k]").forEach(x=>x.setAttribute("aria-selected",x===b));draw()};
- draw();
-})();
 // ekipman listesi
 const EQ=[["Her çıkış",["Kimlik, telefon, powerbank","Amatör Balıkçı Belgesi (zıpkın için zorunlu)","Su ve atıştırmalık","İlk yardım çantası","Şerit metre ya da boy ölçer","Pense, misina makası, kanca çıkarıcı","Yedek iğne, kurşun, fırdöndü","Islak mendil, çöp torbası","Soğutucu çanta ve buz"]],["Kıyıdan",["Kamış ve makine (yedek makara)","Kepçe ya da gaf","Kamış ayağı (taş ayak)","Kafa lambası","Kaymaz ayakkabı","Yem kutusu, yem","Katlanır tabure"]],["Tekneden",["Herkes için can yeleği","VHF telsiz ya da su geçirmez telefon","Yakıt kontrolü (üçte bir kuralı)","Çapa ve halat","Kürek, pompa, düdük, el feneri","Seyir haritası ya da GPS","Güneşlik, şapka, krem"]],["Zıpkın",["Dalış elbisesi, maske, şnorkel, palet","Yüzey şamandırası ve bayrak","Ağırlık kemeri","Tüfek, yedek şiş ve lastik","Bıçak","Balık askısı","Kuru kıyafet"]]];
 let EQS=lsg("brh-eq",{});
@@ -2248,7 +2239,7 @@ function renderLog(){
  $("entries").innerHTML=xs.length?xs.map(e=>{
   const sp=SP.find(s=>s.id===e.tur),src=imgSrc(e.foto),d=String(e.tarih||"").split("-");
   const del=DELP===e.id;
-  return `<article class="ent"><div class="ph">${src?`<img src="${src}" alt="${esc(spName(e.tur))} fotoğrafı" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:sp?fish(sp.f,96,96):""}</div>
+  return `<article class="ent"><div class="ph">${src?`<img src="${src}" alt="${esc(spName(e.tur))} fotoğrafı" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:sp?`<img src="${BR_REHBER.resim(sp.id)}" alt="" style="width:100%;height:100%;object-fit:contain">`:""}</div>
   <div><h3>${esc(spName(e.tur))}${+e.adet?` × ${esc(e.adet)}`:""}${e.birak?' <span class="st ok">Bırakıldı</span>':""}</h3>
   <div class="meta">${d.length===3?esc(+d[2]+" "+MN[+d[1]-1]+" "+d[0]):""}${BR_KARNE.saatGecerli(e.saat)?" "+esc(e.saat):""} · ${esc([regName(e.reg),e.yer].filter(Boolean).join(", "))} · ${esc(YON[e.yon]||"")}</div>
   <div class="meta">${+e.boy?`Boy <b>${esc(e.boy)} cm</b> · `:""}${+e.kg?`<b>${esc(e.kg)} kg</b> · `:""}${e.yem?`Yem <b>${esc(e.yem)}</b>`:""}${e.ay?` · ${esc(e.ay)}`:""}${e.hava?` · ${esc(e.hava)}`:""}</div>
@@ -2396,17 +2387,17 @@ async function yedekIs(ad,fn){
  catch(e){$("ynot").textContent=e&&e.code==="yedek_degil"?"Bu dosya bir Balıkçının Rehberi yedeği değil.":e&&e.code==="yeni_surum"?"Bu yedek uygulamanın daha yeni bir sürümüyle alınmış. Önce uygulamayı güncelle.":e&&e.metin||"İşlem tamamlanamadı, tekrar dene."}
  finally{YIS=false;B.forEach(b=>b.disabled=false);renderYedekSon();$("ynot").scrollIntoView({block:"center",behavior:"smooth"})}
 }
-const yOzet=r=>`${r.kayit} kayıt, ${r.avlak} avlak, ${r.foto} fotoğraf (${mb(r.bayt)}).${r.eksik?` DİKKAT: ${r.eksik} fotoğraf okunamadı ve yedekte yok.`:""}`;
-const yBos=()=>{if(!LOG.length&&!MY.length)throw{metin:"Yedeklenecek kayıt ya da avlak yok."}};
+const yOzet=r=>`${r.kayit} kayıt, ${r.avlak} avlak, ${r.takim?r.takim+" takım, ":""}${r.foto} fotoğraf (${mb(r.bayt)}).${r.eksik?` DİKKAT: ${r.eksik} fotoğraf okunamadı ve yedekte yok.`:""}`;
+const yBos=()=>{if(!LOG.length&&!MY.length&&!BR_REHBER.takimlar().length)throw{metin:"Yedeklenecek kayıt, avlak ya da takım yok."}};
 $("ykaydet").onclick=()=>yedekIs("Yedek hazırlanıyor…",async()=>{
  yBos();const at=Date.now();let r;
- try{r=await BRYedek.telefonaYedekle(LOG,MY,PHOTOS.get)}
+ try{r=await BRYedek.telefonaYedekle(LOG,MY,PHOTOS.get,BR_REHBER.takimlar())}
  catch(e){throw{metin:BRYedek.gonderebilir()?"Telefona kaydedilemedi, yedek ALINMADI. “Drive'a ya da başka yere gönder” düğmesini dene.":"Yedek alınamadı, tekrar dene."}}
  lss("brh-yedek",{at});
  return "Yedek alındı: "+yOzet(r)+(r.nerede==="belgeler"?" Yeri: Belgeler (Documents) › "+r.path.replace("/"," › "):" Dosya: "+r.path);
 });
 $("ygonder").onclick=()=>yedekIs("Yedek hazırlanıyor…",async()=>{
- yBos();const at=Date.now(),r=await BRYedek.yedekGonder(LOG,MY,PHOTOS.get);
+ yBos();const at=Date.now(),r=await BRYedek.yedekGonder(LOG,MY,PHOTOS.get,BR_REHBER.takimlar());
  if(r.nerede==="vazgecildi")return "Gönderme tamamlanmadı.";
  lss("brh-yedek",{at});
  return "Yedek gönderildi: "+yOzet(r)+" Seçtiğin yerde dosyanın göründüğünü kontrol et.";
@@ -2415,7 +2406,7 @@ $("ygeri").onclick=()=>{$("ydosya").value="";$("ydosya").click()};
 $("ydosya").onchange=e=>{const f=e.target.files[0];if(f)yedekIs("Yedek okunuyor…",()=>geriYukle(f))};
 // Yalnızca ekler: telefondaki hiçbir kaydı ya da fotoğrafı değiştirmez, silmez.
 async function geriYukle(f){
- const{kayitlar,avlaklar,tam}=await BRYedek.yedekOku(f);
+ const{kayitlar,avlaklar,takimlar,tam}=await BRYedek.yedekOku(f);
  const var_=new Map(LOG.map(x=>[x.id,x])),yeni=kayitlar.filter(x=>!var_.has(x.id));
  const ids=new Set(yeni.map(x=>x.foto).concat(kayitlar.filter(x=>var_.has(x.id)&&var_.get(x.id).foto===x.foto).map(x=>x.foto)).filter(okId));
  const gelen=[],eskiMY=MY,yeniAv=avlaklar.filter(x=>!MY.some(y=>y.id===x.id));
@@ -2436,7 +2427,8 @@ async function geriYukle(f){
  for(const[id,b]of gelen)PH[id]=URL.createObjectURL(b);
  const eksik=yeni.filter(x=>x.foto&&!PH[x.foto]).length;
  renderLog();
- return (yeni.length||yeniAv.length||gelen.length?`Geri yüklendi: ${yeni.length} kayıt, ${yeniAv.length} avlak, ${gelen.length} fotoğraf.`:"Yedekteki bütün kayıtlar ve avlaklar zaten telefonda.")+(kayitlar.length>yeni.length&&yeni.length?` ${kayitlar.length-yeni.length} kayıt zaten vardı.`:"")+(eksik?` ${eksik} kaydın fotoğrafı yedekte bulunamadı.`:"")+(tam?"":" DİKKAT: yedek dosyası yarım kalmış ya da bozuk; yalnızca okunabilenler yüklendi.");
+ const tk=BR_REHBER.takimEkle(takimlar);
+ return (yeni.length||yeniAv.length||gelen.length||tk>0?`Geri yüklendi: ${yeni.length} kayıt, ${yeniAv.length} avlak, ${tk>0?tk+" takım, ":""}${gelen.length} fotoğraf.`:"Yedekteki her şey zaten telefonda.")+(kayitlar.length>yeni.length&&yeni.length?` ${kayitlar.length-yeni.length} kayıt zaten vardı.`:"")+(eksik?` ${eksik} kaydın fotoğrafı yedekte bulunamadı.`:"")+(tk<0?" Takım dolabı yüklenemedi: telefonda yer kalmamış olabilir.":"")+(tam?"":" DİKKAT: yedek dosyası yarım kalmış ya da bozuk; yalnızca okunabilenler yüklendi.");
 }
 $("ygonder").hidden=!BRYedek.gonderebilir();
 if(!BRYedek.gonderebilir())$("ykaydet").textContent="Yedek dosyasını indir";
@@ -2471,7 +2463,7 @@ function showId(r){
  const sp=SP.find(s=>s.id===r.id),g=Math.max(0,Math.min(100,parseInt(r.guven)||0)),boy=+r.boy_cm>0?Math.round(+r.boy_cm):null;
  if(!r.ad&&!sp){$("idres").innerHTML='<h3>Sonuç</h3><p></p>';$("idres").querySelector("p").textContent=String(r.neden||"Fotoğrafta bir balık ya da su ürünü bulunamadı.");return}
  const ben=Array.isArray(r.benzer)?r.benzer.slice(0,3):[];
- $("idres").innerHTML=`${sp?fish(sp.f,260,70):""}<h3>${esc(sp?sp.ad:r.ad)}</h3><div class="lat">${esc(r.latin||(sp?sp.lat:""))}</div><div class="meta" style="margin-top:8px">Güven %${g}</div><div class="conf"><i style="width:${g}%;background:${scCol(g)}"></i></div>${r.uyari?`<div class="warn" style="margin:0 0 12px">${esc(r.uyari)}</div>`:""}<p>${esc(r.neden||"")}</p>${ben.length?`<h4>Karışabilecek türler</h4><ul>${ben.map(b=>`<li><b>${esc(b&&b.ad)}</b>: ${esc(b&&b.fark)}</li>`).join("")}</ul>`:""}${boy?`<p class="meta">Tahmini boy yaklaşık ${boy} cm${sp&&parseInt(sp.boy)?`; asgari boy ${esc(sp.boy)}. ${boy<parseInt(sp.boy)?"Boyu tutmuyor olabilir, ölç ve gerekiyorsa bırak.":"Yine de mutlaka ölç."}`:""}</p>`:""}${sp?"":`<p class="meta">Bu tür rehberde henüz yok.</p>`}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${sp?`<button class="btn g" id="idcard">Tür kartını aç</button>`:""}<button class="btn" id="idlog">Günlüğe ekle</button></div><p class="legend">Fotoğraftan tanıma yapay zekâ ile yapılır ve hata yapabilir. Yasak ya da korunan bir türden şüpheleniyorsan balığı hemen suya bırak.</p><button class="rep" id="idrep" type="button">Sonuç yanlış mı? Bildir</button>`;
+ $("idres").innerHTML=`${sp&&BR_REHBER.resim(sp.id)?`<img src="${BR_REHBER.resim(sp.id)}" alt="" style="display:block;width:220px;height:106px;object-fit:contain">`:""}<h3>${esc(sp?sp.ad:r.ad)}</h3><div class="lat">${esc(r.latin||(sp?sp.lat:""))}</div><div class="meta" style="margin-top:8px">Güven %${g}</div><div class="conf"><i style="width:${g}%;background:${scCol(g)}"></i></div>${r.uyari?`<div class="warn" style="margin:0 0 12px">${esc(r.uyari)}</div>`:""}<p>${esc(r.neden||"")}</p>${ben.length?`<h4>Karışabilecek türler</h4><ul>${ben.map(b=>`<li><b>${esc(b&&b.ad)}</b>: ${esc(b&&b.fark)}</li>`).join("")}</ul>`:""}${boy?`<p class="meta">Tahmini boy yaklaşık ${boy} cm${sp&&parseInt(sp.boy)?`; asgari boy ${esc(sp.boy)}. ${boy<parseInt(sp.boy)?"Boyu tutmuyor olabilir, ölç ve gerekiyorsa bırak.":"Yine de mutlaka ölç."}`:""}</p>`:""}${sp?"":`<p class="meta">Bu tür rehberde henüz yok.</p>`}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${sp?`<button class="btn g" id="idcard">Tür kartını aç</button>`:""}<button class="btn" id="idlog">Günlüğe ekle</button></div><p class="legend">Fotoğraftan tanıma yapay zekâ ile yapılır ve hata yapabilir. Yasak ya da korunan bir türden şüpheleniyorsan balığı hemen suya bırak.</p><button class="rep" id="idrep" type="button">Sonuç yanlış mı? Bildir</button>`;
  $("idrep").onclick=reportId;
  if(sp)$("idcard").onclick=()=>openSp(sp.id);
  $("idlog").onclick=()=>openForm(null,sp?sp.id:"diger",IDF,boy);
@@ -2610,7 +2602,7 @@ function planNotif(){
 function applyPro(){
  const test=window.BRPro&&BRPro.isTest();
  $("keybox").hidden=!test&&!!CFG.apiUrl;
- $("navpro").hidden=PRO&&!test;if(typeof renderPlan==="function")renderPlan();
+ $("navpro").hidden=PRO&&!test;if(typeof renderPlan==="function")renderPlan();BR_REHBER.proDegisti();
  $("subbuy").hidden=PRO&&!test;
  $("submanage").hidden=!PRO||test;
  const s=window.BRPro?BRPro.get():{};
@@ -2700,6 +2692,14 @@ $("avlakl").onclick=e=>{const c=e.target.closest("[data-av]");if(c)showAvlak(c.d
 // Deniz ekranı (deniz.js): aynı bölge, aynı tahmin; ayrı istek yapılmaz
 BR_DENIZE.kur({ymd,bolgeSec:pickRegion,gunes:(d,r)=>sun(d,r.lat,r.lon),gunAdi:d=>`${d.getDate()} ${MN[d.getMonth()]}, ${DNL[d.getDay()]}`,gunKisa:d=>DNL[d.getDay()],tarih:d=>`${d.getDate()} ${MN[d.getMonth()]}`,
  gunAcik:g=>{const[y,a,k]=g.split("-").map(Number),t=new Date();t.setHours(12,0,0,0);if(PRO||(new Date(y,a-1,k,12)-t)/864e5<FREE_DAYS-.5)return true;openPay();return false}});
+// Rehber (rehber.js): canlı sahneler, deniz okuma, düğümler, takım dolabı, aktif türler
+BR_PROVA.kur({esc,tur:SPX,resim:id=>BR_REHBER.resim(id),durum:sp=>status(sp,selDate())[0],hava:dayWx,deniz:()=>reg().su.includes("deniz"),oku:()=>lsg("brh-prova",{}),yaz:v=>lss("brh-prova",v),
+ yerZaman:()=>{const d=selDate();return reg().ad+", "+d.getDate()+" "+MN[d.getMonth()]},gunes:()=>{const r=reg(),s=sun(selDate(),r.lat,r.lon);return[dec(s.rise),dec(s.set)]},
+ sirali:()=>{const dt=selDate();return rankSp(reg(),dt,dayWx()).filter(x=>x.sp.su.includes("deniz")&&status(x.sp,dt)[0]==="ok")}});
+BR_REHBER.kur({esc,tur:SPX,turAc:id=>openSp(id),pro:()=>PRO,kilit:lockBox,oku:()=>lsg("brh-takim",[]),yaz:L=>lss("brh-takim",L),arama:()=>S.q,
+ suTip:()=>{const r=reg();return r.su.includes("deniz")?"deniz":r.su[0]},yerZaman:()=>{const d=selDate();return reg().ad+", "+d.getDate()+" "+MN[d.getMonth()]},
+ sirali:()=>{const dt=selDate();return rankSp(reg(),dt,dayWx()).filter(x=>status(x.sp,dt)[0]==="ok"&&match(x.sp))},
+ saat:sp=>{const r=reg(),dt=selDate(),su=sun(dt,r.lat,r.lon),w=dayWx(),n=new Date();return BR_SKOR.saatlik(sp,w&&w.h,dec(su.rise),dec(su.set),S.day===0?dec(n):null)}});
 renderEq();refreshAll();renderLog();
 note("Hava verisi için bağlantı kuruluyor…");
 loadWx();
@@ -2715,7 +2715,7 @@ $("keydel").onclick=()=>{try{localStorage.removeItem("brh-key")}catch(e){}$("api
 <script>
 // Sekmeli gezinme: beş görünüm, her görünümde tek sayfa; hiçbir ekran alt alta uzamaz
 (()=>{
- const V={bugun:["hero","plan","fc"],deniz:["deniz"],turler:["flt","turler"],harita:["harita","satici"],gunluk:["log","karne","galeri"],rehber:["rmenu","tani","safety","wear","knots","gear","rules","ayar"]};
+ const V={bugun:["hero","plan","fc"],deniz:["deniz"],turler:["flt","turler"],harita:["harita","satici"],gunluk:["log","karne","galeri"],rehber:["rmenu","stiller","okuma","knots","dolap","tani","safety","wear","gear","rules","ayar"]};
  const SEG={bugun:[["hero","Bugün"],["plan","Av Planı"],["fc","Hava Tahmini"]],harita:[["harita","Harita"],["satici","Yakınımda"]],gunluk:[["log","Kayıtlar"],["karne","Karne"],["galeri","Galeri"]]};
  const foot=document.querySelector("body>footer"),anchor=document.getElementById("tabbar"),box={},page={};
  for(const k in V){const d=document.createElement("div");d.className="view";d.id="v-"+k;
@@ -2730,7 +2730,7 @@ $("keydel").onclick=()=>{try{localStorage.removeItem("brh-key")}catch(e){}$("api
  const slot=document.getElementById("mapslot");["mapbox","today"].forEach(id=>{const el=document.getElementById(id);if(el)slot.appendChild(el)});
  const fw=document.querySelector("#flt .wrap"),fs=document.createElement("div");fs.className="fscroll";
  [...fw.children].filter(x=>x.id!=="q"&&x.id!=="count").forEach(x=>fs.appendChild(x));fw.insertBefore(fs,document.getElementById("count"));
- const TT={};document.querySelectorAll(".tiles a").forEach(a=>TT[a.getAttribute("href").slice(1)]=a.textContent.trim());
+ const TT={};document.querySelectorAll("#rmenu a[data-ad]").forEach(a=>TT[a.getAttribute("href").slice(1)]=a.dataset.ad);
  let cur="";
  function setPage(k,id){page[k]=id;box[k].querySelectorAll(":scope>.pg").forEach(el=>el.hidden=el.id!==id);
   box[k].querySelectorAll("[data-pg]").forEach(a=>a.setAttribute("aria-selected",a.dataset.pg===id));

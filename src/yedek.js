@@ -3,9 +3,9 @@
 import { Capacitor } from "@capacitor/core";
 import { Share } from "@capacitor/share";
 import { Filesystem, Directory, Encoding } from "@capacitor/filesystem";
-import { yedekYaz, yedekOku, fotolariOku, avlakTemizle } from "./yedek-bicim.js";
+import { yedekYaz, yedekOku, fotolariOku, avlakTemizle, takimTemizle } from "./yedek-bicim.js";
 
-export { yedekOku, fotolariOku, avlakTemizle };
+export { yedekOku, fotolariOku, avlakTemizle, takimTemizle };
 
 const KLASOR = "BalikcininRehberi";
 function dosyaAdi() {
@@ -14,14 +14,14 @@ function dosyaAdi() {
 }
 
 // Dosyayı parça parça yazar, sonra boyutunu kontrol eder. Yarım dosya bırakmaz.
-async function dosyayaYaz(directory, klasor, kayitlar, avlaklar, fotoAl) {
+async function dosyayaYaz(directory, klasor, kayitlar, avlaklar, fotoAl, takimlar) {
   const path = `${klasor}/${dosyaAdi()}`;
   try {
     let uri = null;
     const r = await yedekYaz(kayitlar, avlaklar, fotoAl, async (data) => {
       const o = { path, data, directory, encoding: Encoding.UTF8, recursive: true };
       if (uri === null) uri = (await Filesystem.writeFile(o)).uri; else await Filesystem.appendFile(o);
-    });
+    }, takimlar);
     const st = await Filesystem.stat({ path, directory });
     if (Number(st.size) !== r.bayt) throw new Error("Yedek dosyası eksik yazıldı");
     return { ...r, path, uri };
@@ -32,10 +32,10 @@ async function dosyayaYaz(directory, klasor, kayitlar, avlaklar, fotoAl) {
 }
 
 // → { nerede: "belgeler" | "indirme", path, kayit, foto, eksik, bayt }
-export async function telefonaYedekle(kayitlar, avlaklar, fotoAl) {
-  if (Capacitor.isNativePlatform()) return { nerede: "belgeler", ...(await dosyayaYaz(Directory.Documents, KLASOR, kayitlar, avlaklar, fotoAl)) };
+export async function telefonaYedekle(kayitlar, avlaklar, fotoAl, takimlar) {
+  if (Capacitor.isNativePlatform()) return { nerede: "belgeler", ...(await dosyayaYaz(Directory.Documents, KLASOR, kayitlar, avlaklar, fotoAl, takimlar)) };
   const parcalar = [], path = dosyaAdi();
-  const r = await yedekYaz(kayitlar, avlaklar, fotoAl, async (s) => { parcalar.push(s); });
+  const r = await yedekYaz(kayitlar, avlaklar, fotoAl, async (s) => { parcalar.push(s); }, takimlar);
   const a = document.createElement("a"), u = URL.createObjectURL(new Blob(parcalar, { type: "application/json" }));
   a.href = u; a.download = path; a.click();
   setTimeout(() => URL.revokeObjectURL(u), 60000);
@@ -43,9 +43,9 @@ export async function telefonaYedekle(kayitlar, avlaklar, fotoAl) {
 }
 
 // → { nerede: "paylasim" | "vazgecildi", ... }. Android dosyanın gerçekten kaydedildiğini bildirmez.
-export async function yedekGonder(kayitlar, avlaklar, fotoAl) {
+export async function yedekGonder(kayitlar, avlaklar, fotoAl, takimlar) {
   await Filesystem.rmdir({ path: "yedek", directory: Directory.Cache, recursive: true }).catch(() => {});
-  const r = await dosyayaYaz(Directory.Cache, "yedek", kayitlar, avlaklar, fotoAl);
+  const r = await dosyayaYaz(Directory.Cache, "yedek", kayitlar, avlaklar, fotoAl, takimlar);
   try {
     await Share.share({ title: "Balıkçının Rehberi yedeği", files: [r.uri], dialogTitle: "Yedeği nereye kaydedeyim?" });
     return { nerede: "paylasim", ...r };
