@@ -2,14 +2,19 @@ package com.windpace.balikcirehberi;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.SystemClock;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
+import androidx.core.splashscreen.SplashScreen;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ZeminPlugin.hazir = false;
+        long son = SystemClock.uptimeMillis() + 4000; // sayfa haber veremezse açılış ekranı takılı kalmaz
+        SplashScreen.installSplashScreen(this).setKeepOnScreenCondition(() -> !ZeminPlugin.hazir && SystemClock.uptimeMillis() < son);
         registerPlugin(AvWidgetPlugin.class);
         registerPlugin(ZeminPlugin.class);
         super.onCreate(savedInstanceState);

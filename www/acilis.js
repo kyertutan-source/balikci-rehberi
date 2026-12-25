@@ -24,9 +24,9 @@
     const w = W.clientWidth, h = W.clientHeight, r = Math.min(window.devicePixelRatio || 1, 2.5);
     if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
     c.setTransform(r, 0, 0, r, 0, 0);
-    // Zemin düz renkten derinliğe geçer
+    // Zemin ortada aydınlanır; üst ve alt kenar telefonun çubuklarıyla aynı renkte kalır
     const d = yumusak(kes(t, 0, 0.7)), z = c.createLinearGradient(0, 0, 0, h);
-    z.addColorStop(0, gecis(L.zemin[0], d)); z.addColorStop(1, gecis(L.zemin[1], d));
+    z.addColorStop(0, gecis(L.zemin[0], 0)); z.addColorStop(0.43, gecis("#0B3D66", d)); z.addColorStop(1, gecis(L.zemin[0], 0));
     c.fillStyle = z; c.fillRect(0, 0, w, h);
     // İlk kare Android'in kendi açılış simgesiyle aynı yer ve boydadır (200 dp, tam orta); oradan büyür.
     const k = gidis(kes(t, 0.05, 1.15)), son = Math.min(w * 0.72, 320), boyut = 200 + (son - 200) * k, S = boyut / 512;
@@ -80,5 +80,7 @@
   W.addEventListener("click", kapat);
   if (document.fonts) document.fonts.load("600 30px Archivo", AD).catch(() => {});
   if (durgun) { ciz(SURE); setTimeout(kapat, 900); } else { ciz(0); kare = requestAnimationFrame(adim); }
+  // İlk kare çizildi: Android kendi açılış ekranını şimdi kaldırabilir (src/gorunum.js iletir)
+  dispatchEvent(new Event("brh-cizildi"));
   setTimeout(kapat, EN_COK);
 })();

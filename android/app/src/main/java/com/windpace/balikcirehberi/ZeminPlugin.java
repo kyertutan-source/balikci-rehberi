@@ -12,6 +12,15 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name = "Zemin")
 public class ZeminPlugin extends Plugin {
 
+    /** Sayfa ilk karesini çizince true olur; MainActivity açılış ekranını o zaman kaldırır. */
+    static volatile boolean hazir;
+
+    @PluginMethod
+    public void hazir(PluginCall call) {
+        hazir = true;
+        call.resolve();
+    }
+
     @PluginMethod
     public void sec(PluginCall call) {
         boolean gece = Boolean.TRUE.equals(call.getBoolean("gece")), acilis = Boolean.TRUE.equals(call.getBoolean("acilis"));

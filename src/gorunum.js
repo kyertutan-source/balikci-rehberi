@@ -9,6 +9,9 @@ let acilis = true;
 const acildi = () => { if (acilis) { acilis = false; uygula(); } };
 addEventListener("brh-acildi", acildi);
 setTimeout(acildi, 6000);
+// Android'in açılış ekranı ilk kare çizilene kadar durur, araya boş ekran girmez
+const hazir = () => { if (Capacitor.isNativePlatform()) Zemin.hazir().catch(() => {}); };
+addEventListener("brh-cizildi", hazir); addEventListener("brh-acildi", hazir);
 export function uygula() {
   const v = oku(), gece = v === "gece" || (v === "oto" && koyu.matches);
   document.documentElement.toggleAttribute("data-gece", gece);
