@@ -1792,7 +1792,7 @@ function kNeden(o){
  if(o.w&&(o.K.k==="orta"||o.K.k==="zayif")){const d=BR_SKOR.gun(o.w,{deniz:o.deniz}).etk.filter(x=>x.p<=-10).map(x=>x.t);if(d.length)n.push("Hava puanını düşüren: "+d.join(", ")+".")}
  return n.length?n.join(" "):o.deniz?"Rüzgâr, yağış ve dalga için uyarı yok.":"Rüzgâr ve yağış için uyarı yok.";
 }
-const turKart=(x,yon)=>`<div class="krt"><b>${esc(x.sp.ad)}</b><dl><div><dt>Yem</dt><dd>${esc(x.sp.yem.slice(0,2).join(", "))}</dd></div><div><dt>Nasıl</dt><dd>${esc(x.sp.y[yon])}</dd></div>${x.sk.pen?`<div><dt>Saat</dt><dd>${esc(x.sk.pen.metin)}, ${esc(x.sk.pen.ad)}</dd></div>`:""}<div><dt>Kural</dt><dd>${/yok|belirtilmemiş/i.test(x.sp.boy)?"Boy sınırı: "+esc(x.sp.boy.toLocaleLowerCase("tr")):"En az boy: "+esc(x.sp.boy)}. Günlük sınır: ${esc(x.sp.lim)}.</dd></div><div><dt>Neden</dt><dd>${esc((x.sk.etk.filter(e=>e.p>0).slice(0,2).map(e=>e.t).join(" "))||"Mevsimi uygun.")}</dd></div></dl><button type="button" data-tur="${x.sp.id}">Tür ve teknik ›</button></div>`;
+const turKart=(x,yon)=>`<div class="krt"><b>${esc(x.sp.ad)}</b><dl><div><dt>Yem</dt><dd>${esc(x.sp.yem.slice(0,2).join(", "))}</dd></div><div><dt>Genelde nasıl</dt><dd>${esc(x.sp.y[yon])}</dd></div>${x.sk.pen?`<div><dt>Saat</dt><dd>${esc(x.sk.pen.metin)}, ${esc(x.sk.pen.ad)}</dd></div>`:""}<div><dt>Kural</dt><dd>${/yok|belirtilmemiş/i.test(x.sp.boy)?"Boy sınırı: "+esc(x.sp.boy.toLocaleLowerCase("tr")):"En az boy: "+esc(x.sp.boy)}. Günlük sınır: ${esc(x.sp.lim)}.</dd></div><div><dt>Neden</dt><dd>${esc((x.sk.etk.filter(e=>e.p>0).slice(0,2).map(e=>e.t).join(" "))||"Mevsimi uygun.")}</dd></div></dl><button type="button" data-tur="${x.sp.id}">Tür ve teknik ›</button></div>`;
 function dayanakHtml(a,o){
  const w=o.w,hed=a.hedef&&SP.find(x=>x.id===a.hedef),R=[];
  R.push(["Hava",w?`${o.b.r.ad} tahmini, avlağa ${Math.round(o.b.km)} km. Rüzgâr ${w.dir} ${Math.round(w.wind)} km/sa, hamle ${Math.round(w.gust)}, yağış %${Math.round(w.rain)}. Alındığı saat ${hm(new Date(o.c.at))}. Kuytu ya da açık olması hesaba katılmaz.`:""]);
@@ -1915,17 +1915,18 @@ function renderOneri(){
   B.innerHTML=`<h3>Avlaklarına göre öneri</h3><p class="sub">Kendi avlağını kaydet; bugün hangisine gidilir, hangi balık ve hangi yem denenir burada görünsün.</p><button type="button" class="btn" data-yeni="1">Avlağımı kaydet</button>`;
   H.innerHTML=`<button type="button" class="onk" data-yeni="1"><span><b>Bugün gidilir mi?</b><small>Kendi avlağını kaydet, sana söyleyelim.</small></span><span class="chev" aria-hidden="true">›</span></button>`;return}
  const rozet=o=>`<span class="krs k-${o.K.k}">${esc(o.K.k==="yok"?"Bilinmiyor":o.K.soz)}</span>`;
- if(bek&&!iyi){B.innerHTML=`<h3>${gunAd(g)} nereye?</h3><p class="sub">Avlaklarının havası alınıyor…</p>`;H.innerHTML=`<div class="onk"><span><b>${gunAd(g)} nereye?</b><small>Avlaklarının havası alınıyor…</small></span></div>`;return}
+ if(bek&&!iyi){B.innerHTML=`<h3>${gunAd(g)} nereye?</h3><p class="sub">Avlakların havası alınıyor…</p>`;H.innerHTML=`<div class="onk"><span><b>${gunAd(g)} nereye?</b><small>Avlakların havası alınıyor…</small></span></div>`;return}
  let bas,alt="";
  if(iyi)bas=`${gunAd(g)} öneri: ${en.a.ad}`;
- else if(L.every(x=>x.o.K.k==="yok"||x.o.K.k==="yasak")){bas="Şu an öneri veremiyoruz";alt=L.find(x=>x.o.K.k==="yok")?L.find(x=>x.o.K.k==="yok").o.K.neden[0]:"Kayıtlı avlakların yasak alanda."}
- else{bas=`${gunAd(g)} avlaklarına gitme`;
+ else if(L.every(x=>x.o.K.k==="yok"||x.o.K.k==="yasak")){bas="Şu an öneri veremiyoruz";alt=L.find(x=>x.o.K.k==="yok")?L.find(x=>x.o.K.k==="yok").o.K.neden[0]:"Yakındaki avlaklar yasak alanda."}
+ else{bas=`${gunAd(g)} ${MY.length?"avlaklarına":"yakındaki avlaklara"} gitme`;
   for(let i=g+1;i<4&&!alt;i++){const x=oneriSira(i).L[0];if(KSIRA[x.o.K.k]<2)alt=`En yakın elverişli gün: ${gunAd(i)}, ${x.a.ad}.`}
   if(!alt)alt="Önümüzdeki günlerde de elverişli görünmüyor."}
  B.innerHTML=`<h3>${esc(bas)}</h3>`+(alt?`<p class="sub">${esc(alt)}</p>`:"")+
  (iyi?`<div class="kr k-${en.o.K.k}"><span class="krs">${esc(en.o.K.soz)}</span><b class="krb">${esc(kBas(en.o,g))}</b><p>${esc(kNeden(en.o))}</p></div>${en.o.tur&&en.o.tur.length?turKart(en.o.tur[0],en.o.yon):""}`:"")+
  L.map(({a,o})=>`<button type="button" class="avli" data-av="${a.id}"><span><b>${esc(a.ad)}</b><small>${esc(turOz(o)||(MY.includes(a)?SUY(a):AVTIP()[a.tip]||""))}</small></span>${rozet(o)}<span class="chev">›</span></button>`).join("")+
- `<p class="legend">${hepsi>L.length?`En yakın ${L.length} avlak karşılaştırıldı. `:""}Hava, dalga, mevsim ve yasaklara göre. Balık tutacağının garantisi değildir. Dayanağı görmek için avlağa dokun.</p>`;
+ `<p class="legend">${hepsi>L.length?`En yakın ${L.length} avlak karşılaştırıldı. `:""}Hava, dalga, mevsim ve yasaklara göre. Balık tutacağının garantisi değildir. Dayanağı görmek için avlağa dokun.</p>`+
+ (MY.length?"":`<p class="sub">Bunlar kaynağı bilinen avlaklar. Kendi avlağını da kaydedersen birlikte karşılaştırılır.</p><button type="button" class="btn" data-yeni="1">Avlağımı kaydet</button>`);
  H.innerHTML=`<button type="button" class="onk" data-pl="1"><span><b>${esc(bas)}</b><small>${esc(alt||turOz(en.o)||"Neye dayandığını gör")}</small></span>${iyi?rozet(en.o):""}<span class="chev" aria-hidden="true">›</span></button>`;
 }
 ["oneri","oneriK"].forEach(id=>$(id).addEventListener("click",e=>{
