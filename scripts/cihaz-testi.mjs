@@ -152,10 +152,14 @@ await u.js(`document.getElementById("mlan").click()`); await bekle(4000); await 
 assert.match(await u.js(`document.getElementById("mlruz").textContent`), /tahmini yok/, "internet yokken rüzgâr oynatılmamalı");
 // Uydu ve hibrit görünüm de internetsiz açılmalı: düz renkli kara kaybolur, yerine fotoğraf gelir
 await u.js(`(()=>{const g=(i)=>document.getElementById(i);g("mltam").click();g("mlkat").click();document.querySelector("[data-g=hibrit]").click();g("mlkat").click();return 1})()`);
-let duz = 100, foto;
-for (const bitis = Date.now() + 40000; Date.now() < bitis && duz > 5; await bekle(2000)) { foto = resim("2b-hibrit"); duz = oran(foto, "#6E6A52") + oran(foto, "#FBFAF4"); console.log(`Hibrit: düz kara %${oran(foto, "#6E6A52").toFixed(1)}, açık kara %${oran(foto, "#FBFAF4").toFixed(1)}`); }
-if (duz > 5) ornek(foto);
-assert.ok(duz <= 5, "uydu görüntüsü çizilmedi");
+// Fotoğraf çizilmezse kara #6E6A52 kalır (ekranın %40'ı). Görünüm hiç değişmezse #FBFAF4 %30'dur; sistem çubukları da bu tona yakın, yaklaşık %10
+let foto, tamam = false;
+for (const bitis = Date.now() + 40000; Date.now() < bitis && !tamam; await bekle(2000)) {
+  foto = resim("2b-hibrit"); const duz = oran(foto, "#6E6A52"), acik = oran(foto, "#FBFAF4"); tamam = duz < 5 && acik < 15;
+  console.log(`Hibrit: düz kara %${duz.toFixed(1)}, açık kara %${acik.toFixed(1)}`);
+}
+if (!tamam) ornek(foto);
+assert.ok(tamam, "uydu görüntüsü çizilmedi");
 sh("input", "keyevent", "4"); await bekle(1000);
 assert.equal(await u.js(`document.getElementById("mlbox").classList.contains("tam")`), false, "geri tuşu tam ekranı kapatmalı");
 await u.js(`document.querySelector("[data-g=harita]").click()`);
