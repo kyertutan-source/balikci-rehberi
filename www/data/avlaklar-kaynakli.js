@@ -1,5 +1,6 @@
 // Kaynaklı avlaklar. Bir yerin buraya girmesi için iki ayrı kaynak gerekir:
 //   kaynak: orada olta ile balık tutulduğunu yazan haber, yayın veya resmî belge (forum, ilan ve yorum sayılmaz)
+//           ya da kamu kurumunun amatör avcılığa ayırdığı alan listesi (resmi: true)
 //   konum:  yerin kendisi (OpenStreetMap; haritada bulunması tek başına avlak kanıtı değildir)
 // Kaynakta yazmayan hiçbir alan doldurulmaz. tur yalnızca kaynakta adı geçen türleri taşır.
 // hassas: "yakin" 250 m içinde; "bolge" km yarıçaplı alan. Sahada görülmediği için "nokta" kullanılmaz.
@@ -37,6 +38,28 @@
   const ALARA = k("DHA, Milliyet, 7 Nisan 2022", "https://www.milliyet.com.tr/gundem/kopek-baligini-lutfen-bir-daha-gelme-diyerek-denize-biraktilar-6733400");
   const KLEOPATRA = k("İHA, Habertürk, 9 Aralık 2026", "https://yerel-haberler.haberturk.com/antalya-haberleri/alanyada-kis-sezonu-basladi-kleopatra-plaji-amator-balikcilara-kaldi-119546802");
   const KALE = k("AA, 13 Kasım 2023", "https://www.aa.com.tr/tr/yasam/alanyada-amator-balikci-olta-ile-1-metre-60-santimetre-uzunlugunda-akya-tuttu/3052373");
+
+  // Marmara, Karadeniz, Akdeniz'in doğusu ve iç sular (25 Aralık 2026 taraması)
+  const GALATA = k("İHA, Haberler.com, 31 Aralık 2025", "https://www.haberler.com/yerel/yilin-son-gununde-galata-koprusu-nde-balikcilar-nese-sacti-19412182-haberi/");
+  const SARIYER = k("İHA, Timeturk, 20 Ağustos 2026", "https://www.timeturk.com/sariyerde-palamut-akini-olta-atan-eli-bos-donmuyor");
+  const KIRECBURNU = k("DHA, 17 Ekim 2021", "https://www.dha.com.tr/gundem/istanbul-bogazinda-kiyiya-yakin-avlanilan-tekneler-olta-balikcilarini-isyan-ettirdi-1854578");
+  const EMIRGAN = k("AA, A Haber, 8 Nisan 2024", "https://www.ahaber.com.tr/yasam/2024/04/08/olta-balikcilarinin-yuzu-bayram-tatilinde-guldu");
+  const BEBEK = k("AA, NTV, 1 Ocak 2018", "https://www.ntv.com.tr/turkiye/bogazda-istavrit-bollugu-t9o-FeTTOUmQ6PGFGERuRA");
+  const RUMELI = k("Gazete Vatan, 20 Eylül 2026", "https://www.gazetevatan.com/galeri/tekirdagda-iskelede-yasaniyor-oltasini-kapan-geldi-2409425");
+  const CUNDA = k("Politika (Balıkesir), 24 Aralık 2020", "https://www.politikam.com/ayvalikta-olta-balikcilarina-mesafe-ayari");
+  const DAVULTEPE = k("ANKA, Haberler.com, 11 Ekim 2023", "https://www.haberler.com/mersin-de-oltalar-6-altin-kanca-surfcasting-de-bir-16417812-haberi/");
+  const GOKTEPE = k("İHA, Haber Kenti, 21 Aralık 2026", "https://www.haberkenti.com/erdemlide-2-master-cupta-52-balikla-bozkurt-ve-akkoyun-sampiyon");
+  const DORTYOL = k("Yeni Birlik, 22 Nisan 2026", "https://www.gazetebirlik.com/spor/akdenizde-dev-rekabet-12-farkli-noktadan-gelen-oltalar-sampiyonluk-icin-atildi/977190");
+  const CIDE = k("İHA, Ensonhaber, 16 Ağustos 2026", "https://www.ensonhaber.com/karadenizde-balik-bereketi-oltasini-alan-sahile-kostu-h1558022");
+  const ALAPLI = k("AA, İstiklal, 16 Mayıs 2026", "https://www.istiklal.com.tr/genel/zonguldakta-olta-balikcilari-bol-miktarda-istavrit-avladi-1093889h");
+  const DERBENT = k("İHA, İstiklal, 21 Aralık 2025", "https://www.istiklal.com.tr/genel/derbent-baraji-alabalik-yarisi-1078164h");
+  const YAMULA = k("AA, Bengütürk, 8 Eylül 2024", "https://www.benguturk.com/kayseride-olta-balikcilari-en-buyuk-ve-en-cok-baligi-yakalamak-icin-yaristi");
+  const CERKESLI = k("AA, Haberler.com, 15 Ekim 2023", "https://www.haberler.com/osmaneli-de-sazan-baligi-tutma-yarismasi-duzenlend-16431997-haberi/");
+  const SAPANCA = k("İHA, NTV, 23 Ağustos 2025", "https://www.ntv.com.tr/turkiye/13-kilo-sazan-yakaladi-opup-suya-geri-saldi,LTcaSkPJEkatWYMXU8S2-w");
+  const TEPETARLA = k("İHA, Yeni Şafak, 6 Ağustos 2026", "https://www.yenisafak.com/gundem/oltaya-78-kiloluk-dev-balik-takildi-yanina-yatinca-boy-farkina-sok-oldu-4846076");
+  const KOMURHAN = k("İHA, Haber7, 21 Temmuz 2025", "https://www.haber7.com/ulkede-bugun/haber/3548910-oltasina-takilan-baligi-gorunce-sevincten-havalara-uctu");
+  // Kapalı iç sular (Ek-4, Ek-5) ve bölge yasakları elimizdeki metinde resim olarak duruyor, okunamadı.
+  const ICSU = { d: "Kontrol edilemedi. Kapalı iç sular listesi ve bölgeye göre zaman yasağı için il müdürlüğüne sor", kaynak: { ad: "Amatör Tebliğ 2024/21, madde 11 ve 12", url: TEBLIG.url } };
 
   const kiyi = (d) => b(d, OSM), kiyidan = (q) => b("Evet", q), tekneden = (q) => b("Evet", q);
   window.BR_KAYNAKLI = [
@@ -127,5 +150,149 @@
       kaynak: KALE, tur: ["akya"], turKaynak: KALE, yasal: YOK,
       bilgi: { tekneden: tekneden(KALE), rapor: b("Kasım 2023: Tekneden oltayla 1,60 metrelik akya. Kıyıya uzaklığı yazmıyor.", KALE) },
     },
+    {
+      id: "galata", reg: "ist", yer: "Eminönü ve Karaköy, İstanbul", ad: "Galata Köprüsü", lat: 41.0201, lon: 28.9732, tip: "iskele", hassas: "yakin",
+      kaynak: GALATA, tur: ["istavrit", "lufer"], turKaynak: GALATA, yasal: YOK,
+      bilgi: { kiyi: kiyi("Köprü"), kiyidan: kiyidan(GALATA), rapor: b("Aralık 2025: Köprüden oltayla en çok istavrit ve çinekop (küçük lüfer).", GALATA) },
+    },
+    {
+      id: "sariyer", reg: "ist", yer: "Sarıyer, İstanbul", ad: "Sarıyer sahili", lat: 41.1664, lon: 29.0585, tip: "rihtim", hassas: "bolge", km: 1.5,
+      kaynak: SARIYER, tur: ["palamut"], turKaynak: SARIYER, yasal: YOK,
+      bilgi: { kiyidan: kiyidan(SARIYER), yontem: b("Çapari ve kurşun arkası", SARIYER), rapor: b("Ağustos 2026: Sahilden oltayla palamut; bir balıkçı 5 saatte 8 tane tutmuş.", SARIYER) },
+    },
+    {
+      id: "kirecburnu", reg: "ist", yer: "Sarıyer, İstanbul", ad: "Kireçburnu sahili", lat: 41.1478, lon: 29.0475, tip: "rihtim", hassas: "bolge", km: 0.6,
+      kaynak: KIRECBURNU, tur: [], yasal: YOK,
+      bilgi: { kiyidan: kiyidan(KIRECBURNU), rapor: b("Ekim 2021: Sahildeki olta balıkçıları kıyıya yakın avlanan teknelerden yakındı.", KIRECBURNU) },
+    },
+    {
+      id: "emirgan", reg: "ist", yer: "Sarıyer, İstanbul", ad: "Emirgan sahili", lat: 41.103, lon: 29.056, tip: "rihtim", hassas: "bolge", km: 0.6,
+      kaynak: EMIRGAN, tur: ["istavrit"], turKaynak: EMIRGAN, yasal: YOK,
+      bilgi: { kiyidan: kiyidan(EMIRGAN), rapor: b("Nisan 2024: Oltayla bol istavrit.", EMIRGAN) },
+    },
+    {
+      id: "bebek", reg: "ist", yer: "Beşiktaş, İstanbul", ad: "Bebek sahili", lat: 41.0768, lon: 29.0442, tip: "rihtim", hassas: "bolge", km: 0.6,
+      kaynak: BEBEK, tur: ["istavrit"], turKaynak: BEBEK, yasal: YOK,
+      bilgi: { kiyidan: kiyidan(BEBEK), rapor: b("Ocak 2018: Kıyıdan oltayla kovalar dolusu istavrit.", BEBEK) },
+    },
+    {
+      id: "rumeliiskelesi", reg: "tek", yer: "Süleymanpaşa, Tekirdağ", ad: "Rumeli İskelesi", lat: 40.974, lon: 27.5168, tip: "iskele", hassas: "yakin",
+      kaynak: RUMELI, tur: [], yasal: YOK,
+      bilgi: { kiyi: kiyi("İskele"), kiyidan: kiyidan(RUMELI), rapor: b("Eylül 2026: Akşam saatlerinde iskele olta atanlarla doluyor.", RUMELI) },
+    },
+    {
+      id: "cundakopru", reg: "ayv", yer: "Ayvalık, Balıkesir", ad: "Cunda yolu köprüleri", lat: 39.3431, lon: 26.692, tip: "iskele", hassas: "bolge", km: 0.9,
+      kaynak: CUNDA, tur: [], yasal: YOK,
+      bilgi: { kiyi: kiyi("Köprü ve dolgu yol"), kiyidan: kiyidan(CUNDA), rapor: b("Aralık 2020: Belediye köprülerde olta balıkçıları için yer işaretledi.", CUNDA) },
+    },
+    {
+      id: "davultepe", reg: "mer", yer: "Mezitli, Mersin", ad: "Davultepe sahili", lat: 36.7123, lon: 34.4793, tip: "kumsal", hassas: "bolge", km: 1,
+      kaynak: DAVULTEPE, tur: ["sariagiz"], turKaynak: DAVULTEPE, yasal: PLAJ,
+      bilgi: { kiyi: kiyi("Kumsal"), kiyidan: kiyidan(DAVULTEPE), yontem: b("Surf casting", DAVULTEPE), rapor: b("Ekim 2023 turnuvası: 193 balık; ödül alanlardan biri 31 cm granyöz.", DAVULTEPE) },
+    },
+    {
+      id: "goktepe", reg: "mer_erdemli", yer: "Erdemli, Mersin", ad: "Talat Göktepe Tabiat Parkı sahili", lat: 36.5909, lon: 34.288, tip: "kumsal", hassas: "bolge", km: 0.9,
+      kaynak: GOKTEPE, tur: [], yasal: PLAJ,
+      bilgi: { kiyi: kiyi("Kumsal"), kiyidan: kiyidan(GOKTEPE), yontem: b("Surf casting", GOKTEPE), rapor: b("Aralık 2026 turnuvası: Kıyıdan 52 balık.", GOKTEPE) },
+    },
+    {
+      id: "dortyol", reg: "hat", yer: "Dörtyol, Hatay", ad: "Dörtyol sahili", lat: 36.8116, lon: 36.1829, tip: "kumsal", hassas: "bolge", km: 2.5,
+      kaynak: DORTYOL, tur: [], yasal: PLAJ,
+      bilgi: { kiyidan: kiyidan(DORTYOL), rapor: b("Nisan 2026: Olta turnuvası burada yapıldı; tutulan türler yazmıyor.", DORTYOL) },
+    },
+    {
+      id: "cide", reg: "kas_cide", yer: "Cide, Kastamonu", ad: "Cide sahili", lat: 41.8877, lon: 32.9613, tip: "kumsal", hassas: "bolge", km: 2.5,
+      kaynak: CIDE, tur: ["istavrit"], turKaynak: CIDE, yasal: PLAJ,
+      bilgi: { kiyi: kiyi("Kumsal"), kiyidan: kiyidan(CIDE), rapor: b("Ağustos 2026: Kıyıdan oltayla kovalar dolusu istavrit.", CIDE) },
+    },
+    {
+      id: "alapli", reg: "zon", yer: "Alaplı, Zonguldak", ad: "Alaplı Balıkçı Barınağı ve sahili", lat: 41.187, lon: 31.384, tip: "liman", hassas: "bolge", km: 1.5,
+      kaynak: ALAPLI, tur: ["istavrit"], turKaynak: ALAPLI, yasal: YOK,
+      bilgi: { kiyidan: kiyidan(ALAPLI), tekneden: tekneden(ALAPLI), rapor: b("Mayıs 2026: Liman kayalıklarından ve küçük teknelerden bol istavrit.", ALAPLI) },
+    },
+    {
+      id: "derbent", reg: "sam_derbent", yer: "Bafra, Samsun", ad: "Derbent Barajı", lat: 41.4127, lon: 35.816, tip: "baraj", hassas: "bolge", km: 6.2,
+      kaynak: DERBENT, tur: [], yasal: ICSU,
+      bilgi: { kiyidan: kiyidan(DERBENT), rapor: b("Aralık 2025 yarışması: Oltayla 35 cm gökkuşağı alabalığı. Barajın hangi kıyısı olduğu yazmıyor.", DERBENT) },
+    },
+    {
+      id: "kuscumarina", reg: "kay", yer: "Kocasinan, Kayseri", ad: "Yamula Barajı, Kuşçu Marina", lat: 38.9579, lon: 35.4869, tip: "baraj", hassas: "bolge", km: 0.6,
+      kaynak: YAMULA, tur: ["sudak", "sazan"], turKaynak: YAMULA, yasal: ICSU,
+      bilgi: { kiyidan: kiyidan(YAMULA), rapor: b("Eylül 2024: Sekizincisi yapılan olta yarışmasında perch, sudak ve sazan ödüllendirildi.", YAMULA) },
+    },
+    {
+      id: "cerkesli", reg: "bil", yer: "Osmaneli, Bilecik", ad: "Çerkeşli Göleti", lat: 40.4407, lon: 29.9767, tip: "gol", hassas: "bolge", km: 0.8,
+      kaynak: CERKESLI, tur: ["sazan", "yayin"], turKaynak: CERKESLI, yasal: ICSU,
+      bilgi: { kiyidan: kiyidan(CERKESLI), rapor: b("Ekim 2023: Sazan tutma yarışmasında yayın da çıktı.", CERKESLI) },
+    },
+    {
+      id: "sapanca", reg: "sap", yer: "Sakarya ve Kocaeli", ad: "Sapanca Gölü", lat: 40.7172, lon: 30.242, tip: "gol", hassas: "bolge", km: 7.8,
+      kaynak: SAPANCA, tur: ["sazan"], turKaynak: SAPANCA, yasal: ICSU,
+      bilgi: { kiyidan: kiyidan(SAPANCA), rapor: b("Ağustos 2025: Göl kenarında kamp kuran sportif balıkçı 17 sazan tuttu. Gölün hangi kıyısı olduğu yazmıyor.", SAPANCA) },
+    },
+    {
+      id: "tepetarla", reg: "sak_karasu", yer: "Karasu, Sakarya", ad: "Sakarya Nehri, Tepetarla", lat: 41.0241, lon: 30.608, tip: "akarsu", hassas: "bolge", km: 1.5,
+      kaynak: TEPETARLA, tur: ["yayin"], turKaynak: TEPETARLA, yasal: ICSU,
+      bilgi: { kiyidan: kiyidan(TEPETARLA), rapor: b("Ağustos 2026: Oltayla 78 kiloluk yayın.", TEPETARLA) },
+    },
   ].map((a) => ({ km: 0.25, konum: OSM, ...a, not: "", durum: "kaynakli" }));
+
+  // Elazığ: İl Tarım ve Orman Müdürlüğü'nün amatör avcılığa ayırdığı alanlar. Köşe koordinatları belgede yazar;
+  // merkez ve yarıçap bu köşelerden hesaplandı, her alanın gölle örtüştüğü OpenStreetMap su verisiyle kontrol edildi.
+  // [id, ad, enlem, boylam, yarıçap km, yer]
+  const ELAZIG = k("Elazığ İl Tarım ve Orman Müdürlüğü, amatör avcılık alanları, 15 Kasım 2024", "https://elazig.tarimorman.gov.tr/Lists/KutuMenu/Attachments/17/Amat%c3%b6r%20Avc%c4%b1l%c4%b1k%20Alanlar%c4%b1.pdf");
+  const AYRILMIS = { d: "Koşullu: Amatör avcılığa ayrılmış resmî alan (Kasım 2024 kararı). Tür, boy ve zaman yasakları burada da geçerli; kararın sürdüğünü il müdürlüğüne sor", kaynak: ELAZIG };
+  const EK = {
+    komurhan: { tur: ["turna"], turKaynak: KOMURHAN, bilgi: { tekneden: tekneden(KOMURHAN), rapor: b("Temmuz 2025: Köprü mevkiinde bottan oltayla büyük bir turna.", KOMURHAN) } },
+  };
+  window.BR_KAYNAKLI.push(...[
+    ["agin_iskele", "Keban Barajı, Ağın eski feribot iskelesi", 38.9047, 38.666, 0.5, "Ağın, Elazığ"],
+    ["yedipayam", "Keban Barajı, Yedipayam köyü", 38.9372, 38.6494, 1.1, "Ağın, Elazığ"],
+    ["hursitkus", "Keban Barajı, Hurşit Kuş Hatıra Ormanı", 38.9128, 38.7213, 0.9, "Ağın, Elazığ"],
+    ["bademadasi", "Keban Barajı, Ağın Badem Adası", 38.9287, 38.7379, 0.5, "Ağın, Elazığ"],
+    ["sevketuzun", "Keban Barajı, Şehit Mehmet Şevket Uzun Parkı", 38.9923, 38.7725, 1.1, "Ağın, Elazığ"],
+    ["buklumlu1", "Keban Barajı, Büklümlü köyü 1", 38.8501, 38.7818, 1.3, "Keban, Elazığ"],
+    ["buklumlu2", "Keban Barajı, Büklümlü köyü 2", 38.8534, 38.8131, 0.6, "Keban, Elazığ"],
+    ["yahyali", "Keban Barajı, Yahyalı mezrası", 38.8305, 38.7577, 1.1, "Keban, Elazığ"],
+    ["durumlu", "Keban Barajı, Dürümlü mevkii", 38.8805, 38.7422, 0.7, "Keban, Elazığ"],
+    ["muratcik", "Keban Barajı, Muratcık", 38.869, 38.9584, 1.2, "Elazığ"],
+    ["dambuyuk", "Keban Barajı, Dambüyük köyü", 38.8669, 38.9973, 0.8, "Elazığ"],
+    ["esenkent", "Keban Barajı, Esenkent", 38.8502, 39.0846, 1.6, "Elazığ"],
+    ["aydincikkoy", "Keban Barajı, Aydıncık köyü", 38.8452, 39.1952, 1.1, "Elazığ"],
+    ["kurtdere", "Keban Barajı, Kurtdere köyü", 38.8072, 39.3229, 0.8, "Elazığ"],
+    ["guzelyali", "Keban Barajı, Güzelyalı iskelesi", 38.6811, 39.4787, 1.2, "Elazığ"],
+    ["guzelyalikarsi", "Keban Barajı, Güzelyalı karşı kıyısı", 38.6896, 39.5303, 0.4, "Elazığ"],
+    ["kockale", "Keban Barajı, Koçkale köyü", 38.6008, 39.4429, 1.2, "Elazığ"],
+    ["asagiicme", "Keban Barajı, Aşağı İçme köyü", 38.6315, 39.5229, 1.7, "Elazığ"],
+    ["asagibag", "Keban Barajı, Aşağıbağ köyü", 38.6418, 39.5635, 0.5, "Elazığ"],
+    ["uzunovakarsi", "Keban Barajı, Uzunova karşı mevkii", 38.6756, 39.5509, 0.6, "Elazığ"],
+    ["sihhaci", "Keban Barajı, Şıhhacı köyü", 38.6453, 39.5796, 0.8, "Elazığ"],
+    ["uzunova", "Keban Barajı, Uzunova köyü karşısı", 38.6498, 39.6281, 0.7, "Elazığ"],
+    ["yolustu", "Keban Barajı, Yolüstü köyü", 38.6559, 39.6787, 0.6, "Elazığ"],
+    ["kopruyani", "Keban Barajı, Köprü yanı mevkii", 38.6493, 39.7158, 0.6, "Elazığ"],
+    ["fabrikaonu", "Keban Barajı, Fabrika önü mevkii", 38.6443, 39.7784, 1.3, "Elazığ"],
+    ["orencik", "Keban Barajı, Örencik köyü yanı", 38.6248, 39.7512, 0.3, "Elazığ"],
+    ["yurtbasi", "Keban Barajı, Yurtbaşı mevkii", 38.6258, 39.3968, 1.9, "Elazığ"],
+    ["yenikapielz", "Keban Barajı, Yenikapı mevkii", 38.6021, 39.3996, 0.5, "Elazığ"],
+    ["komurhan", "Karakaya Barajı, Kömürhan Köprüsü", 38.4447, 38.8152, 0.7, "Baskil, Elazığ"],
+    ["kadikoyelz", "Karakaya Barajı, Kadıköy", 38.4278, 38.7011, 1.3, "Baskil, Elazığ"],
+    ["demiryolu", "Karakaya Barajı, Demiryolu Köprüsü", 38.4535, 38.5979, 0.5, "Baskil, Elazığ"],
+    ["baskilferibot", "Karakaya Barajı, Feribot iskelesi", 38.5065, 38.4502, 1.4, "Baskil, Elazığ"],
+    ["kumlutarla", "Karakaya Barajı, Kumlutarla köyü", 38.7323, 38.4803, 2.5, "Baskil, Elazığ"],
+    ["bilalusagi", "Karakaya Barajı, Bilaluşağı köyü", 38.5817, 38.3657, 1.4, "Baskil, Elazığ"],
+    ["kebankopru", "Karakaya Barajı, Keban Köprüsü", 38.7829, 38.7137, 2.7, "Keban, Elazığ"],
+    ["dumbu", "Karakaya Barajı, Dumbu mevkii", 38.7715, 38.6559, 1.4, "Keban, Elazığ"],
+    ["sinikli", "Karakaya Barajı, Sinikli mevkii", 38.7536, 38.6051, 0.4, "Keban, Elazığ"],
+    ["ozluce", "Özlüce Barajı bent mevkii", 39.1471, 40.103, 0.7, "Karakoçan, Elazığ"],
+    ["demirtaselz", "Özlüce Barajı, Demirtaş köyü", 39.1656, 40.1548, 0.6, "Karakoçan, Elazığ"],
+    ["galaksi", "Hazar Gölü, Galaksi Tatil Köyü", 38.4715, 39.3033, 0.6, "Sivrice, Elazığ"],
+    ["hazarkamp", "Hazar Gölü, Diyarbakır yolu kampları", 38.5046, 39.4114, 4.3, "Sivrice, Elazığ"],
+    ["surekyolu", "Hazar Gölü, Sürek yolu", 38.4638, 39.3676, 5.1, "Sivrice, Elazığ"],
+    ["gezin", "Hazar Gölü, Gezin mevkii", 38.5145, 39.5015, 1.0, "Elazığ"],
+    ["gokdere", "Beyhan Barajı, Gökdere köyü", 38.7396, 40.2283, 0.6, "Palu, Elazığ"],
+    ["kalecik", "Kalecik Barajı, Kalecik sosyal tesisleri", 38.9602, 40.0608, 0.4, "Karakoçan, Elazığ"],
+  ].map(([id, ad, lat, lon, km, yer]) => ({
+    id, reg: "kbn", yer, ad, lat, lon, km, tip: ad.startsWith("Hazar") ? "gol" : "baraj", hassas: "bolge", resmi: true,
+    kaynak: ELAZIG, konum: OSM, tur: [], yasal: AYRILMIS, bilgi: {}, not: "", durum: "kaynakli", ...EK[id],
+  })));
 })();

@@ -64,10 +64,22 @@ test("kaynaklı avlak: konum, yasak kontrolü ve tür kaynağı tamam, kapalı a
     assert.ok(a.konum && a.konum.url && a.konum.url !== a.kaynak.url, `${a.id}: konum kaynağı ayrı olmalı`);
     assert.ok(a.yasal && a.yasal.d && a.yasal.kaynak.url, `${a.id}: yasak kontrolü yok`);
     assert.ok(window.BR_AVLAK.TIP[a.tip], a.id);
-    assert.ok(a.bilgi.kiyidan || a.bilgi.tekneden, a.id);
+    assert.ok(a.resmi || a.bilgi.kiyidan || a.bilgi.tekneden, a.id);
+    if (a.resmi) assert.match(new URL(a.kaynak.url).hostname, /tarimorman\.gov\.tr$/, a.id);
     assert.ok(a.hassas !== "bolge" || a.km > 0.25, `${a.id}: alanın yarıçapı yok`);
     assert.equal(a.tur.length > 0, !!a.turKaynak, `${a.id}: tür varsa kaynağı da olmalı`);
     for (const t of a.tur) assert.match(turler, new RegExp(`id: ?"${t}"`), `${a.id}: ${t}`);
     for (const k of K) for (const p of [[a.lon, a.lat], ...daire(a.lon, a.lat, yaricap(a), 16)]) assert.ok(!icinde(p, k.sinir), `${a.id}: ${k.id} içinde`);
   }
+});
+
+test("kapalı alanın içinde kalan aday avlak yasağı söyler", () => {
+  const icinde = ([x, y], P) => P.reduce((v, [x1, y1], i) => {
+    const [x2, y2] = P[(i + 1) % P.length];
+    return (y1 > y) !== (y2 > y) && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1 ? !v : v;
+  }, false);
+  const korfez = K.find((k) => k.id === "izmirkorfez").sinir;
+  assert.ok(icinde([27.13, 38.44], korfez)); // Konak açığı
+  assert.ok(!icinde([27.03, 38.42], korfez)); // hattın batısı
+  for (const a of L) if (K.some((k) => icinde([a.lon, a.lat], k.sinir))) assert.match(a.yasal?.d || "", /^Yasak/, a.id);
 });

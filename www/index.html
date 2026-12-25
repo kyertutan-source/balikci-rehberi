@@ -1617,7 +1617,7 @@ const avDurum=a=>MY.includes(a)?"Kendi avlağın":BR_AVLAK.DURUM[a.durum]||"";
 const avDurumH=a=>avDurum(a)?`<span class="avdur">${esc(avDurum(a))}</span>`:"";
 const avlakBul=id=>MY.find(x=>x.id===id)||window.BR_AVLAK&&BR_AVLAK.L.find(x=>x.id===id);
 const avKesin=a=>a.durum==="kaynakli"||a.durum==="sahada";
-if(window.BR_AVLAK){const n=BR_AVLAK.L.filter(avKesin).length,m=BR_AVLAK.L.length;$("avsay").textContent=`${m} avlağın ${n} tanesinin kaynağı var, hepsi Antalya'da. Kalan ${m-n} avlağın yeri yaklaşıktır ve doğrulanmadı. Bir alana dokun, bilgi kartı açılsın.`}
+if(window.BR_AVLAK){const n=BR_AVLAK.L.filter(avKesin).length,m=BR_AVLAK.L.length;$("avsay").textContent=`${m} avlağın ${n} tanesinin kaynağı var. Kalan ${m-n} avlağın yeri yaklaşıktır ve doğrulanmadı. Bir alana dokun, bilgi kartı açılsın.`}
 const avKm=k=>k<1?Math.round(k*1000)+" m":String(k).replace(".",",")+" km";
 // Harita motoru ilk açılışta yüklenir; açılamazsa alttaki çizim harita kalır
 let ML=null,MLP=null,KPSEL=null;
@@ -1680,7 +1680,7 @@ function avlakKart(a){
 // Resmî metinde veya Kurallar sayfasında ilçe için geçen yer yasakları
 const YERYASAK={ant_kemer:"Kemer'de Tekirova açığındaki Üç Adalar avcılığa kapalı.",ant_kas:"Kaş–Kekova özel çevre koruma bölgesinde avcılığa kapalı alanlar var.",ant_demre:"Kaş–Kekova özel çevre koruma bölgesinde avcılığa kapalı alanlar var."};
 function kapaliKart(k){return avBas(esc(k.yer),k.ad,`<div class="avet"><span class="ys">Yasak</span></div>`)+
- `<div class="avk ys"><b>Bu alanda amatör avcılık yasak</b><p>Haritadaki sınır, resmî metindeki ${k.sinir.length} köşe koordinatından çizildi. Seyir için kullanma.</p></div><div class="avk"><b>Kaynak</b><p>${KAPLINK(k.kaynak)}, ${esc(k.bent)}. Kontrol tarihi ${esc(k.kaynak.kontrol)}.</p></div>`}
+ `<div class="avk ys"><b>Bu alanda amatör avcılık yasak</b><p>${k.kiyi?"Batı sınırı resmî metindeki hattır, kıyı çizgisi OpenStreetMap'ten alındı.":`Haritadaki sınır, resmî metindeki ${k.sinir.length} köşe koordinatından çizildi.`} Seyir için kullanma.</p></div><div class="avk"><b>Kaynak</b><p>${KAPLINK(k.kaynak)}, ${esc(k.bent)}. Kontrol tarihi ${esc(k.kaynak.kontrol)}.</p></div>`}
 function renderAvlakCard(){
  const c=$("avsheet"),a=AVSEL&&avlakBul(AVSEL),k=KPSEL&&(window.BR_KAPALI||[]).find(x=>x.id===KPSEL);
  if(!a&&!k)return;const y=c.scrollTop;
