@@ -57,6 +57,8 @@ async function cizildi(ad) {
   console.log("Yanıt vermeyen ya da çöken:", sh("logcat -d | grep -E 'ANR in|FATAL EXCEPTION|Render process.*(gone|crash)' | tail -10; true"));
   assert.fail(`${ad}: harita çizilmemiş`);
 }
+// Test düşerse Android'in uygulamayı neden kapattığını yaz (sistem baskısı, bağlı sağlayıcının ölmesi, çökme)
+process.on("uncaughtExceptionMonitor", () => { try { console.log("Uygulamanın kapanma kayıtları:\n" + sh(`logcat -d -b main,system,crash,events | grep -E "am_(kill|proc_died|crash|anr).*(${PAKET}|gms)|FATAL|Fatal signal|Watchdog" | tail -25; true`)); baglar(); } catch (e) { console.log("Sanal telefon yanıt vermiyor."); } });
 // Uygulama ya da WebView çökmüşse testi durdurur
 function cokme() {
   const L = sh(`logcat -d | grep -E '(Process:|>>>) ${PAKET}|Render(er)? process.*(gone|crash)' | tail -10; true`);
