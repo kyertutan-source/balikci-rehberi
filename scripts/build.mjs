@@ -1,3 +1,4 @@
+import { copyFile } from "node:fs/promises";
 import { build } from "esbuild";
 const common = { bundle: true, format: "iife", platform: "browser", target: "es2020", minify: true };
 await build({ ...common, entryPoints: ["src/claude.js"], globalName: "BRClaude", outfile: "www/claude.js" });
@@ -6,4 +7,8 @@ await build({ ...common, entryPoints: ["src/konum.js"], globalName: "BRKonum", o
 await build({ ...common, entryPoints: ["src/paylas.js"], globalName: "BRPaylas", outfile: "www/paylas.js" });
 await build({ ...common, entryPoints: ["src/geri.js"], globalName: "BRGeri", outfile: "www/geri.js" });
 await build({ ...common, entryPoints: ["src/yedek.js"], globalName: "BRYedek", outfile: "www/yedek.js" });
-console.log("www/claude.js, www/pro.js, www/konum.js, www/paylas.js, www/geri.js ve www/yedek.js hazır");
+await build({ ...common, entryPoints: ["src/harita.js"], globalName: "BRHarita", outfile: "www/harita.js", define: { "import.meta.url": '""' } });
+// MapLibre'nin karoları arka planda çözen işçi betiği; uygulamanın içinden, ayrı dosya olarak yüklenir
+await copyFile("node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs", "www/harita-isci.js");
+await copyFile("node_modules/maplibre-gl/dist/maplibre-gl.css", "www/harita.css");
+console.log("www/ içindeki claude, pro, konum, paylas, geri, yedek, harita ve harita-isci betikleri hazır");

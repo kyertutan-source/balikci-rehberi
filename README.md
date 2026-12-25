@@ -14,6 +14,11 @@ Uygulama [Capacitor](https://capacitorjs.com/) ile paketlenmiş bir web uygulama
 | `www/config.js` | RevenueCat SDK anahtarı, sunucu adresi, gizlilik politikası adresi (gizli değer yok) |
 | `www/privacy.html` | Gizlilik politikası |
 | `src/pro.js` | Abonelik (RevenueCat) ve iyi av günü bildirimleri, `www/pro.js` olarak paketlenir |
+| `src/harita.js`, `src/harita-veri.js` | Avlak haritası (MapLibre GL JS), `www/harita.js` olarak paketlenir; harita ilk açıldığında yüklenir |
+| `www/harita/*.pmtiles` | Harita altlığı: `turkiye` (bütün kıyılar, z0–10) ve `antalya` (ayrıntı, z10–14). Uygulamanın içindedir, internet istemez |
+| `scripts/harita/` | Altlığı yeniden üreten betikler (`indir.py`, sonra `hazirla.py`) |
+| `www/data/kapali.js` | Avcılığa kapalı alanlar; yalnız koordinatı resmî metinden okunanlar |
+| `scripts/cihaz-testi.mjs` | Android emülatöründe uçak modunda harita ve eski günlüğün korunması testi |
 | `src/claude.js` | Test modunda tür tanıma (kullanıcının kendi anahtarıyla), `www/claude.js` olarak paketlenir |
 | `server/` | Cloudflare Worker: Pro abonelerin tür tanıma isteklerini Claude'a iletir, aylık kotayı tutar |
 | `scripts/port.py` | İlk sürümü claude.ai artifact'inden üreten betik (artık kullanılmıyor) |
@@ -35,7 +40,8 @@ Uygulama [Capacitor](https://capacitorjs.com/) ile paketlenmiş bir web uygulama
 
 - Hava ve dalga: [Open-Meteo](https://open-meteo.com/) Forecast ve Marine API (anahtarsız, CC BY 4.0).
 - Av günlüğü: telefonda `localStorage`; fotoğraflar IndexedDB'de. Yedek dosyası (`src/yedek.js`, biçimi `src/yedek-bicim.js`) Belgeler › BalikcininRehberi klasörüne yazılır ya da paylaşım menüsüyle gönderilir; geri yükleme yalnızca ekler, var olan kaydı değiştirmez.
-- Avlaklar: 88 noktanın kaynağı kayıtlı değildir, hepsi `durum: "aday"` ve "Yaklaşık konum, doğrulanmadı" etiketiyle gösterilir.
+- Avlaklar: 88 noktanın kaynağı kayıtlı değildir, hepsi `durum: "aday"`. Haritada iğneyle değil 3 km yarıçaplı alanla çizilir, kartta "Yaklaşık konum, doğrulanmadı" etiketi taşır, puan ve yol tarifi almaz; bilinmeyen alanlar "Bilinmiyor" yazar. `test/avlak.test.mjs` kaynaksız kaydın kesin görünmesini engeller.
+- Harita altlığı: © OpenStreetMap katkıcıları (ODbL), [Overture Maps](https://overturemaps.org/) 2026-12-16.0; Türkiye dışındaki karalar Natural Earth.
 - Kurallar: 6/2 Tebliğ (2024/21) ve 2026/26 değişikliği (RG 16.09.2026, 33372). `boyF` ve `yasakF` kartta turuncu açıklama notudur.
 - Tür tanıma: `claude-opus-5-5`. Pro'da istek `server/` üzerinden gider; Claude API anahtarı yalnızca Cloudflare secret olarak durur. Test modunda kullanıcı kendi anahtarını Ayarlar'a girer.
 
