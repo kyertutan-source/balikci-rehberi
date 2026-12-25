@@ -1,0 +1,14 @@
+/* Avlak karşılaştırma penceresi (karsilastir.js). Renkler tema.css değişkenlerinden gelir. */
+#kdlg .kb{padding:14px 16px 20px}#kdlg .kb>.sub{margin:0}#kt:focus{outline:0}
+#kara{width:100%;min-height:46px;margin:10px 0;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+.ksat{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.ksat input{flex:none;width:22px;height:22px;accent-color:var(--acc)}.ksat b,.ksat small{display:block}.ksat small{color:var(--mut);font-size:14px}
+.ksat:has(:disabled){opacity:.5;cursor:default}
+.kalt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#klst+.kalt{position:sticky;bottom:0;padding:10px 0;margin:0;background:var(--bg)}#klst+.kalt .btn{flex:1}
+#kdlg .avk{margin:0 0 10px}#kdlg .krg button{min-height:46px}
+.kt{width:100%;margin-top:16px;border-collapse:collapse;table-layout:fixed;font-size:14.5px;line-height:1.35}
+.kt td,.kt thead th{padding:4px 8px 12px 0;text-align:left;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+.kt thead button{min-height:44px;padding:0;border:0;background:none;color:var(--acc);font:700 15px/1.25 Archivo,system-ui,sans-serif;text-align:left;overflow-wrap:anywhere;hyphens:auto;cursor:pointer}
+.kt .kl th{padding:8px 0 0;border-top:1px solid var(--line);color:var(--mut);font-size:13px;font-weight:400;text-align:left}
+.kt small{display:block;margin-top:6px;font-size:13px;line-height:1.4}.kt .yok{color:var(--mut)}

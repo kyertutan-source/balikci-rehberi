@@ -511,6 +511,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 #mapbox .mapout{position:absolute;top:16px;left:16px;min-height:36px;padding:0 12px;border:0;border-radius:18px;background:rgba(255,255,255,.92);color:#0B4672;font:600 14px/1 Archivo,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer}
 </style>
 <link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="karsilastir.css">
 </head>
 <body>
 <header id="appbar"><span class="brand">Balıkçının Rehberi</span><span class="barr"><button type="button" id="barcam" class="barcam" aria-label="Fotoğrafla tür tanı"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4A1.5 1.5 0 0 1 9.9 5h4.2a1.5 1.5 0 0 1 1.3.6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></button><a href="#ayar" id="barpro"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></svg>Pro</a></span></header><input type="file" id="camfile" accept="image/*" capture="environment" hidden>
@@ -867,6 +868,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 <script src="data/uyarilar.js"></script>
 <script src="data/karar.js"></script>
 <script src="data/hava.js"></script>
+<script src="karsilastir.js"></script>
 <script src="data/gelgit-veri.js"></script>
 <script src="gelgit.js"></script>
 <script src="widget.js"></script>
@@ -1675,7 +1677,7 @@ function avlakKart(a){
  `<h4>Balık türleri</h4><p class="legend" style="margin:0 0 8px">${a.turKaynak?`Kaynakta adı geçenler: ${KAPLINK(a.turKaynak)}`:kes?"Bilinmiyor. Kaynakta tür adı yok ya da uygulamadaki bir türle eşleşmiyor.":"Uygulamanın eski listesinden, kaynağı yok. Bu türlerin burada tutulacağı anlamına gelmez."}</p><div class="avt">${T.map(sp=>{const y=status(sp,dt)[0]==="no";return `<button type="button" data-id="${sp.id}" class="${y?"yd":""}">${esc(sp.ad)}${y?" · yasak dönemde":""}</button>`}).join("")}</div>`+
  `<h4>Avlak bilgileri</h4><dl class="avb">${AVALAN.map(([k,ad])=>{const v=B[k];return `<div><dt>${ad}</dt>${v&&v.d&&v.kaynak?`<dd>${esc(v.d)}<small>${KAPLINK(v.kaynak)}</small></dd>`:`<dd class="yok">Bilinmiyor</dd>`}</div>`}).join("")}</dl>`+
  (a.not?`<h4>Eski not, kaynağı yok</h4><p class="legend" style="margin:0">${esc(a.not)}</p>`:"")+
- `<div class="row avr">${kes&&a.hassas!=="bolge"?`<a href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}" target="_blank" rel="noopener">Yol tarifi</a>`:`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.ad+", "+(r.il||r.ad))}" target="_blank" rel="noopener">Google Haritalar'da adını ara</a>`}</div>`;
+ `<div class="row avr">${kes&&a.hassas!=="bolge"?`<a href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}" target="_blank" rel="noopener">Yol tarifi</a>`:`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.ad+", "+(r.il||r.ad))}" target="_blank" rel="noopener">Google Haritalar'da adını ara</a>`}${kes?'<button type="button" data-kars="1">Karşılaştır</button>':""}</div>`;
 }
 // Resmî metinde veya Kurallar sayfasında ilçe için geçen yer yasakları
 const YERYASAK={ant_kemer:"Kemer'de Tekirova açığındaki Üç Adalar avcılığa kapalı.",ant_kas:"Kaş–Kekova özel çevre koruma bölgesinde avcılığa kapalı alanlar var.",ant_demre:"Kaş–Kekova özel çevre koruma bölgesinde avcılığa kapalı alanlar var."};
@@ -1816,6 +1818,7 @@ function kararHtml(a){
 }
 function kartBagla(c,a){
  c.querySelectorAll("[data-tur]").forEach(b=>b.onclick=()=>openSp(b.dataset.tur));
+ c.querySelectorAll("[data-kars]").forEach(b=>b.onclick=()=>BR_KARSI.ac(a.id));
  c.querySelectorAll("[data-gun]").forEach(b=>b.onclick=()=>{$("day").value=b.dataset.gun;$("day").dispatchEvent(new Event("change",{bubbles:true}));const n=c.querySelector(`[data-gun="${b.dataset.gun}"]`);if(n)n.focus({preventScroll:true})});
  const y=c.querySelector("[data-yenile]");if(y)y.onclick=()=>{const b=havaBolge(a);if(b)delete KW[b.r.id];renderAvlakCard()};
  c.querySelectorAll("[data-ben]").forEach(b=>b.onclick=()=>{
@@ -1838,7 +1841,7 @@ function myKaydet(L){
 }
 function benimKart(a){
  return avBas(esc("Kendi avlağım · "+SUY(a)),a.ad,"")+kararHtml(a)+(a.not?`<h4>Notun</h4><p style="margin:0;font-size:15px;white-space:pre-wrap">${esc(a.not)}</p>`:"")+
- `<div class="row avr">${MYDEL===a.id?`<button type="button" class="d" data-ben="silevet">Evet, sil</button><button type="button" data-ben="silme">Vazgeç</button>`:`<a href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}" target="_blank" rel="noopener">Yol tarifi</a><button type="button" data-ben="av">Burada av kaydet</button><button type="button" data-ben="duzenle">Düzenle</button><button type="button" class="d" data-ben="sil">Sil</button>`}</div>`+
+ `<div class="row avr">${MYDEL===a.id?`<button type="button" class="d" data-ben="silevet">Evet, sil</button><button type="button" data-ben="silme">Vazgeç</button>`:`<a href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}" target="_blank" rel="noopener">Yol tarifi</a><button type="button" data-ben="av">Burada av kaydet</button><button type="button" data-kars="1">Karşılaştır</button><button type="button" data-ben="duzenle">Düzenle</button><button type="button" class="d" data-ben="sil">Sil</button>`}</div>`+
  `<p class="legend">Yeri bu telefonda saklanır, bize gönderilmez. "Yol tarifi" yeri Google Haritalar'a açar.</p>`;
 }
 function renderMy(){
@@ -1911,6 +1914,7 @@ function oneriSira(i){
 }
 const turOz=o=>o.tur&&o.tur[0]?`${o.tur[0].sp.ad}, yem: ${o.tur[0].sp.yem[0]}`:"";
 function renderOneri(){
+ BR_KARSI.ciz();
  const g=dec(new Date())>=20?1:0,{hepsi,L}=oneriSira(g),bek=L.some(x=>x.o.bekle),en=L[0],iyi=en&&KSIRA[en.o.K.k]<2,B=$("oneri"),H=$("oneriK");
  if(!L.length){
   B.innerHTML=`<h3>Avlaklarına göre öneri</h3><p class="sub">Kendi avlağını kaydet; bugün hangisine gidilir, hangi balık ve hangi yem denenir burada görünsün.</p><button type="button" class="btn" data-yeni="1">Avlağımı kaydet</button>`;
@@ -1926,17 +1930,28 @@ function renderOneri(){
  B.innerHTML=`<h3>${esc(bas)}</h3>`+(alt?`<p class="sub">${esc(alt)}</p>`:"")+
  (iyi?`<div class="kr k-${en.o.K.k}"><span class="krs">${esc(en.o.K.soz)}</span><b class="krb">${esc(kBas(en.o,g))}</b><p>${esc(kNeden(en.o))}</p></div>${en.o.tur&&en.o.tur.length?turKart(en.o.tur[0],en.o.yon):""}`:"")+
  L.map(({a,o})=>`<button type="button" class="avli" data-av="${a.id}"><span><b>${esc(a.ad)}</b><small>${esc(turOz(o)||(MY.includes(a)?SUY(a):AVTIP()[a.tip]||""))}</small></span>${rozet(o)}<span class="chev">›</span></button>`).join("")+
- `<p class="legend">${hepsi>L.length?`En yakın ${L.length} avlak karşılaştırıldı. `:""}Hava, dalga, mevsim ve yasaklara göre. Balık tutacağının garantisi değildir. Dayanağı görmek için avlağa dokun.</p>`+
+ `<p class="legend">${hepsi>L.length?`En yakın ${L.length} avlak karşılaştırıldı. `:""}Hava, dalga, mevsim ve yasaklara göre. Balık tutacağının garantisi değildir. Dayanağı görmek için avlağa dokun.</p><button type="button" class="btn g" data-kars="1">Avlakları yan yana karşılaştır</button>`+
  (MY.length?"":`<p class="sub">Bunlar kaynağı bilinen avlaklar. Kendi avlağını da kaydedersen birlikte karşılaştırılır.</p><button type="button" class="btn" data-yeni="1">Avlağımı kaydet</button>`);
  H.innerHTML=`<button type="button" class="onk" data-pl="1"><span><b>${esc(bas)}</b><small>${esc(alt||turOz(en.o)||"Neye dayandığını gör")}</small></span>${iyi?rozet(en.o):""}<span class="chev" aria-hidden="true">›</span></button>`;
 }
 ["oneri","oneriK"].forEach(id=>$(id).addEventListener("click",e=>{
  const t=e.target.closest("[data-tur]");if(t){openSp(t.dataset.tur);return}
  if(e.target.closest("[data-pl]")){location.hash="#plan";return}
+ if(e.target.closest("[data-kars]")){BR_KARSI.ac();return}
  const a=e.target.closest("[data-av]");
  if(a){location.hash="#harita";setTimeout(()=>showAvlak(a.dataset.av),80);return}
  if(e.target.closest("[data-yeni]")){location.hash="#harita";setTimeout(async()=>{await haritaAc();yerBasla({})},80)}
 }));
+// Yan yana karşılaştırma (karsilastir.js): karar yine avKarar'dan gelir
+BR_KARSI.kur({esc,karar:avKarar,neden:(o,a)=>avKonumlu(a)?kNeden(o):"Yeri yalnız bölge olarak biliniyor; tam yeri bilinmeyen avlağa karar verilmez.",bul:avlakBul,gunAd,gun:()=>S.day,oku:lsg,yaz:lss,alanlar:AVALAN,
+ uygunMu:a=>MY.includes(a)||avKesin(a),saat:t=>hm(new Date(t)),
+ gunSec:g=>{$("day").value=g;$("day").dispatchEvent(new Event("change",{bubbles:true}))},
+ nereden:a=>MY.includes(a)||a.yon?YON[avYon(a)]:avYon(a)==="tekne"?"Tekneden":avKonumlu(a)?"Bilinmiyor; karar kıyıya göre":"",
+ yasak:(a,o)=>o.K.k==="yasak"?"Avcılığa kapalı":a.yasal?a.yasal.d:o.kosul||"Kontrol edilmedi. Yerel tabelaya ve il müdürlüğüne bak.",
+ goster:id=>{location.hash="#harita";setTimeout(()=>showAvlak(id),80)},
+ yenile:L=>{L.forEach(a=>{const b=havaBolge(a);if(b)delete KW[b.r.id]});BR_KARSI.ciz()},
+ adaylar:()=>{const r=reg(),uz=a=>kmOf(r.lat,r.lon,a.lat,a.lon),il=a=>(REG.find(x=>x.id===a.reg)||{}).ad;
+  return[...MY.map(a=>({a,alt:"Kendi avlağın · "+SUY(a)})),...BR_AVLAK.L.filter(avKesin).sort((a,b)=>avKonumlu(b)-avKonumlu(a)||uz(a)-uz(b)).map(a=>({a,alt:[AVTIP()[a.tip],il(a),avKonumlu(a)?"":"yeri yalnız bölge olarak biliniyor"].filter(Boolean).join(" · ")}))]}});
 // gün paneli
 let WX=null;
 function dayWx(){const r=reg();return WX&&WX.key===r.key?WX.days[ymd(selDate())]:null}
