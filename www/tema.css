@@ -182,3 +182,8 @@ body.mltam::after{display:none}
 [data-gece] input,[data-gece] select,[data-gece] textarea{color-scheme:dark}
 [data-gece] ::placeholder{color:#8AA3B3}[data-gece] #welcome{color-scheme:light}
 [data-gece] .krs,[data-gece] .tsk .tn{color:#fff}
+
+/* Tür süzgeçleri: tek satır, yana kayar */
+.fscroll{display:flex;gap:8px;flex:0 0 calc(100% + 2*max(5vw,16px));margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);box-sizing:border-box;overflow-x:auto;scrollbar-width:none}
+.fscroll::-webkit-scrollbar{display:none}
+.fscroll>*{flex:none}
