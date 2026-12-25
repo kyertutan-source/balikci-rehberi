@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_ad">Bugün av durumu</string>
+    <string name="widget_aciklama">Seçili bölgenin av günü puanı, rüzgarı ve dalgası</string>
+    <string name="widget_ruzgar">Rüzgar</string>
+    <string name="widget_dalga">Dalga</string>
+    <string name="widget_sicaklik">Sıcaklık</string>
+    <string name="widget_bekleme">Bölgeni seçmek için dokun.</string>
+</resources>

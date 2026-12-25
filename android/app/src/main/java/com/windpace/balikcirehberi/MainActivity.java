@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(AvWidgetPlugin.class);
         super.onCreate(savedInstanceState);
         // Uygulama her zaman açık renkli: telefonun koyu modunda da saat ve pil simgeleri koyu kalsın
         SystemBarStyle acik = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT);

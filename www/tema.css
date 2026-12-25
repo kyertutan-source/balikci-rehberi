@@ -95,7 +95,7 @@ h4{color:var(--ink);font-size:16px}
 #mlbox .maplibregl-ctrl-group button+button{border-top-color:var(--line)}
 #mlbox .maplibregl-ctrl-icon{filter:none}
 #mlbox .maplibregl-ctrl-attrib{background:rgba(255,255,255,.88);color:#2C4E64}#mlbox .maplibregl-ctrl-attrib a{color:inherit}
-.hlej .a{border-color:#B25A00;background:rgba(178,90,0,.16)}
+.hlej .k{border-color:#0B4672;background:rgba(11,70,114,.2)}.hlej .a{border-color:#B25A00;background:rgba(178,90,0,.16)}
 #avsheet{background:#fff;border-radius:14px 14px 0 0;border-top:1.5px solid var(--ink)}.avtop{background:#fff}.avk{background:var(--card);border-radius:10px}.avk.ys{background:#FDECEC}
 .avet span{border-radius:7px}
 .avtut::before{background:#9DB4BF}

@@ -1,6 +1,7 @@
-// Android emülatöründe iki şeyi sınar:
+// Android emülatöründe üç şeyi sınar:
 // 1) Yayındaki sürümün üstüne kurulunca av günlüğü ve fotoğraflar aynen kalıyor mu?
 // 2) Uçak modunda avlak haritası ve avlak kartı açılıyor mu?
+// 3) Ana ekran widget'ı ekleniyor, eski tahminle puan göstermiyor ve uygulama kapalıyken kendini yeniliyor mu?
 // Kullanım: node scripts/cihaz-testi.mjs <eski.apk> <yeni.apk> <ekran görüntüsü klasörü>
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -32,10 +33,18 @@ function oran(png, hex) {
   return (100 * say) / (w * h);
 }
 // src/harita.js içindeki deniz ve kara renkleri ekranda görünmeli; ölçüm Türkiye ve Antalya görünümünde yapılır
-function cizildi(ad) {
-  const b = resim(ad), deniz = oran(b, "#CBE4EC"), kara = oran(b, "#FBFAF4");
+// Yavaş emülatörde çizim gecikebilir: 30 saniye boyunca denenir. Olmazsa ekranda ne olduğu yazılır.
+async function cizildi(ad) {
+  let deniz = 0, kara = 0;
+  for (const bitis = Date.now() + 30000; Date.now() < bitis; await bekle(2000)) {
+    const b = resim(ad); deniz = oran(b, "#CBE4EC"); kara = oran(b, "#FBFAF4");
+    if (deniz > 5 && kara > 5) break;
+  }
   console.log(`${ad}: deniz %${deniz.toFixed(1)}, kara %${kara.toFixed(1)}`);
-  assert.ok(deniz > 5 && kara > 5, `${ad}: harita çizilmemiş`);
+  if (deniz > 5 && kara > 5) return;
+  console.log("Öndeki pencere:", sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'"));
+  console.log("Yanıt vermeyen ya da çöken:", sh("logcat -d | grep -E 'ANR in|FATAL EXCEPTION|Render process.*(gone|crash)' | tail -10; true"));
+  assert.fail(`${ad}: harita çizilmemiş`);
 }
 async function dene(ad, sn, f) {
   let son;
@@ -86,6 +95,8 @@ async function baglan() {
 const KAYIT = [{ id: "ltest", tarih: "2026-12-20", reg: "ant_kemer", yer: "Şile “mendireği”", tur: "levrek", yon: "kiyi", adet: 2, boy: 42.5, kg: 1, yem: "karides", not: "ğüşiöç", birak: false, ay: "", foto: "ptest", created: 1, hava: "" }];
 const GUNLUK = `(async()=>{const b=await PHOTOS.get("ptest");return JSON.stringify([JSON.parse(localStorage.getItem("brh-log")),b?[...new Uint8Array(await b.arrayBuffer())]:null])})()`;
 
+// Yavaş emülatörde sistem uygulamalarının "yanıt vermiyor" penceresi ekranı kaplayıp ölçümü bozabilir
+sh("settings", "put", "global", "hide_error_dialogs", "1");
 adb("install", "-r", eski);
 let u = await ac();
 await u.js(`(async()=>{localStorage.setItem("brh-log",${JSON.stringify(JSON.stringify(KAYIT))});await PHOTOS.put("ptest",new Blob([new Uint8Array([1,2,3,250])],{type:"image/png"}));return 1})()`);
@@ -98,8 +109,7 @@ sh("cmd", "connectivity", "airplane-mode", "enable");
 sh("am", "force-stop", PAKET);
 adb("install", "-r", "-d", yeni); // -d: bu iş akışının sürüm numarası yayındakinden küçük
 await bekle(2000);
-sh("am", "start", "-n", `${PAKET}/.MainActivity`); await bekle(1500); resim("0-acilis");
-u = await ac(); await bekle(3000); resim("0-bugun");
+u = await ac();
 assert.equal(await u.js(GUNLUK), once, "güncellemeden sonra günlük değişti");
 console.log("Günlük ve fotoğraf güncellemeden sonra aynı.");
 assert.equal(await u.js(`fetch("https://api.open-meteo.com/v1/forecast?latitude=36&longitude=30").then(()=>"var",()=>"yok")`), "yok", "internet kapalı olmalıydı");
@@ -109,8 +119,8 @@ const hazir = `(()=>{const g=i=>document.getElementById(i);if(!g("mapbox").hidde
 const sonuc = await dene("harita", 90, () => u.js(hazir));
 console.log("Uçak modunda sonuç:", sonuc, "ms |", await u.js("navigator.userAgent"));
 assert.match(sonuc, /^harita/, "harita motoru açılamadı, çizim haritaya düşüldü");
-await bekle(4000); cizildi("1-turkiye");
-await u.js(`document.getElementById("mlan").click()`); await bekle(4000); cizildi("2-antalya");
+await bekle(4000); await cizildi("1-turkiye");
+await u.js(`document.getElementById("mlan").click()`); await bekle(4000); await cizildi("2-antalya");
 await u.js(`(()=>{const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change"));return 1})()`);
 await u.js(`document.querySelector('.avli[data-av="kemer"]').click()`); await bekle(5000); resim("3-kart");
 const kart = await u.js(`document.getElementById("avsheet").open&&document.getElementById("avsheet").textContent`);
@@ -118,5 +128,42 @@ for (const t of ["Kemer marina mendireği", "Yaklaşık konum, doğrulanmadı", 
 sh("input", "keyevent", "4"); await bekle(1000);
 assert.equal(await u.js(`document.getElementById("avsheet").open`), false, "geri tuşu kartı kapatmalı");
 assert.equal(await u.js(GUNLUK), once, "harita kullanımı günlüğü değiştirdi");
-u.kapat();
 console.log("Harita ve kart uçak modunda açıldı.");
+
+// Widget. Aşağıdaki tahmin uydurmadır, yalnız bu test telefonuna yazılır.
+const ekran = () => { try { sh("uiautomator", "dump", "/sdcard/e.xml"); return sh("cat", "/sdcard/e.xml"); } catch { return ""; } };
+const gunTR = (t) => new Date(t).toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" });
+const yaz = (bolgeId, bolge, yas) => {
+  const simdi = Date.now(), g = { k: "uygun", soz: "Uygun", puan: 88, neden: "Test verisi.", ruzgar: "K 8 km/sa", dalga: "0,4 m", sicaklik: "18° / 9°" };
+  const o = { bolgeId, bolge, alindi: simdi - yas * 36e5, gunler: [0, 1].map((i) => ({ gun: gunTR(simdi + i * 864e5), ...g })) };
+  return u.js(`Capacitor.Plugins.AvWidget.kaydet({veri:${JSON.stringify(JSON.stringify(o))}}).then(()=>1)`);
+};
+await yaz("bod", "Muğla · Bodrum", 0);
+await u.js("BRWidget.ekle().then(()=>1)");
+const dugme = await dene("ekleme penceresi", 30, () => ekran().match(/<node[^>]*text="Add to home screen"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/i));
+resim("4-widget-ekle");
+sh("input", "tap", String((+dugme[1] + +dugme[3]) / 2), String((+dugme[2] + +dugme[4]) / 2));
+await bekle(3000); sh("input", "keyevent", "3");
+const widget = (ad, ...metin) => dene(ad, 90, () => { const e = ekran(); return metin.every((m) => e.includes(m)) && e; });
+await widget("taze widget", "Bodrum", "Uygun", "88", "Tahmin: bugün"); resim("5-widget-taze");
+await yaz("ant", "Antalya · Konyaaltı", 13);
+const eskiEkran = await widget("eski tahminli widget", "Konyaaltı", "Değerlendirilemiyor", "Son tahmin"); resim("6-widget-eski");
+assert.ok(!eskiEkran.includes('text="88"'), "eski tahminle puan gösterildi");
+console.log("Widget eklendi; 13 saatlik tahminle puan göstermedi.");
+
+u.kapat();
+sh("cmd", "connectivity", "airplane-mode", "disable");
+sh("am", "kill", PAKET); await bekle(15000);
+// Gerçek hava ve dalga servisine gider; servis yanıt vermezse Android'in yapacağı gibi yeniden dener
+let yeniEkran = "";
+for (let i = 1; i <= 4 && !yeniEkran; i++) {
+  sh("cmd", "jobscheduler", "run", "-f", PAKET, "4101");
+  yeniEkran = await dene("arka planda yenileme", 50, () => { const e = ekran(); return e.includes("Konyaaltı") && e.includes("Tahmin: bugün") && e; }).catch(() => "");
+  if (!yeniEkran) console.log(`Yenileme denemesi ${i} olmadı:`, sh("logcat", "-d", "-s", "WidgetIsi:*").split("\n").pop());
+}
+assert.ok(yeniEkran, "arka planda yenilenmedi"); resim("7-widget-yenilendi");
+console.log("Uygulama kapalıyken yenilendi:", [...yeniEkran.matchAll(/text="([^"]+)" resource-id="com\.windpace[^"]*"/g)].map((x) => x[1]).join(" | "));
+sh("am", "start", "-n", PAKET + "/.MainActivity"); u = await ac();
+assert.equal(await u.js(GUNLUK), once, "widget günlüğü değiştirdi");
+console.log("Dalga servisi:", await u.js(`(async()=>{const r=BR_REG.find(x=>x.id==="ant");try{const y=await fetch(BR_HAVA.adresler(r).deniz),t=await y.text();return y.status+" "+t.slice(0,300)+" … "+t.slice(-250)}catch(e){return String(e)}})()`));
+u.kapat();

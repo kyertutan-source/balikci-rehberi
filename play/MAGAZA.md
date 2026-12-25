@@ -6,51 +6,60 @@ Play Console › Büyüme › Mağazadaki varlık › Ana mağaza kaydı bölüm
 Balıkçının Rehberi
 
 ## Kısa açıklama (en fazla 80 karakter)
-Av skoru, avlak haritası, 73 tür ve hava: nereye, ne zaman, neye?
+Bugün gidilir mi? 112 tür, avlak haritası, hava, deniz durumu ve av günlüğü
 
 ## Tam açıklama
-Nereye gideyim, ne zaman çıkayım, neyi avlayayım? Balıkçının Rehberi bu üç soruyu birlikte cevaplar.
-
-Türkiye'nin denizleri, gölleri ve akarsuları için hazırlanmış rehber; hava, dalga, ay ve sezonu her tür için ayrı ayrı değerlendirir ve sana neden iyi ya da kötü bir gün olduğunu açıkça söyler.
+Nereye gideyim, ne zaman çıkayım, neyi avlayayım? Balıkçının Rehberi; hava, dalga, ay ve sezonu birlikte değerlendirir, günün neden iyi ya da kötü olduğunu açıkça söyler.
 
 BUGÜN
-• Günün av puanı ve anlaşılır özeti: "Bugün ava çıkmak için iyi bir gün"
+• Günün av puanı ve nedenleri
+• "Bugün gidilir mi?" sorusuna tek sözle cevap: Uygun, Orta ya da Zayıf. Nedeni, türü, yemi ve saati yanında yazar
 • Rüzgar, hamle, dalga, yağış, gün doğumu ve batımı, ay evresi
-• Profesyonel uyarılar: şiddetli lodos ve poyraz, çok dalgalı deniz, ölü dalga, kuvvetli yağış, gök gürültüsü, sis, don
-• Saat saat, 10 günlük ve 30 günlük tahmin
+• Uyarılar: kuvvetli lodos ve poyraz, yüksek dalga, ölü dalga, gök gürültüsü, sis, don
+• Saatlik, 10 günlük tahmin ve 30 günlük ay takvimi
+• Gelgit bilgisi: Antalya kıyısında hesaplanan saatler, diğer kıyılarda bölgenin yaklaşık su farkı
 
 AV PLANLAYICI
-• Çevrendeki ilçelerin önümüzdeki 3 gününü tüm türlerle karşılaştırır
-• En iyi yeri, saati, türü ve avlağı nedenleriyle önerir
+• Çevrendeki ilçelerin önümüzdeki 3 gününü karşılaştırır
+• Gün, saat ve tür önerir, nedenini yazar
 
-AVLAK HARİTASI
-• Kıyı ilçeleri, göller, barajlar ve akarsular ayrı ayrı
-• Türkiye genelinde 88 avlak: mendirek, iskele, burun, nehir ağzı, göl ve baraj (konumlar yaklaşıktır, doğrulanmadı)
-• İnternetsiz açılan, yakınlaşan avlak haritası; ayrıntılı kıyı şimdilik Antalya
-• Her avlakta bugünün tür skorları ve yol tarifi
-• Yakınımda: yemci, av bayisi, hastane ve eczaneyi Google Haritalar'da bul, tek dokunuşla 112
+112 TÜR
+• Deniz, göl ve akarsu türleri
+• Türe özel av puanı: sezon, rüzgar, dalga, basınç, su sıcaklığı ve ay
+• Kıyıdan ve tekneden teknikler, takım, yem ve alternatif yemler
+• Asgari boy, günlük limit ve yasak dönemler; Eylül 2026 tebliğ değişikliği işlendi
+• Adım adım tarifler
 
-73 TÜR
-• Türe özel, açıklanabilir av skoru: sezon, rüzgar, dalga, basınç değişimi, su sıcaklığı ve ay
-• Kıyıdan ve tekneden av teknikleri, takım önerileri ve ipuçları
-• Yem ve alternatif yemler, en iyi saatler
-• Asgari boy, günlük limit ve yasak dönemler (6/2 Amatör Tebliğ)
-• Her tür için çok sayıda tarif
+HARİTA
+• İnternetsiz açılan kıyı haritası; ayrıntılı kıyı şimdilik Antalya
+• Kıyı, göl, baraj ve akarsulardan 101 avlak. Antalya'daki 15 avlağın kaynağı kartında yazar. Kalan 86 avlağın yeri yaklaşıktır ve henüz doğrulanmadı; uygulama bunu açıkça belirtir
+• Bilinmeyen bilgi tahminle doldurulmaz, "Bilinmiyor" yazar
+• Yakınımda: yemci, av bayisi, hastane ve eczaneyi Google Haritalar'da bul
 
-FOTOĞRAFTAN TÜR TANIMA
-• Yakaladığın balığın fotoğrafını çek; türünü, boy sınırını ve tarifini söylesin
+KENDİ AVLAKLARIN
+• Avlağını haritada işaretle; türlerini ve notunu ekle
+• Kayıtlı avlağın için bugün ve sonraki 3 günün kararını gör
+• Avlakların telefonunda saklanır, bize ya da hava servisine gönderilmez; yedek dosyana eklenir
+
+ANA EKRAN WIDGET'I
+• Seçtiğin bölgenin av durumu, rüzgarı ve dalgası uygulamayı açmadan ana ekranında
+• Tahmin eskiyse puan göstermez, bunu yazar
 
 AV GÜNLÜĞÜ
-• Avlarını yer, yem ve havayla kaydet, fotoğraf ekle, paylaş
-• Kayıtların yalnızca telefonunda saklanır; istediğinde fotoğraflarıyla yedeğini al, geri yükle
+• Avlarını yer, yem, hava ve fotoğrafla kaydet, istersen paylaş
+• Kayıtların yalnızca telefonunda saklanır; fotoğraflarıyla yedek al, geri yükle
 
 REHBER
-• Adım adım çizimli düğümler, ekipman listesi, havaya göre kıyafet önerisi, güvenlik ve ilk yardım
+• Çizimli düğümler, ekipman listesi, havaya göre kıyafet, güvenlik ve ilk yardım
 
-PRO ABONELİK
-Ücretsiz sürümde bugün ve sonraki 3 günün tahmini, tür skorları, avlak haritası ve rehber açıktır. Pro ile fotoğraftan tür tanıma, 10 ve 30 günlük tahmin, av planlayıcının tüm önerileri, av teknikleri, tarifler, fotoğraflı sınırsız günlük ve iyi av günü bildirimleri açılır. Aylık ve yıllık abonelik, 7 gün ücretsiz deneme. Abonelik Google Play hesabından istediğin zaman iptal edilebilir.
+Hesap açman gerekmez, reklam yoktur.
 
-Avlanmadan önce bölgendeki Tarım ve Orman İl Müdürlüğü duyurularını kontrol et; koruma alanlarında ve yasak dönemlerde avlanma.
+Av puanı bir tahmindir, balık tutacağını garanti etmez. Bu uygulama resmî bir kurumun uygulaması değildir. Kuralların kaynağı Resmî Gazete'de yayımlanan 6/2 Numaralı Amatör Amaçlı Su Ürünleri Avcılığı Tebliği'dir: https://www.resmigazete.gov.tr. Avlanmadan önce İl Tarım ve Orman Müdürlüğü duyurularını kontrol et.
+
+## Şimdilik metne konmayanlar
+Bu özellikler çalışır hâle gelince metne eklenir:
+- **Fotoğraftan tür tanıma:** `config.js` içinde `apiUrl` boş; kullanıcı kendi API anahtarını girmeden çalışmaz.
+- **Pro abonelik ve 7 gün deneme:** `revenuecatKey` boş; satın alma kapalı, bütün özellikler açık.
 
 ## Kategori
 Spor (alternatif: Yaşam tarzı). Etiketler: balıkçılık, hava durumu, harita.
@@ -58,9 +67,16 @@ Spor (alternatif: Yaşam tarzı). Etiketler: balıkçılık, hava durumu, harita
 ## Görseller
 - Uygulama simgesi (512×512): `ikon-512.png` (`scripts/ikon.mjs` üretir)
 - Öne çıkan görsel (1024×500): `tanitim-1024x500.png`
-- Telefon ekran görüntüleri (1080×1920, 8 adet): `ekran/` klasörü. Sıra: açılış, bugün, plan, avlak, tür skoru, türler, tür tanıma, düğüm.
+- Telefon ekran görüntüleri (1080×1920, 8 adet): `ekran/` klasörü. Sıra: açılış, bugün, plan, harita, avlak kartı, tür puanı, türler, düğüm.
 
 Not: Ekran görüntüleri örnek hava verisiyle alındı. Tür fotoğrafları uygulama çalışırken Wikimedia'dan geldiği için burada çizim görünüyor; istersen telefonundan gerçek fotoğraflı ekranlar alıp değiştirebilirsin.
 
-## Sürüm notları (ilk kapalı test)
-İlk test sürümü: av skoru, av planlayıcı, avlak haritası, 73 tür, fotoğraftan tür tanıma, av günlüğü ve paylaşma. Hata ve önerilerini bize yaz.
+## Sürüm notları (en fazla 500 karakter)
+Yepyeni görünüm, logo ve açılış.
+• Kendi avlaklarını haritaya kaydet
+• "Bugün gidilir mi?": uygun, orta ya da zayıf, nedeniyle
+• Antalya'da 15 kaynaklı avlak
+• Gelgit bilgisi
+• Ana ekran widget'ı
+• Tarif sayfasında kaydırma düzeltildi
+Hata ve önerilerini bize yaz.

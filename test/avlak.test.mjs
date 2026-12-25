@@ -5,7 +5,7 @@ import vm from "node:vm";
 import { alanlar, merkezler, kapaliAlanlar, daire, yaricap } from "../src/harita-veri.js";
 
 const window = {};
-for (const f of ["bolgeler", "avlaklar", "kapali"]) vm.runInNewContext(await readFile(new URL(`../www/data/${f}.js`, import.meta.url), "utf8"), { window });
+for (const f of ["bolgeler", "avlaklar-kaynakli", "avlaklar", "kapali"]) vm.runInNewContext(await readFile(new URL(`../www/data/${f}.js`, import.meta.url), "utf8"), { window });
 const L = window.BR_AVLAK.L, K = window.BR_KAPALI;
 const km = (a, b) => Math.hypot((a[0] - b[0]) * 111.32 * Math.cos((a[1] * Math.PI) / 180), (a[1] - b[1]) * 110.95);
 
@@ -47,4 +47,27 @@ test("kapalı alanlar resmî metindeki yerde ve kaynaklı", () => {
   assert.ok(Math.abs(c[3][1] - 40.35052) < 1e-4 && Math.abs(c[3][0] - 26.62112) < 1e-4);
   assert.ok(km(u[0], u[3]) < 1.5 && km(c[0], c[3]) < 5);
   assert.deepEqual(kapaliAlanlar(K).features[0].geometry.coordinates[0].length, 5);
+});
+
+test("kaynaklı avlak: konum, yasak kontrolü ve tür kaynağı tamam, kapalı alanın dışında", async () => {
+  const icinde = ([x, y], P) => P.reduce((v, [x1, y1], i) => {
+    const [x2, y2] = P[(i + 1) % P.length];
+    return (y1 > y) !== (y2 > y) && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1 ? !v : v;
+  }, false);
+  assert.ok(icinde([30.547, 36.4595], K.find((k) => k.id === "ucadalar").sinir));
+  const html = await readFile(new URL("../www/index.html", import.meta.url), "utf8");
+  const ek = await Promise.all(["turler-ek", "turler-ek2"].map((f) => readFile(new URL(`../www/data/${f}.js`, import.meta.url), "utf8")));
+  const turler = html + ek.join("");
+  const S = L.filter((a) => a.durum === "kaynakli");
+  assert.ok(S.length > 0);
+  for (const a of S) {
+    assert.ok(a.konum && a.konum.url && a.konum.url !== a.kaynak.url, `${a.id}: konum kaynağı ayrı olmalı`);
+    assert.ok(a.yasal && a.yasal.d && a.yasal.kaynak.url, `${a.id}: yasak kontrolü yok`);
+    assert.ok(window.BR_AVLAK.TIP[a.tip], a.id);
+    assert.ok(a.bilgi.kiyidan || a.bilgi.tekneden, a.id);
+    assert.ok(a.hassas !== "bolge" || a.km > 0.25, `${a.id}: alanın yarıçapı yok`);
+    assert.equal(a.tur.length > 0, !!a.turKaynak, `${a.id}: tür varsa kaynağı da olmalı`);
+    for (const t of a.tur) assert.match(turler, new RegExp(`id: ?"${t}"`), `${a.id}: ${t}`);
+    for (const k of K) for (const p of [[a.lon, a.lat], ...daire(a.lon, a.lat, yaricap(a), 16)]) assert.ok(!icinde(p, k.sinir), `${a.id}: ${k.id} içinde`);
+  }
 });

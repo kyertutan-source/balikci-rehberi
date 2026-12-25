@@ -16,7 +16,7 @@ export function daire(lon, lat, km, n = 64) {
   return P;
 }
 
-const oz = (a) => ({ id: a.id, ad: a.ad, kesin: kesin(a) && a.hassas === "nokta" ? 1 : 0 });
+const oz = (a) => ({ id: a.id, ad: a.ad, kesin: kesin(a) && a.hassas === "nokta" ? 1 : 0, kaynakli: kesin(a) ? 1 : 0 });
 const gorunur = (L) => L.filter((a) => a.durum !== "ret");
 const F = (geometry, properties) => ({ type: "Feature", geometry, properties });
 
@@ -28,6 +28,11 @@ export const alanlar = (L) => ({
 export const merkezler = (L) => ({
   type: "FeatureCollection",
   features: gorunur(L).map((a) => F({ type: "Point", coordinates: [a.lon, a.lat] }, oz(a))),
+});
+// Kullanıcının telefonuna kaydettiği avlaklar: yeri kendisi koyduğu için her zaman nokta olarak çizilir
+export const kayitliAvlaklar = (L) => ({
+  type: "FeatureCollection",
+  features: L.map((a) => F({ type: "Point", coordinates: [a.lon, a.lat] }, { id: a.id, ad: a.ad })),
 });
 export const kapaliAlanlar = (K) => ({
   type: "FeatureCollection",

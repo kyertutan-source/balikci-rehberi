@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { yedekYaz, yedekOku, fotolariOku } from "../src/yedek-bicim.js";
+import { yedekYaz, yedekOku, fotolariOku, avlakTemizle } from "../src/yedek-bicim.js";
 
 const kayit = (id, o) => ({ id, tarih: "2026-12-20", reg: "ant", yer: "", tur: "levrek", yon: "kiyi", adet: 1, boy: 0, kg: 0, yem: "", not: "", birak: false, ay: "", foto: "", created: 1, hava: "", ...o });
-async function yaz(kayitlar, fotolar) {
+async function yaz(kayitlar, fotolar, avlaklar = []) {
   const p = [];
-  const r = await yedekYaz(kayitlar, async (id) => fotolar[id], async (s) => { p.push(s); });
+  const r = await yedekYaz(kayitlar, avlaklar, async (id) => fotolar[id], async (s) => { p.push(s); });
   return { r, metin: p.join("") };
 }
 
@@ -41,4 +41,27 @@ test("yedek olmayan ve daha yeni sürüm dosyalar reddedilir", async () => {
   await assert.rejects(yedekOku(new Blob(['{"a":1}'])), { code: "yedek_degil" });
   await assert.rejects(yedekOku(new Blob([])), { code: "yedek_degil" });
   await assert.rejects(yedekOku(new Blob(['{"t":"balikci-yedek","v":99}\n'])), { code: "yeni_surum" });
+});
+
+const avlak = (id, o) => ({ id, ad: "Küçük koy 🎣", lat: 36.60123, lon: 30.56321, su: "deniz", yon: "kiyi", hedef: "levrek", not: "sağ kayalık\nşafak", created: 5, ...o });
+
+test("kendi avlakları yedekle gider ve aynen geri gelir", async () => {
+  const A = [avlak("k1"), avlak("k2", { ad: "Baraj", su: "gol", yon: "tekne", hedef: "" })];
+  const { r, metin } = await yaz([kayit("l1")], {}, A);
+  assert.equal(r.avlak, 2);
+  const o = await yedekOku(new Blob([metin]));
+  assert.deepEqual([o.avlaklar, o.kayitlar.length, o.tam], [A, 1, true]);
+  const eksik = metin.split("\n").filter((s) => !s.includes('"k2"')).join("\n");
+  assert.equal((await yedekOku(new Blob([eksik]))).tam, false);
+});
+
+test("avlak satırı olmayan eski yedek tam sayılır", async () => {
+  const eski = ['{"t":"balikci-yedek","v":1}', JSON.stringify({ t: "av", v: kayit("l1") }), '{"t":"son","kayit":1,"foto":0}', ""].join("\n");
+  const o = await yedekOku(new Blob([eski]));
+  assert.deepEqual([o.tam, o.avlaklar, o.kayitlar.length], [true, [], 1]);
+});
+
+test("yeri ya da adı geçersiz avlak alınmaz", () => {
+  for (const o of [{ lat: null }, { lat: "36" }, { lon: NaN }, { lon: 400 }, { ad: "  " }, { id: "a b" }]) assert.equal(avlakTemizle(avlak("k1", o)), null);
+  assert.equal(avlakTemizle(avlak("k1", { yon: "uçak" })).yon, "kiyi");
 });
