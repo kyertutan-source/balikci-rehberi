@@ -14,10 +14,11 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         ZeminPlugin.hazir = false;
         long son = SystemClock.uptimeMillis() + 4000; // sayfa haber veremezse açılış ekranı takılı kalmaz
-        SplashScreen.installSplashScreen(this).setKeepOnScreenCondition(() -> !ZeminPlugin.hazir && SystemClock.uptimeMillis() < son);
+        SplashScreen acilis = SplashScreen.installSplashScreen(this);
         registerPlugin(AvWidgetPlugin.class);
         registerPlugin(ZeminPlugin.class);
         super.onCreate(savedInstanceState);
+        acilis.setKeepOnScreenCondition(() -> !ZeminPlugin.hazir && SystemClock.uptimeMillis() < son);
         // Açılış lacivert: saat ve pil simgeleri beyaz başlar. Açılış bitince src/gorunum.js uygulamanın görünümüne göre değiştirir
         SystemBarStyle koyu = SystemBarStyle.dark(Color.TRANSPARENT);
         EdgeToEdge.enable(this, koyu, koyu);
