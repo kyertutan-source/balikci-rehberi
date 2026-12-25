@@ -18,7 +18,7 @@
   const saatYaz = (t) => { const k = Math.round(t * 60); return iki(Math.floor(k / 60) % 24) + ":" + iki(k % 60); };
   const durgun = matchMedia("(prefers-reduced-motion: reduce)");
 
-  let o = null, sahne = null, S = null, c = null, r = null, gun = "", t = 12, oyn = 0, G = [], canli = true, anahtar = "";
+  let o = null, sahne = null, S = null, c = null, r = null, gun = "", t = 12, oyn = 0, G = [], canli = true, anahtar = "", acik = false, bekleyen = false;
 
   function kur(secenek) {
     o = secenek;
@@ -48,14 +48,18 @@
     $("dzsimdi").onclick = () => { dur(); canli = true; gunSec(o.ymd(new Date()), true); };
     $("dzoyn").onclick = () => (oyn ? dur() : oynat());
     $("dzhaf").addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (!b) return; dur(); canli = false; gunSec(b.dataset.g); $("dzsahne").scrollIntoView({ behavior: durgun.matches ? "auto" : "smooth", block: "center" }); });
-    sahne = window.BR_SAHNE.kur($("dzsahne"), { olcu: (x, y) => { const e = $("dzcd"); e.style.transform = `translate(calc(${Math.round(x)}px - 100%),calc(${Math.round(y)}px - 50%))`; } });
     // Ekran açık kaldıkça "şimdi" ilerler
     setInterval(() => { if (!document.hidden && canli && S && $("deniz").offsetParent) { if (gun !== o.ymd(new Date())) gunSec(o.ymd(new Date()), true); else { t = simdi(); git(t); grafikler(false); } } }, 60000);
     document.addEventListener("visibilitychange", () => { if (document.hidden) dur(); });
-    new ResizeObserver(() => { if (S) isaretle(); }).observe($("dzicerik")); // ekran ilk açılınca ve dönünce imleçler yerine otursun
+    new ResizeObserver(() => { if (S && !bekleyen) isaretle(); }).observe($("dzicerik")); // ekran ilk açılınca ve dönünce imleçler yerine otursun
     const gor = new IntersectionObserver((E) => E.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("yeni"); gor.unobserve(e.target); } }), { threshold: .3 });
     document.querySelectorAll("#deniz .dzgr,#deniz .dzh").forEach((e) => gor.observe(e));
     document.querySelectorAll("#deniz .dzgr").forEach(surukle);
+    // Çizim yalnız sekme açıkken yapılır; açılışı yavaşlatmasın diye WebGL de ilk açılışta kurulur
+    new IntersectionObserver((E) => { acik = E[E.length - 1].isIntersecting; if (acik && bekleyen) ciz(); }).observe($("deniz"));
+  }
+  function sahneKur() {
+    sahne = window.BR_SAHNE.kur($("dzsahne"), { olcu: (x, y) => { const e = $("dzcd"); e.style.transform = `translate(calc(${Math.round(x)}px - 100%),calc(${Math.round(y)}px - 50%))`; } });
   }
   const simdi = () => { const d = new Date(Date.now() + 108e5); return Math.min(23.75, d.getUTCHours() + d.getUTCMinutes() / 60); }; // Türkiye saati
   const bugunMu = () => gun === o.ymd(new Date());
@@ -67,7 +71,7 @@
     $("dzreg").value = r.id; $("dzyer").textContent = r.ad;
     if (yeniBolge || !gun) { dur(); canli = true; }
     if (canli || gun < o.ymd(new Date())) { gun = o.ymd(new Date()); canli = true; t = simdi(); }
-    ciz();
+    if (acik) ciz(); else bekleyen = true;
   }
   function gunSec(g, an) {
     if (!o.gunAcik(g)) return;
@@ -75,6 +79,7 @@
   }
 
   function ciz() {
+    bekleyen = false; if (!sahne) sahneKur();
     const dz = r.su.includes("deniz");
     S = D.gun(c, gun); $("dznot").textContent = dz ? "Kaydır ya da oynat, sahne o saate göre değişsin. Dalga yüksekliği ile balıkçı aynı ölçekte; kıyı, dip ve balıklar temsili. Sahnenin solu doğu, sağı batı. Dalga tahmini birkaç kilometre açık içindir, kıyıda ve koyda daha küçük olabilir." : "Bu bölge iç suda. Dalga ve su tahmini yalnız denizde var; rüzgâr, hava ve basınç bu bölgenin tahminidir. Sahne temsilidir.";
     const [y, a, g] = gun.split("-").map(Number), d = new Date(y, a - 1, g, 12); G = [d, o.gunes(d, r)];

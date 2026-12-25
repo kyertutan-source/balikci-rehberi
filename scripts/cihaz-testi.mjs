@@ -76,7 +76,7 @@ async function ac() {
   sh("am", "start", "-n", `${PAKET}/.MainActivity`);
   // Sayfa açılırken WebView bağlantıyı kapatabiliyor; uygulamayı yeniden başlatmadan tekrar bağlanılır
   for (let i = 1; ; i++) {
-    try { return await baglan(); } catch (e) { if (i === 3) throw e; console.log(`Bağlantı ${i} koptu: ${e.message}`); await bekle(1000); }
+    try { return await baglan(); } catch (e) { if (i === 3) { console.log("Son olaylar:\n" + sh(`logcat -d -b main,system,crash,events | grep -E "am_proc_died|am_kill|am_crash|FATAL|Fatal signal|lowmemorykiller|SIG(SEGV|ABRT|ILL)|Render process|chromium.*(ERROR|FATAL)" | tail -40; true`)); throw e; } console.log(`Bağlantı ${i} koptu: ${e.message}`); await bekle(1000); }
   }
 }
 async function baglan() {
@@ -105,7 +105,14 @@ async function baglan() {
     return js(`document.readyState==="complete"&&typeof brBack==="function"`);
   });
   if (kopuk) throw new Error("WebView bağlantısı kapandı");
-  return { js, kapat: () => ws.close() };
+  // Sayfanın küçük JPEG görüntüsünü günlüğe yazar (görüntü dosyaları indirilemediğinde de bakılabilsin)
+  const kayda = async (ad) => {
+    const [w, h, d0] = JSON.parse(await js("JSON.stringify([innerWidth,innerHeight,devicePixelRatio])")), id = ++n, y = new Promise((ok, no) => W.set(id, { ok, no }));
+    ws.send(JSON.stringify({ id, method: "Page.captureScreenshot", params: { format: "jpeg", quality: 55, clip: { x: 0, y: 0, width: w, height: h, scale: 1.2 / d0 } } }));
+    const d = await Promise.race([y, bekle(20000)]);
+    console.log(d && d.result && d.result.data ? `JPEG ${ad} ${d.result.data}` : `JPEG ${ad} alınamadı`);
+  };
+  return { js, kayda, kapat: () => ws.close() };
 }
 
 const KAYIT = [{ id: "ltest", tarih: "2026-12-20", reg: "ant_kemer", yer: "Şile “mendireği”", tur: "levrek", yon: "kiyi", adet: 2, boy: 42.5, kg: 1, yem: "karides", not: "ğüşiöç", birak: false, ay: "", foto: "ptest", created: 1, hava: "" }];
@@ -223,7 +230,7 @@ console.log("Dalga servisi:", await u.js(`(async()=>{const r=BR_REG.find(x=>x.id
 sh("settings", "put", "global", "animator_duration_scale", "1"); sh("settings", "put", "global", "transition_animation_scale", "1"); sh("settings", "put", "global", "window_animation_scale", "1");
 await u.js(`(()=>{const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change",{bubbles:true}));location.hash="#deniz";scrollTo(0,0);return 1})()`);
 const deniz = await dene("deniz tahmini", 90, () => u.js(`(()=>{const t=document.getElementById("dzsoz").textContent;return /^(Dalga|Deniz)/.test(t)&&t})()`));
-await bekle(6000); resim("9-deniz");
+await bekle(6000); resim("9-deniz"); await u.kayda("9-deniz");
 console.log("Deniz:", deniz, "|", await u.js(`[...document.querySelectorAll("#dzkosl .olcu:not(.pus)")].map(x=>x.innerText.replace(/\\n/g," ")).join(", ")`));
 assert.equal(await u.js(`document.querySelectorAll("#dzkosl .yok").length`), 0, "servisin göndermediği deniz alanı var");
 const sahne = await u.js(`(async()=>{let n=0;const t=performance.now();await new Promise(ok=>{const f=()=>{n++;performance.now()-t<4000?requestAnimationFrame(f):ok()};requestAnimationFrame(f)});const c=document.querySelectorAll("#dzsahne canvas");return JSON.stringify({kare:Math.round(n/4),azalt:matchMedia("(prefers-reduced-motion: reduce)").matches,tuval:c.length,boyut:c[0].width+"x"+c[0].height,webgl:!!c[0].getContext("webgl")&&!c[0].getContext("webgl").isContextLost()})})()`);
@@ -231,6 +238,6 @@ console.log("Sahne:", sahne);
 assert.ok(JSON.parse(sahne).webgl && JSON.parse(sahne).tuval === 2, "sahne WebGL ile açılmadı");
 const sah = () => u.js(`(()=>{const c=document.querySelectorAll("#dzsahne canvas")[1],d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;let h=0;for(let i=0;i<d.length;i+=16)h=(h*31+d[i])|0;return h})()`);
 const s1 = await sah(); await bekle(1200); assert.notEqual(await sah(), s1, "deniz sahnesi hareket etmiyor");
-await u.js(`BRGorunum.sec("gece")`); await bekle(1500); resim("10-deniz-gece"); await u.js(`scrollTo(0,900)`); await bekle(2500); resim("11-deniz-grafik"); await u.js(`BRGorunum.sec("acik")`);
+await u.js(`BRGorunum.sec("gece")`); await bekle(1500); resim("10-deniz-gece"); await u.kayda("10-deniz-gece"); await u.js(`scrollTo(0,900)`); await bekle(2500); resim("11-deniz-grafik"); await u.kayda("11-deniz-grafik"); await u.js(`BRGorunum.sec("acik")`);
 cokme();
 u.kapat();
