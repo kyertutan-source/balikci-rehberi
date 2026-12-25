@@ -73,13 +73,10 @@
     ["zonguldak", "zon", "Zonguldak limanı", 41.46, 31.78, "mendirek", ["istavrit", "levrek", "mezgit", "lufer"], "Liman dalgakıranı."],
     ["amasra", "brt_amasra", "Amasra adası ve köprü", 41.75, 32.39, "burun", ["levrek", "lufer", "istavrit", "mezgit", "kalkan"], "Adalar arası akıntı."],
     ["inebolu", "kas_inebolu", "İnebolu mendireği", 41.98, 33.76, "mendirek", ["levrek", "istavrit", "mezgit"], "Poyrazda dalgalı."],
-    ["sinop", "sin", "Sinop İnceburun ve liman", 42.02, 35.15, "burun", ["lufer", "levrek", "palamut", "istavrit", "kalkan"], "Yarımadanın iki yakası; rüzgara göre taraf seç."],
     ["kizilirmak", "sam_bafra", "Kızılırmak ağzı", 41.73, 35.96, "agiz", ["levrek", "kefal", "sazan", "tirsi"], "Delta ve lagünler."],
     ["samsun", "sam", "Samsun mendirekleri", 41.3, 36.34, "mendirek", ["istavrit", "levrek", "lufer", "mezgit"], "Şehir mendirekleri."],
     ["unye", "ord_unye", "Ünye kalesi altı", 41.13, 37.29, "burun", ["levrek", "istavrit", "barbun"], "Kayalık koylar."],
-    ["ordu", "ord", "Ordu Boztepe altı sahil", 40.98, 37.88, "mendirek", ["istavrit", "hamsi", "levrek", "mezgit"], "Kışın hamsi ve istavrit."],
     ["giresun", "gir", "Giresun adası karşısı", 40.92, 38.39, "mendirek", ["istavrit", "levrek", "mezgit", "hamsi"], "Mendirek ve kayalık."],
-    ["trabzon", "trb", "Trabzon Akçaabat–Moloz sahili", 41.0, 39.72, "mendirek", ["istavrit", "hamsi", "levrek", "mezgit", "kalkan"], "Kışın hamsi sürüleri."],
     ["rize", "riz", "Rize sahil dolgusu", 41.03, 40.52, "mendirek", ["istavrit", "hamsi", "mezgit", "levrek"], "Dalgakıran dışı."],
     ["hopa", "art_hopa", "Hopa limanı", 41.4, 41.42, "mendirek", ["istavrit", "hamsi", "levrek"], "Doğu Karadeniz'in son noktası."],
     // Göller, barajlar, akarsular

@@ -58,6 +58,19 @@
   const SAPANCA = k("İHA, NTV, 23 Ağustos 2025", "https://www.ntv.com.tr/turkiye/13-kilo-sazan-yakaladi-opup-suya-geri-saldi,LTcaSkPJEkatWYMXU8S2-w");
   const TEPETARLA = k("İHA, Yeni Şafak, 6 Ağustos 2026", "https://www.yenisafak.com/gundem/oltaya-78-kiloluk-dev-balik-takildi-yanina-yatinca-boy-farkina-sok-oldu-4846076");
   const KOMURHAN = k("İHA, Haber7, 21 Temmuz 2025", "https://www.haber7.com/ulkede-bugun/haber/3548910-oltasina-takilan-baligi-gorunce-sevincten-havalara-uctu");
+  const AMASRA = k("Bartın Halk Gazetesi, 7 Haziran 2026", "https://www.bartinhalkgazetesi.com.tr/mendirekte-oltalar-atildi/53934");
+  const TRABZON = k("İHA, Hürriyet, 19 Temmuz 2015", "https://www.hurriyet.com.tr/oltasini-alan-sahile-kostu-37144523");
+  const ORDU = k("İHA, Haberler.com, 13 Kasım 2024", "https://www.haberler.com/yerel/amator-balikcilar-gunesli-havada-rihtimda-balik-tutmanin-keyfini-cikariyor-18042401-haberi/");
+  const COBANLI = k("Milliyet, 24 Ekim 2016", "https://www.milliyet.com.tr/yerel-haberler/samsun/oltacilarin-yeni-gozdesi-cobanli-halk-iskelesi-11610969");
+  const SINOP = k("İHA, Son Dakika, 25 Ekim 2023", "https://www.sondakika.com/haber/haber-sinop-ta-olta-balikcilari-bos-vakitlerini-degerlendiriyor-16463749/");
+  const BANDIRMA = k("İHA, Nefes, 12 Ekim 2026", "https://www.nefes.com.tr/oltasi-kapan-sahile-kostu-kovalarini-tika-basa-balikla-doldurdu-157267");
+  const ILICA = k("BYZHA, Deniz Ticaret Gazetesi, 17 Ekim 2023", "https://www.denizticaretgazetesi.org/haber/4-surfcasting-balik-turnuvasinda-oduller-sahiplerini-buldu-19298");
+  const ZEYTINBELI = k("AA, Haberler.com, 5 Aralık 2021", "https://www.haberler.com/kultur-sanat/adana-da-surf-casting-balik-tutma-yarismasi-14577958-haberi/");
+  const YUZBASILAR = k("Ray Haber, 1 Kasım 2021", "https://rayhaber.com/2021/11/uluslararasi-balik-yakalama-yarismasinda-1-240-balik-oltayla-yakalandi/");
+  const MARMARIS = k("DHA, Hürriyet, 11 Kasım 2020", "https://www.hurriyet.com.tr/seyahat/marmaris-plajlarindan-turistler-cekildi-yerini-olta-balikcilari-aldi-41659684");
+  const YUZBASILAR2 = k("Gölcük Postası, 30 Haziran 2025", "https://golcukpostasi.com/haber/gundem/olta-balikcilari-golcukte-yaristi/128703.html");
+  const SULOGLU2 = k("AA, TRT Haber, 7 Temmuz 2021", "https://www.trthaber.com/haber/guncel/edirnede-suloglu-barajinda-kayiktan-dusen-amator-balikci-hayatini-kaybetti-594010.html");
+  const SULOGLU = k("Edirne TV, 14 Mayıs 2024", "https://www.edirnetv.com/edirne/sudak-baligi-yakalama-yarismasi-duzenledi/");
   // Kapalı iç sular (Ek-4, Ek-5) ve bölge yasakları elimizdeki metinde resim olarak duruyor, okunamadı.
   const ICSU = { d: "Kontrol edilemedi. Kapalı iç sular listesi ve bölgeye göre zaman yasağı için il müdürlüğüne sor", kaynak: { ad: "Amatör Tebliğ 2024/21, madde 11 ve 12", url: TEBLIG.url } };
 
@@ -204,6 +217,61 @@
       id: "cide", reg: "kas_cide", yer: "Cide, Kastamonu", ad: "Cide sahili", lat: 41.8877, lon: 32.9613, tip: "kumsal", hassas: "bolge", km: 2.5,
       kaynak: CIDE, tur: ["istavrit"], turKaynak: CIDE, yasal: PLAJ,
       bilgi: { kiyi: kiyi("Kumsal"), kiyidan: kiyidan(CIDE), rapor: b("Ağustos 2026: Kıyıdan oltayla kovalar dolusu istavrit.", CIDE) },
+    },
+    {
+      id: "bandirma", reg: "bal_bandirma", yer: "Bandırma, Balıkesir", ad: "Bandırma sahili", lat: 40.3574, lon: 27.9697, tip: "rihtim", hassas: "bolge", km: 0.5,
+      kaynak: BANDIRMA, tur: ["tirsi"], turKaynak: BANDIRMA, yasal: YOK,
+      bilgi: { kiyi: kiyi("Sahil parkı"), kiyidan: kiyidan(BANDIRMA), rapor: b("Ekim 2026: Sahilden oltayla bol tirsi.", BANDIRMA) },
+    },
+    {
+      id: "yuzbasilar", reg: "koc_izmit", yer: "Gölcük, Kocaeli", ad: "Değirmendere, Yüzbaşılar sahili", lat: 40.7223, lon: 29.7923, tip: "rihtim", hassas: "bolge", km: 0.6,
+      kaynak: YUZBASILAR2, tur: ["izmarit", "lapina", "hani", "istavrit", "isparoz", "kirlangic", "oksuz", "dil", "gelincik", "barbun", "eskina", "mezgit", "iskorpit"], turKaynak: YUZBASILAR, yasal: YOK,
+      bilgi: { kiyidan: kiyidan(YUZBASILAR2), rapor: b("Haziran 2025: Kıyıdan yapılan yarışmada 7 türden 177 balık.", YUZBASILAR2) },
+    },
+    {
+      id: "amasramendirek", reg: "brt_amasra", yer: "Amasra, Bartın", ad: "Amasra mendireği", lat: 41.7457, lon: 32.392, tip: "mendirek", hassas: "bolge", km: 0.6,
+      kaynak: AMASRA, tur: [], yasal: YOK,
+      bilgi: { kiyi: kiyi("Mendirek"), kiyidan: kiyidan(AMASRA), rapor: b("Haziran 2026: Mendirekte olta atanlar.", AMASRA) },
+    },
+    {
+      id: "sinopiskele", reg: "sin", yer: "Sinop", ad: "Sinop İskelesi", lat: 42.0219, lon: 35.1516, tip: "iskele", hassas: "bolge", km: 0.3,
+      kaynak: SINOP, tur: ["istavrit", "zargana", "izmarit"], turKaynak: SINOP, yasal: YOK,
+      bilgi: { kiyi: kiyi("İskele"), kiyidan: kiyidan(SINOP), rapor: b("Ekim 2023: İskelede olta ile istavrit, zargana ve izmarit.", SINOP) },
+    },
+    {
+      id: "cobanli", reg: "sam", yer: "Atakum, Samsun", ad: "Çobanlı İskelesi", lat: 41.3443, lon: 36.2619, tip: "iskele", hassas: "yakin",
+      kaynak: COBANLI, tur: ["istavrit", "kefal", "lufer"], turKaynak: COBANLI, yasal: YOK,
+      bilgi: { kiyi: kiyi("İskele"), kiyidan: kiyidan(COBANLI), rapor: b("Ekim 2016: Oltacıların yeni gözdesi olarak yazıldı.", COBANLI) },
+    },
+    {
+      id: "ordurihtim", reg: "ord", yer: "Altınordu, Ordu", ad: "Ordu rıhtımı ve sahili", lat: 40.991, lon: 37.878, tip: "rihtim", hassas: "bolge", km: 1,
+      kaynak: ORDU, tur: ["istavrit", "lufer", "zargana"], turKaynak: ORDU, yasal: YOK,
+      bilgi: { kiyi: kiyi("Rıhtım"), kiyidan: kiyidan(ORDU), rapor: b("Kasım 2024: Rıhtımdan istavrit, çinekop ve zargana.", ORDU) },
+    },
+    {
+      id: "trabzonsahil", reg: "trb", yer: "Ortahisar, Trabzon", ad: "Kemerkaya–Beşirli sahili", lat: 41.003, lon: 39.695, tip: "rihtim", hassas: "bolge", km: 3.4,
+      kaynak: TRABZON, tur: ["kefal", "istavrit"], turKaynak: TRABZON, yasal: YOK,
+      bilgi: { kiyidan: kiyidan(TRABZON), rapor: b("Temmuz 2015: Sahil boyunca kefal ve istavrit.", TRABZON) },
+    },
+    {
+      id: "ilica", reg: "izm_cesme", yer: "Çeşme, İzmir", ad: "Ilıca Plajı", lat: 38.3092, lon: 26.3772, tip: "kumsal", hassas: "bolge", km: 0.9,
+      kaynak: ILICA, tur: [], yasal: PLAJ,
+      bilgi: { kiyi: kiyi("Kumsal"), kiyidan: kiyidan(ILICA), yontem: b("Surf casting", ILICA), rapor: b("Ekim 2023: Surf casting turnuvası burada yapıldı.", ILICA) },
+    },
+    {
+      id: "marmarisplaj", reg: "mug_marmaris", yer: "Marmaris, Muğla", ad: "Marmaris plajları, merkezden İçmeler'e", lat: 36.827, lon: 28.25, tip: "kumsal", hassas: "bolge", km: 3.3,
+      kaynak: MARMARIS, tur: ["kefal", "levrek", "cipura"], turKaynak: MARMARIS, yasal: PLAJ,
+      bilgi: { kiyi: kiyi("Kumsal"), kiyidan: kiyidan(MARMARIS), rapor: b("Kasım 2020: Sezon sonunda plajlardan kefal, levrek ve çipura.", MARMARIS) },
+    },
+    {
+      id: "zeytinbeli", reg: "ada_yumurtalik", yer: "Yumurtalık, Adana", ad: "Zeytinbeli Plajı", lat: 36.7689, lon: 35.744, tip: "kumsal", hassas: "bolge", km: 1.6,
+      kaynak: ZEYTINBELI, tur: [], yasal: PLAJ,
+      bilgi: { kiyi: kiyi("Kumsal"), kiyidan: kiyidan(ZEYTINBELI), yontem: b("Surf casting", ZEYTINBELI), rapor: b("Aralık 2021: Surf casting yarışması burada yapıldı.", ZEYTINBELI) },
+    },
+    {
+      id: "suloglu", reg: "edi_suloglu", yer: "Süloğlu, Edirne", ad: "Süloğlu Barajı", lat: 41.8207, lon: 26.9297, tip: "baraj", hassas: "bolge", km: 3.6,
+      kaynak: SULOGLU, tur: ["sudak"], turKaynak: SULOGLU, yasal: ICSU,
+      bilgi: { tekneden: tekneden(SULOGLU2), tehlike: b("Temmuz 2021: Kayıktan suya düşen amatör balıkçı boğuldu.", SULOGLU2), rapor: b("Mayıs 2024: Sudak yakalama yarışması. Barajın hangi kıyısı olduğu yazmıyor.", SULOGLU) },
     },
     {
       id: "alapli", reg: "zon", yer: "Alaplı, Zonguldak", ad: "Alaplı Balıkçı Barınağı ve sahili", lat: 41.187, lon: 31.384, tip: "liman", hassas: "bolge", km: 1.5,
