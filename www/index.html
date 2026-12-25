@@ -1606,7 +1606,7 @@ function avlakKart(a){
  const yer=YERYASAK[a.reg]||"";
  return avBas(`${esc(AVTIP()[a.tip]||"")} · ${esc(il)}`,a.ad,`<div class="avet"><span class="${kes?"":"ad"}">${kes?(a.durum==="sahada"?"Sahada doğrulandı":"Kaynaklı"):esc(avDurum(a))}</span></div>`)+
  (kes?`<div class="avk"><b>Kaynak</b><p>${KAPLINK(a.kaynak)}</p></div>`:"")+
- (kes?"":`<div class="avk"><b>Yeri kesin değil</b><p>Çizilen daire yaklaşık ${a.km} km yarıçaplı. Gerçek yer bunun dışında da olabilir. Bu avlağın kaynağı da henüz bulunmadı.</p></div>`)+
+ (kes?"":`<div class="avk"><b>Yeri kesin değil</b><p>${ML?`Çizilen daire yaklaşık ${a.km} km yarıçaplı. Gerçek yer bunun dışında da olabilir.`:"Haritadaki işaret gerçek yerden birkaç kilometre sapabilir."} Bu avlağın kaynağı da henüz bulunmadı.</p></div>`)+
  `<div class="avk"><b>Yasak durumu: ${a.yasal?esc(a.yasal.d):"Kontrol edilemedi"}</b><p>${a.yasal?KAPLINK(a.yasal.kaynak):`${yer?esc(yer)+" ":""}Gitmeden önce <a href="#rules">Kurallar</a> sayfasına ve yerel tabelalara bak.`}</p></div>`+
  (kes?"":`<div class="avk"><b>Av değerlendirmesi: Değerlendirilemiyor</b><p>Yeri ve kaynağı doğrulanmamış avlağa puan verilmez.</p></div>`)+avHava(r)+
  `<h4>Balık türleri</h4><p class="legend" style="margin:0 0 8px">${a.turKaynak?KAPLINK(a.turKaynak):"Uygulamanın eski listesinden, kaynağı yok. Bu türlerin burada tutulacağı anlamına gelmez."}</p><div class="avt">${T.map(sp=>{const y=status(sp,dt)[0]==="no";return `<button type="button" data-id="${sp.id}" class="${y?"yd":""}">${esc(sp.ad)}${y?" · yasak dönemde":""}</button>`}).join("")}</div>`+
