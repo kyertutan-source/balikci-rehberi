@@ -118,7 +118,7 @@
     let a = 0, t = 0, son = 0, no = 0, gor = true, dur = false, bitti = false; const n = o.adim;
     const c = cv.getContext("2d");
     function ciz() {
-      const w = cv.clientWidth; if (!w) return; const r = Math.min(window.devicePixelRatio || 1, 2.5), gW = Math.round(w * r); if (cv.width !== gW) { cv.width = gW; cv.height = Math.round(gW * Y / G); }
+      const w = cv.clientWidth; if (!w) return; const r = Math.min(window.devicePixelRatio || 1, o.net || 2.5), gW = Math.round(w * r); if (cv.width !== gW) { cv.width = gW; cv.height = Math.round(gW * Y / G); }
       c.setTransform(gW / G, 0, 0, gW / G, 0, 0); c.fillStyle = "#EAF4F8"; c.fillRect(0, 0, G, Y); c.strokeStyle = "#DCECF2"; c.lineWidth = 1; for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(180, 100, 46 + i * 42, 0, TAU); c.stroke(); }
       const L = []; K[id](L, a, durgun.matches ? 1 : kis(t / SURE, 0, 1)); L.map((x, i) => [x, i]).sort((x, y) => x[0].z - y[0].z || x[1] - y[1]).forEach(([x]) => x.f(c)); c.globalAlpha = 1;
       if (o.ilerle) o.ilerle(a, kis(t / SURE, 0, 1));

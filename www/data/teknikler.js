@@ -244,6 +244,8 @@
     havuz: ["Göl ve barajlarda çok bulunur.", "İstilacı türdür; avlanması sorun değildir."],
   };
 
+  for (const k in T) T[k].id = k; // sahne eşleşmesi için
+
   function forSp(sp) {
     const t = TUR[sp.id] || [[], []];
     const pick = (keys) => keys.map((k) => T[k]).filter(Boolean);

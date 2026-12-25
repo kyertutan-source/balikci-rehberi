@@ -150,8 +150,27 @@
       if (!best || v < best.v) best = { v, p };
     }
     const fmt = (x) => { x = (x + 24) % 24; const h = Math.floor(x), m = Math.round((x - h) * 60 / 5) * 5; return String(h + (m === 60 ? 1 : 0)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
-    return best ? { ad: best.p.ad, metin: fmt(best.p.a) + "–" + fmt(best.p.b) } : null;
+    return best ? { ad: best.p.ad, metin: fmt(best.p.a) + "–" + fmt(best.p.b), a: best.p.a, b: best.p.b } : null;
   }
 
-  window.BR_SKOR = { hesapla, pencere, bofor, gun };
+  // Saat saat göreli verim (0–1), yalnız aynı günün saatlerini karşılaştırmak için. pencere() ile aynı varsayım:
+  // gün doğumu ve gün batımı çevresi umutlu, gece beslenen türlerde gün batımından sonrası da; rüzgâr, hamle ve yağış düşürür.
+  function saatlik(sp, H, dogus, batis, simdi) {
+    const gece = GECE.has(sp.id), W = {};
+    (H || []).forEach((h) => { W[h.h] = h; });
+    // Pencerenin içinde 1, kenarlarında bir saatte yumuşakça söner
+    const pn = (x, a, b) => Math.max(...[0, 24, -24].map((k) => { const y = x + k, d = y < a ? a - y : y > b ? y - b : 0; return d >= 1.5 ? 0 : 0.5 + 0.5 * Math.cos((Math.PI * d) / 1.5); }));
+    const S = [];
+    for (let i = 0; i < 24; i++) {
+      const x = i + 0.5, gunduz = x > dogus && x < batis, w = W[i];
+      const s = pn(x, dogus - 0.5, dogus + 1.5), b = pn(x, batis - 1.5, batis + 0.5), g = gece ? pn(x, batis + 1.5, batis + 3.5) : 0;
+      const taban = gunduz ? 0.34 : gece ? 0.5 : 0.18;
+      let v = taban + (1 - taban) * Math.max(s, b, g);
+      if (w) v *= 1 - Math.min(0.75, Math.max(0, w.wind + w.gust * 0.3 + w.rain * 0.2 - 12) / 80);
+      S.push({ v: Math.round(v * 100) / 100, ad: s > 0.5 ? "gün doğumu çevresi" : b > 0.5 ? "gün batımı çevresi" : gunduz ? "gündüz" : "gece", wind: w ? w.wind : null, rain: w ? w.rain : null });
+    }
+    return { S, dogus, batis, simdi: simdi == null ? null : simdi, gece, hava: !!(H && H.length), pen: pencere(sp, H, dogus, batis) };
+  }
+
+  window.BR_SKOR = { hesapla, pencere, saatlik, bofor, gun };
 })();

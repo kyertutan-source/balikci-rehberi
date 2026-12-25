@@ -10,3 +10,11 @@ Kaynak: `www/tema.css`, "Ortak görsel dil" bölümü. Beyaz zemin ve deniz mavi
 - Grafik: `--g-dalga` (düz), `--g-rdalga` (kesik), `--g-ruzgar`, `--g-seviye`, `--g-basinc`; ızgara `--g-izgara`, yazı `--g-eksen`, gündüz/gece bandı `--g-gunduz`/`--g-gece`, şimdi çizgisi `--g-simdi`.
 - Çizim: su `--d1`–`--d5` (gecede ters döner; sahnenin içinde sabit kalsın istiyorsan kendi mavini kullan), kum `--s-kum`/`--s-kum2`, kaya `--s-kaya`/`--s-kaya2`, şamandıra `--s-kirmizi`/`--s-beyaz`. Turuncu ve kırmızı arayüzde uyarı ve yasağa ayrılıdır.
 - Gece: `:root[data-gece]`. Sabit `#fff` zemin ya da koyu yazı yazma; `--yuz` ve `--ink` kullan.
+
+## Rehber çizimleri
+
+- Bölüm simgesi: `BR_SIMGE.kutu("knots")` (`www/simge.js`, renkler `--i1`–`--i4`, `--ik`, `--ir`). Yeni simge 64 birimlik, katmanlı ve aynı renklerle çizilir.
+- Tür çizimi: `BR_REHBER.resim(id)` (`<img>` adresi) ya da tuvalde `BR_CIZIM.yuz(...)` (`www/data/balik-cizim.js`).
+- Av sahnesi: `BR_STIL.kur(tuval, id, ayar)` (`www/stil-sahne.js`), düğüm: `BR_DUGUM_SAHNE.kur(...)` (`www/dugum-sahne.js`).
+- Sahne görünmeyince ve üstünde pencere açıkken durur; azaltılmış harekette tek kare çizer.
+- Bütün çizimler özgündür. Yeni tür eklenince çizimi de eklenmeli; `test/rehber.test.mjs` eksik çizimi yakalar.
