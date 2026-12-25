@@ -32,12 +32,12 @@ function oran(png, hex) {
   }
   return (100 * say) / (w * h);
 }
-// src/harita.js içindeki deniz ve kara renkleri ekranda görünmeli; ölçüm Türkiye ve Antalya görünümünde yapılır
+// src/harita.js içindeki deniz (uzakta düz, yakında derinliğe göre iki koyu ton) ve kara renkleri ekranda görünmeli; ölçüm Türkiye ve Antalya görünümünde yapılır
 // Yavaş emülatörde çizim gecikebilir: 30 saniye boyunca denenir. Olmazsa ekranda ne olduğu yazılır.
 async function cizildi(ad) {
   let deniz = 0, kara = 0;
   for (const bitis = Date.now() + 30000; Date.now() < bitis; await bekle(2000)) {
-    const b = resim(ad); deniz = oran(b, "#CBE4EC"); kara = oran(b, "#FBFAF4");
+    const b = resim(ad); deniz = oran(b, "#CBE4EC") + oran(b, "#4E96B5") + oran(b, "#62A5C0"); kara = oran(b, "#FBFAF4");
     if (deniz > 5 && kara > 5) break;
   }
   console.log(`${ad}: deniz %${deniz.toFixed(1)}, kara %${kara.toFixed(1)}`);
@@ -139,6 +139,16 @@ console.log("Uçak modunda sonuç:", sonuc, "ms |", await u.js("navigator.userAg
 assert.match(sonuc, /^harita/, "harita motoru açılamadı, çizim haritaya düşüldü");
 await bekle(4000); await cizildi("1-turkiye");
 await u.js(`document.getElementById("mlan").click()`); await bekle(4000); await cizildi("2-antalya");
+assert.match(await u.js(`document.getElementById("mlruz").textContent`), /tahmini yok/, "internet yokken rüzgâr oynatılmamalı");
+// Uydu ve hibrit görünüm de internetsiz açılmalı: düz renkli kara kaybolur, yerine fotoğraf gelir
+await u.js(`(()=>{const g=(i)=>document.getElementById(i);g("mltam").click();g("mlkat").click();document.querySelector("[data-g=hibrit]").click();g("mlkat").click();return 1})()`);
+let duz = 100;
+for (const bitis = Date.now() + 40000; Date.now() < bitis && duz > 8; await bekle(2000)) { const b = resim("2b-hibrit"); duz = oran(b, "#FBFAF4") + oran(b, "#6E6A52"); }
+console.log(`Hibrit görünümde düz renk kalan: %${duz.toFixed(1)}`);
+assert.ok(duz <= 8, "uydu görüntüsü çizilmedi");
+sh("input", "keyevent", "4"); await bekle(1000);
+assert.equal(await u.js(`document.getElementById("mlbox").classList.contains("tam")`), false, "geri tuşu tam ekranı kapatmalı");
+await u.js(`document.querySelector("[data-g=harita]").click()`);
 await u.js(`(()=>{const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change"));return 1})()`);
 await u.js(`document.querySelector('.avli[data-av="kemer"]').click()`); await bekle(5000); resim("3-kart");
 const kart = await u.js(`document.getElementById("avsheet").open&&document.getElementById("avsheet").textContent`);
