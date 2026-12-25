@@ -38,6 +38,12 @@ function oran(png, hex) {
   for (let i = 0; i < o.length; i += k) if (hedef.every((v, j) => Math.abs(o[i + j] - v) <= 6)) say++;
   return (100 * say) / (w * h);
 }
+// Renkli derinliğin derin uçtaki moru: kırmızısı yeşilinden fazla koyu mavi. Arayüzde ve verisiz denizde bu ton yok, katman çizilmezse yok olur (piksel yüzdesi)
+function derinMor(png) {
+  const { w, h, k, o } = piksel(png); let say = 0;
+  for (let i = 0; i < o.length; i += k) if (o[i] > o[i + 1] && o[i + 2] - o[i] > 35 && o[i + 2] < 160) say++;
+  return (100 * say) / (w * h);
+}
 // Ekranın küçük bir örneğini günlüğe yazar (satır satır onaltılık renkler): görüntü dosyası indirilemeyince ne çizildiği anlaşılsın
 function ornek(png, n = 36) {
   const { w, h, k, o } = piksel(png), a = w / n;
@@ -49,16 +55,17 @@ function ekranda(ad, png, n = 360) {
   for (let y = 0; y < m; y++) for (let x = 0; x < n; x++) { const i = (Math.floor((y + 0.5) * a) * w + Math.floor((x + 0.5) * a)) * k; for (let j = 0; j < 3; j++) b[(y * n + x) * 3 + j] = o[i + j]; }
   console.log(`EKRAN ${ad} ${n} ${m} ${deflateSync(b, { level: 9 }).toString("base64")}`);
 }
-// src/harita.js içindeki deniz (uzakta düz, yakında derinliğe göre iki koyu ton) ve kara renkleri ekranda görünmeli; ölçüm Türkiye ve Antalya görünümünde yapılır
+// src/harita.js içindeki renkli derinlik ve kara rengi ekranda görünmeli; ölçüm Türkiye ve Antalya görünümünde yapılır
 // Yavaş emülatörde çizim gecikebilir: 30 saniye boyunca denenir. Olmazsa ekranda ne olduğu yazılır.
 async function cizildi(ad) {
   let deniz = 0, kara = 0;
   for (const bitis = Date.now() + 30000; Date.now() < bitis; await bekle(2000)) {
-    const b = resim(ad); deniz = oran(b, "#CBE4EC") + oran(b, "#4E96B5") + oran(b, "#62A5C0"); kara = oran(b, "#FBFAF4");
-    if (deniz > 5 && kara > 5) break;
+    const b = resim(ad); deniz = derinMor(b); kara = oran(b, "#FBFAF4");
+    if (deniz > 1 && kara > 5) break;
   }
   console.log(`${ad}: deniz %${deniz.toFixed(1)}, kara %${kara.toFixed(1)}`);
-  if (deniz > 5 && kara > 5) return;
+  if (deniz > 1 && kara > 5) return;
+  ornek(resim(ad));
   console.log("Öndeki pencere:", sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'"));
   console.log("Yanıt vermeyen ya da çöken:", sh("logcat -d | grep -E 'ANR in|FATAL EXCEPTION|Render process.*(gone|crash)' | tail -10; true"));
   assert.fail(`${ad}: harita çizilmemiş`);
@@ -161,8 +168,9 @@ for (let i = 1; !sonuc; i++) {
 }
 console.log("Uçak modunda sonuç:", sonuc, "ms |", await u.js("navigator.userAgent"));
 assert.match(sonuc, /^harita/, "harita motoru açılamadı, çizim haritaya düşüldü");
-await bekle(4000); await cizildi("1-turkiye");
-await u.js(`document.getElementById("mlan").click()`); await bekle(4000); await cizildi("2-antalya");
+const git = (id) => u.js(`(()=>{document.getElementById("mlsuz").click();document.getElementById("${id}").click();return 1})()`);
+await git("mltr"); await bekle(4000); await cizildi("1-turkiye");
+await git("mlan"); await bekle(4000); await cizildi("2-antalya");
 assert.match(await u.js(`document.getElementById("mlruz").textContent`), /tahmini yok/, "internet yokken rüzgâr oynatılmamalı");
 // Uydu ve hibrit görünüm de internetsiz açılmalı: düz renkli kara kaybolur, yerine fotoğraf gelir
 await u.js(`(()=>{const g=(i)=>document.getElementById(i);g("mltam").click();g("mlkat").click();document.querySelector("[data-g=hibrit]").click();g("mlkat").click();return 1})()`);
@@ -196,11 +204,22 @@ const yaz = (bolgeId, bolge, yas) => {
 };
 await yaz("bod", "Muğla · Bodrum", 0);
 await u.js("BRWidget.ekle().then(()=>1)");
-const dugme = await dene("ekleme penceresi", 30, () => ekran().match(/<node[^>]*text="Add to home screen"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/i));
+const ekleDugmesi = () => ekran().match(/<node[^>]*text="Add to home screen"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/i);
+let dugme = await dene("ekleme penceresi", 30, ekleDugmesi);
 resim("4-widget-ekle");
-sh("input", "tap", String((+dugme[1] + +dugme[3]) / 2), String((+dugme[2] + +dugme[4]) / 2));
-await bekle(3000); sh("input", "keyevent", "3");
-const widget = (ad, ...metin) => dene(ad, 90, () => { const e = ekran(); return metin.every((m) => e.includes(m)) && e; });
+// Pencere hâlâ kayarak açılıyorsa dokunuş düğmeyi ıskalayabilir: pencere açık kaldıysa düğmenin yeni yerine yeniden dokunulur
+for (let i = 1; dugme && i <= 3; i++) {
+  if (i > 1) console.log(`Ekleme penceresi açık kaldı, ${i}. dokunuş`);
+  sh("input", "tap", String((+dugme[1] + +dugme[3]) / 2), String((+dugme[2] + +dugme[4]) / 2));
+  await bekle(3000); dugme = ekleDugmesi();
+}
+sh("input", "keyevent", "3");
+// Beklenen yazı gelmezse ekranda ne olduğu ve widget'ın eklenip eklenmediği yazılır
+const widget = (ad, ...metin) => dene(ad, 90, () => { const e = ekran(); return metin.every((m) => e.includes(m)) && e; }).catch((h) => {
+  console.log("Ekrandaki yazılar:", [...ekran().matchAll(/ text="([^"]+)"/g)].map((x) => x[1]).join(" | ") || "okunamadı");
+  console.log("Ekli widget'lar:\n" + sh(`dumpsys appwidget | grep -A6 -i "${PAKET}" | head -40; true`));
+  throw h;
+});
 await widget("taze widget", "Bodrum", "Uygun", "88", "Tahmin: bugün"); resim("5-widget-taze");
 await yaz("ant", "Antalya · Konyaaltı", 13);
 const eskiEkran = await widget("eski tahminli widget", "Konyaaltı", "Değerlendirilemiyor", "Son tahmin"); resim("6-widget-eski");
@@ -237,7 +256,13 @@ bellek("harita"); baglar();
 sh("settings", "put", "global", "animator_duration_scale", "1"); sh("settings", "put", "global", "transition_animation_scale", "1"); sh("settings", "put", "global", "window_animation_scale", "1");
 u.kapat(); u = await ac(); // WebView hareket ayarını yalnız açılışta okur
 await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change",{bubbles:true}));location.hash="#deniz";scrollTo(0,0);return 1})()`);
-const deniz = await dene("deniz tahmini", 90, () => u.js(`(()=>{const t=document.getElementById("dzsoz").textContent;return /^(Dalga|Deniz)/.test(t)&&t})()`));
+// Tahmin servisi yanıt vermezse uygulama kendiliğinden yeniden istemez; kullanıcının yapacağı gibi "Tekrar dene"ye en çok 3 kez basılır
+let tekrar = 0;
+const deniz = await dene("deniz tahmini", 120, async () => {
+  const [soz, not] = await u.js(`[document.getElementById("dzsoz").textContent,document.getElementById("wxnote").textContent]`);
+  if (/^(Dalga|Deniz)/.test(soz)) return soz;
+  if (/Tekrar dene/.test(not) && tekrar < 3) { console.log(`Deniz tahmini gelmedi (${++tekrar}): ${soz} | ${not}`); await bekle(10000); await u.js(`(()=>{const b=document.querySelector("#wxnote button");if(b)b.click();return 1})()`); }
+});
 await bekle(6000); ekranda("9-deniz", resim("9-deniz"));
 console.log("Deniz:", deniz, "|", await u.js(`[...document.querySelectorAll("#dzkosl .olcu:not(.pus)")].map(x=>x.innerText.replace(/\\n/g," ")).join(", ")`));
 assert.equal(await u.js(`document.querySelectorAll("#dzkosl .yok").length`), 0, "servisin göndermediği deniz alanı var");
