@@ -18,6 +18,7 @@ Uygulama [Capacitor](https://capacitorjs.com/) ile paketlenmiş bir web uygulama
 | `www/harita/*.pmtiles` | Harita altlığı: `turkiye` (bütün kıyılar, z0–10) ve `antalya` (ayrıntı, z10–14). Uygulamanın içindedir, internet istemez |
 | `scripts/harita/` | Altlığı yeniden üreten betikler (`indir.py`, sonra `hazirla.py`) |
 | `www/data/kapali.js` | Avcılığa kapalı alanlar; yalnız koordinatı resmî metinden okunanlar |
+| `www/data/karar.js` | "Bugün gidilir mi" kararı: hava, dalga, yer yasağı, mevsim ve tür. Veri eksik ya da eskiyse karar vermez |
 | `scripts/cihaz-testi.mjs` | Android emülatöründe uçak modunda harita ve eski günlüğün korunması testi |
 | `src/claude.js` | Test modunda tür tanıma (kullanıcının kendi anahtarıyla), `www/claude.js` olarak paketlenir |
 | `server/` | Cloudflare Worker: Pro abonelerin tür tanıma isteklerini Claude'a iletir, aylık kotayı tutar |
@@ -40,6 +41,7 @@ Uygulama [Capacitor](https://capacitorjs.com/) ile paketlenmiş bir web uygulama
 
 - Hava ve dalga: [Open-Meteo](https://open-meteo.com/) Forecast ve Marine API (anahtarsız, CC BY 4.0).
 - Av günlüğü: telefonda `localStorage`; fotoğraflar IndexedDB'de. Yedek dosyası (`src/yedek.js`, biçimi `src/yedek-bicim.js`) Belgeler › BalikcininRehberi klasörüne yazılır ya da paylaşım menüsüyle gönderilir; geri yükleme yalnızca ekler, var olan kaydı değiştirmez.
+- Kullanıcının kendi avlakları: telefonda `localStorage` (`brh-avlak`), yedeğe girer. Yerleri hava servisine gönderilmez; en yakın ilçenin tahmini kullanılır (denizde 40 km, iç suda 25 km içinde yoksa karar verilmez).
 - Kaynaklı avlaklar: `www/data/avlaklar-kaynakli.js`, 15 yer, hepsi Antalya'da. Her biri iki ayrı kaynak taşır: orada balık tutulduğunu yazan haber ve yerin haritadaki konumu. Sahada görülmediler. Haritada turkuaz çizilir.
 - Aday avlaklar: kalan 86 noktanın kaynağı kayıtlı değildir, hepsi `durum: "aday"`. Haritada iğneyle değil 3 km yarıçaplı alanla çizilir, kartta "Yaklaşık konum, doğrulanmadı" etiketi taşır, puan ve yol tarifi almaz; bilinmeyen alanlar "Bilinmiyor" yazar. `test/avlak.test.mjs` kaynaksız kaydın kesin görünmesini engeller.
 - Harita altlığı: © OpenStreetMap katkıcıları (ODbL), [Overture Maps](https://overturemaps.org/) 2026-12-16.0; Türkiye dışındaki karalar Natural Earth.

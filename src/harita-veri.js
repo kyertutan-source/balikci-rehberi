@@ -29,6 +29,11 @@ export const merkezler = (L) => ({
   type: "FeatureCollection",
   features: gorunur(L).map((a) => F({ type: "Point", coordinates: [a.lon, a.lat] }, oz(a))),
 });
+// Kullanıcının telefonuna kaydettiği avlaklar: yeri kendisi koyduğu için her zaman nokta olarak çizilir
+export const kayitliAvlaklar = (L) => ({
+  type: "FeatureCollection",
+  features: L.map((a) => F({ type: "Point", coordinates: [a.lon, a.lat] }, { id: a.id, ad: a.ad })),
+});
 export const kapaliAlanlar = (K) => ({
   type: "FeatureCollection",
   features: K.map((k) => F({ type: "Polygon", coordinates: [[...k.sinir, k.sinir[0]]] }, { id: k.id, ad: k.ad })),

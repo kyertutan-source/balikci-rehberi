@@ -1,0 +1,7 @@
+// GitHub Actions'ta Maven Central zaman zaman 429 (istek sınırı) döndürüyor ve derleme düşüyor.
+// Bütün projelerde önce Google'ın Maven Central aynasına bakılır; orada olmayan yine Maven Central'dan gelir.
+def ayna = { it.maven { name = 'MavenCentralAynasi'; url = uri('https://maven-central.storage-download.googleapis.com/maven2/') } }
+beforeProject { p ->
+    ayna(p.buildscript.repositories)
+    ayna(p.repositories)
+}
