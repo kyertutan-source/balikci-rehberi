@@ -204,3 +204,8 @@ body.mltam::after{display:none}
 /* Bugün: derinlik halkaları yavaşça nefes alır */
 #score{overflow:hidden}
 @media(prefers-reduced-motion:no-preference){#score::before{animation:nefes 9s ease-in-out infinite alternate}@keyframes nefes{from{transform:scale(1)}to{transform:scale(1.045) rotate(1.2deg)}}}
+
+/* Tür süzgeçleri: tek satır, yana kayar */
+.fscroll{display:flex;gap:8px;flex:0 0 calc(100% + 2*max(5vw,16px));margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);box-sizing:border-box;overflow-x:auto;scrollbar-width:none}
+.fscroll::-webkit-scrollbar{display:none}
+.fscroll>*{flex:none}
