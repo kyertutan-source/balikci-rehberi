@@ -2151,7 +2151,7 @@ function renderDay(){
  renderAlerts(w);
  renderWear();
  renderGelgit(dt,r,w);
- BR_DENIZE.yaz(r,W?W.ham:null);
+ BR_DENIZE.yaz(r,W?W.ham:null,WXD);
 }
 // ---- Deniz izi ----
 const izTarih=(t,k)=>{const d=String(t||"").split("-");return d.length===3?+d[2]+" "+MN[+d[1]-1]+(k||+d[0]===new Date().getFullYear()?"":" "+d[0]):""};
@@ -2570,10 +2570,14 @@ function wxIndir(r){
   return{at:Date.now(),f,m};
  })().finally(()=>{delete WXIS[r.id]}));
 }
+// Tahmin hiç alınamadıysa kendiliğinden en çok iki kez daha denenir (20 sn ve 60 sn sonra), internet gelince hemen
+let WXTM=0,WXN=0;
+function wxSonra(){clearTimeout(WXTM);if(WXN<2)WXTM=setTimeout(()=>{if(!document.hidden&&navigator.onLine!==false&&WXD==="yok"){WXN++;loadWx()}},WXN?6e4:2e4)}
+addEventListener("online",()=>{if(WXD==="yok"&&!$("ilkdlg").open)loadWx()});
 async function loadWx(force){
- const r=reg(),my=++busy,ck="brh-wx3-"+r.id;
+ const r=reg(),my=++busy,ck="brh-wx3-"+r.id;clearTimeout(WXTM);if(force)WXN=0;
  const cached=lsg(ck,null);
- const use=(c,live)=>{const p=parseWx(r,c.f,c.m);WX={key:r.key,days:p.days,ham:c};WXH={key:r.key,hours:p.hours};if(live)izArsiv(r,c);WXD="var";widgetYaz(r,c);note((live?"Open-Meteo · ":"Çevrimdışı, son veri · ")+r.ad+" · "+(live?"güncelleme ":"")+hm(new Date(c.at)),live?"":"Yenile")};
+ const use=(c,live)=>{const p=parseWx(r,c.f,c.m);WX={key:r.key,days:p.days,ham:c};WXH={key:r.key,hours:p.hours};if(live)izArsiv(r,c);WXD="var";WXN=0;widgetYaz(r,c);note((live?"Open-Meteo · ":"Çevrimdışı, son veri · ")+r.ad+" · "+(live?"güncelleme ":"")+hm(new Date(c.at)),live?"":"Yenile")};
  if(cached&&!force&&wxTaze(r,cached)){use(cached,true);renderDay();renderFc();renderToday();return}
  note("Hava verisi yükleniyor…");
  if(!cached||WXD==="yok"){WXD="yukleniyor";renderDay()}
@@ -2583,7 +2587,7 @@ async function loadWx(force){
   lss(ck,c);use(c,true);
  }catch(e){
   if(my!==busy)return;
-  if(cached)use(cached,false);else WXD="yok",widgetYaz(r,null),note(navigator.onLine===false?"İnternet bağlantısı yok; hava alınamadı. Harita, türler, rehber ve günlüğün çalışmaya devam eder.":"Hava verisi alınamadı.","Tekrar dene");
+  if(cached)use(cached,false);else WXD="yok",wxSonra(),widgetYaz(r,null),note(navigator.onLine===false?"İnternet bağlantısı yok; hava alınamadı. Harita, türler, rehber ve günlüğün çalışmaya devam eder.":"Hava verisi alınamadı.","Tekrar dene");
  }
  renderDay();renderFc();renderToday();if(typeof planNotif==='function')planNotif();
 }
@@ -2765,7 +2769,7 @@ $("todayl").onclick=e=>{const c=e.target.closest("button[data-id]");if(c)openSp(
 $("avlakl").onclick=e=>{const c=e.target.closest("[data-av]");if(c)showAvlak(c.dataset.av)};
 ["dlg","fdlg","adlg","idlg"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target===$(id))$(id).close()}));
 // Deniz ekranı (deniz.js): aynı bölge, aynı tahmin; ayrı istek yapılmaz
-BR_DENIZE.kur({ymd,bolgeSec:pickRegion,gunes:(d,r)=>sun(d,r.lat,r.lon),gunAdi:d=>`${d.getDate()} ${MN[d.getMonth()]}, ${DNL[d.getDay()]}`,gunKisa:d=>DNL[d.getDay()],tarih:d=>`${d.getDate()} ${MN[d.getMonth()]}`,
+BR_DENIZE.kur({ymd,bolgeSec:pickRegion,yenile:()=>loadWx(true),gunes:(d,r)=>sun(d,r.lat,r.lon),gunAdi:d=>`${d.getDate()} ${MN[d.getMonth()]}, ${DNL[d.getDay()]}`,gunKisa:d=>DNL[d.getDay()],tarih:d=>`${d.getDate()} ${MN[d.getMonth()]}`,
  gunAcik:g=>{const[y,a,k]=g.split("-").map(Number),t=new Date();t.setHours(12,0,0,0);if(PRO||(new Date(y,a-1,k,12)-t)/864e5<FREE_DAYS-.5)return true;openPay();return false}});
 // Rehber (rehber.js): canlı sahneler, deniz okuma, düğümler, takım dolabı, aktif türler
 BR_PROVA.kur({esc,tur:SPX,resim:id=>BR_REHBER.resim(id),durum:sp=>status(sp,selDate())[0],hava:dayWx,deniz:()=>reg().su.includes("deniz"),oku:()=>lsg("brh-prova",{}),yaz:v=>lss("brh-prova",v),

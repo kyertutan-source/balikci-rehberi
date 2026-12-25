@@ -18,7 +18,7 @@
   const saatYaz = (t) => { const k = Math.round(t * 60); return iki(Math.floor(k / 60) % 24) + ":" + iki(k % 60); };
   const durgun = matchMedia("(prefers-reduced-motion: reduce)");
 
-  let o = null, sahne = null, S = null, c = null, r = null, gun = "", t = 12, oyn = 0, G = [], canli = true, anahtar = "", acik = false, bekleyen = false;
+  let o = null, sahne = null, S = null, c = null, r = null, gun = "", t = 12, oyn = 0, G = [], canli = true, anahtar = "", acik = false, bekleyen = false, alinamadi = false;
 
   function kur(secenek) {
     o = secenek;
@@ -27,7 +27,7 @@
 <div id="dzicerik" class="giris">
 <section class="kart dzs" aria-label="Seçili saatin denizi">
  <div id="dzsahne"><div class="dzc" id="dzcr"></div><div class="dzc" id="dzcs"></div><div class="dzc" id="dzcd" hidden></div></div>
- <div class="dzg"><h2 id="dzsoz"></h2><p id="dzgidis"></p><p id="dzuyari" hidden></p>
+ <div class="dzg"><h2 id="dzsoz"></h2><p id="dzgidis"></p><button class="btn" id="dztek" hidden>Tekrar dene</button><p id="dzuyari" hidden></p>
   <div class="dzt"><b id="dzsaat"></b><span id="dzgunad"></span><button type="button" id="dzsimdi">Şimdiye dön</button></div>
   <div class="dzk"><button type="button" class="btn" id="dzoyn" aria-pressed="false" aria-label="Günü oynat"><svg class="oy" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.7l-11-6.9A1 1 0 0 0 8 5.2z"/></svg><svg class="du" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1.5"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.5"/></svg></button>
   <div class="dzr"><svg id="dzray" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true"></svg><div id="dzbas"></div><input type="range" id="dzt" min="0" max="23.75" step=".25" aria-label="Saat"></div></div>
@@ -46,6 +46,7 @@
     $("dzreg").onchange = (e) => o.bolgeSec(e.target.value);
     $("dzt").addEventListener("input", (e) => { dur(); canli = false; git(+e.target.value); });
     $("dzsimdi").onclick = () => { dur(); canli = true; gunSec(o.ymd(new Date()), true); };
+    $("dztek").onclick = () => o.yenile();
     $("dzoyn").onclick = () => (oyn ? dur() : oynat());
     $("dzhaf").addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (!b) return; dur(); canli = false; gunSec(b.dataset.g); $("dzsahne").scrollIntoView({ behavior: durgun.matches ? "auto" : "smooth", block: "center" }); });
     // Ekran açık kaldıkça "şimdi" ilerler
@@ -65,9 +66,9 @@
   const bugunMu = () => gun === o.ymd(new Date());
 
   // Bölge ya da hava değişince. v: ham Open-Meteo yanıtı ({f,m,at}) ya da null
-  function yaz(bolge, v) {
+  function yaz(bolge, v, durum) {
     if (!o) return;
-    const yeniBolge = !r || r.id !== bolge.id; r = bolge; c = v;
+    const yeniBolge = !r || r.id !== bolge.id; r = bolge; c = v; alinamadi = !v && durum === "yok";
     $("dzreg").value = r.id; $("dzyer").textContent = r.ad;
     if (yeniBolge || !gun) { dur(); canli = true; }
     if (canli || gun < o.ymd(new Date())) { gun = o.ymd(new Date()); canli = true; t = simdi(); }
@@ -178,7 +179,7 @@ ${bugunMu() ? `<path d="M${gx(n)} ${Y0}V${Y1}" stroke="var(--g-simdi)" stroke-wi
     yaz1("dzcs", dz ? (v.su == null ? "Su: Bilinmiyor" : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c3.5 4.3 6 7.3 6 11a6 6 0 0 1-12 0c0-3.7 2.5-6.7 6-11z"/></svg><span>${nk(v.su)}°<small>su</small></span>`) : v.hava == null ? "" : `<span>${nk(v.hava)}°<small>hava</small></span>`);
     const cd = $("dzcd"); cd.hidden = v.dalga == null; if (v.dalga != null) cd.textContent = D.m1(v.dalga);
     $("dzcs").hidden = !dz && v.hava == null;
-    yaz1("dzsoz", d.soz + (d.soz === "Tahmin yok" ? "" : ".")); yaz1("dzgidis", d.gidis || (dz && c && v.dalga == null ? "Dalga tahmini bilinmiyor." : !c ? "Hava ve deniz tahmini bekleniyor." : "")); $("dzuyari").hidden = !d.uyari; $("dzuyari").textContent = d.uyari;
+    yaz1("dzsoz", d.soz + (d.soz === "Tahmin yok" ? "" : ".")); yaz1("dzgidis", d.gidis || (dz && c && v.dalga == null ? "Dalga tahmini bilinmiyor." : !c ? (alinamadi ? "Hava ve deniz tahmini alınamadı." : "Hava ve deniz tahmini yükleniyor.") : "")); $("dztek").hidden = !alinamadi; $("dzuyari").hidden = !d.uyari; $("dzuyari").textContent = d.uyari;
     const si = bugunMu() && Math.abs(t - simdi()) < .2; $("dzsaat").textContent = saatYaz(t); $("dzsimdi").hidden = si; $("dzgunad").textContent = si ? "Şimdi, tahmin" : bugunMu() ? "Bugün, tahmin" : o.gunAdi(G[0]);
     $("dzkosb").textContent = si ? "Şu anki koşullar" : saatYaz(t) + " koşulları"; const ip = $("dzt"); ip.value = t; ip.setAttribute("aria-valuetext", `${saatYaz(t)}, ${d.soz}`); $("dzbas").style.left = (t / 24) * 100 + "%";
     if (!oyn || Math.abs(t - kosT) > .45) { kosullar(v, b, dz); kosT = t; }
