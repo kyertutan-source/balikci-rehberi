@@ -119,6 +119,8 @@ const KAYIT = [{ id: "ltest", tarih: "2026-12-20", reg: "ant_kemer", yer: "Şile
 const GUNLUK = `(async()=>{const b=await PHOTOS.get("ptest");return JSON.stringify([JSON.parse(localStorage.getItem("brh-log")),b?[...new Uint8Array(await b.arrayBuffer())]:null])})()`;
 
 // Uygulamanın kullandığı bellek: WebView ayrı bir işlemde çizer, ikisi de yazılır
+// Uygulamanın bağlı olduğu başka uygulama sağlayıcıları: sağlayıcı ölürse Android uygulamayı da kapatır
+const baglar = () => console.log("Bağlı sağlayıcılar:", sh(`dumpsys activity processes ${PAKET} | grep -A6 -i "conProviders\\|ConnectionRecord\\|ContentProviderConnection" | grep -E "ContentProvider|FontsProvider" | head -8; true`) || "yok");
 const bellek = (ad) => console.log(`Bellek (${ad}):`, sh(`dumpsys meminfo | grep -E "K: .*(${PAKET}|webview:sandboxed)" | head -4; grep MemAvailable /proc/meminfo; true`).replace(/\s*\n\s*/g, " | "));
 
 // Yavaş emülatörde sistem uygulamalarının "yanıt vermiyor" penceresi ekranı kaplayıp ölçümü bozabilir
@@ -229,7 +231,7 @@ console.log("Rüzgâr gerçek tahminle:", ruzgar, "| çizim", iz1, iz2);
 assert.ok(parseInt(iz1) > 100 && iz1 !== iz2, "rüzgâr çizgileri hareket etmiyor");
 console.log("Dalga servisi:", await u.js(`(async()=>{const r=BR_REG.find(x=>x.id==="ant");try{const y=await fetch(BR_HAVA.adresler(r).deniz),t=await y.text();return y.status+" "+t.slice(0,300)+" … "+t.slice(-250)}catch(e){return String(e)}})()`));
 
-bellek("harita");
+bellek("harita"); baglar();
 // Deniz ekranı, gerçek tahmin servisiyle. Test telefonunda animasyonlar kapalıdır; hareketi görmek için açılır.
 sh("settings", "put", "global", "animator_duration_scale", "1"); sh("settings", "put", "global", "transition_animation_scale", "1"); sh("settings", "put", "global", "window_animation_scale", "1");
 await u.js(`(()=>{const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change",{bubbles:true}));location.hash="#deniz";scrollTo(0,0);return 1})()`);
