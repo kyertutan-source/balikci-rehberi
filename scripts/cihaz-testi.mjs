@@ -250,6 +250,8 @@ const sah = () => u.js(`(()=>{const c=document.querySelectorAll("#dzsahne canvas
 const renk = await u.js(`(async()=>{const G=document.querySelector("#dzsahne canvas"),c=document.createElement("canvas");c.width=c.height=12;const x=c.getContext("2d",{willReadFrequently:true});let en=0;for(let i=0;i<120&&en<8;i++){await new Promise(requestAnimationFrame);x.drawImage(G,0,0,12,12);const d=x.getImageData(0,0,12,12).data,S=new Set();for(let j=0;j<d.length;j+=4)S.add(d[j]+","+d[j+1]+","+d[j+2]);en=Math.max(en,S.size)}return en})()`);
 console.log("Sahnedeki renk sayısı:", renk); assert.ok(renk >= 8, "deniz sahnesi boş çiziliyor");
 const s1 = await sah(); await bekle(1200); assert.notEqual(await sah(), s1, "deniz sahnesi hareket etmiyor");
-await u.js(`BRGorunum.sec("gece")`); await bekle(1500); ekranda("10-deniz-gece", resim("10-deniz-gece")); await u.js(`scrollTo(0,900)`); await bekle(2500); ekranda("11-deniz-grafik", resim("11-deniz-grafik")); await u.js(`BRGorunum.sec("acik")`);
+await u.js(`BRGorunum.sec("gece")`); await bekle(1500); const geceEkran = resim("10-deniz-gece"); ekranda("10-deniz-gece", geceEkran);
+{ const { w, h, k, o } = piksel(geceEkran); for (const y of [4, h - 4]) { const i = (y * w + 40) * k; assert.ok(o[i] < 40 && o[i + 2] < 70, "gece görünümünde saat ya da gezinme çubuğunun arkası açık renk kaldı"); } }
+ await u.js(`scrollTo(0,900)`); await bekle(2500); ekranda("11-deniz-grafik", resim("11-deniz-grafik")); await u.js(`BRGorunum.sec("acik")`);
 cokme();
 u.kapat();
