@@ -56,8 +56,8 @@
     const v = C.oku("brh-karsi", []);
     sec = Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, EN_COK) : [];
     D = document.createElement("dialog");
-    D.id = "kdlg"; D.setAttribute("aria-labelledby", "kt");
-    D.innerHTML = '<div class="dh"><h2 id="kt" tabindex="-1">Avlakları karşılaştır</h2><button class="x" type="button" data-k="kapat" aria-label="Kapat">×</button></div><div class="kb"></div>';
+    D.id = "karsidlg"; D.setAttribute("aria-labelledby", "karsi-b");
+    D.innerHTML = '<div class="dh"><h2 id="karsi-b" tabindex="-1">Avlakları karşılaştır</h2><button class="x" type="button" data-k="kapat" aria-label="Kapat">×</button></div><div class="karsi-ic"></div>';
     document.body.appendChild(D);
     D.addEventListener("click", tik);
     D.addEventListener("input", (e) => { if (e.target.id === "kara") { ara = e.target.value; satirlar(); } });
@@ -79,8 +79,8 @@
     const b = e.target.closest("[data-k]"); if (!b) return;
     const k = b.dataset.k;
     if (k === "kapat") D.close();
-    else if (k === "liste") { liste = true; ara = ""; ciz(); D.scrollTop = 0; D.querySelector("#kt").focus(); }
-    else if (k === "bitti") { liste = false; ciz(); D.scrollTop = 0; D.querySelector("#kt").focus(); }
+    else if (k === "liste") { liste = true; ara = ""; ciz(); D.scrollTop = 0; D.querySelector("#karsi-b").focus(); }
+    else if (k === "bitti") { liste = false; ciz(); D.scrollTop = 0; D.querySelector("#karsi-b").focus(); }
     else if (k === "gun") { C.gunSec(+b.dataset.g); const n = D.querySelector(`[data-g="${b.dataset.g}"]`); if (n) n.focus({ preventScroll: true }); }
     else if (k === "avlak") { D.close(); C.goster(b.dataset.id); }
     else if (k === "yenile") C.yenile(secili());
@@ -121,7 +121,7 @@
 
   function ciz() {
     if (!D || !D.open) return;
-    const B = D.querySelector(".kb"), esc = C.esc, A = secili();
+    const B = D.querySelector(".karsi-ic"), esc = C.esc, A = secili();
     if (liste || A.length < 2) {
       // Hava gelince yeniden çizim, yazılan aramayı ve odağı bozmasın
       if (!B.querySelector("#klst")) B.innerHTML = `<p class="sub">İki ya da üç avlak seç. Kendi avlakların ve kaynağı olan avlaklar burada.</p><input type="search" id="kara" aria-label="Avlak ara" placeholder="Avlak ara" autocomplete="off"><div id="klst"></div><div class="kalt"><button type="button" class="btn" data-k="bitti"></button></div>`;

@@ -65,3 +65,10 @@ test("yeri ya da adı geçersiz avlak alınmaz", () => {
   for (const o of [{ lat: null }, { lat: "36" }, { lon: NaN }, { lon: 400 }, { ad: "  " }, { id: "a b" }]) assert.equal(avlakTemizle(avlak("k1", o)), null);
   assert.equal(avlakTemizle(avlak("k1", { yon: "uçak" })).yon, "kiyi");
 });
+
+test("saat yedekten geri gelir; saatsiz eski kayıt değişmez, bozuk saat atılır", async () => {
+  const L = [kayit("l1", { saat: "06:40" }), kayit("l2"), kayit("l3", { saat: "25:00" })];
+  const o = await yedekOku(new Blob([(await yaz(L, {})).metin]));
+  assert.equal(o.tam, true);
+  assert.deepEqual(o.kayitlar, [L[0], L[1], kayit("l3")]);
+});
