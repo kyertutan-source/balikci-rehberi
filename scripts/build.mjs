@@ -5,4 +5,5 @@ await build({ ...common, entryPoints: ["src/pro.js"], globalName: "BRPro", outfi
 await build({ ...common, entryPoints: ["src/konum.js"], globalName: "BRKonum", outfile: "www/konum.js" });
 await build({ ...common, entryPoints: ["src/paylas.js"], globalName: "BRPaylas", outfile: "www/paylas.js" });
 await build({ ...common, entryPoints: ["src/geri.js"], globalName: "BRGeri", outfile: "www/geri.js" });
-console.log("www/claude.js, www/pro.js, www/konum.js, www/paylas.js ve www/geri.js hazır");
+await build({ ...common, entryPoints: ["src/yedek.js"], globalName: "BRYedek", outfile: "www/yedek.js" });
+console.log("www/claude.js, www/pro.js, www/konum.js, www/paylas.js, www/geri.js ve www/yedek.js hazır");

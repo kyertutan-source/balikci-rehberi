@@ -121,6 +121,8 @@ h4{margin:0 0 6px;font:700 18px/1.1 Inter,system-ui,sans-serif;color:var(--hd)}
 .law dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
 .law dt{color:var(--mut)}.law dd{margin:0;font-weight:600}
 .flag{color:var(--warn);font-size:14px;font-weight:500}
+.avdur{display:block;color:var(--warn);font-size:12.5px;font-weight:600;margin-top:2px}
+.yedek{margin-top:28px}.yedek h3{margin:0 0 6px}#ynot{font-size:15px;font-weight:500;margin-top:8px;overflow-wrap:anywhere}
 /* log */
 #log{background:var(--foam)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
@@ -508,7 +510,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 </header>
 
 <section id="rmenu" class="band"><div class="wrap"><div class="over">Bilgi ve araçlar</div><h2>Rehber</h2><div class="tiles"><a href="#tani"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3"/></svg><span>Fotoğraftan tür tanıma</span></a><a href="#safety"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6L12 3z"/></svg><span>Güvenlik ve ilk yardım</span></a><a href="#wear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3.5 6 5.5 10 8 9v12h8V9l2.5 1 2-4L16 3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></svg><span>Kıyafet önerisi</span></a><a href="#knots"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-3 2.5-5 5-5s4 2 3 5-2 5 1 5 5-2 9-5"/><circle cx="8" cy="12" r="2.5"/></svg><span>Düğümler</span></a><a href="#gear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Ekipman listesi</span></a><a href="#rules"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6h5L5 8zM19 8l-2.5 6h5L19 8z"/></svg><span>Kurallar ve yasaklar</span></a><a href="#ayar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Ayarlar ve Pro</span></a></div></div></section>
-<section id="harita" class="band"><div class="wrap"><div class="over" id="regcount">Bölgeler</div><h2>Avlak haritası</h2><p class="sub">Yuvarlak noktalar ilçeler, sarı baklavalar avlaklar. Dokun, harita yakınlaşsın; avlağa dokununca bugünün tür skorları açılır.</p><div id="mapslot"></div></div></section>
+<section id="harita" class="band"><div class="wrap"><div class="over" id="regcount">Bölgeler</div><h2>Avlak haritası</h2><p class="sub">Yuvarlak noktalar ilçeler, sarı baklavalar avlaklar. Avlakların yeri yaklaşıktır ve henüz doğrulanmadı. Dokun, harita yakınlaşsın; avlağa dokununca bugünün tür skorları açılır.</p><div id="mapslot"></div></div></section>
 <nav id="nav" class="band" aria-label="Bölümler"><div class="scroll">
  <a href="#fc">Hava tahmini</a><a href="#turler">Türler</a><a href="#tani">Tür tanıma</a><a href="#log">Av günlüğü</a><a href="#galeri">Galeri</a><a href="#safety">Güvenlik ve sağlık</a><a href="#wear">Kıyafet</a><a href="#knots">Düğümler</a><a href="#gear">Ekipman listesi</a><a href="#rules">Kurallar</a><a href="#ayar">Ayarlar</a><a href="#ayar" id="navpro">Pro</a>
 </div></nav>
@@ -585,6 +587,14 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
   </div>
   <div id="spots"></div>
   <div id="entries"></div>
+  <div id="yedek" class="yedek">
+   <h3>Yedekle ve geri yükle</h3>
+   <p class="sub">Uygulamayı silmeden ya da telefon değiştirmeden önce yedek al. Yedek; kayıtlarını, yer adlarını ve fotoğraflarını içeren tek bir dosyadır. Garanti olsun diye bir kopyasını Drive gibi telefon dışında bir yere de gönder.</p>
+   <p class="legend" id="yson"></p>
+   <div class="keyrow"><button class="btn" id="ykaydet" type="button">Telefona yedekle</button><button class="btn g" id="ygonder" type="button" hidden>Drive'a ya da başka yere gönder</button><button class="btn g" id="ygeri" type="button">Yedekten geri yükle</button></div>
+   <input type="file" id="ydosya" hidden aria-label="Yedek dosyası">
+   <div id="ynot" role="status"></div>
+  </div>
  </div>
 </section>
 
@@ -674,8 +684,9 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
    <div><h3>Olta ve iğne</h3><ul><li>Denizde en fazla 4 olta takımı, takım başına 6 iğne; ayrıca en fazla 15 iğneli 1 çapari.</li><li>İç sularda en fazla 4 olta, olta başına 3 iğne.</li><li>Alabalık avında 2 olta, olta başına 2 iğne.</li><li>Yemlik balık en fazla 12 cm olabilir.</li></ul></div>
    <div><h3>Günlük miktar</h3><ul><li>Kilo ile sınırlı türlerde toplam 5 kg; en büyük balık çıkarıldığında kalan 4 kg'ı geçemez.</li><li>Adetle sınırlı türlerden denizde toplam en fazla 3, iç sularda en fazla 10 balık.</li><li>Boyu tutmayan balığı hemen ve canlı olarak suya bırak.</li></ul></div>
    <div><h3>Zıpkın ve dalış</h3><ul><li>Gün batımından gün doğumuna kadar sualtı tüfeği yasak.</li><li>Tüp, nargile ve ışık kaynağı yasak; sadece serbest dalış.</li><li>Dalışta yüzey şamandırası zorunlu.</li><li>İç sularda zıpkın ve sualtı tüfeği tamamen yasak.</li><li>1 Ocak 2026'dan beri dalarak avcılık yapanlar için Amatör Balıkçı Belgesi zorunlu.</li></ul></div>
-   <div><h3>Hiç avlanamazsın</h3><ul><li>Orfoz, beyaz lagos, mersin balıkları, yılan balığı.</li><li>Deniz atı, pina, kırmızı mercan, deniz kaplumbağaları, Akdeniz foku, yunuslar.</li><li>Korunan köpekbalıkları ve vatozlar (camgöz, kemane, çekiç vb.).</li><li>Balon balığını avla ama asla yeme: tetrodotoksin içerir, pişirmekle geçmez.</li></ul></div>
-   <div><h3>Koruma alanları ve yasak yerler</h3><ul><li>Gökova, Kaş–Kekova, Fethiye–Göcek, Datça–Bozburun ve Saros gibi özel çevre koruma bölgelerinde avcılığa kapalı alanlar var; yerel tabelaları ve il müdürlüğünü kontrol et.</li><li>Liman içleri, kanallar, baraj seddeleri ve balık çiftliklerinin çevresinde yasaklı kısımlar olabilir.</li><li>Milli park ve tabiat parkı içindeki göl ve derelerde ayrıca izin gerekebilir.</li></ul></div>
+   <div><h3>Belge ve tekne</h3><ul><li>15 yaşını dolduranlar, veli ya da vasisinin yazılı onayıyla Amatör Balıkçı Belgesi alabilir.</li><li>1 Eylül 2027'den itibaren amatör balıkçılıkta kullanılan gemiler için il/ilçe müdürlüğünden Amatör Balıkçı Gemisi Ruhsat Tezkeresi almak zorunlu.</li></ul></div>
+   <div><h3>Hiç avlanamazsın</h3><ul><li>Orfoz, mersin balıkları, mersin morinası, yılan balığı, deniz alası.</li><li>Tatlı suda Alakır alası, leopar sazanı, yağ balığı, yağlı balık, Batman bantlı çöpçü balığı.</li><li>Denizatı, pina, deniz kulağı, minare, maya (Maja squinado), kırmızı yıldız, mercanlar, süngerler, deniz çayırları.</li><li>Deniz kaplumbağaları, Akdeniz foku, yunus ve balinalar.</li><li>Köpekbalığı ve vatozların çoğu: camgöz, mahmuzlu camgöz, mavi, çekiç, sapan, keler, kemane, kazıkkuyruk, mantalar vb. Tam liste tebliğin Çizelge 1'inde.</li><li>Balon balığını avla ama asla yeme: tetrodotoksin içerir, pişirmekle geçmez.</li></ul></div>
+   <div><h3>Koruma alanları ve yasak yerler</h3><ul><li>İstanbul ve Çanakkale Boğazlarında trafik ayırım şeridinde avcılık yasak.</li><li>1915 Çanakkale Köprüsü çevresinde ve Kemer'de Tekirova açığındaki Üç Adalar'da koordinatları tebliğde verilen alanlar avcılığa kapalı.</li><li>Karayla bağlantısı olmayan yüzen adalara çıkarak avlanmak yasak.</li><li>Gökova, Kaş–Kekova, Fethiye–Göcek, Datça–Bozburun ve Saros gibi özel çevre koruma bölgelerinde avcılığa kapalı alanlar var; yerel tabelaları ve il müdürlüğünü kontrol et.</li><li>Liman içleri, kanallar, baraj seddeleri ve balık çiftliklerinin çevresinde yasaklı kısımlar olabilir.</li><li>Milli park ve tabiat parkı içindeki göl ve derelerde ayrıca izin gerekebilir.</li></ul></div>
   </div>
  </div>
 </section>
@@ -695,15 +706,15 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
   <div id="keynote" role="status"></div>
   </div>
   <h3 style="margin-top:22px">Verilerin</h3>
-  <p class="sub">Av günlüğün ve fotoğrafların yalnızca bu telefonda saklanır. Uygulamayı silersen ya da verilerini temizlersen kayıtlar da silinir.</p>
+  <p class="sub">Av günlüğün ve fotoğrafların yalnızca bu telefonda saklanır. Uygulamayı silersen ya da verilerini temizlersen kayıtlar da silinir; önce <a href="#log">Av günlüğüm</a> sayfasının altından yedek al.</p>
   <p class="sub"><a href="privacy.html">Gizlilik politikası</a></p>
  </div>
 </section>
 
 <footer class="band">
  <div class="wrap">
-  <p><b>Kaynaklar:</b> <a href="https://resmigazete.gov.tr/eskiler/2024/08/20240811-3.htm">Resmî Gazete, 11 Ağustos 2024 (6/2 Amatör Tebliğ)</a>, <a href="https://www.turkiyegazetesi.com.tr/gundem/balik-avinda-kurallar-degisti-o-tarihlere-dikkat-1109160">2026 zıpkın belgesi değişikliği</a>, <a href="https://avrehberi.com/amator-balikcilik-kurallari/">iç su çizelgeleri özeti</a>, <a href="https://zokala.app/yasal-boylar/">tür boy listesi</a>. Hava ve dalga verisi <a href="https://open-meteo.com/">Open-Meteo</a>'dan gelir (CC BY 4.0); dalga açık deniz değeridir, korunaklı koylarda daha düşüktür. Göllerde dalga rüzgardan tahmin edilir. Deniz suyu sıcaklıkları aylık yaklaşık değerlerdir. Harita: Natural Earth.</p>
-  <p>Kontrol tarihi 11 Aralık 2026. Kaynakları çelişen değerler kartlarda turuncu ile işaretli. Avlanmadan önce bölgendeki Tarım ve Orman İl Müdürlüğü duyurularını kontrol et.</p>
+  <p><b>Kaynaklar:</b> <a href="https://resmigazete.gov.tr/eskiler/2024/08/20240811-3.htm">Resmî Gazete, 11 Ağustos 2024 (6/2 Amatör Tebliğ)</a>, <a href="https://www.resmigazete.gov.tr/eskiler/2026/09/20260916-5.pdf">Resmî Gazete, 16 Eylül 2026 (2026/26 değişikliği)</a>, <a href="https://www.turkiyegazetesi.com.tr/gundem/balik-avinda-kurallar-degisti-o-tarihlere-dikkat-1109160">2026 zıpkın belgesi değişikliği</a>, <a href="https://avrehberi.com/amator-balikcilik-kurallari/">iç su çizelgeleri özeti</a>, <a href="https://zokala.app/yasal-boylar/">tür boy listesi</a>. Hava ve dalga verisi <a href="https://open-meteo.com/">Open-Meteo</a>'dan gelir (CC BY 4.0); dalga açık deniz değeridir, korunaklı koylarda daha düşüktür. Göllerde dalga rüzgardan tahmin edilir. Deniz suyu sıcaklıkları aylık yaklaşık değerlerdir. Harita: Natural Earth.</p>
+  <p>Kontrol tarihi 11 Aralık 2026; 2026/26 değişikliği 25 Aralık 2026'da resmî metinden işlendi. Kaynakları çelişen değerler kartlarda turuncu ile işaretli. Avlanmadan önce bölgendeki Tarım ve Orman İl Müdürlüğü duyurularını kontrol et.</p>
  </div>
 </footer>
 
@@ -758,6 +769,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 <script src="konum.js"></script>
 <script src="paylas.js"></script>
 <script src="geri.js"></script>
+<script src="yedek.js"></script>
 <script src="data/bolgeler.js"></script>
 <script src="data/tarifler.js"></script>
 <script src="data/teknikler.js"></script>
@@ -806,8 +818,8 @@ let SPX=()=>null;
 <script>
 // Fotoğraflar telefonda IndexedDB'de tutulur
 const PHOTOS=(()=>{let dbp=null;const open=()=>dbp||(dbp=new Promise((res,rej)=>{const q=indexedDB.open("brh",1);q.onupgradeneeded=()=>q.result.createObjectStore("foto");q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}));
- const tx=async(mode,fn)=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction("foto",mode),st=t.objectStore("foto"),r=fn(st);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})};
- return{upload:async b=>{const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);await tx("readwrite",s=>s.put(b,id));return{id}},get:id=>tx("readonly",s=>s.get(id)),del:id=>tx("readwrite",s=>s.delete(id)),keys:()=>tx("readonly",s=>s.getAllKeys())}})();
+ const tx=async(mode,fn)=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction("foto",mode),st=t.objectStore("foto"),r=fn(st);t.oncomplete=()=>res(r&&r.result);t.onerror=t.onabort=()=>rej(t.error||new Error("abort"))})};
+ return{upload:async b=>{const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);await tx("readwrite",s=>s.put(b,id));return{id}},put:(id,b)=>tx("readwrite",s=>s.put(b,id)),get:id=>tx("readonly",s=>s.get(id)),del:id=>tx("readwrite",s=>s.delete(id)),keys:()=>tx("readonly",s=>s.getAllKeys())}})();
 const PH={};
 const getKey=()=>{try{return localStorage.getItem("brh-key")||""}catch(e){return ""}};
 </script>
@@ -847,7 +859,7 @@ const SP=[
  tak:"2,4–3 m hafif kamış, 6–10 iğneli çapari, 20–40 g kurşun.",
  ay:[9,10,11,12,1,2],saat:"Sabah erken ve akşam; gece ışık altında.",
  y:{kiyi:"İskele ve mendirekten çapari.",tekne:"Demirli tekneden çapari; sürü bulununca çok verimli.",zipkin:null},
- boy:"13 cm",boyF:"2024 tebliğinde 13 cm; bazı kaynaklar 2026 değişikliğiyle 12 cm diyor, teyit et.",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ boy:"12 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
  tarif:{ad:"İstavrit tava",m:["Başını ve içini temizle, yıka, tuzla.","Mısır ununa bula, kızgın yağda kızart.","Roka ve soğan salatasıyla ye."]}},
 {id:"palamut",ad:"Palamut",lat:"Sarda sarda",su:["deniz"],dz:["Karadeniz","Marmara","Ege"],f:{c:"#3d6f8a",b:"#e3ecef",t:"tuna"},
  yer:"Karadeniz'den Marmara'ya göç yolu: Boğazlar, burunlar, açık su.",
@@ -871,7 +883,7 @@ const SP=[
  tak:"İnce dip takımı, 2–3 iğne, 8–10 numara iğne, 0,20 köstek.",
  ay:[5,6,7,8,9],saat:"Gündüz.",
  y:{kiyi:"Kumluk dibe hafif dip takımı.",tekne:"10–40 m kumluk zeminde bolentino.",zipkin:"Kumlukta dipte eşelenirken yaklaşılabilir."},
- boy:"12 cm",boyF:"Bazı kaynaklar 2026 değişikliğiyle 11 cm diyor; il müdürlüğünden teyit et.",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
+ boy:"12 cm",lim:"5 kg",yasakT:"Amatöre zaman yasağı yok",yasak:[],
  tarif:{ad:"Barbun tava",m:["Pullarını al, içini temizle, tuzla.","Una bulayıp kızgın zeytinyağında çıtır olana kadar kızart.","Limon ve roka ile servis et."]}},
 {id:"mezgit",ad:"Mezgit",lat:"Merlangius merlangus",su:["deniz"],dz:["Karadeniz","Marmara"],f:{c:"#a3a69a",b:"#f0f0ea",t:"fish"},
  yer:"Karadeniz ve Marmara'da 30–80 m çamurlu dip; kışın kıyıya yaklaşır.",
@@ -1015,7 +1027,7 @@ const SP=[
  tak:"3,6–3,9 m sazan kamışı (2,75–3 lb), serbest makaralı makine, 0,30–0,35 misina, hair rig ya da method feeder.",
  ay:[6,7,8,9,10],saat:"Sabah erken, akşam ve gece.",
  y:{kiyi:"Kıyıdan yemleyip dip takımı; sabır işi.",tekne:"Göllerde tekneyle uzak noktaları yemle.",zipkin:null},
- boy:"40 cm",lim:"5 adet",bolgesel:true,yasakT:"İle göre değişir: 1 Mart–31 Mayıs, 15 Mart–15 Haziran, 1 Nisan–30 Haziran ya da 15 Mayıs–15 Ağustos",yasak:[],
+ boy:"40 cm",lim:"5 adet",bolgesel:true,yasakT:"İle göre değişir: 1 Mart–31 Mayıs, 15 Mart–15 Haziran, 15 Nisan–15 Temmuz ya da 15 Mayıs–15 Ağustos",yasak:[],
  tarif:{ad:"Çizikli sazan tava",m:["Fileto çıkar, kılçıkları kesmek için 3 mm arayla derin çizik at.","Tuz, karabiber ve una bula.","Bol kızgın yağda iyice kızart."]}},
 {id:"turna",ad:"Turna",lat:"Esox lucius",su:["gol","akarsu"],dz:[],f:{c:"#6f7d3f",b:"#dfe2b8",t:"pike"},
  yer:"Sazlık göller ve yavaş akan nehirler: Trakya, Sakarya havzası, İç Anadolu baraj gölleri.",
@@ -1105,7 +1117,7 @@ SP.push(
  tak:"Büyük oyun takımı: 50–80 lb, kemerli koşum, büyük makine.",
  ay:[6,7,8,9,10],saat:"Sabah erken, sürü kaynaması gördüğünde.",
  y:{kiyi:null,tekne:"Açıkta trolling ve canlı yem; ekip işi.",zipkin:null},
- boy:"115 cm",lim:"1 adet",yasakT:"15 Ekim–15 Haziran; amatör avı özel izin ve kotaya bağlı, izin yoksa bırak",yasak:[[10,15,6,15]],
+ boy:"115 cm",lim:"1 adet",yasakT:"15 Ekim–15 Haziran",yasakF:"Amatör avı Bakanlık iznine tabi; iznin yoksa avlama. Avlanan orkinos için il/ilçe müdürlüğünden Orkinos Yakalama Dokümanı (e-BCD) düzenlettirmek zorunlu.",yasak:[[10,15,6,15]],
  tarif:{ad:"Orkinos tataki",m:["Bonfile kısmını tuz ve karabiberle ovala.","Çok kızgın tavada her yüzü 30 saniye mühürle.","İnce dilimle, soya, susam ve taze soğanla servis et."]}},
 {id:"kilic",ad:"Kılıç",lat:"Xiphias gladius",su:["deniz"],dz:["Marmara","Ege","Akdeniz"],f:{c:"#3e4d63",b:"#d9dee6",t:"sword"},
  yer:"Açık ve derin sular; Ege ve Akdeniz.",
@@ -1121,7 +1133,7 @@ SP.push(
  tak:"Güçlü dip takımı ya da zıpkın; kayaya kaçar.",
  ay:[4,5,9,10,11],saat:"Gündüz.",
  y:{kiyi:"Derin kayalıktan canlı yem.",tekne:"Kayalık sığlıklarda canlı yem.",zipkin:"Mağara ağızlarında; ileri seviye."},
- boy:"50 cm",boyF:"Tebliğdeki bu kural lagos (E. aeneus) için; lahosa da uygula, il müdürlüğünden teyit et.",lim:"1 adet",yasakT:"1 Haziran–31 Ağustos",yasak:[[6,1,8,31]],
+ boy:"Tebliğde boy yok",boyF:"Tebliğdeki 50 cm sınırı lagos (E. aeneus) için; aynısını uygulaman önerilir.",lim:"1 adet",yasakT:"1 Haziran–31 Ağustos",yasak:[[6,1,8,31]],
  tarif:{ad:"Lahos buğulama",m:["Dilimleri soğan, domates ve sarımsakla diz.","Beyaz şarap ya da limonlu su ekle.","Kapalı kapakta 20–25 dakika pişir."]}},
 {id:"dil",ad:"Dil balığı",lat:"Solea solea",su:["deniz"],dz:ALL,f:{c:"#8b7356",b:"#d8c6a8",t:"flat"},
  yer:"Kumluk ve çamurlu dip, sığ koylar; gece kıyıya yaklaşır.",
@@ -1129,7 +1141,7 @@ SP.push(
  tak:"Hafif dip takımı, küçük iğne (8–10).",
  ay:[4,5,9,10,11],saat:"Gece.",
  y:{kiyi:"Gece kumluğa dip takımı.",tekne:"Sığ kumlukta.",zipkin:"Gece yasak olduğu için gündüz kumda gömülüyken zor."},
- boy:"20 cm",lim:"5 kg",yasakT:"1 Ocak–15 Şubat",yasak:[[1,1,2,15]],
+ boy:"20 cm",lim:"5 kg",yasakT:"1 Şubat–14 Mart",yasak:[[2,1,3,14]],
  tarif:{ad:"Dil balığı tava",m:["Koyu derisini soy, tuzla.","Una bula.","Tereyağında her yüzü 3 dakika kızart."]}},
 {id:"fangri",ad:"Fangri",lat:"Pagrus pagrus",su:["deniz"],dz:["Ege","Akdeniz","Marmara"],f:{c:"#d47a6a",b:"#f3d9cf",t:"bream"},
  yer:"20–80 m kayalık ve sert dip.",
@@ -1311,7 +1323,14 @@ const SUL={deniz:"Deniz",gol:"Göl",akarsu:"Akarsu"},YON={kiyi:"Kıyıdan",tekne
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const lsg=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
-const lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// Kaydeder; yer yoksa yeniden indirilebilen önbellekleri (hava, tür fotoğrafı adresleri) silip bir kez daha dener.
+// Gerçekten kaydedildiyse true döner: kullanıcı verisi yazan yerler sonucu kontrol etmeli.
+const lss=(k,v)=>{
+ const s=JSON.stringify(v),yaz=()=>{try{localStorage.setItem(k,s);return true}catch(e){return false}};
+ if(yaz())return true;
+ try{Object.keys(localStorage).filter(x=>x!==k&&/^brh-(wx|near|foto)/.test(x)).forEach(x=>localStorage.removeItem(x))}catch(e){}
+ return yaz();
+};
 const S=Object.assign({reg:"ist",su:[],y:[],season:false,region:false,q:"",wear:"kiyi"},lsg("brh",{}));
 S.day=0;S.q="";
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -1430,7 +1449,7 @@ function openSp(id,tab){
  <div class="sp-body">
   <div class="sp-pane" data-p="0">${(()=>{const r=reg(),sk=inRegion(sp,r)?spScore(sp,dt,r,dayWx()):null;if(!sk)return `<p class="legend" style="margin:0 0 12px">${esc(r.ad)} bu türün yaşam alanında değil.</p>`;return `<div class="skbox"><div class="skh">${skRing(sk.puan,56)}<div><b>${S.day===0?"Bugün":S.day===1?"Yarın":dt.getDate()+" "+MN[m-1]} · ${esc(r.ad)}</b><span>${sk.yasak?"Yasak dönem":sk.pen?"En iyi saat "+sk.pen.metin+" ("+sk.pen.ad+")":""}</span></div></div>${skHtml(sk,true)}<p class="legend" style="margin:8px 0 0">${dayWx()?"Hava, dalga, basınç, su sıcaklığı, ay ve sezondan hesaplanır.":"Hava verisi gelmediği için sezon, ay ve mevsim ortalamasıyla hesaplandı."}</p></div>`})()}${sp.uyari?`<div class="warn" style="margin:0 0 12px">${esc(sp.uyari)}</div>`:""}<h4>Nerede bulunur</h4><p>${esc(sp.yer)}</p><h4>Ne zaman</h4><div class="months">${MN.map((n,i)=>`<div class="${banM(i+1)?"ban":sp.ay.includes(i+1)?"on":""} ${i+1===m?"now":""}">${n}</div>`).join("")}</div><div class="legend">Lacivert aylar en verimli, kırmızı yasak, çerçeveli ay seçili gün. En iyi saatler: ${esc(sp.saat)}</div><h4>Avlanma şekli</h4><div class="meth">${meth}</div>${sp.uyari?`<p class="knip" style="margin-top:12px"><b>Dikkat</b> ${esc(sp.uyari)}</p>`:""}</div>
   <div class="sp-pane" data-p="1" hidden><h4>Yem</h4><ul>${sp.yem.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>Bulamazsan alternatif yemler</h4>${sp.alt.length?`<ul>${sp.alt.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"<p>Belirgin bir alternatif yok.</p>"}<h4>Takım ve ekipman</h4><p>${esc(sp.tak)}</p></div>
-  <div class="sp-pane" data-p="2" hidden><div class="law"><dl><dt>Asgari boy</dt><dd>${esc(sp.boy)}${sp.boyF?` <span class="flag">${esc(sp.boyF)}</span>`:""}</dd><dt>Günlük limit</dt><dd>${esc(sp.lim)}</dd><dt>Yasak dönem</dt><dd>${esc(sp.yasakT)}</dd></dl></div></div>
+  <div class="sp-pane" data-p="2" hidden><div class="law"><dl><dt>Asgari boy</dt><dd>${esc(sp.boy)}${sp.boyF?` <span class="flag">${esc(sp.boyF)}</span>`:""}</dd><dt>Günlük limit</dt><dd>${esc(sp.lim)}</dd><dt>Yasak dönem</dt><dd>${esc(sp.yasakT)}${sp.yasakF?` <span class="flag">${esc(sp.yasakF)}</span>`:""}</dd></dl></div></div>
   <div class="sp-pane" data-p="3" hidden>${PRO?trfHtml(sp):lockBox(trfList(sp).length+" tarif: malzemeler, adım adım yapılış ve ipuçları Pro'da.")}</div>
   <div class="sp-pane" data-p="5" hidden>${PRO?tekHtml(sp):lockBox("Kıyıdan ve tekneden av teknikleri, takım önerileri ve türe özel ipuçları Pro'da.")}</div>
   <div class="sp-pane" data-p="4" hidden><p>${mine.length?`${mine.length} kayıt, toplam ${mine.reduce((a,e)=>a+(+e.adet||0),0)} balık. En büyüğü ${Math.max(0,...mine.map(e=>+e.boy||0))||"–"} cm.`:"Henüz bu türden kaydın yok."}</p><button class="btn" id="logsp">Bu türü günlüğe ekle</button></div>
@@ -1486,7 +1505,7 @@ function zoomTo(x,y,s){
 let AVSEL=null;
 function renderPins(){
  const z=MZ,R=z===1?4.2:9/z,sw=z===1?1.4:2/z,fs=12/z,AV=window.BR_AVLAK?BR_AVLAK.L:[];
- const av=AV.map(a=>{const[x,y]=proj(a.lon,a.lat),on=a.id===AVSEL,d=(on?1.6:1)*(z===1?3.4:6.5/z);return `<g class="avl" data-av="${a.id}" role="button" tabindex="${z>1?0:-1}" aria-label="Avlak: ${esc(a.ad)}"><title>${esc(a.ad)}</title><path d="M${x} ${y-d}L${x+d} ${y}L${x} ${y+d}L${x-d} ${y}z" fill="${on?"#E8890C":"#F2B33D"}" stroke="#FFFFFF" stroke-width="${z===1?.8:1.4/z}"/>${on&&z>1?`<text x="${x}" y="${y+d+fs*1.1}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="${fs}" font-weight="700" fill="#9A5B00" stroke="#FFFFFF" stroke-width="${3/z}" paint-order="stroke">${esc(a.ad)}</text>`:""}</g>`}).join("");
+ const av=AV.map(a=>{const[x,y]=proj(a.lon,a.lat),on=a.id===AVSEL,d=(on?1.6:1)*(z===1?3.4:6.5/z);return `<g class="avl" data-av="${a.id}" role="button" tabindex="${z>1?0:-1}" aria-label="Avlak: ${esc(a.ad)}. ${esc(avDurum(a))}"><title>${esc(a.ad)} (${esc(avDurum(a))})</title><path d="M${x} ${y-d}L${x+d} ${y}L${x} ${y+d}L${x-d} ${y}z" fill="${on?"#E8890C":"#F2B33D"}" stroke="#FFFFFF" stroke-width="${z===1?.8:1.4/z}"/>${on&&z>1?`<text x="${x}" y="${y+d+fs*1.1}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="${fs}" font-weight="700" fill="#9A5B00" stroke="#FFFFFF" stroke-width="${3/z}" paint-order="stroke">${esc(a.ad)}</text>`:""}</g>`}).join("");
  $("pins").innerHTML=av+REG.map(r=>{const[x,y]=proj(r.lon,r.lat),on=r.id===S.reg,lk=!r.su.includes("deniz");
   return `<g class="pin" data-id="${r.id}" tabindex="0" role="button" aria-label="${esc(r.ad)}" aria-pressed="${on}"><title>${esc(r.ad)}</title>${on?`<circle cx="${x}" cy="${y}" r="${R*2.2}" fill="#0B3D6E" opacity=".18"/>`:""}<circle cx="${x}" cy="${y}" r="${on?R*1.3:R}" fill="${on?"#0B3D6E":lk?"#5B8DBF":"#FFFFFF"}" stroke="${on?"#FFFFFF":"#0B3D6E"}" stroke-width="${sw}"/>${on||z>1?`<text x="${x}" y="${y-R*1.9}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="${on?fs*1.15:fs}" font-weight="${on?700:500}" fill="#0B3D6E" stroke="#FFFFFF" stroke-width="${3/z}" paint-order="stroke">${esc(z>1?(on?r.ilce:r.ilce.replace(/ \(.*\)/,"")):r.ad)}</text>`:""}</g>`}).join("");
 }
@@ -1503,6 +1522,8 @@ $("map").addEventListener("click",e=>{
 $("map").addEventListener("keydown",e=>{const av=e.target.closest(".avl");if(av&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showAvlak(av.dataset.av);return}const g=e.target.closest(".pin");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pickRegion(g.dataset.id);setTimeout(()=>{const n=document.querySelector(`.pin[data-id="${g.dataset.id}"]`);n&&n.focus()},0)}});
 // avlaklar
 const AVTIP=()=>window.BR_AVLAK?BR_AVLAK.TIP:{};
+const avDurum=a=>BR_AVLAK.DURUM[a.durum]||"";
+const avDurumH=a=>avDurum(a)?`<span class="avdur">${esc(avDurum(a))}</span>`:"";
 function avlakSk(a){const r=REG.find(x=>x.id===a.reg)||reg(),dt=selDate(),w=r.id===S.reg?dayWx():null;
  return a.tur.map(id=>SP.find(x=>x.id===id)).filter(Boolean).map(sp=>({sp,sk:spScore(sp,dt,r,w)})).filter(x=>x.sk).sort((x,y)=>y.sk.puan-x.sk.puan)}
 function showAvlak(id){
@@ -1514,12 +1535,12 @@ function showAvlak(id){
 function renderAvlakCard(){
  const c=$("avlakcard");if(!c)return;const a=AVSEL&&window.BR_AVLAK&&BR_AVLAK.L.find(x=>x.id===AVSEL);
  if(!a){c.hidden=true;return}c.hidden=false;const r=REG.find(x=>x.id===a.reg),L=avlakSk(a),top=L[0];
- c.innerHTML=`<div class="avh">${top?skRing(top.sk.puan,48):""}<div><div class="over">${esc(AVTIP()[a.tip]||"")} · ${esc(r?r.ad:"")}</div><h3>${esc(a.ad)}</h3></div><button type="button" class="x" id="avx" aria-label="Kapat">×</button></div>
+ c.innerHTML=`<div class="avh">${top?skRing(top.sk.puan,48):""}<div><div class="over">${esc(AVTIP()[a.tip]||"")} · ${esc(r?r.ad:"")}</div><h3>${esc(a.ad)}</h3>${avDurumH(a)}</div><button type="button" class="x" id="avx" aria-label="Kapat">×</button></div>
  <p class="sub" style="margin:6px 0 10px">${esc(a.not)}</p>
  <div class="avt">${L.map(({sp,sk})=>`<button type="button" data-id="${sp.id}" class="tsk"><span class="tn" style="background:${sk.yasak?"#8E8E93":skCol(sk.puan)}">${sk.yasak?"–":sk.puan}</span>${esc(sp.ad)}</button>`).join("")}</div>
  ${top&&top.sk.pen?`<p class="legend" style="margin:10px 0 0">En iyi saat: ${esc(top.sk.pen.metin)} (${esc(top.sk.pen.ad)}) · ${esc(top.sp.ad)} için.</p>`:""}
  <div class="row avr"><a href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}" target="_blank" rel="noopener">Yol tarifi</a><a href="geo:${a.lat},${a.lon}?q=${encodeURIComponent(a.ad)}">Haritada aç</a></div>
- <p class="legend" style="margin:8px 0 0">Konum yaklaşıktır. Yasak alan ve koruma bölgesi tabelalarına uy.</p>`;
+ <p class="legend" style="margin:8px 0 0">Haritadaki işaret ve yol tarifi gerçek yerden birkaç kilometre sapabilir; gitmeden önce yeri kendin kontrol et. Yasak alan ve koruma bölgesi tabelalarına uy.</p>`;
  $("avx").onclick=()=>{AVSEL=null;renderAvlakCard();renderPins()};
  c.querySelector(".avt").onclick=e=>{const b=e.target.closest("[data-id]");if(b)openSp(b.dataset.id)};
 }
@@ -1528,7 +1549,7 @@ function renderAvlakList(){
  const L=BR_AVLAK.L.filter(a=>a.reg===r.id).map(a=>({a,top:avlakSk(a)[0]}));
  const near=L.length?L:BR_AVLAK.L.map(a=>({a,d:Math.hypot(a.lat-r.lat,(a.lon-r.lon)*.8)})).sort((x,y)=>x.d-y.d).slice(0,3).map(({a})=>({a,top:avlakSk(a)[0]}));
  $("avlakh").textContent=L.length?"Bu bölgedeki avlaklar":"En yakın avlaklar";
- el.innerHTML=near.map(({a,top})=>`<button type="button" data-av="${a.id}" class="avli">${top?skRing(top.sk.yasak?0:top.sk.puan,36):""}<span><b>${esc(a.ad)}</b><small>${esc(AVTIP()[a.tip]||"")}${top?" · en iyi: "+esc(top.sp.ad):""}</small></span><span class="chev">›</span></button>`).join("");
+ el.innerHTML=near.map(({a,top})=>`<button type="button" data-av="${a.id}" class="avli">${top?skRing(top.sk.yasak?0:top.sk.puan,36):""}<span><b>${esc(a.ad)}</b><small>${esc(AVTIP()[a.tip]||"")}${top?" · en iyi: "+esc(top.sp.ad):""}</small>${avDurumH(a)}</span><span class="chev">›</span></button>`).join("");
  renderAvlakCard();
 }
 // av planlayıcı: yakındaki ilçeler × 3 gün × türler
@@ -1565,7 +1586,7 @@ function renderPlan(){
  const card=(c,i)=>{const av=window.BR_AVLAK?BR_AVLAK.L.find(a=>a.reg===c.x.id&&a.tur.includes(c.sp.id))||BR_AVLAK.L.find(a=>a.reg===c.x.id):null;
   return `<article class="plc${i===0?" top":""}"><div class="plh">${skRing(c.sk.puan,52)}<div><div class="over">${i===0?"En iyi öneri":(i+1)+". öneri"}</div><h3>${esc(c.sp.ad)} · ${esc(c.x.ad)}</h3><span>${gun(c)}${c.sk.pen?" "+esc(c.sk.pen.metin)+" ("+esc(c.sk.pen.ad)+")":""}${c.x.id!==S.reg?" · "+Math.round(kmOf(reg().lat,reg().lon,c.x.lat,c.x.lon))+" km":""}</span></div></div>
   ${skHtml(c.sk,false)}
-  <div class="row avr">${av?`<button type="button" data-av="${av.id}">Avlak: ${esc(av.ad)}</button>`:""}<button type="button" data-sp="${c.sp.id}">Tür ve teknik</button></div></article>`};
+  <div class="row avr">${av?`<button type="button" data-av="${av.id}">Avlak: ${esc(av.ad)}</button>`:""}<button type="button" data-sp="${c.sp.id}">Tür ve teknik</button></div>${av?avDurumH(av):""}</article>`};
  out.innerHTML=card(pick[0],0)+(PRO?pick.slice(1).map((c,i)=>card(c,i+1)).join(""):lockBox("Diğer 4 öneri, çevre ilçelerin karşılaştırması ve 3 günlük plan Pro'da."))+
   `<p class="legend">${NEAR.err?"Çevre ilçelerin havası alınamadı; yalnızca seçili bölge hesaplandı. ":""}${NEAR.R.length} ilçe, 3 gün ve ${SP.length} tür karşılaştırıldı. Skor; sezon, rüzgar, yağış, dalga, basınç değişimi, su sıcaklığı ve aydan hesaplanır.</p>`;
 }
@@ -1811,23 +1832,30 @@ $("form").addEventListener("submit",async e=>{
  const en={tarih:dt,reg:$("f-reg").value,yer:$("f-yer").value.trim(),tur:$("f-tur").value,yon:$("f-yon").value,adet:+$("f-adet").value||0,boy:+$("f-boy").value||0,kg:+$("f-kg").value||0,yem:$("f-yem").value.trim(),not:$("f-not").value.trim(),birak:$("f-birak").checked,ay:isNaN(d)?"":moon(d).nm,foto:EDIT?EDIT.foto||"":"",created:EDIT?EDIT.created||Date.now():Date.now()};
  const r=REG.find(x=>x.id===en.reg),w=WX&&r&&WX.key===r.key?WX.days[dt]:null;
  en.hava=EDIT&&EDIT.hava?EDIT.hava:(w?`${Math.round(w.hi)}°, rüzgar ${w.dir} ${Math.round(w.wind)} km/sa`:"");
+ let yeniFoto=null;
  try{
   const f=$("f-foto").files[0]||PEND;
-  if(f&&ASSETS){$("ferr").textContent="Fotoğraf yükleniyor…";const bl=await shrink(f);const up=await ASSETS.upload(bl);en.foto=up.id;PH[up.id]=URL.createObjectURL(bl);$("ferr").textContent=""}
+  if(f&&ASSETS){$("ferr").textContent="Fotoğraf yükleniyor…";const bl=await shrink(f);const up=await ASSETS.upload(bl);en.foto=yeniFoto=up.id;PH[up.id]=URL.createObjectURL(bl);$("ferr").textContent=""}
   await putEntry(EDIT?EDIT.id:null,en);PEND=null;
   $("fdlg").close();refreshAll();
- }catch(err){$("ferr").textContent=err&&err.code==="unsupported_type"?String(err.message||"Bu dosya türü yüklenemiyor."):err&&err.code==="quota_exceeded"?"Depolama dolu; eski kayıtları silmen gerekiyor.":"Kaydedilemedi, tekrar dene.";$("fsave").disabled=false}
+ }catch(err){if(yeniFoto){PHOTOS.del(yeniFoto).catch(()=>{});URL.revokeObjectURL(PH[yeniFoto]);delete PH[yeniFoto]}
+  $("ferr").textContent=err&&err.code==="unsupported_type"?String(err.message||"Bu dosya türü yüklenemiyor."):err&&(err.code==="quota_exceeded"||err.name==="QuotaExceededError")?"Kayıt YAPILMADI: yer kalmadı. Yazdıkların burada duruyor; telefonda yer aç ya da günlüğünü yedekleyip eski kayıtları sil, sonra tekrar Kaydet'e bas.":"Kaydedilemedi, tekrar dene.";$("fsave").disabled=false}
 });
 async function putEntry(id,en){
  if(MODE==="db"){const c=DB.collection("data/users/"+UID);if(id)await c.doc(id).set(en);else await c.add(en);return}
  if(!id)id="l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- const i=LOG.findIndex(x=>x.id===id),row=Object.assign({},en,{id});
- if(i<0)LOG.push(row);else LOG[i]=row;lss("brh-log",LOG.map(x=>Object.assign({},x)));renderLog();
+ const L=LOG.slice(),i=L.findIndex(x=>x.id===id),row=Object.assign({},en,{id});
+ if(i<0)L.push(row);else L[i]=row;
+ // Önce kaydet, sonra göster: yazılamayan kayıt listede görünmemeli
+ if(!lss("brh-log",L))throw Object.assign(new Error("quota"),{code:"quota_exceeded"});
+ LOG=L;renderLog();
 }
 async function removeEntry(id){
  if(MODE==="db"){await DB.collection("data/users/"+UID).doc(id).delete();return}
- const old=LOG.find(x=>x.id===id);if(old&&old.foto){PHOTOS.del(old.foto).catch(()=>{});delete PH[old.foto]}
- LOG=LOG.filter(x=>x.id!==id);lss("brh-log",LOG);renderLog();
+ const old=LOG.find(x=>x.id===id),L=LOG.filter(x=>x.id!==id);
+ if(!lss("brh-log",L))throw new Error("quota");
+ LOG=L;if(old&&old.foto){PHOTOS.del(old.foto).catch(()=>{});delete PH[old.foto]}
+ renderLog();
 }
 function localLog(msg){MODE="local";LOG=lsg("brh-log",[]);$("lognote").textContent=msg;renderLog()}
 async function initLog(){
@@ -1839,6 +1867,63 @@ async function initLog(){
  }catch(e){ASSETS=null;$("lognote").textContent="Fotoğraf deposu açılamadı; kayıtlar fotoğrafsız tutuluyor."}
  renderLog();
 }
+// ---- Yedek ----
+const mb=b=>b<1048576?Math.max(1,Math.round(b/1024))+" KB":(b/1048576).toFixed(1).replace(".",",")+" MB";
+function renderYedekSon(){
+ const y=lsg("brh-yedek",null);let t="Henüz yedek alınmadı.";
+ if(y&&y.at){const d=new Date(y.at),yeni=LOG.filter(e=>(e.created||0)>y.at).length;t="Son yedek: "+d.getDate()+" "+MN[d.getMonth()]+" "+d.getFullYear()+(yeni?`. O günden sonra ${yeni} yeni kayıt var.`:".")}
+ $("yson").textContent=t;
+}
+let YIS=false;
+async function yedekIs(ad,fn){
+ if(YIS)return;YIS=true;const B=["ykaydet","ygonder","ygeri"].map($);B.forEach(b=>b.disabled=true);$("ynot").textContent=ad;
+ try{$("ynot").textContent=await fn()}
+ catch(e){$("ynot").textContent=e&&e.code==="yedek_degil"?"Bu dosya bir Balıkçının Rehberi yedeği değil.":e&&e.code==="yeni_surum"?"Bu yedek uygulamanın daha yeni bir sürümüyle alınmış. Önce uygulamayı güncelle.":e&&e.metin||"İşlem tamamlanamadı, tekrar dene."}
+ finally{YIS=false;B.forEach(b=>b.disabled=false);renderYedekSon();$("ynot").scrollIntoView({block:"center",behavior:"smooth"})}
+}
+const yOzet=r=>`${r.kayit} kayıt, ${r.foto} fotoğraf (${mb(r.bayt)}).${r.eksik?` DİKKAT: ${r.eksik} fotoğraf okunamadı ve yedekte yok.`:""}`;
+const yBos=()=>{if(!LOG.length)throw{metin:"Günlükte yedeklenecek kayıt yok."}};
+$("ykaydet").onclick=()=>yedekIs("Yedek hazırlanıyor…",async()=>{
+ yBos();const at=Date.now();let r;
+ try{r=await BRYedek.telefonaYedekle(LOG,PHOTOS.get)}
+ catch(e){throw{metin:BRYedek.gonderebilir()?"Telefona kaydedilemedi, yedek ALINMADI. “Drive'a ya da başka yere gönder” düğmesini dene.":"Yedek alınamadı, tekrar dene."}}
+ lss("brh-yedek",{at});
+ return "Yedek alındı: "+yOzet(r)+(r.nerede==="belgeler"?" Yeri: Belgeler (Documents) › "+r.path.replace("/"," › "):" Dosya: "+r.path);
+});
+$("ygonder").onclick=()=>yedekIs("Yedek hazırlanıyor…",async()=>{
+ yBos();const at=Date.now(),r=await BRYedek.yedekGonder(LOG,PHOTOS.get);
+ if(r.nerede==="vazgecildi")return "Gönderme tamamlanmadı.";
+ lss("brh-yedek",{at});
+ return "Yedek gönderildi: "+yOzet(r)+" Seçtiğin yerde dosyanın göründüğünü kontrol et.";
+});
+$("ygeri").onclick=()=>{$("ydosya").value="";$("ydosya").click()};
+$("ydosya").onchange=e=>{const f=e.target.files[0];if(f)yedekIs("Yedek okunuyor…",()=>geriYukle(f))};
+// Yalnızca ekler: telefondaki hiçbir kaydı ya da fotoğrafı değiştirmez, silmez.
+async function geriYukle(f){
+ const{kayitlar,tam}=await BRYedek.yedekOku(f);
+ const var_=new Map(LOG.map(x=>[x.id,x])),yeni=kayitlar.filter(x=>!var_.has(x.id));
+ const ids=new Set(yeni.map(x=>x.foto).concat(kayitlar.filter(x=>var_.has(x.id)&&var_.get(x.id).foto===x.foto).map(x=>x.foto)).filter(okId));
+ const gelen=[];
+ try{
+  if(ids.size){
+   (await PHOTOS.keys()).forEach(k=>ids.delete(k));
+   if(ids.size)await BRYedek.fotolariOku(f,ids,async(id,b)=>{await PHOTOS.put(id,b);gelen.push([id,b])});
+  }
+  // Fotoğraflar yazılırken eklenen kayıtlar kaybolmasın diye günlük burada yeniden okunur
+  const L=LOG.concat(yeni.filter(x=>!LOG.some(y=>y.id===x.id)));
+  if(yeni.length&&!lss("brh-log",L))throw new Error("yer");
+  LOG=L;
+ }catch(err){
+  await Promise.all(gelen.map(([id])=>PHOTOS.del(id).catch(()=>{})));
+  throw{metin:"Geri yüklenemedi: telefonda yeterli yer olmayabilir. Günlüğün olduğu gibi duruyor."};
+ }
+ for(const[id,b]of gelen)PH[id]=URL.createObjectURL(b);
+ const eksik=yeni.filter(x=>x.foto&&!PH[x.foto]).length;
+ renderLog();
+ return (yeni.length||gelen.length?`Geri yüklendi: ${yeni.length} kayıt, ${gelen.length} fotoğraf.`:"Yedekteki bütün kayıtlar zaten telefonda.")+(kayitlar.length>yeni.length&&yeni.length?` ${kayitlar.length-yeni.length} kayıt zaten vardı.`:"")+(eksik?` ${eksik} kaydın fotoğrafı yedekte bulunamadı.`:"")+(tam?"":" DİKKAT: yedek dosyası yarım kalmış ya da bozuk; yalnızca okunabilenler yüklendi.");
+}
+$("ygonder").hidden=!BRYedek.gonderebilir();
+if(!BRYedek.gonderebilir())$("ykaydet").textContent="Yedek dosyasını indir";
 // fotoğraftan tür tanıma
 let SAMPLE=null,IDF=null,IDC=null;
 function setIdFile(f,auto){if(!f)return;IDF=f;const im=$("idprev");im.src=URL.createObjectURL(f);im.hidden=false;SAMPLE=canId()?1:null;$("idgo").disabled=false;
@@ -2037,7 +2122,7 @@ renderFc=function(){
 };
 const _renderLog=renderLog;
 renderLog=function(){
- _renderLog();
+ _renderLog();renderYedekSon();
  if(!PRO){$("gal").innerHTML=lockBox("Fotoğraflı av kayıtların ve galerin Pro'da.");$("spots").innerHTML=LOG.length>=3?lockBox("Günlüğünden en verimli noktalarını, yemlerini ve saatlerini çıkarma Pro'da."):"";
   if(LOG.length>=FREE_LOG-3)$("lognote").textContent=`Ücretsiz sürümde ${FREE_LOG} kayda kadar. Şu an ${LOG.length} kayıt var.`;return}
  renderSpots();

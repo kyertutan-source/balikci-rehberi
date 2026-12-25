@@ -25,7 +25,7 @@ AV PLANLAYICI
 
 AVLAK HARİTASI
 • Kıyı ilçeleri, göller, barajlar ve akarsular ayrı ayrı
-• Türkiye genelinde 88 avlak: mendirek, iskele, burun, nehir ağzı, göl ve baraj
+• Türkiye genelinde 88 avlak: mendirek, iskele, burun, nehir ağzı, göl ve baraj (konumlar yaklaşıktır)
 • Her avlakta bugünün tür skorları ve yol tarifi
 • Yakınımda: yemci, av bayisi, hastane ve eczaneyi Google Haritalar'da bul, tek dokunuşla 112
 
@@ -41,7 +41,7 @@ FOTOĞRAFTAN TÜR TANIMA
 
 AV GÜNLÜĞÜ
 • Avlarını yer, yem ve havayla kaydet, fotoğraf ekle, paylaş
-• Kayıtların yalnızca telefonunda saklanır
+• Kayıtların yalnızca telefonunda saklanır; istediğinde fotoğraflarıyla yedeğini al, geri yükle
 
 REHBER
 • Adım adım çizimli düğümler, ekipman listesi, havaya göre kıyafet önerisi, güvenlik ve ilk yardım
