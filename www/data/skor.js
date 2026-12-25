@@ -132,8 +132,9 @@
     return { sc: Math.max(3, Math.min(100, Math.round(sc))), etk: E, b };
   }
 
-  // En iyi saat penceresi. H: o günün saatleri [{h(0-23), wind, gust, rain}], dogus/batis saat (ondalık)
-  function pencere(sp, H, dogus, batis) {
+  // En iyi saat penceresi. H: o günün saatleri [{h(0-23), wind, gust, rain}], dogus/batis saat (ondalık).
+  // simdi verilirse (ondalık saat) bitmiş ya da bitmesine yarım saatten az kalmış pencereler atlanır; hiç kalmadıysa null döner.
+  function pencere(sp, H, dogus, batis, simdi) {
     const ad = [
       { ad: "gün doğumu", a: dogus - 1, b: dogus + 2 },
       { ad: "gün batımı", a: batis - 2, b: batis + 1 },
@@ -141,6 +142,7 @@
     if (GECE.has(sp.id)) ad.push({ ad: "gece", a: batis + 1, b: batis + 4 });
     let best = null;
     for (const p of ad) {
+      if (simdi != null && p.b - 0.5 <= simdi) continue;
       const hs = (H || []).filter((h) => h.h >= Math.floor(p.a) && h.h <= Math.ceil(p.b));
       const kotu = hs.length ? hs.reduce((s, h) => s + h.wind + h.gust * 0.3 + h.rain * 0.2, 0) / hs.length : 0;
       const tercih = GECE.has(sp.id) && p.ad === "gece" ? -6 : 0;

@@ -1,8 +1,9 @@
 // Yedek dosyasının biçimi: her satırı ayrı bir JSON olan tek dosya.
 //   {"t":"balikci-yedek","v":1,...}  başlık
 //   {"t":"av","v":{...}}             günlük kaydı (her kayıt bir satır)
+//   {"t":"avlak","v":{...}}          kullanıcının kendi avlağı (eski sürümler bu satırı atlar)
 //   {"t":"foto","id","tip","veri"}   fotoğraf (base64)
-//   {"t":"son","kayit":n,"foto":m}   bitiş; yoksa dosya yarım kalmıştır
+//   {"t":"son","kayit":n,"foto":m,"avlak":k}   bitiş; yoksa dosya yarım kalmıştır
 // Dosya yalnızca ASCII karakter içerir: uzunluğu bayt sayısına eşittir ve herhangi bir yerinden bölünebilir.
 export const SURUM = 1;
 const PARCA = 512 * 1024;
@@ -21,16 +22,16 @@ function b64Coz(s) {
   return a;
 }
 
-// kayitlar: günlük; fotoAl(id) → Blob | undefined; yaz(metin): parçayı dosyaya ekler.
+// kayitlar: günlük; avlaklar: kendi avlakları; fotoAl(id) → Blob | undefined; yaz(metin): parçayı dosyaya ekler.
 // Okunamayan fotoğraf yedeği durdurmaz, "eksik" olarak sayılır.
-export async function yedekYaz(kayitlar, fotoAl, yaz) {
+export async function yedekYaz(kayitlar, avlaklar, fotoAl, yaz) {
   let bayt = 0;
   const ekle = async (s) => {
     for (let i = 0; i < s.length; i += PARCA) await yaz(s.slice(i, i + PARCA));
     bayt += s.length;
   };
   const idler = [...new Set(kayitlar.map((e) => e.foto).filter(okId))];
-  await ekle(satir({ t: "balikci-yedek", v: SURUM, tarih: new Date().toISOString() }) + kayitlar.map((e) => satir({ t: "av", v: e })).join(""));
+  await ekle(satir({ t: "balikci-yedek", v: SURUM, tarih: new Date().toISOString() }) + kayitlar.map((e) => satir({ t: "av", v: e })).join("") + avlaklar.map((a) => satir({ t: "avlak", v: a })).join(""));
   let foto = 0, eksik = 0;
   for (const id of idler) {
     let s = null;
@@ -40,8 +41,8 @@ export async function yedekYaz(kayitlar, fotoAl, yaz) {
     } catch (e) { s = null; }
     if (s) { await ekle(s); foto++; } else eksik++;
   }
-  await ekle(satir({ t: "son", kayit: kayitlar.length, foto }));
-  return { kayit: kayitlar.length, foto, eksik, bayt };
+  await ekle(satir({ t: "son", kayit: kayitlar.length, foto, avlak: avlaklar.length }));
+  return { kayit: kayitlar.length, avlak: avlaklar.length, foto, eksik, bayt };
 }
 
 async function* satirlar(dosya) {
@@ -66,10 +67,22 @@ function kayitTemizle(v) {
   return e;
 }
 
+// Kullanıcının kendi avlağı. Yeri ya da adı geçersizse null döner. Uygulama açılışta da bununla okur.
+export function avlakTemizle(v) {
+  if (!v || typeof v !== "object" || !okId(v.id) || typeof v.ad !== "string" || !v.ad.trim()) return null;
+  if (typeof v.lat !== "number" || typeof v.lon !== "number" || !(Math.abs(v.lat) <= 85) || !(Math.abs(v.lon) <= 180)) return null;
+  return {
+    id: v.id, ad: v.ad.trim().slice(0, 60), lat: v.lat, lon: v.lon,
+    su: ["deniz", "gol", "akarsu"].includes(v.su) ? v.su : "deniz", yon: v.yon === "tekne" ? "tekne" : "kiyi",
+    hedef: okId(v.hedef) ? v.hedef : "", not: typeof v.not === "string" ? v.not.slice(0, 600) : "",
+    created: Number.isFinite(+v.created) ? +v.created : 0,
+  };
+}
+
 // Dosyadaki kayıtları okur. Yarım kalmış dosyada okunabilenleri verir, tam: false döner.
 export async function yedekOku(dosya) {
   let ilk = true, tam = false, bozuk = 0, foto = 0;
-  const kayitlar = new Map();
+  const kayitlar = new Map(), avlaklar = new Map();
   for await (const s of satirlar(dosya)) {
     const o = coz(s);
     if (ilk) {
@@ -81,11 +94,12 @@ export async function yedekOku(dosya) {
     if (!s.trim()) continue;
     if (!o) bozuk++;
     else if (o.t === "av") { const e = kayitTemizle(o.v); if (e) kayitlar.set(e.id, e); else bozuk++; }
+    else if (o.t === "avlak") { const a = avlakTemizle(o.v); if (a) avlaklar.set(a.id, a); else bozuk++; }
     else if (o.t === "foto") foto++;
-    else if (o.t === "son") tam = !bozuk && o.kayit === kayitlar.size && o.foto === foto;
+    else if (o.t === "son") tam = !bozuk && o.kayit === kayitlar.size && o.foto === foto && (o.avlak || 0) === avlaklar.size;
   }
   if (ilk) throw Object.assign(new Error("yedek değil"), { code: "yedek_degil" });
-  return { kayitlar: [...kayitlar.values()], tam };
+  return { kayitlar: [...kayitlar.values()], avlaklar: [...avlaklar.values()], tam };
 }
 
 // İstenen kimliklerdeki fotoğrafları sırayla koy(id, Blob) ile verir.

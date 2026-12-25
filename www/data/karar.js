@@ -101,15 +101,15 @@
     if (o.alan && o.alan.ic) return { ...sonuc("yasak", [`${o.alan.ic.ad} avcılığa kapalı alanın içinde.`]), baslik: "Burada avlanma: yasak alan" };
     if (o.yasal === "yasak") return { ...sonuc("yasak", ["Bu avlak avcılığa kapalı."]), baslik: "Burada avlanma: yasak alan" };
     const h = o.hava, neden = h.neden.slice();
-    if (h.k === "yok") return { ...sonuc("yok", neden), baslik: "Değerlendirilemiyor" };
+    if (h.k === "yok") return { ...sonuc("yok", neden), baslik: "karar veremiyoruz" };
     let k = h.k;
     const kontrol = !!(o.kosul || o.yasal === "kosullu" || (o.alan && o.alan.yakin));
     if (o.alan && o.alan.yakin) neden.push(`${o.alan.yakin.ad} yasak alanı 500 metreden yakın.`);
     if (o.kosul) neden.push(o.kosul);
     if (o.yasal === "kosullu") neden.push("Bu avlakta avcılık koşullu.");
     if (kontrol) k = enAz(k, "orta");
-    if (o.tur && !o.tur.length) { k = enAz(k, "orta"); neden.push("Hava dışında bir engel yok, ama sezonunda ve puanı yeterli tür bulunamadı."); }
-    if (o.gecti) { k = enAz(k, "orta"); neden.push("Günün en iyi saatleri geçti."); }
+    if (o.tur && !o.tur.length && k !== "zayif") { k = "orta"; neden.push("Sezonunda olup koşulları yeterli bir tür bulunamadı."); }
+    if (o.gecti && k !== "zayif") { k = enAz(k, "orta"); neden.push("Günün en iyi saatleri geçti."); }
     const baslik = k === "zayif" ? "gitme" : kontrol ? "önce yasağı kontrol et" : o.tur ? (k === "uygun" ? "gidilir" : "dikkatli gidilir") : k === "uygun" ? "hava uygun" : "hava orta, dikkatli git";
     return { ...sonuc(k, neden), baslik };
   }
