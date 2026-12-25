@@ -5,7 +5,7 @@ import vm from "node:vm";
 
 const window = {};
 for (const f of ["bolgeler", "kapali", "skor", "karar"]) vm.runInNewContext(await readFile(new URL(`../www/data/${f}.js`, import.meta.url), "utf8"), { window });
-const { hava, avlak, alan, kosul, tam } = window.BR_KARAR;
+const { hava, avlak, alan, kosul, yasal, tam } = window.BR_KARAR;
 const w = (o) => ({ wind: 8, gust: 14, rain: 5, mm: 0, code: 1, hi: 20, lo: 12, wave: 0.4, alerts: [], ...o });
 const H = (o, ek) => hava({ w: w(o), puan: 95, at: 0, simdi: 0, deniz: true, yon: "kiyi", ...ek });
 const iyi = { konumlu: true, alan: { ic: null, yakin: null }, yasal: "", kosul: "", tur: [{ puan: 80 }], gecti: false };
@@ -63,6 +63,14 @@ test("sınırı bilinmeyen yer yasağı kesin 'gidilir' dedirtmez", () => {
   assert.ok(kosul({ yakin: [], su: "gol", yon: "kiyi", ay: 3, gun: 1 }));
   const src = window.BR_REG.map((r) => r.id);
   for (const id of ["mug_akyaka", "ant_kas", "ant_demre", "fet", "mug_gocek", "mug_datca", "mug_marmaris", "edi_enez", "cnk_gelibolu", "ist", "cnk"]) assert.ok(src.includes(id), id);
+});
+
+test("dönemi yazılı yasal koşul yalnız o tarihlerde geçerli", () => {
+  const y = { d: "Koşullu: 1 Nisan–15 Kasım", donem: [["04-01", "11-15"]] };
+  assert.deepEqual([yasal(y, 3, 31), yasal(y, 4, 1), yasal(y, 11, 15), yasal(y, 12, 25)], ["", "kosullu", "kosullu", ""]);
+  const kis = { d: "Yasak", donem: [["12-01", "02-28"]] };
+  assert.deepEqual([yasal(kis, 1, 10), yasal(kis, 6, 1)], ["yasak", ""]);
+  assert.deepEqual([yasal({ d: "Koşullu" }, 1, 1), yasal({ d: "Kayıtlı yasak yok" }, 1, 1), yasal(undefined, 1, 1)], ["kosullu", "", ""]);
 });
 
 test("tür bilinmiyorsa yalnız hava için konuşur; uygun tür ya da saat yoksa düşer", () => {

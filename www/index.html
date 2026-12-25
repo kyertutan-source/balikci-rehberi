@@ -1755,7 +1755,7 @@ const ONERME=new Set(["balon","aslan"]);
 function avKarar(a,i){
  if(!avKonumlu(a))return{K:BR_KARAR.avlak({konumlu:false}),tur:null,yasakta:[]};
  const dt=gunDt(i),gun=ymd(dt),su=avSu(a),yon=avYon(a),deniz=su==="deniz",b=havaBolge(a),c=b?kWx(b.r):null;
- const alan=BR_KARAR.alan(a.lat,a.lon,window.BR_KAPALI),yd=trk(a.yasal&&a.yasal.d),yasal=yd.startsWith("yasak")?"yasak":yd.startsWith("koşullu")?"kosullu":"";
+ const alan=BR_KARAR.alan(a.lat,a.lon,window.BR_KAPALI),yasal=BR_KARAR.yasal(a.yasal,dt.getMonth()+1,dt.getDate());
  const w=c&&c.days&&BR_KARAR.tam(c.f,gun)?c.days[gun]||null:null;
  const h=BR_KARAR.hava({w,puan:w?BR_KARAR.puan(w,moon(dt).ill,deniz):0,at:c&&c.at,deniz,yon});
  if(!b)h.neden=["Yakında hava tahmini aldığımız bir ilçe ya da göl yok."];

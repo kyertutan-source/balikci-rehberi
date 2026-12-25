@@ -94,6 +94,16 @@
     return "";
   }
 
+  // Avlak kaydındaki yasal alan: "Yasak…" → "yasak", "Koşullu…" → "kosullu".
+  // donem ([["04-01","11-15"]]) varsa yalnız o tarihlerde geçerlidir; yoksa hep geçerli sayılır.
+  function yasal(y, ay, gun) {
+    const d = String((y && y.d) || "").trim().toLocaleLowerCase("tr"), t = ay * 100 + gun;
+    const k = d.startsWith("yasak") ? "yasak" : d.startsWith("koşullu") ? "kosullu" : "";
+    const say = (s) => +s.replace("-", "");
+    const icte = ([a, b]) => (say(a) <= say(b) ? t >= say(a) && t <= say(b) : t >= say(a) || t <= say(b));
+    return y && y.donem && y.donem.length && !y.donem.some(icte) ? "" : k;
+  }
+
   // Bir avlak ve bir gün için son karar.
   // o: { konumlu, alan (alan() sonucu), yasal: ""|"yasak"|"kosullu", kosul, hava (hava() sonucu), tur: null (bilinmiyor) | [{puan}], gecti }
   function avlak(o) {
@@ -114,5 +124,5 @@
     return { ...sonuc(k, neden), baslik };
   }
 
-  window.BR_KARAR = { hava, avlak, alan, kosul, puan, tam, SOZ, UYGUN, ORTA, ESKI_SAAT };
+  window.BR_KARAR = { hava, avlak, alan, kosul, yasal, puan, tam, SOZ, UYGUN, ORTA, ESKI_SAAT };
 })();
