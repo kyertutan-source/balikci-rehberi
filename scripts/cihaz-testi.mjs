@@ -151,7 +151,7 @@ console.log("Günlük ve fotoğraf güncellemeden sonra aynı.");
 // Uçak modu komutu döndükten sonra ağ bir süre daha açık kalabiliyor; harita ancak internet gerçekten kesilince denenir
 await dene("internetin kesilmesi", 40, () => u.js(`fetch("https://api.open-meteo.com/v1/forecast?latitude=36&longitude=30",{cache:"no-store"}).then(()=>false,()=>true)`));
 
-await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();window.__t=performance.now();location.hash="#harita";return 1})()`);
+await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();window.__t=performance.now();window.__h=[];addEventListener("error",e=>window.__h.push(e.message+" "+(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>window.__h.push("söz: "+(e.reason&&e.reason.stack||e.reason)));location.hash="#harita";return 1})()`);
 const hazir = `(()=>{const g=i=>document.getElementById(i);if(!g("mapbox").hidden&&/açılamadı/.test(g("maphint").textContent))return "çizim";return !g("mlbox").hidden&&g("mln").hidden&&g("mlmap").querySelector("canvas")?"harita "+Math.round(performance.now()-window.__t):""})()`;
 // Yavaş emülatörde hata ayıklama bağlantısı bu sırada da kopabiliyor. Uygulama çökmediyse yeniden bağlanılır:
 // süreç aynı, günlükte çökme yok ve sayfa baştan yüklenmemiş (__t duruyor) olmalı.
@@ -186,6 +186,10 @@ sh("input", "keyevent", "4"); await bekle(1000);
 assert.equal(await u.js(`document.getElementById("mlbox").classList.contains("tam")`), false, "geri tuşu tam ekranı kapatmalı");
 await u.js(`document.querySelector("[data-g=harita]").click()`);
 await u.js(`(()=>{const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change"));return 1})()`);
+// Bölge değişince o bölgenin avlakları hemen listelenmeli; listelenmediyse sayfanın durumu ve hataları yazılır
+const liste = JSON.parse(await u.js(`JSON.stringify({kemer:!!document.querySelector('.avli[data-av="kemer"]'),bolge:document.getElementById("reg").value,baslik:document.getElementById("avlakh").textContent,avlak:[...document.querySelectorAll("#avlakl [data-av]")].map(x=>x.dataset.av),ayniSayfa:typeof window.__t==="number",kayitliBolge:(JSON.parse(localStorage.getItem("brh")||"{}")).reg,hata:window.__h||null})`));
+if (!liste.kemer) console.log("Avlak listesi:", JSON.stringify(liste));
+assert.ok(liste.kemer, "bölge değişince avlak listesi yenilenmedi");
 await u.js(`document.querySelector('.avli[data-av="kemer"]').click()`); await bekle(5000); resim("3-kart");
 const kart = await u.js(`document.getElementById("avsheet").open&&document.getElementById("avsheet").textContent`);
 for (const t of ["Kemer marina mendireği", "Yaklaşık konum, doğrulanmadı", "Bilinmiyor", "Kontrol edilemedi"]) assert.ok(kart.includes(t), t);
