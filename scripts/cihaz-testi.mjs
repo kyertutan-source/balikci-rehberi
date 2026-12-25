@@ -126,6 +126,8 @@ const KAYIT = [{ id: "ltest", tarih: "2026-12-20", reg: "ant_kemer", yer: "Şile
 const GUNLUK = `(async()=>{const b=await PHOTOS.get("ptest");return JSON.stringify([JSON.parse(localStorage.getItem("brh-log")),b?[...new Uint8Array(await b.arrayBuffer())]:null])})()`;
 
 // Uygulamanın kullandığı bellek: WebView ayrı bir işlemde çizer, ikisi de yazılır
+// Uygulamanın bağlı olduğu başka uygulama sağlayıcıları: sağlayıcı ölürse Android uygulamayı da kapatır
+const baglar = () => console.log("Bağlı sağlayıcılar:", sh(`dumpsys activity processes ${PAKET} | grep -A6 -i "conProviders\\|ConnectionRecord\\|ContentProviderConnection" | grep -E "ContentProvider|FontsProvider" | head -8; true`) || "yok");
 const bellek = (ad) => console.log(`Bellek (${ad}):`, sh(`dumpsys meminfo | grep -E "K: .*(${PAKET}|webview:sandboxed)" | head -4; grep MemAvailable /proc/meminfo; true`).replace(/\s*\n\s*/g, " | "));
 
 // Yavaş emülatörde sistem uygulamalarının "yanıt vermiyor" penceresi ekranı kaplayıp ölçümü bozabilir
@@ -237,16 +239,18 @@ console.log("Rüzgâr gerçek tahminle:", ruzgar, "| çizim", iz1, iz2);
 assert.ok(parseInt(iz1) > 100 && iz1 !== iz2, "rüzgâr çizgileri hareket etmiyor");
 console.log("Dalga servisi:", await u.js(`(async()=>{const r=BR_REG.find(x=>x.id==="ant");try{const y=await fetch(BR_HAVA.adresler(r).deniz),t=await y.text();return y.status+" "+t.slice(0,300)+" … "+t.slice(-250)}catch(e){return String(e)}})()`));
 
-bellek("harita");
+bellek("harita"); baglar();
 // Deniz ekranı, gerçek tahmin servisiyle. Test telefonunda animasyonlar kapalıdır; hareketi görmek için açılır.
 sh("settings", "put", "global", "animator_duration_scale", "1"); sh("settings", "put", "global", "transition_animation_scale", "1"); sh("settings", "put", "global", "window_animation_scale", "1");
-await u.js(`(()=>{const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change",{bubbles:true}));location.hash="#deniz";scrollTo(0,0);return 1})()`);
+u.kapat(); u = await ac(); // WebView hareket ayarını yalnız açılışta okur
+await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change",{bubbles:true}));location.hash="#deniz";scrollTo(0,0);return 1})()`);
 const deniz = await dene("deniz tahmini", 90, () => u.js(`(()=>{const t=document.getElementById("dzsoz").textContent;return /^(Dalga|Deniz)/.test(t)&&t})()`));
 await bekle(6000); resim("9-deniz"); await u.kayda("9-deniz");
 console.log("Deniz:", deniz, "|", await u.js(`[...document.querySelectorAll("#dzkosl .olcu:not(.pus)")].map(x=>x.innerText.replace(/\\n/g," ")).join(", ")`));
 assert.equal(await u.js(`document.querySelectorAll("#dzkosl .yok").length`), 0, "servisin göndermediği deniz alanı var");
 const sahne = await u.js(`(async()=>{let n=0;const t=performance.now();await new Promise(ok=>{const f=()=>{n++;performance.now()-t<4000?requestAnimationFrame(f):ok()};requestAnimationFrame(f)});const c=document.querySelectorAll("#dzsahne canvas");return JSON.stringify({kare:Math.round(n/4),azalt:matchMedia("(prefers-reduced-motion: reduce)").matches,tuval:c.length,boyut:c[0].width+"x"+c[0].height,webgl:!!c[0].getContext("webgl")&&!c[0].getContext("webgl").isContextLost()})})()`);
 console.log("Sahne:", sahne, "| hız", JSON.stringify(await u.js("BR_DENIZE.hiz()"))); bellek("deniz");
+assert.equal(JSON.parse(sahne).azalt, false, "test telefonunda hareket kapalı kaldı");
 assert.ok(JSON.parse(sahne).webgl && JSON.parse(sahne).tuval === 2, "sahne WebGL ile açılmadı");
 const sah = () => u.js(`(()=>{const c=document.querySelectorAll("#dzsahne canvas")[1],d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;let h=0;for(let i=0;i<d.length;i+=16)h=(h*31+d[i])|0;return h})()`);
 const s1 = await sah(); await bekle(1200); assert.notEqual(await sah(), s1, "deniz sahnesi hareket etmiyor");
