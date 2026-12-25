@@ -136,5 +136,5 @@ const yeniEkran = await widget("arka planda yenileme", "Konyaaltı", "Tahmin: bu
 console.log("Uygulama kapalıyken yenilendi:", [...yeniEkran.matchAll(/text="([^"]+)" resource-id="com\.windpace[^"]*"/g)].map((x) => x[1]).join(" | "));
 sh("am", "start", "-n", PAKET + "/.MainActivity"); u = await ac();
 assert.equal(await u.js(GUNLUK), once, "widget günlüğü değiştirdi");
-console.log("Dalga servisi:", await u.js(`(async()=>{const r=REG.find(x=>x.id==="ant");try{const y=await fetch(BR_HAVA.adresler(r).deniz),t=await y.text();return y.status+" "+t.slice(0,300)+" … "+t.slice(-250)}catch(e){return String(e)}})()`));
+console.log("Dalga servisi:", await u.js(`(async()=>{const r=BR_REG.find(x=>x.id==="ant");try{const y=await fetch(BR_HAVA.adresler(r).deniz),t=await y.text();return y.status+" "+t.slice(0,300)+" … "+t.slice(-250)}catch(e){return String(e)}})()`));
 u.kapat();
