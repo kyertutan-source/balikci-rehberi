@@ -14,7 +14,7 @@ h4,.read span{text-transform:none;letter-spacing:0;font-size:14px}
 h4{color:var(--ink);font-size:16px}
 
 /* üst ve alt çubuk */
-#appbar,.seg,.backbar,#flt{background:rgba(255,255,255,.95)}
+#appbar,.seg,.backbar,#flt{background:var(--bg)}
 #appbar{border-bottom:0}
 #appbar .brand{display:flex;align-items:center;gap:10px;font-weight:700}
 #appbar .brand::before{content:"";width:32px;height:32px;border-radius:8px;background:url(tema/logo.svg) center/cover;box-shadow:0 0 0 1px var(--line)}
@@ -164,7 +164,7 @@ body.mltam::after{display:none}
 .segin a[aria-selected=true],.satk button[aria-selected=true],.chip[aria-pressed=true],.knpick button[aria-selected=true],.sp-tabs button[aria-selected=true],#barpro,.camcta{background:var(--dgm);color:#fff}
 
 /* gece: değişkenle dönmeyen eski kurallar */
-[data-gece] #appbar,[data-gece] .seg,[data-gece] .backbar,[data-gece] #flt{background:rgba(7,23,38,.95)}
+[data-gece] #appbar,[data-gece] .seg,[data-gece] .backbar,[data-gece] #flt{background:var(--bg)}
 [data-gece] .knstage,[data-gece] .plc.top{background:var(--yuz2)}
 [data-gece] .knstage{background:#DCE8EE}
 [data-gece] #avsheet,[data-gece] .avtop,[data-gece] #mlpan,[data-gece] .mlg button,[data-gece] .mly,[data-gece] #mlben,[data-gece] #mlbox .mlb button,[data-gece] #mlbox .mln,[data-gece] #mlbas,[data-gece] #mlbox.yer #mlyer,[data-gece] #mlbox .maplibregl-ctrl-group,[data-gece] #mapbox .mapout{background:var(--yuz);color:var(--ink);border-color:var(--line)}

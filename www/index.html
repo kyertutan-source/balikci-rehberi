@@ -365,7 +365,7 @@ html{scroll-padding-top:70px}
 #todayl button{border:0;background:var(--card);color:var(--acc);font-weight:600}
 #fc{background:var(--bg)}
 /* listeler ve kartlar */
-#flt{top:51px;background:rgba(242,242,247,.92);backdrop-filter:blur(20px);border-bottom:.5px solid rgba(60,60,67,.18)}
+#flt{top:calc(var(--ust,51px) - 1px);background:rgba(242,242,247,.92);backdrop-filter:blur(20px);border-bottom:.5px solid rgba(60,60,67,.18)}
 #q{background:var(--fill);border:0;border-radius:10px;min-height:38px}
 .chip{background:var(--card);border:0;color:var(--ink);min-height:34px;font-size:14px;font-weight:500}
 .chip[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:600}
@@ -401,11 +401,11 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 footer{background:var(--bg)}
 /* sayfalı görünümler, liste, tür sayfası */
 .pg[hidden]{display:none!important}
-.seg{position:sticky;top:51px;z-index:6;background:rgba(242,242,247,.92);backdrop-filter:blur(20px);padding-block:8px!important}
+.seg{position:sticky;top:calc(var(--ust,51px) - 1px);z-index:6;background:rgba(242,242,247,.92);backdrop-filter:blur(20px);padding-block:8px!important}
 .segin{display:flex;padding:2px;border-radius:9px;background:var(--fill);max-width:420px}
 .segin a{flex:1;text-align:center;padding:7px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;border-radius:7px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:500}
 .segin a[aria-selected=true]{background:#fff;font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
-.backbar{display:none;position:sticky;top:51px;z-index:6;background:rgba(242,242,247,.92);backdrop-filter:blur(20px);padding-block:2px!important}
+.backbar{display:none;position:sticky;top:calc(var(--ust,51px) - 1px);z-index:6;background:rgba(242,242,247,.92);backdrop-filter:blur(20px);padding-block:2px!important}
 .backbar .wrap{display:flex;align-items:center;gap:10px}
 .backbar a{min-height:44px;display:flex;align-items:center;color:var(--acc);text-decoration:none;font-size:17px}
 .backbar span{color:var(--mut);font-size:15px}

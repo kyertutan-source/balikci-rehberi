@@ -20,4 +20,7 @@
   new ResizeObserver(() => { sigdir(); yerles(); }).observe(bar);
   if (document.fonts) document.fonts.ready.then(() => { sigdir(); yerles(); });
   yerles();
+  // Üst çubuğun boyu çentiğe ve yazı boyutuna göre değişir; altına yapışan sekmeler gerçek boyunu bilsin
+  const ust = document.getElementById("appbar");
+  if (ust) new ResizeObserver(() => { const b = ust.getBoundingClientRect().height; if (b) document.documentElement.style.setProperty("--ust", b + "px"); }).observe(ust, { box: "border-box" });
 })();
