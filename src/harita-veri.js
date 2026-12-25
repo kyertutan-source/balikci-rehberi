@@ -1,11 +1,14 @@
 // Avlakların haritadaki gösterimi. Harita motorundan bağımsızdır, test edilir.
-// Kural: konumu kesin olmayan avlak iğneyle değil alanla gösterilir; durumu bilinmeyen kayıt "aday" sayılır.
+// Kural: yalnız alanı bilinen avlak ucu olan iğneyle gösterilmez; durumu bilinmeyen kayıt "aday" sayılır.
 
 // Hassasiyet sınıflarının yarıçapı (km)
 export const HASSAS_KM = { nokta: 0.025, yakin: 0.25 };
 
 export const kesin = (a) => a.durum === "kaynakli" || a.durum === "sahada";
 export const yaricap = (a) => (kesin(a) && HASSAS_KM[a.hassas]) || a.km;
+
+// Haritadaki işaretin biçimi: ucu olan iğne yalnız yeri yaklaşık 250 m içinde bilinen kaynaklı avlaklarda kullanılır
+export const bicim = (a) => (!kesin(a) ? "aday" : HASSAS_KM[a.hassas] ? "igne" : "yuvarlak");
 
 export function daire(lon, lat, km, n = 64) {
   const dy = km / 110.95, dx = km / (111.32 * Math.cos((lat * Math.PI) / 180)), P = [];
@@ -16,7 +19,7 @@ export function daire(lon, lat, km, n = 64) {
   return P;
 }
 
-const oz = (a) => ({ id: a.id, ad: a.ad, kesin: kesin(a) && a.hassas === "nokta" ? 1 : 0, kaynakli: kesin(a) ? 1 : 0 });
+const oz = (a) => ({ id: a.id, ad: a.ad, simge: `${a.tip}-${bicim(a)}`, kesin: kesin(a) && a.hassas === "nokta" ? 1 : 0, kaynakli: kesin(a) ? 1 : 0, uc: bicim(a) === "igne" ? 1 : 0 });
 const gorunur = (L) => L.filter((a) => a.durum !== "ret");
 const F = (geometry, properties) => ({ type: "Feature", geometry, properties });
 

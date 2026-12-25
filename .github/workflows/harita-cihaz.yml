@@ -52,6 +52,12 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: node scripts/cihaz-testi.mjs eski.apk android/app/build/outputs/apk/debug/app-debug.apk ekran
+      - name: Sanal telefon kapandıysa nedeni (bellek ya da çökme)
+        if: failure()
+        run: |
+          free -m
+          sudo dmesg -T | grep -iE "oom|killed|segfault|qemu|emulator|general protection" | tail -20 || true
+          for d in /tmp/android-*/emu-crash*; do ls -la "$d"; done 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

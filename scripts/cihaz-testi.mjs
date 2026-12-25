@@ -38,21 +38,28 @@ function oran(png, hex) {
   for (let i = 0; i < o.length; i += k) if (hedef.every((v, j) => Math.abs(o[i + j] - v) <= 6)) say++;
   return (100 * say) / (w * h);
 }
+// Renkli derinliğin derin uçtaki moru: kırmızısı yeşilinden fazla koyu mavi. Arayüzde ve verisiz denizde bu ton yok, katman çizilmezse yok olur (piksel yüzdesi)
+function derinMor(png) {
+  const { w, h, k, o } = piksel(png); let say = 0;
+  for (let i = 0; i < o.length; i += k) if (o[i] > o[i + 1] && o[i + 2] - o[i] > 35 && o[i + 2] < 160) say++;
+  return (100 * say) / (w * h);
+}
 // Ekranın küçük bir örneğini günlüğe yazar (satır satır onaltılık renkler): görüntü dosyası indirilemeyince ne çizildiği anlaşılsın
 function ornek(png, n = 36) {
   const { w, h, k, o } = piksel(png), a = w / n;
   for (let y = 0; y < Math.floor(h / a); y++) console.log("ORNEK " + Array.from({ length: n }, (_, x) => { const i = (Math.floor((y + 0.5) * a) * w + Math.floor((x + 0.5) * a)) * k; return Buffer.from(o.subarray(i, i + 3)).toString("hex"); }).join(""));
 }
-// src/harita.js içindeki deniz (uzakta düz, yakında derinliğe göre iki koyu ton) ve kara renkleri ekranda görünmeli; ölçüm Türkiye ve Antalya görünümünde yapılır
+// src/harita.js içindeki renkli derinlik ve kara rengi ekranda görünmeli; ölçüm Türkiye ve Antalya görünümünde yapılır
 // Yavaş emülatörde çizim gecikebilir: 30 saniye boyunca denenir. Olmazsa ekranda ne olduğu yazılır.
 async function cizildi(ad) {
   let deniz = 0, kara = 0;
   for (const bitis = Date.now() + 30000; Date.now() < bitis; await bekle(2000)) {
-    const b = resim(ad); deniz = oran(b, "#CBE4EC") + oran(b, "#4E96B5") + oran(b, "#62A5C0"); kara = oran(b, "#FBFAF4");
-    if (deniz > 5 && kara > 5) break;
+    const b = resim(ad); deniz = derinMor(b); kara = oran(b, "#FBFAF4");
+    if (deniz > 1 && kara > 5) break;
   }
   console.log(`${ad}: deniz %${deniz.toFixed(1)}, kara %${kara.toFixed(1)}`);
-  if (deniz > 5 && kara > 5) return;
+  if (deniz > 1 && kara > 5) return;
+  ornek(resim(ad));
   console.log("Öndeki pencere:", sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'"));
   console.log("Yanıt vermeyen ya da çöken:", sh("logcat -d | grep -E 'ANR in|FATAL EXCEPTION|Render process.*(gone|crash)' | tail -10; true"));
   assert.fail(`${ad}: harita çizilmemiş`);
@@ -158,8 +165,9 @@ for (let i = 1; !sonuc; i++) {
 }
 console.log("Uçak modunda sonuç:", sonuc, "ms |", await u.js("navigator.userAgent"));
 assert.match(sonuc, /^harita/, "harita motoru açılamadı, çizim haritaya düşüldü");
-await bekle(4000); await cizildi("1-turkiye");
-await u.js(`document.getElementById("mlan").click()`); await bekle(4000); await cizildi("2-antalya");
+const git = (id) => u.js(`(()=>{document.getElementById("mlsuz").click();document.getElementById("${id}").click();return 1})()`);
+await git("mltr"); await bekle(4000); await cizildi("1-turkiye");
+await git("mlan"); await bekle(4000); await cizildi("2-antalya");
 assert.match(await u.js(`document.getElementById("mlruz").textContent`), /tahmini yok/, "internet yokken rüzgâr oynatılmamalı");
 // Uydu ve hibrit görünüm de internetsiz açılmalı: düz renkli kara kaybolur, yerine fotoğraf gelir
 await u.js(`(()=>{const g=(i)=>document.getElementById(i);g("mltam").click();g("mlkat").click();document.querySelector("[data-g=hibrit]").click();g("mlkat").click();return 1})()`);

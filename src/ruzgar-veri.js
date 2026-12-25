@@ -1,8 +1,10 @@
 // Haritadaki rüzgâr: hangi noktalar için tahmin alınacağı, saatin seçilmesi ve ara değerler. Ekrandan bağımsızdır, test edilir.
-// Kural: içinde bulunulan saatin tahmini yoksa ya da tahmin ESKI_SA saatten önce alındıysa rüzgâr oynatılmaz.
+// Seçilen saat (şimdi, +3, +6, sabah) aynı tahminin başka bir saatidir; seçince yeni istek çıkmaz.
+// Kural: istenen saatin tahmini yoksa ya da tahmin ESKI_SA saatten önce alındıysa rüzgâr oynatılmaz.
 
 export const ESKI_SA = 6;
 const SAAT = 36e5;
+const SABAH = 6, UFUK = 32; // sabah: Türkiye saatiyle 06.00; tahmin ertesi sabahı da kapsar
 const ADIM = [0.25, 0.5, 1, 2, 4]; // derece; 0,25 yaklaşık 25 km
 const BLOK = 1; // istek hep tam derecelik (yaklaşık 100 km) bloklar içindir; bakılan yerin kendisi ya da konum isteğe girmez
 const COK = 48; // bir istekte en çok nokta
@@ -22,7 +24,7 @@ export const kapsar = (i, [b, g, d, k]) => i.x0 <= b && i.y0 <= g && i.x0 + (i.n
 export function adres(i) {
   const la = [], lo = [];
   for (let y = 0; y < i.ny; y++) for (let x = 0; x < i.nx; x++) { la.push(+(i.y0 + y * i.adim).toFixed(2)); lo.push(+(i.x0 + x * i.adim).toFixed(2)); }
-  return `https://api.open-meteo.com/v1/forecast?latitude=${la.join(",")}&longitude=${lo.join(",")}&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh&timeformat=unixtime&timezone=GMT&past_hours=1&forecast_hours=${ESKI_SA + 2}`;
+  return `https://api.open-meteo.com/v1/forecast?latitude=${la.join(",")}&longitude=${lo.join(",")}&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh&timeformat=unixtime&timezone=GMT&past_hours=1&forecast_hours=${UFUK}`;
 }
 
 // Yanıtı küçük bir kayda çevirir; eksik noktası olan yanıt kullanılmaz
@@ -33,10 +35,18 @@ export function coz(i, yanit, alindi) {
   return { ...i, alindi, saat, hiz: L.map((n) => n.hourly.wind_speed_10m), yon: L.map((n) => n.hourly.wind_direction_10m) };
 }
 
-// İçinde bulunulan saatin alanı: her nokta için doğuya (u) ve kuzeye (v) giden hız. Yoksa null.
-export function simdiki(v, simdi) {
+// Seçimin gösterdiği an. Türkiye yıl boyu UTC+3'tür.
+export function hedef(secim, simdi) {
+  if (secim === "3" || secim === "6") return simdi + secim * SAAT;
+  if (secim !== "sabah") return simdi;
+  const gun = 24 * SAAT, t = Math.floor((simdi + 3 * SAAT) / gun) * gun + (SABAH - 3) * SAAT;
+  return t > simdi + SAAT / 2 ? t : t + gun;
+}
+
+// İstenen saatin alanı: her nokta için doğuya (u) ve kuzeye (v) giden hız. Yoksa null.
+export function simdiki(v, simdi, an = simdi) {
   if (!v || simdi - v.alindi > ESKI_SA * SAAT || simdi < v.alindi - SAAT) return null;
-  const s = v.saat.findIndex((t) => Math.abs(simdi - t) <= SAAT / 2);
+  const s = v.saat.findIndex((t) => Math.abs(an - t) <= SAAT / 2);
   if (s < 0) return null;
   const u = [], w = [];
   for (let n = 0; n < v.nx * v.ny; n++) {
