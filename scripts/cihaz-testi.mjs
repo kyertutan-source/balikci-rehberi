@@ -256,7 +256,13 @@ bellek("harita"); baglar();
 sh("settings", "put", "global", "animator_duration_scale", "1"); sh("settings", "put", "global", "transition_animation_scale", "1"); sh("settings", "put", "global", "window_animation_scale", "1");
 u.kapat(); u = await ac(); // WebView hareket ayarını yalnız açılışta okur
 await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change",{bubbles:true}));location.hash="#deniz";scrollTo(0,0);return 1})()`);
-const deniz = await dene("deniz tahmini", 90, () => u.js(`(()=>{const t=document.getElementById("dzsoz").textContent;return /^(Dalga|Deniz)/.test(t)&&t})()`));
+// Tahmin servisi yanıt vermezse uygulama kendiliğinden yeniden istemez; kullanıcının yapacağı gibi "Tekrar dene"ye en çok 3 kez basılır
+let tekrar = 0;
+const deniz = await dene("deniz tahmini", 120, async () => {
+  const [soz, not] = await u.js(`[document.getElementById("dzsoz").textContent,document.getElementById("wxnote").textContent]`);
+  if (/^(Dalga|Deniz)/.test(soz)) return soz;
+  if (/Tekrar dene/.test(not) && tekrar < 3) { console.log(`Deniz tahmini gelmedi (${++tekrar}): ${soz} | ${not}`); await bekle(10000); await u.js(`(()=>{const b=document.querySelector("#wxnote button");if(b)b.click();return 1})()`); }
+});
 await bekle(6000); ekranda("9-deniz", resim("9-deniz"));
 console.log("Deniz:", deniz, "|", await u.js(`[...document.querySelectorAll("#dzkosl .olcu:not(.pus)")].map(x=>x.innerText.replace(/\\n/g," ")).join(", ")`));
 assert.equal(await u.js(`document.querySelectorAll("#dzkosl .yok").length`), 0, "servisin göndermediği deniz alanı var");
