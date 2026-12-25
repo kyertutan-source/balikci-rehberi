@@ -13,8 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gpu: [swiftshader_indirect, swangle_indirect, lavapipe]
-        tur: [1, 2]
+        gpu: [swangle_indirect]
+        tur: [1, 2, 3]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

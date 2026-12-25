@@ -6,7 +6,7 @@
 // Kullanım: node scripts/cihaz-testi.mjs <eski.apk> <yeni.apk> <ekran görüntüsü klasörü>
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { inflateSync } from "node:zlib";
+import { deflateSync, inflateSync } from "node:zlib";
 import assert from "node:assert/strict";
 
 const [eski, yeni, cikti] = process.argv.slice(2), PAKET = "com.windpace.balikcirehberi";
@@ -42,6 +42,12 @@ function oran(png, hex) {
 function ornek(png, n = 36) {
   const { w, h, k, o } = piksel(png), a = w / n;
   for (let y = 0; y < Math.floor(h / a); y++) console.log("ORNEK " + Array.from({ length: n }, (_, x) => { const i = (Math.floor((y + 0.5) * a) * w + Math.floor((x + 0.5) * a)) * k; return Buffer.from(o.subarray(i, i + 3)).toString("hex"); }).join(""));
+}
+// Gerçek ekranın küçültülmüş hâlini günlüğe yazar (sıkıştırılmış RGB): geliştirici aracının görüntüsünde WebGL çizimi eksik kalabiliyor
+function ekranda(ad, png, n = 360) {
+  const { w, h, k, o } = piksel(png), a = w / n, m = Math.floor(h / a), b = Buffer.alloc(n * m * 3);
+  for (let y = 0; y < m; y++) for (let x = 0; x < n; x++) { const i = (Math.floor((y + 0.5) * a) * w + Math.floor((x + 0.5) * a)) * k; for (let j = 0; j < 3; j++) b[(y * n + x) * 3 + j] = o[i + j]; }
+  console.log(`EKRAN ${ad} ${n} ${m} ${deflateSync(b, { level: 9 }).toString("base64")}`);
 }
 // src/harita.js içindeki deniz (uzakta düz, yakında derinliğe göre iki koyu ton) ve kara renkleri ekranda görünmeli; ölçüm Türkiye ve Antalya görünümünde yapılır
 // Yavaş emülatörde çizim gecikebilir: 30 saniye boyunca denenir. Olmazsa ekranda ne olduğu yazılır.
@@ -107,14 +113,7 @@ async function baglan() {
     return js(`document.readyState==="complete"&&typeof brBack==="function"`);
   });
   if (kopuk) throw new Error("WebView bağlantısı kapandı");
-  // Sayfanın küçük JPEG görüntüsünü günlüğe yazar (görüntü dosyaları indirilemediğinde de bakılabilsin)
-  const kayda = async (ad) => {
-    const [w, h, d0] = JSON.parse(await js("JSON.stringify([innerWidth,innerHeight,devicePixelRatio])")), id = ++n, y = new Promise((ok, no) => W.set(id, { ok, no }));
-    ws.send(JSON.stringify({ id, method: "Page.captureScreenshot", params: { format: "jpeg", quality: 55, clip: { x: 0, y: 0, width: w, height: h, scale: 1.2 / d0 } } }));
-    const d = await Promise.race([y, bekle(20000)]);
-    console.log(d && d.result && d.result.data ? `JPEG ${ad} ${d.result.data}` : `JPEG ${ad} alınamadı`);
-  };
-  return { js, kayda, kapat: () => ws.close() };
+  return { js, kapat: () => ws.close() };
 }
 
 const KAYIT = [{ id: "ltest", tarih: "2026-12-20", reg: "ant_kemer", yer: "Şile “mendireği”", tur: "levrek", yon: "kiyi", adet: 2, boy: 42.5, kg: 1, yem: "karides", not: "ğüşiöç", birak: false, ay: "", foto: "ptest", created: 1, hava: "" }];
@@ -239,7 +238,7 @@ sh("settings", "put", "global", "animator_duration_scale", "1"); sh("settings", 
 u.kapat(); u = await ac(); // WebView hareket ayarını yalnız açılışta okur
 await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change",{bubbles:true}));location.hash="#deniz";scrollTo(0,0);return 1})()`);
 const deniz = await dene("deniz tahmini", 90, () => u.js(`(()=>{const t=document.getElementById("dzsoz").textContent;return /^(Dalga|Deniz)/.test(t)&&t})()`));
-await bekle(6000); resim("9-deniz"); await u.kayda("9-deniz");
+await bekle(6000); ekranda("9-deniz", resim("9-deniz"));
 console.log("Deniz:", deniz, "|", await u.js(`[...document.querySelectorAll("#dzkosl .olcu:not(.pus)")].map(x=>x.innerText.replace(/\\n/g," ")).join(", ")`));
 assert.equal(await u.js(`document.querySelectorAll("#dzkosl .yok").length`), 0, "servisin göndermediği deniz alanı var");
 const sahne = await u.js(`(async()=>{let n=0;const t=performance.now();await new Promise(ok=>{const f=()=>{n++;performance.now()-t<4000?requestAnimationFrame(f):ok()};requestAnimationFrame(f)});const c=document.querySelectorAll("#dzsahne canvas");return JSON.stringify({kare:Math.round(n/4),azalt:matchMedia("(prefers-reduced-motion: reduce)").matches,tuval:c.length,boyut:c[0].width+"x"+c[0].height,webgl:!!c[0].getContext("webgl")&&!c[0].getContext("webgl").isContextLost()})})()`);
@@ -247,7 +246,10 @@ console.log("Sahne:", sahne, "| hız", JSON.stringify(await u.js("BR_DENIZE.hiz(
 assert.equal(JSON.parse(sahne).azalt, false, "test telefonunda hareket kapalı kaldı");
 assert.ok(JSON.parse(sahne).webgl && JSON.parse(sahne).tuval === 2, "sahne WebGL ile açılmadı");
 const sah = () => u.js(`(()=>{const c=document.querySelectorAll("#dzsahne canvas")[1],d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;let h=0;for(let i=0;i<d.length;i+=16)h=(h*31+d[i])|0;return h})()`);
+// WebGL tuvalinde gerçekten resim olmalı: çizimden hemen sonra, aynı karede okunur
+const renk = await u.js(`(async()=>{const G=document.querySelector("#dzsahne canvas"),c=document.createElement("canvas");c.width=c.height=12;const x=c.getContext("2d",{willReadFrequently:true});let en=0;for(let i=0;i<120&&en<8;i++){await new Promise(requestAnimationFrame);x.drawImage(G,0,0,12,12);const d=x.getImageData(0,0,12,12).data,S=new Set();for(let j=0;j<d.length;j+=4)S.add(d[j]+","+d[j+1]+","+d[j+2]);en=Math.max(en,S.size)}return en})()`);
+console.log("Sahnedeki renk sayısı:", renk); assert.ok(renk >= 8, "deniz sahnesi boş çiziliyor");
 const s1 = await sah(); await bekle(1200); assert.notEqual(await sah(), s1, "deniz sahnesi hareket etmiyor");
-await u.js(`BRGorunum.sec("gece")`); await bekle(1500); resim("10-deniz-gece"); await u.kayda("10-deniz-gece"); await u.js(`scrollTo(0,900)`); await bekle(2500); resim("11-deniz-grafik"); await u.kayda("11-deniz-grafik"); await u.js(`BRGorunum.sec("acik")`);
+await u.js(`BRGorunum.sec("gece")`); await bekle(1500); ekranda("10-deniz-gece", resim("10-deniz-gece")); await u.js(`scrollTo(0,900)`); await bekle(2500); ekranda("11-deniz-grafik", resim("11-deniz-grafik")); await u.js(`BRGorunum.sec("acik")`);
 cokme();
 u.kapat();
