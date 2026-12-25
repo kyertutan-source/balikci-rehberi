@@ -32,12 +32,12 @@ test("uyarı puanı ne olursa olsun kararı düşürür", () => {
   assert.deepEqual([70, 69, 45, 44].map((puan) => H({}, { puan }).k), ["uygun", "orta", "orta", "zayif"]);
 });
 
-test("sert rüzgarda tekneye çıkılmaz, kıyıda neden yazılır", () => {
+test("sert rüzgârda tekneye çıkılmaz, kıyıda neden yazılır", () => {
   assert.equal(H({ wind: 29 }, { yon: "tekne" }).k, "zayif");
   assert.equal(H({ wind: 28 }, { yon: "tekne" }).k, "uygun");
   assert.equal(H({ wind: 30 }, { yon: "tekne", deniz: false }).k, "zayif");
-  assert.match(H({ wind: 30 }).neden.join(" "), /Sert rüzgar \(30 km\/sa\)/);
-  assert.equal(H({ wind: 45, alerts: [{ lvl: 1, tur: "ruzgar", ad: "Kuvvetli rüzgar" }] }).neden.length, 1);
+  assert.match(H({ wind: 30 }).neden.join(" "), /Sert rüzgâr \(30 km\/sa\)/);
+  assert.equal(H({ wind: 45, alerts: [{ lvl: 1, tur: "ruzgar", ad: "Kuvvetli rüzgâr" }] }).neden.length, 1);
 });
 
 test("ham tahminde boş alan varsa gün eksik sayılır", () => {

@@ -19,3 +19,11 @@ Kaynak: `www/tema.css`, "Ortak görsel dil" bölümü. Beyaz zemin ve deniz mavi
 - Sahne görünmeyince ve üstünde pencere açıkken durur; azaltılmış harekette tek kare çizer.
 - Olta sende (av provası): kurallar `www/data/prova-motor.js` (çizimden bağımsız, `test/prova.test.mjs`), ekran `www/prova.js`. Açmak için `BR_PROVA.ac(teknik, türId)` ya da `data-prova` düğmesi. Dalga, rüzgâr ve türler gerçek tahmin ve takvimden, balığın yeri, gücü ve boyu temsilîdir; ekranda böyle yazar. Yavaş telefonda çözünürlük kendiliğinden düşer.
 - Bütün çizimler özgündür. Yeni tür eklenince çizimi de eklenmeli; `test/rehber.test.mjs` eksik çizimi yakalar.
+
+## Bugün ve Deniz izi
+
+- Bugün ekranı (`www/bugun.js`, `www/bugun.css`): 24 saatlik kadran, gün şeridi, deniz izi kartı. Karar metni her zaman `BR_KARAR`'dan gelir; kadran yeni bir puan üretmez.
+- Deniz izi: bir saatin denizi `BR_IZ.yap(...)` ile küçük bir kayda, `BR_IZC.svg(iz, boy)` ile halkalara döner. Halkaları dalga oyar, rüzgâr estiği yöne çeker, dış çemberdeki nokta saati gösterir. Aynı kayıt her yerde aynı çizimi verir.
+- Benzerlik "6 koşuldan 5 tanesi benzer" diye yazılır. Yüzde, puan ya da balık sözü olarak gösterilmez; aynı denizde balık çıkmayan av varsa o da yazılır.
+- Eksik ölçüm uydurulmaz: o saatin tahmini telefonda yoksa iz çizilmez.
+- Titreşim: `BRTitre.sec()` seçim, `BRTitre.ver()` kayıt. Ayarlardan kapanır.

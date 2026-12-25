@@ -151,7 +151,7 @@ console.log("Günlük ve fotoğraf güncellemeden sonra aynı.");
 // Uçak modu komutu döndükten sonra ağ bir süre daha açık kalabiliyor; harita ancak internet gerçekten kesilince denenir
 await dene("internetin kesilmesi", 40, () => u.js(`fetch("https://api.open-meteo.com/v1/forecast?latitude=36&longitude=30",{cache:"no-store"}).then(()=>false,()=>true)`));
 
-await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();window.__t=performance.now();location.hash="#harita";return 1})()`);
+await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();window.__t=performance.now();window.__h=[];addEventListener("error",e=>window.__h.push(e.message+" "+(e.filename||"").split("/").pop()+":"+e.lineno));addEventListener("unhandledrejection",e=>window.__h.push("söz: "+(e.reason&&e.reason.stack||e.reason)));location.hash="#harita";return 1})()`);
 const hazir = `(()=>{const g=i=>document.getElementById(i);if(!g("mapbox").hidden&&/açılamadı/.test(g("maphint").textContent))return "çizim";return !g("mlbox").hidden&&g("mln").hidden&&g("mlmap").querySelector("canvas")?"harita "+Math.round(performance.now()-window.__t):""})()`;
 // Yavaş emülatörde hata ayıklama bağlantısı bu sırada da kopabiliyor. Uygulama çökmediyse yeniden bağlanılır:
 // süreç aynı, günlükte çökme yok ve sayfa baştan yüklenmemiş (__t duruyor) olmalı.
@@ -186,6 +186,10 @@ sh("input", "keyevent", "4"); await bekle(1000);
 assert.equal(await u.js(`document.getElementById("mlbox").classList.contains("tam")`), false, "geri tuşu tam ekranı kapatmalı");
 await u.js(`document.querySelector("[data-g=harita]").click()`);
 await u.js(`(()=>{const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change"));return 1})()`);
+// Bölge değişince o bölgenin avlakları hemen listelenmeli; listelenmediyse sayfanın durumu ve hataları yazılır
+const liste = JSON.parse(await u.js(`JSON.stringify({kemer:!!document.querySelector('.avli[data-av="kemer"]'),bolge:document.getElementById("reg").value,baslik:document.getElementById("avlakh").textContent,avlak:[...document.querySelectorAll("#avlakl [data-av]")].map(x=>x.dataset.av),ayniSayfa:typeof window.__t==="number",kayitliBolge:(JSON.parse(localStorage.getItem("brh")||"{}")).reg,hata:window.__h||null})`));
+if (!liste.kemer) console.log("Avlak listesi:", JSON.stringify(liste));
+assert.ok(liste.kemer, "bölge değişince avlak listesi yenilenmedi");
 await u.js(`document.querySelector('.avli[data-av="kemer"]').click()`); await bekle(5000); resim("3-kart");
 const kart = await u.js(`document.getElementById("avsheet").open&&document.getElementById("avsheet").textContent`);
 for (const t of ["Kemer marina mendireği", "Yaklaşık konum, doğrulanmadı", "Bilinmiyor", "Kontrol edilemedi"]) assert.ok(kart.includes(t), t);
@@ -256,7 +260,7 @@ bellek("harita"); baglar();
 sh("settings", "put", "global", "animator_duration_scale", "1"); sh("settings", "put", "global", "transition_animation_scale", "1"); sh("settings", "put", "global", "window_animation_scale", "1");
 u.kapat(); u = await ac(); // WebView hareket ayarını yalnız açılışta okur
 await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change",{bubbles:true}));location.hash="#deniz";scrollTo(0,0);return 1})()`);
-// Tahmin servisi yanıt vermezse uygulama kendiliğinden yeniden istemez; kullanıcının yapacağı gibi "Tekrar dene"ye en çok 3 kez basılır
+// Tahmin servisi yanıt vermezse uygulama en çok iki kez kendiliğinden yeniden ister; ayrıca kullanıcının yapacağı gibi "Tekrar dene"ye en çok 3 kez basılır
 let tekrar = 0;
 const deniz = await dene("deniz tahmini", 120, async () => {
   const [soz, not] = await u.js(`[document.getElementById("dzsoz").textContent,document.getElementById("wxnote").textContent]`);
@@ -278,5 +282,17 @@ const s1 = await sah(); await bekle(1200); assert.notEqual(await sah(), s1, "den
 await u.js(`BRGorunum.sec("gece")`); await bekle(1500); const geceEkran = resim("10-deniz-gece"); ekranda("10-deniz-gece", geceEkran);
 { const { w, h, k, o } = piksel(geceEkran); for (const y of [4, h - 4]) { const i = (y * w + 40) * k; assert.ok(o[i] < 40 && o[i + 2] < 70, "gece görünümünde saat ya da gezinme çubuğunun arkası açık renk kaldı"); } }
  await u.js(`scrollTo(0,900)`); await bekle(2500); ekranda("11-deniz-grafik", resim("11-deniz-grafik")); await u.js(`BRGorunum.sec("acik")`);
+// Bugün ekranı ve deniz izi, gerçek tahminle: kadran çiziliyor, saatiyle yazılan avın izi kayda giriyor, eski kayıt değişmiyor
+await u.js(`(()=>{location.hash="#bugun";scrollTo(0,0);return 1})()`); await bekle(3000);
+console.log("Bugün:", await u.js(`[sctag,verdict,scwhy].map(x=>x.textContent).join(" | ")`));
+assert.match(await u.js("sctag.textContent"), /^(Gidilir|Dikkatli|Gitme|Geçti)$/);
+const kadran = await dene("Bugün kadranı", 20, async () => { const n = await u.js(`(()=>{const c=kdtuval,x=c.getContext("2d"),S=new Set();for(let i=0;i<40;i++){const d=x.getImageData(Math.floor(c.width*(.5+i/110)),Math.floor(c.height/2),1,1).data;if(d[3]>250)S.add(d.join())}return S.size})()`); return n >= 6 && n; });
+console.log("Kadrandaki halka rengi:", kadran);
+ekranda("12-bugun", resim("12-bugun"));
+await u.js(`(()=>{document.getElementById("addbtn").click();document.querySelector('[data-once="0"]').click();return 1})()`); await bekle(1200); ekranda("13-av-girisi", resim("13-av-girisi"));
+await u.js(`(()=>{fsave.click();return 1})()`); await dene("deniz izi penceresi", 15, () => u.js(`!!document.querySelector("#izdlg[open]")`)); await bekle(1800); ekranda("14-deniz-izi", resim("14-deniz-izi"));
+const son = JSON.parse(await u.js(`localStorage.getItem("brh-log")`));
+assert.equal(son.length, 2); assert.deepEqual(son[0], KAYIT[0], "yeni kayıt eski kaydı değiştirdi"); assert.ok(son[1].iz && son[1].iz.r != null, "deniz izi kayda girmedi");
+console.log("Deniz izi:", JSON.stringify(son[1].iz));
 cokme();
 u.kapat();

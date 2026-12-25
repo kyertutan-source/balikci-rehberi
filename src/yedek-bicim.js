@@ -64,6 +64,8 @@ function kayitTemizle(v) {
   for (const k in METIN) e[k] = typeof v[k] === "string" ? v[k].slice(0, METIN[k]) : "";
   for (const k of ["adet", "boy", "kg", "created"]) e[k] = Number.isFinite(+v[k]) ? +v[k] : 0;
   if (/^([01]\d|2[0-3]):[0-5]\d$/.test(v.saat)) e.saat = v.saat; // eski kayıtlarda yok
+  const iz = globalThis.BR_IZ ? globalThis.BR_IZ.temizle(v.iz) : null; // deniz izi, eski kayıtlarda yok
+  if (iz) e.iz = iz;
   e.birak = !!v.birak;
   e.foto = okId(v.foto) ? v.foto : "";
   return e;

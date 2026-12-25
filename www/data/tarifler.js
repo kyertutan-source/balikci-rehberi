@@ -100,7 +100,7 @@
     tutsu: (n) => ({
       ad: "Tütsülenmiş " + n.toLocaleLowerCase("tr"), s: "1 saat + 6 saat salamura", k: "4", z: "Zor",
       m: ["4 " + n.toLocaleLowerCase("tr") + " (temizlenmiş)", "Salamura: 1 litre su, 60 g tuz, 1 yemek kaşığı şeker, defne", "Kayın, meşe ya da meyve ağacı talaşı", "Kapaklı derin tencere ve tel ızgara (ya da tütsüleme kabı)"],
-      a: ["Balığı salamurada 4–6 saat buzdolabında beklet, yıka ve kurula.", "Rüzgarlı serin bir yerde yüzeyi kuruyana kadar 1 saat beklet.", "Tencerenin dibine alüminyum folyo, üstüne bir avuç talaş koy, üzerine tel ızgarayı yerleştir.", "Balıkları ızgaraya diz, kapağı kapat, orta ateşte 20–30 dakika tütsüle.", "Ilık ya da soğuk servis et; buzdolabında 4–5 gün dayanır."],
+      a: ["Balığı salamurada 4–6 saat buzdolabında beklet, yıka ve kurula.", "Rüzgârlı serin bir yerde yüzeyi kuruyana kadar 1 saat beklet.", "Tencerenin dibine alüminyum folyo, üstüne bir avuç talaş koy, üzerine tel ızgarayı yerleştir.", "Balıkları ızgaraya diz, kapağı kapat, orta ateşte 20–30 dakika tütsüle.", "Ilık ya da soğuk servis et; buzdolabında 4–5 gün dayanır."],
       i: "Bunu açık havada ya da güçlü aspiratör altında yap; ev duman alarmını tetikleyebilir.",
     }),
     tarator: (n) => ({

@@ -118,7 +118,7 @@
   }
   function kapat() { if (D.open) return; cancelAnimationFrame(no); no = 0; titret(0); D.innerHTML = ""; }
   function yeniOyun() {
-    const h = hava(), sp = o.tur(sec.tur), n = new Date(), gs = o.gunes(), saat = n.getHours() + n.getMinutes() / 60; m = M.yeni({ tek: sec.tek, dalga: h.dalga, ruzgar: h.ruzgar, boyMin: boyMin(sp), kursun: sec.kursun }); C.yukle(sp.id);
+    const h = hava(), sp = o.tur(sec.tur), n = new Date(Date.now() + 108e5), gs = o.gunes(), saat = n.getUTCHours() + n.getUTCMinutes() / 60; m = M.yeni({ tek: sec.tek, dalga: h.dalga, ruzgar: h.ruzgar, boyMin: boyMin(sp), kursun: sec.kursun }); C.yukle(sp.id);
     v = { ufuk: .27, taban: .77, isik: saatIsigi(saat, gs[0], gs[1]), dalga: h.dalga, ruzgar: h.ruzgar, tur: sp.id, lup: true, altGizli: !sec.alt, cek: 0, kaldir: 0, balikEn: 92 }; girdi = { bas: false, derinlik: .3, kaldir: 0 }; mesaj = ""; cekB = null; evre0 = "at"; basB = 0;
   }
   const tarih = () => { q("[data-p=alt]").setAttribute("aria-pressed", sec.alt); q("[data-p=titre]").setAttribute("aria-pressed", sec.titre); };

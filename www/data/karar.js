@@ -15,7 +15,7 @@
     return (ayIsik < 8 || ayIsik > 92) && sc >= 40 ? Math.min(100, sc + 5) : sc;
   }
 
-  // Ham Open-Meteo yanıtında o günün karar için gereken alanları dolu mu? (parseWx boş alanı 0 yazar, 0 rüzgar sakin hava sanılır.)
+  // Ham Open-Meteo yanıtında o günün karar için gereken alanları dolu mu? (parseWx boş alanı 0 yazar, 0 rüzgâr sakin hava sanılır.)
   const GEREK = ["weather_code", "temperature_2m_max", "temperature_2m_min", "wind_speed_10m_max", "wind_gusts_10m_max", "precipitation_sum"];
   function tam(f, gun) {
     const D = (f && f.daily) || {}, i = (D.time || []).indexOf(gun);
@@ -35,10 +35,10 @@
       k = enAz(k, agir ? "zayif" : "orta");
       neden.push(a.ad + (agir && a.lvl < 2 ? " (tekne için riskli)" : "") + ".");
     }
-    // Bofor 5 uyarı eşiğinin altında kalır, ama Bugün ekranı bu rüzgarda "tekneye çıkma" der; karar da aynı şeyi söylemeli
+    // Bofor 5 uyarı eşiğinin altında kalır, ama Bugün ekranı bu rüzgârda "tekneye çıkma" der; karar da aynı şeyi söylemeli
     if (w.wind >= SERT && !(w.alerts || []).some((a) => a.tur === "ruzgar")) {
       if (tekne) k = "zayif";
-      neden.push(`Sert rüzgar (${Math.round(w.wind)} km/sa). ${tekne ? "Tekneye çıkma." : "Korunaklı yer seç."}`);
+      neden.push(`Sert rüzgâr (${Math.round(w.wind)} km/sa). ${tekne ? "Tekneye çıkma." : "Korunaklı yer seç."}`);
     }
     if (o.deniz && w.wave == null) {
       if (tekne && k !== "zayif") return sonuc("yok", ["Dalga tahmini yok. Tekne için dalgayı bilmeden karar verilmez."]);

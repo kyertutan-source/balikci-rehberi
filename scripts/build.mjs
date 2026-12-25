@@ -6,6 +6,7 @@ await build({ ...common, entryPoints: ["src/pro.js"], globalName: "BRPro", outfi
 await build({ ...common, entryPoints: ["src/konum.js"], globalName: "BRKonum", outfile: "www/konum.js" });
 await build({ ...common, entryPoints: ["src/paylas.js"], globalName: "BRPaylas", outfile: "www/paylas.js" });
 await build({ ...common, entryPoints: ["src/gorunum.js"], globalName: "BRGorunum", outfile: "www/gorunum.js" });
+await build({ ...common, entryPoints: ["src/titre.js"], globalName: "BRTitre", outfile: "www/titre.js" });
 await build({ ...common, entryPoints: ["src/geri.js"], globalName: "BRGeri", outfile: "www/geri.js" });
 await build({ ...common, entryPoints: ["src/yedek.js"], globalName: "BRYedek", outfile: "www/yedek.js" });
 await build({ ...common, entryPoints: ["src/harita.js"], globalName: "BRHarita", outfile: "www/harita.js", define: { "import.meta.url": '""' } });
