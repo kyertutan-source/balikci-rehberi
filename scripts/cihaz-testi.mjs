@@ -256,7 +256,7 @@ bellek("harita"); baglar();
 sh("settings", "put", "global", "animator_duration_scale", "1"); sh("settings", "put", "global", "transition_animation_scale", "1"); sh("settings", "put", "global", "window_animation_scale", "1");
 u.kapat(); u = await ac(); // WebView hareket ayarını yalnız açılışta okur
 await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change",{bubbles:true}));location.hash="#deniz";scrollTo(0,0);return 1})()`);
-// Tahmin servisi yanıt vermezse uygulama kendiliğinden yeniden istemez; kullanıcının yapacağı gibi "Tekrar dene"ye en çok 3 kez basılır
+// Tahmin servisi yanıt vermezse uygulama en çok iki kez kendiliğinden yeniden ister; ayrıca kullanıcının yapacağı gibi "Tekrar dene"ye en çok 3 kez basılır
 let tekrar = 0;
 const deniz = await dene("deniz tahmini", 120, async () => {
   const [soz, not] = await u.js(`[document.getElementById("dzsoz").textContent,document.getElementById("wxnote").textContent]`);
