@@ -792,7 +792,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 
 <footer class="band">
  <div class="wrap">
-  <p><b>Kaynaklar:</b> <a href="https://resmigazete.gov.tr/eskiler/2024/08/20240811-3.htm">Resmî Gazete, 11 Ağustos 2024 (6/2 Amatör Tebliğ)</a>, <a href="https://www.resmigazete.gov.tr/eskiler/2026/09/20260916-5.pdf">Resmî Gazete, 16 Eylül 2026 (2026/26 değişikliği)</a>, <a href="https://www.turkiyegazetesi.com.tr/gundem/balik-avinda-kurallar-degisti-o-tarihlere-dikkat-1109160">2026 zıpkın belgesi değişikliği</a>, <a href="https://avrehberi.com/amator-balikcilik-kurallari/">iç su çizelgeleri özeti</a>, <a href="https://zokala.app/yasal-boylar/">tür boy listesi</a>. Hava ve dalga verisi <a href="https://open-meteo.com/">Open-Meteo</a>'dan gelir (CC BY 4.0); dalga açık deniz değeridir, korunaklı koylarda daha düşüktür. Göllerde dalga rüzgardan tahmin edilir. Deniz suyu sıcaklıkları aylık yaklaşık değerlerdir. Harita: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları (ODbL), <a href="https://overturemaps.org/">Overture Maps</a> 16 Aralık 2026 sürümü; yedek çizim harita Natural Earth.</p>
+  <p><b>Kaynaklar:</b> <a href="https://resmigazete.gov.tr/eskiler/2024/08/20240811-3.htm">Resmî Gazete, 11 Ağustos 2024 (6/2 Amatör Tebliğ)</a>, <a href="https://www.resmigazete.gov.tr/eskiler/2026/09/20260916-5.pdf">Resmî Gazete, 16 Eylül 2026 (2026/26 değişikliği)</a>, <a href="https://www.turkiyegazetesi.com.tr/gundem/balik-avinda-kurallar-degisti-o-tarihlere-dikkat-1109160">2026 zıpkın belgesi değişikliği</a>, <a href="https://avrehberi.com/amator-balikcilik-kurallari/">iç su çizelgeleri özeti</a>, <a href="https://zokala.app/yasal-boylar/">tür boy listesi</a>. Hava ve dalga verisi <a href="https://open-meteo.com/">Open-Meteo</a>'dan gelir (CC BY 4.0); dalga açık deniz değeridir, korunaklı koylarda daha düşüktür. Göllerde dalga tahmini yoktur. Deniz suyu sıcaklıkları aylık yaklaşık değerlerdir. Harita: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları (ODbL), <a href="https://overturemaps.org/">Overture Maps</a> 16 Aralık 2026 sürümü; yedek çizim harita Natural Earth.</p>
   <p>Kontrol tarihi 11 Aralık 2026; 2026/26 değişikliği 25 Aralık 2026'da resmî metinden işlendi. Kaynakları çelişen değerler kartlarda turuncu ile işaretli. Avlanmadan önce bölgendeki Tarım ve Orman İl Müdürlüğü duyurularını kontrol et.</p>
  </div>
 </footer>
@@ -1583,7 +1583,6 @@ function moonSvg(p,s=28){
  return `<svg viewBox="0 0 28 28" width="${s}" height="${s}" aria-hidden="true"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#0b3446" stroke="#2b6c85"/><path d="M${cx} ${cy-r}A${r} ${r} 0 0 ${o} ${cx} ${cy+r}A${rx} ${r} 0 0 ${i} ${cx} ${cy-r}z" fill="#f4efd8"/></svg>`;
 }
 const BF=[[1,0],[6,.1],[12,.2],[20,.6],[29,1],[39,2],[50,3],[62,4],[75,5.5],[89,7]];
-const wave=k=>{for(const[l,h]of BF)if(k<l)return h;return 9};
 const bf=k=>{let i=0;for(const[l]of BF){if(k<l)return i;i++}return 10};
 // harita
 const MK=40,MC=Math.cos(39*Math.PI/180);
@@ -1668,7 +1667,7 @@ const KAPLINK=k=>`<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k
 const avBas=(over,ad,et)=>`<div class="avtop"><button type="button" class="avtut" aria-label="Kartı büyüt veya küçült"></button><div class="avh"><div><div class="over">${over}</div><h3 id="avad">${esc(ad)}</h3></div><button type="button" class="x" id="avx" aria-label="Kapat">×</button></div>${et}</div>`;
 function avHava(r){
  const w=r.id===S.reg?dayWx():null,g=S.day===0?"Bugün":S.day===1?"Yarın":DN[selDate().getDay()];
- return `<div class="avk"><b>${esc(g)}, ${esc(r.ad)} geneli</b><p>${w?`Rüzgâr ${esc(w.dir)} ${Math.round(w.wind)} km/sa, hamle ${Math.round(w.gust)}${r.su.includes("deniz")?`. Açık deniz dalgası ${wvOf(w)} m`:""}. Tahmindir ve bütün ilçe içindir; bu yerin kuytuda kalıp kalmadığı bilinmiyor.`:"Hava tahmini şu an yok."}</p></div>`}
+ return `<div class="avk"><b>${esc(g)}, ${esc(r.ad)} geneli</b><p>${w?`Rüzgâr ${esc(w.dir)} ${Math.round(w.wind)} km/sa, hamle ${Math.round(w.gust)}${r.su.includes("deniz")?`. Açık deniz dalgası: ${dalgaY(w)}`:""}. Tahmindir ve bütün ilçe içindir; bu yerin kuytuda kalıp kalmadığı bilinmiyor.`:"Hava tahmini şu an yok."}</p></div>`}
 function avlakKart(a){
  const r=REG.find(x=>x.id===a.reg)||reg(),kes=avKesin(a),dt=selDate(),B=a.bilgi||{},il=r.il&&!r.ad.includes(r.il)?r.ad+", "+r.il:r.ad;
  const T=a.tur.map(id=>SP.find(x=>x.id===id)).filter(Boolean);
@@ -1762,7 +1761,7 @@ function kWx(r){
  const y=KW[r.id]={...c,den:Date.now(),bekle:true};
  (async()=>{
   const ck="brh-wx3-"+r.id;let v=lsg(ck,null);
-  if(!v||Date.now()-v.at>=18e5){try{v=await wxIndir(r);lss(ck,v)}catch(e){}}
+  if(!v||!wxTaze(r,v)){try{v=await wxIndir(r);lss(ck,v)}catch(e){}}
   KW[r.id]={den:Date.now(),bekle:false,at:v&&v.at,f:v&&v.f,days:v?parseWx(r,v.f,v.m).days:null};
  })().catch(()=>{KW[r.id]={den:Date.now(),bekle:false,days:null}}).then(()=>{renderAvlakCard();renderOneri()});
  return y;
@@ -1953,13 +1952,13 @@ function renderFc(){
  if(S.fc==="kisa"){
   const H=WXH&&WXH.key===r.key?WXH.hours:null;
   if(!H||!H.length){out.innerHTML=`<p class="sub">${MCP?"Saatlik tahmin yükleniyor ya da alınamadı.":"Saatlik tahmin alınamadı."}</p>`;return}
-  out.innerHTML=`<div class="scroll"><div class="hrs">${H.map(h=>{const c=h.wind>=29||h.gust>50?"bad":h.wind>=20?"mid":"";return `<div class="hr ${c}"><div class="t">${esc(h.t)}</div>${h.code!=null?WXI.kod(h.code,34,h.gece):""}<b>${Math.round(h.temp)}°</b><div>${esc(h.dir)} ${Math.round(h.wind)}</div><div class="t">hamle ${Math.round(h.gust)}</div><div class="t">yağış %${h.rain}</div>${dz?`<div class="t">dalga ${wvOf(h)} m</div>`:""}</div>`}).join("")}</div></div><p class="legend">Üstteki renk: yeşil uygun, sarı dikkat, kırmızı zor (rüzgar 29 km/sa üstü ya da hamle 50 üstü). Km/sa cinsinden.</p>`;
+  out.innerHTML=`<div class="scroll"><div class="hrs">${H.map(h=>{const c=h.wind>=29||h.gust>50?"bad":h.wind>=20?"mid":"";return `<div class="hr ${c}"><div class="t">${esc(h.t)}</div>${h.code!=null?WXI.kod(h.code,34,h.gece):""}<b>${Math.round(h.temp)}°</b><div>${esc(h.dir)} ${Math.round(h.wind)}</div><div class="t">hamle ${Math.round(h.gust)}</div><div class="t">yağış %${h.rain}</div>${dz?`<div class="t">dalga ${dalgaY(h)}</div>`:""}</div>`}).join("")}</div></div><p class="legend">Üstteki renk: yeşil uygun, sarı dikkat, kırmızı zor (rüzgar 29 km/sa üstü ya da hamle 50 üstü). Km/sa cinsinden.</p>`;
   return;
  }
  if(S.fc==="orta"){
   const D=WX&&WX.key===r.key?Object.entries(WX.days).sort():[];
   if(!D.length){out.innerHTML=`<p class="sub">${MCP?"10 günlük tahmin yükleniyor ya da alınamadı.":"10 günlük tahmin alınamadı."}</p>`;return}
-  out.innerHTML=`<div class="dl">${D.map(([k,w])=>{const[y,m,d]=k.split("-").map(Number),dt=new Date(y,m-1,d,12),i=Math.round((dt-t0)/864e5),{sc}=scoreOf(w,dt);return `<button class="dr" data-i="${i}" aria-current="${i===S.day}"><div><b>${i===0?"Bugün":i===1?"Yarın":DN[dt.getDay()]}</b><div class="ph">${d} ${MN[m-1]}</div></div><div><div>${esc(w.phrase)}</div>${w.alerts&&w.alerts.length?`<span class="al l${w.alerts[0].lvl}">${esc(w.alerts[0].ad)}${w.alerts.length>1?" +"+(w.alerts.length-1):""}</span>`:""}<div class="ph">${esc(w.dir)} ${Math.round(w.wind)} km/sa, hamle ${Math.round(w.gust)} · yağış %${w.rain}${dz?" · dalga "+wvOf(w)+" m":""}</div></div><div class="ti">${WXI.kod(w.code,38)}<span><b>${Math.round(w.hi)}°</b> / ${Math.round(w.lo)}°</span></div><div class="bar" title="Av günü puanı ${sc}"><i style="width:${sc}%;background:${scCol(sc)}"></i></div></button>`}).join("")}</div><p class="legend">Çubuk av günü puanı: rüzgar, hamle, yağış olasılığı ve miktarı, fırtına, dalga, sıcaklık, basınç ve ay evresinden hesaplanır. Bir güne dokununca yukarıdaki panel o güne geçer.</p>`;
+  out.innerHTML=`<div class="dl">${D.map(([k,w])=>{const[y,m,d]=k.split("-").map(Number),dt=new Date(y,m-1,d,12),i=Math.round((dt-t0)/864e5),{sc}=scoreOf(w,dt);return `<button class="dr" data-i="${i}" aria-current="${i===S.day}"><div><b>${i===0?"Bugün":i===1?"Yarın":DN[dt.getDay()]}</b><div class="ph">${d} ${MN[m-1]}</div></div><div><div>${esc(w.phrase)}</div>${w.alerts&&w.alerts.length?`<span class="al l${w.alerts[0].lvl}">${esc(w.alerts[0].ad)}${w.alerts.length>1?" +"+(w.alerts.length-1):""}</span>`:""}<div class="ph">${esc(w.dir)} ${Math.round(w.wind)} km/sa, hamle ${Math.round(w.gust)} · yağış %${w.rain}${dz?" · dalga "+dalgaY(w):""}</div></div><div class="ti">${WXI.kod(w.code,38)}<span><b>${Math.round(w.hi)}°</b> / ${Math.round(w.lo)}°</span></div><div class="bar" title="Av günü puanı ${sc}"><i style="width:${sc}%;background:${scCol(sc)}"></i></div></button>`}).join("")}</div><p class="legend">Çubuk av günü puanı: rüzgar, hamle, yağış olasılığı ve miktarı, fırtına, dalga, sıcaklık, basınç ve ay evresinden hesaplanır. Bir güne dokununca yukarıdaki panel o güne geçer.</p>`;
   return;
  }
  const days=Array.from({length:35},(_,i)=>{const d=new Date(t0);d.setDate(d.getDate()+i);return d});
@@ -1979,7 +1978,7 @@ function renderDay(){
  $("wins").innerHTML=[["sabah",add(s.rise,-60),add(s.rise,90)],["akşam",add(s.set,-90),add(s.set,60)]].map(([n,a,b])=>`<span>En iyi ${n} penceresi ${hm(a)}–${hm(b)}</span>`).join("")+(mo.ill<8||mo.ill>92?`<span>${mo.ill<8?"Yeni aya yakın":"Dolunaya yakın"}: balıkçı gözlemine göre balık daha hareketli</span>`:"");
  if(w){
   $("r-wind").textContent=Math.round(w.wind)+" ("+Math.round(w.gust)+")";
-  const wv=wvOf(w);$("r-wave").textContent=dz?wv+" m":"Göl";
+  $("r-wave").textContent=dz?(w.wave!=null?dalgaY(w):"Veri yok"):"Göl";
   $("r-temp").textContent=Math.round(w.hi)+"° / "+Math.round(w.lo)+"°";$("r-tl").textContent="En yüksek / en düşük";
   $("r-rain").textContent="%"+w.rain;$("r-rl").textContent="Yağış olasılığı"+(w.mm>=1?" · "+Math.round(w.mm)+" mm":"");
   const pd=w.pDelta==null?null:Math.round(w.pDelta);
@@ -2323,14 +2322,17 @@ function showId(r){
  $("idlog").onclick=()=>openForm(null,sp?sp.id:"diger",IDF,boy);
 }
 // Hava ve dalga: Open-Meteo
-const wvOf=o=>{const v=o&&o.wave!=null?o.wave:wave(o?o.wind:0);return v<1?Math.round(v*10)/10:Math.round(v*2)/2};
+// Dalga tahmini yoksa rüzgardan uydurulmaz, "yok" yazılır
+const dalgaY=o=>o&&o.wave!=null?(o.wave<1?Math.round(o.wave*10)/10:Math.round(o.wave*2)/2)+" m":"yok";
+// Dalgası eksik gelen deniz tahmini 30 dakika beklemeden yenilenir
+const wxTaze=(r,c)=>Date.now()-c.at<(r.su.includes("deniz")&&!c.m?6e4:18e5);
 let MCP=1,busy=0;
 function note(t,btn){$("wxnote").textContent=t;if(btn){const b=document.createElement("button");b.textContent=btn;b.onclick=()=>loadWx(true);$("wxnote").append(b)}}
 async function getJ(u){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw new Error("http "+r.status);return await r.json()}finally{clearTimeout(tm)}}
 // Ana ekran widget'ına aynı havayı ver; hava yoksa yalnız bölge adı gider ve widget puan göstermez
 function widgetYaz(r,c){try{BRWidget.kaydet(BR_HAVA.ozet(r,c&&c.f,c&&c.m,c&&c.at)).catch(()=>{})}catch(e){}}
 // Uygulama arka plandan dönünce eskimiş havayı yenile (widget'a dokununca da buradan geçer)
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!(lsg("brh-wx3-"+S.reg,{at:0}).at>Date.now()-18e5))loadWx()});
+document.addEventListener("visibilitychange",()=>{const c=lsg("brh-wx3-"+S.reg,null);if(!document.hidden&&!(c&&wxTaze(reg(),c)))loadWx()});
 BRWidget.eklenebilir().then(v=>{$("wdgbox").hidden=!v}).catch(()=>{});
 $("wdgadd").onclick=async()=>{try{await BRWidget.ekle();$("wdgnote").textContent="Telefonun sorarsa eklemeyi onayla."}catch(e){$("wdgnote").textContent="Buradan eklenemedi. Ana ekranda boş yere basılı tutup Widget'lar listesinden ekleyebilirsin."}};
 // Bir bölgenin 10 günlük ham tahmini. Yalnız bölgenin hazır koordinatı gönderilir, kullanıcının yeri değil.
@@ -2341,7 +2343,7 @@ function wxIndir(r){
   const q="latitude="+r.lat+"&longitude="+r.lon+"&timezone=Europe%2FIstanbul";
   const fp=getJ("https://api.open-meteo.com/v1/forecast?"+q+"&forecast_days=10&wind_speed_unit=kmh&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,precipitation_probability_max,precipitation_sum&hourly=temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation_probability,precipitation,weather_code,pressure_msl,is_day");
   const mq="latitude="+r.mlat+"&longitude="+r.mlon+"&timezone=Europe%2FIstanbul";
-  const mp=dz?getJ("https://marine-api.open-meteo.com/v1/marine?"+mq+"&forecast_days=10&daily=wave_height_max&hourly=wave_height,sea_surface_temperature,swell_wave_height,swell_wave_period").catch(()=>null):Promise.resolve(null);
+  const mu="https://marine-api.open-meteo.com/v1/marine?"+mq+"&forecast_days=10&daily=wave_height_max&hourly=wave_height,sea_surface_temperature,swell_wave_height,swell_wave_period",mp=dz?getJ(mu).catch(()=>getJ(mu)).catch(()=>null):Promise.resolve(null);
   const [f,m]=await Promise.all([fp,mp]);
   return{at:Date.now(),f,m};
  })().finally(()=>{delete WXIS[r.id]}));
@@ -2350,7 +2352,7 @@ async function loadWx(force){
  const r=reg(),my=++busy,ck="brh-wx3-"+r.id;
  const cached=lsg(ck,null);
  const use=(c,live)=>{const p=parseWx(r,c.f,c.m);WX={key:r.key,days:p.days};WXH={key:r.key,hours:p.hours};widgetYaz(r,c);note((live?"Open-Meteo · ":"Çevrimdışı, son veri · ")+r.ad+" · "+(live?"güncelleme ":"")+hm(new Date(c.at)),live?"":"Yenile")};
- if(cached&&!force&&Date.now()-cached.at<18e5){use(cached,true);renderDay();renderFc();renderToday();return}
+ if(cached&&!force&&wxTaze(r,cached)){use(cached,true);renderDay();renderFc();renderToday();return}
  note("Hava verisi yükleniyor…");
  try{
   const c=await wxIndir(r);

@@ -60,7 +60,7 @@
       v.gunler.push({
         gun: t, k: k.k, soz: k.soz, puan: sc.sc, neden: n.charAt(0).toLocaleUpperCase("tr") + n.slice(1),
         ruzgar: `${w.dir} ${Math.round(w.wind)} km/sa`.trim(),
-        dalga: deniz && w.wave != null ? w.wave.toFixed(1).replace(".", ",") + " m" : "",
+        dalga: deniz && w.wave != null ? String(w.wave < 1 ? Math.round(w.wave * 10) / 10 : Math.round(w.wave * 2) / 2).replace(".", ",") + " m" : "",
         sicaklik: `${Math.round(w.hi)}° / ${Math.round(w.lo)}°`,
       });
     }

@@ -4,6 +4,7 @@ import android.app.job.JobParameters;
 import android.app.job.JobService;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -47,7 +48,7 @@ public class WidgetIsi extends JobService {
                     if (basladi) return;
                     basladi = true;
                     w.evaluateJavascript(kod + "\n;BRWidgetArka.calis('" + bolge
-                        + "').then(o=>BRKopru.bitti(JSON.stringify(o)),()=>BRKopru.bitti(''));", null);
+                        + "').then(o=>BRKopru.bitti(JSON.stringify(o)),e=>BRKopru.olmadi(String(e)));", null);
                 }
             });
             web.loadDataWithBaseURL("https://localhost/", "<!DOCTYPE html><title>widget</title>", "text/html", "utf-8", null);
@@ -94,9 +95,15 @@ public class WidgetIsi extends JobService {
             ana.post(() -> {
                 if (is == null) return;
                 // Bu sırada uygulamada başka bölge seçildiyse sonucu at
-                if (!veri.isEmpty() && bolge.equals(WidgetDurum.bolgeId(AvWidget.oku(WidgetIsi.this)))) AvWidget.kaydet(WidgetIsi.this, veri);
-                bitir(veri.isEmpty());
+                if (bolge.equals(WidgetDurum.bolgeId(AvWidget.oku(WidgetIsi.this)))) AvWidget.kaydet(WidgetIsi.this, veri);
+                bitir(false);
             });
+        }
+
+        @JavascriptInterface
+        public void olmadi(String neden) {
+            Log.w("WidgetIsi", neden);
+            ana.post(() -> bitir(true));
         }
     }
 }
