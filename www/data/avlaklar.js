@@ -103,7 +103,12 @@
     ["coruh", "cor", "Çoruh Nehri", 41.18, 41.82, "akarsu", ["derealabalik", "biyikli", "tatlisukefali"], "Hızlı akıntı; dikkatli ol."],
     ["vangolu", "van", "Van Gölü kıyıları ve dereler", 38.5, 43.38, "gol", ["incikefali"], "İnci kefali; üreme göçünde av yasak."],
   ];
-  const A = L.map(([id, reg, ad, lat, lon, tip, tur, not]) => ({ id, reg, ad, lat, lon, tip, tur, not, durum: "aday" }));
+  // Aday kayıt iğneyle değil, bu yarıçapta (km) alanla çizilir. Antalya'daki 14 kaydın denetiminde ölçülen
+  // en büyük kayma 2,8 km (Aksu Çayı ağzı); gerçek yer alanın dışında da olabilir ve kart bunu söyler.
+  const ADAY_KM = 3;
+  // Kaynaklanan kayda eklenecek alanlar: durum "kaynakli" | "sahada", hassas "nokta" | "yakin" | "bolge",
+  // kaynak {ad, url}, yasal {d, kaynak}, bilgi {kiyi|dip|derinlik|...: {d, kaynak}}, turKaynak {ad, url}.
+  const A = L.map(([id, reg, ad, lat, lon, tip, tur, not]) => ({ id, reg, ad, lat, lon, tip, tur, not, durum: "aday", hassas: "bolge", km: ADAY_KM }));
   const DURUM = { aday: "Yaklaşık konum, doğrulanmadı" };
   window.BR_AVLAK = { L: A, TIP, DURUM };
 })();
