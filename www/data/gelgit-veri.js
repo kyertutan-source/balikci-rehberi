@@ -1,10 +1,12 @@
-// Gelgit verisi. İki tür bilgi var ve ekranda ayrı gösterilir:
+// Gelgit verisi. Üç tür bilgi var ve ekranda ayrı gösterilir (üçüncüsü gelgit-model.js: uydu ölçümlerine dayanan model):
 // 1) istasyon: ölçümden çıkarılmış harmonik sabitler; yüksek/alçak su saati hesaplanabilir.
 // 2) aralik: yayımlanmış "ortalama büyük gelgit farkı" (cm); saat hesaplanamaz.
 // Başka kıyılar için TICON-4'te de sabit var ama lisansı ticari kullanıma kapalı (CC BY-NC); buraya eklenmemeli.
 (function () {
   "use strict";
   window.BR_GELGIT_VERI = {
+    // gelgit-model.js sabitlerinin kaynağı
+    model: { ad: "EOT20 (Hart-Davis ve diğerleri, 2021), CC BY 4.0", url: "https://doi.org/10.17882/79489" },
     istasyon: [{
       ad: "Antalya", il: "Antalya", lat: 36.8333, lon: 30.6167, donem: "1935–1948",
       kaynak: { ad: "TICON-4 (Hart-Davis, Dettmering, Seitz, 2025), CC BY 4.0", url: "https://doi.org/10.17882/109129" },

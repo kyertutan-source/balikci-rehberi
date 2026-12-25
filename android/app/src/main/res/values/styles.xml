@@ -17,6 +17,14 @@
     </style>
 
 
+    <!-- ZeminPlugin: uygulamadaki açık ve gece görünümünde çubukların arkası -->
+    <style name="ZeminAcik">
+        <item name="android:windowBackground">@color/zemin_acik</item>
+    </style>
+    <style name="ZeminGece">
+        <item name="android:windowBackground">@color/zemin_gece</item>
+    </style>
+
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/acilis_zemin</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/acilis_simge</item>
