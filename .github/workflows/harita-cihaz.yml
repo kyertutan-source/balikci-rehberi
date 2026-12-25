@@ -27,7 +27,7 @@ jobs:
       - run: npm run sync
       - name: APK derle
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew testDebugUnitTest assembleDebug --no-daemon
       - name: Yayındaki test sürümünü indir
         run: gh release download son-surum --repo "$GITHUB_REPOSITORY" --pattern balikci-rehberi.apk --output eski.apk
         env:

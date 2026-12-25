@@ -1,6 +1,7 @@
-// Android emülatöründe iki şeyi sınar:
+// Android emülatöründe üç şeyi sınar:
 // 1) Yayındaki sürümün üstüne kurulunca av günlüğü ve fotoğraflar aynen kalıyor mu?
 // 2) Uçak modunda avlak haritası ve avlak kartı açılıyor mu?
+// 3) Ana ekran widget'ı ekleniyor, eski tahminle puan göstermiyor ve uygulama kapalıyken kendini yeniliyor mu?
 // Kullanım: node scripts/cihaz-testi.mjs <eski.apk> <yeni.apk> <ekran görüntüsü klasörü>
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -104,5 +105,35 @@ for (const t of ["Kemer marina mendireği", "Yaklaşık konum, doğrulanmadı", 
 sh("input", "keyevent", "4"); await bekle(1000);
 assert.equal(await u.js(`document.getElementById("avsheet").open`), false, "geri tuşu kartı kapatmalı");
 assert.equal(await u.js(GUNLUK), once, "harita kullanımı günlüğü değiştirdi");
-u.kapat();
 console.log("Harita ve kart uçak modunda açıldı.");
+
+// Widget. Aşağıdaki tahmin uydurmadır, yalnız bu test telefonuna yazılır.
+const ekran = () => { try { sh("uiautomator", "dump", "/sdcard/e.xml"); return sh("cat", "/sdcard/e.xml"); } catch { return ""; } };
+const gunTR = (t) => new Date(t).toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" });
+const yaz = (bolgeId, bolge, yas) => {
+  const simdi = Date.now(), g = { k: "uygun", soz: "Uygun", puan: 88, neden: "Test verisi.", ruzgar: "K 8 km/sa", dalga: "0,4 m", sicaklik: "18° / 9°" };
+  const o = { bolgeId, bolge, alindi: simdi - yas * 36e5, gunler: [0, 1].map((i) => ({ gun: gunTR(simdi + i * 864e5), ...g })) };
+  return u.js(`Capacitor.Plugins.AvWidget.kaydet({veri:${JSON.stringify(JSON.stringify(o))}}).then(()=>1)`);
+};
+await yaz("bod", "Muğla · Bodrum", 0);
+await u.js("BRWidget.ekle().then(()=>1)");
+const dugme = await dene("ekleme penceresi", 30, () => ekran().match(/<node[^>]*text="Add to home screen"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/i));
+resim("4-widget-ekle");
+sh("input", "tap", String((+dugme[1] + +dugme[3]) / 2), String((+dugme[2] + +dugme[4]) / 2));
+await bekle(3000); sh("input", "keyevent", "3");
+const widget = (ad, ...metin) => dene(ad, 90, () => { const e = ekran(); return metin.every((m) => e.includes(m)) && e; });
+await widget("taze widget", "Bodrum", "Uygun", "88", "Tahmin: bugün"); resim("5-widget-taze");
+await yaz("ant", "Antalya · Konyaaltı", 13);
+const eskiEkran = await widget("eski tahminli widget", "Konyaaltı", "Değerlendirilemiyor", "Son tahmin"); resim("6-widget-eski");
+assert.ok(!eskiEkran.includes('text="88"'), "eski tahminle puan gösterildi");
+console.log("Widget eklendi; 13 saatlik tahminle puan göstermedi.");
+
+u.kapat();
+sh("cmd", "connectivity", "airplane-mode", "disable");
+sh("am", "kill", PAKET); await bekle(15000);
+sh("cmd", "jobscheduler", "run", "-f", PAKET, "4101");
+const yeniEkran = await widget("arka planda yenileme", "Konyaaltı", "Tahmin: bugün"); resim("7-widget-yenilendi");
+console.log("Uygulama kapalıyken yenilendi:", [...yeniEkran.matchAll(/text="([^"]+)" resource-id="com\.windpace[^"]*"/g)].map((x) => x[1]).join(" | "));
+sh("am", "start", "-n", PAKET + "/.MainActivity"); u = await ac();
+assert.equal(await u.js(GUNLUK), once, "widget günlüğü değiştirdi");
+u.kapat();

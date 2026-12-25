@@ -1,0 +1,26 @@
+// Uygulama kapalıyken widget'ı yenileyen kod. WidgetIsi.java bunu görünmeyen bir WebView'da çalıştırır.
+// Uygulamayla aynı hava ve karar dosyalarını kullanır; av günlüğüne ve ayarlara hiç dokunmaz.
+import "../www/data/bolgeler.js";
+import "../www/data/skor.js";
+import "../www/data/uyarilar.js";
+import "../www/data/karar.js";
+import "../www/data/hava.js";
+
+async function al(u) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);
+  try {
+    const y = await fetch(u, { signal: c.signal });
+    if (!y.ok) throw new Error("http " + y.status);
+    return await y.json();
+  } finally { clearTimeout(t); }
+}
+
+export async function calis(bolgeId) {
+  const r = window.BR_REG.find((x) => x.id === bolgeId);
+  if (!r) throw new Error("bölge yok");
+  const u = window.BR_HAVA.adresler(r);
+  const [f, m] = await Promise.all([al(u.hava), u.deniz ? al(u.deniz).catch(() => null) : null]);
+  const o = window.BR_HAVA.ozet(r, f, m, Date.now());
+  if (!o.gunler.length) throw new Error("tahmin eksik");
+  return o;
+}

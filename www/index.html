@@ -281,6 +281,16 @@ footer a{color:inherit}
 #spots ol{padding-left:20px}
 .rep{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:0;margin-top:8px}
 
+/* gelgit */
+.glg{margin-top:12px;border-radius:12px;background:var(--card);padding:0 14px 1px;font-size:14px;color:var(--ink)}
+.glg summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;list-style:none}
+.glg summary::-webkit-details-marker{display:none}
+.glg summary::after{content:"›";margin-left:auto;color:var(--mut);transition:transform .2s}
+.glg[open] summary::after{transform:rotate(90deg)}
+.glg ul{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.glg li span::first-letter{text-transform:uppercase}.glg li span{display:block}.glg li b{display:block;font-size:17px}.glg li span,.glg p{color:var(--mut)}
+.glg p{margin:0 0 12px}.glg a{color:var(--acc)}
+
 /* ===== Tasarım E: Apple tarzı, beyaz ve derin lacivert ===== */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;
 --bg:#F2F2F7;--ink:#1D1D1F;--mut:#6E6E73;--sea:#FFFFFF;--sea2:#F2F2F7;--foam:#F2F2F7;--card:#FFFFFF;--line:#E5E5EA;
@@ -514,6 +524,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
     <div class="wide"><b id="r-pres">–</b><span id="r-pl">Basınç</span></div>
    </div>
    <div class="win" id="wins"></div>
+   <details id="gelgit" class="glg" hidden><summary id="gelgith"></summary><div id="gelgitb"></div></details>
    <div id="wxnote">Hava verisi yükleniyor…</div>
   </div>
   <div>
@@ -736,6 +747,12 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
   <div class="keyrow"><input id="apikey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." aria-label="Claude API anahtarı"><button class="btn" id="keysave" type="button">Kaydet</button><button class="btn g" id="keydel" type="button">Sil</button></div>
   <div id="keynote" role="status"></div>
   </div>
+  <div id="wdgbox" hidden>
+  <h3 style="margin-top:22px">Ana ekran widget'ı</h3>
+  <p class="sub">Seçili bölgenin günlük av durumunu telefonunun ana ekranında gösterir. Tahmin 12 saatten eskiyse puan göstermez.</p>
+  <div class="keyrow"><button class="btn g" id="wdgadd" type="button">Ana ekrana ekle</button></div>
+  <div id="wdgnote" role="status"></div>
+  </div>
   <h3 style="margin-top:22px">Verilerin</h3>
   <p class="sub">Av günlüğün ve fotoğrafların yalnızca bu telefonda saklanır. Uygulamayı silersen ya da verilerini temizlersen kayıtlar da silinir; önce <a href="#log">Av günlüğüm</a> sayfasının altından yedek al.</p>
   <p class="sub"><a href="privacy.html">Gizlilik politikası</a></p>
@@ -811,6 +828,11 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 <script src="data/kapali.js"></script>
 <script src="data/skor.js"></script>
 <script src="data/uyarilar.js"></script>
+<script src="data/karar.js"></script>
+<script src="data/hava.js"></script>
+<script src="data/gelgit-veri.js"></script>
+<script src="gelgit.js"></script>
+<script src="widget.js"></script>
 <script>
 // Tür fotoğrafları: Wikipedia/Wikimedia Commons'tan özgür lisanslı fotoğraf, çeken ve lisans bilgisiyle
 const PHOTO=(()=>{
@@ -1354,6 +1376,8 @@ const DN=["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"],DNL=["Pazar","Pazartesi","
 const SUL={deniz:"Deniz",gol:"Göl",akarsu:"Akarsu"},YON={kiyi:"Kıyıdan",tekne:"Tekneden",zipkin:"Zıpkınla"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
+// Hava, ay ve av günü puanı data/hava.js içinde: uygulama ile ana ekran widget'ı aynı hesabı kullanır
+const {dirOf,WMO,parseWx,moon}=BR_HAVA,scoreOf=(w,dt)=>BR_HAVA.scoreOf(w,dt,reg());
 const lsg=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 // Kaydeder; yer yoksa yeniden indirilebilen önbellekleri (hava, tür fotoğrafı adresleri) silip bir kez daha dener.
 // Gerçekten kaydedildiyse true döner: kullanıcı verisi yazan yerler sonucu kontrol etmeli.
@@ -1506,12 +1530,6 @@ function sun(dt,lat,lon){
 }
 const hm=d=>d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Istanbul"});
 const add=(d,min)=>new Date(d.getTime()+min*6e4);
-function moon(dt){
- const p=(((dt.getTime()-Date.UTC(2000,0,6,18,14))/864e5/29.530588853)%1+1)%1;
- const ill=Math.round((1-Math.cos(2*Math.PI*p))/2*100);
- const nm=p<.03||p>.97?"Yeni ay":p<.22?"Büyüyen hilal":p<.28?"İlk dördün":p<.47?"Büyüyen şişkin ay":p<.53?"Dolunay":p<.72?"Küçülen şişkin ay":p<.78?"Son dördün":"Küçülen hilal";
- return{p,ill,nm};
-}
 function moonSvg(p,s=28){
  const r=12,cx=14,cy=14,rx=Math.abs(Math.cos(2*Math.PI*p))*r,wax=p<.5,o=wax?1:0,i=wax?(p<.25?0:1):(p<.75?0:1);
  return `<svg viewBox="0 0 28 28" width="${s}" height="${s}" aria-hidden="true"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#0b3446" stroke="#2b6c85"/><path d="M${cx} ${cy-r}A${r} ${r} 0 0 ${o} ${cx} ${cy+r}A${rx} ${r} 0 0 ${i} ${cx} ${cy-r}z" fill="#f4efd8"/></svg>`;
@@ -1677,11 +1695,6 @@ document.addEventListener("brh-page",e=>{if(e.detail==="plan")loadNear()});
 // gün paneli
 let WX=null;
 function dayWx(){const r=reg();return WX&&WX.key===r.key?WX.days[ymd(selDate())]:null}
-function scoreOf(w,dt){
- const mo=moon(dt),g=BR_SKOR.gun(w,{deniz:reg().su.includes("deniz")});let sc=g.sc;
- if((mo.ill<8||mo.ill>92)&&sc>=40)sc=Math.min(100,sc+5);
- return{sc,why:g.etk.filter(x=>x.p<0).map(x=>x.t),b:g.b};
-}
 const scCol=v=>v>=70?"var(--ok)":v>=45?"var(--warn)":"var(--bad)";
 let WXH=null;S.fc="kisa";
 function renderFc(){
@@ -1701,11 +1714,11 @@ function renderFc(){
  }
  const days=Array.from({length:35},(_,i)=>{const d=new Date(t0);d.setDate(d.getDate()+i);return d});
  const pad=(days[0].getDay()+6)%7;
- const cells=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].map(x=>`<div class="hd">${x}</div>`).concat(Array(pad).fill('<div class="hd"></div>'),days.slice(0,30).map(d=>{const mo=moon(d),hot=mo.ill<6||mo.ill>94;return `<div class="${hot?"hot":""}"><b>${d.getDate()} ${d.getDate()===1||d===days[0]?MN[d.getMonth()]:""}</b>${moonSvg(mo.p,22)}<div>%${mo.ill}</div>${hot?"<div>Güçlü</div>":""}</div>`}));
+ const cells=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].map(x=>`<div class="hd">${x}</div>`).concat(Array(pad).fill('<div class="hd"></div>'),days.slice(0,30).map(d=>{const mo=moon(d),hot=mo.ill<6||mo.ill>94;return `<div class="${hot?"hot":""}"><b>${d.getDate()} ${d.getDate()===1||d===days[0]?MN[d.getMonth()]:""}</b>${moonSvg(mo.p,22)}<div>%${mo.ill}</div></div>`}));
  const ms=[0,1,2].map(k=>{const d=new Date(t0.getFullYear(),t0.getMonth()+k,15,12),m=d.getMonth(),c=clim(r)[m],sst=r.dz[0]?SST[r.dz[0]][m]:null,sp=SP.filter(x=>inRegion(x,r)&&status(x,d)[0]==="ok");
   const storm=[10,11,0,1,2].includes(m);
   return `<div><h4>${MN[m]} ${d.getFullYear()}</h4><b class="big">${c[0]}° / ${c[1]}°</b><div class="meta">Hava, yaklaşık ortalama${sst!==null?` · deniz suyu ~${sst}°C`:""}</div><p style="margin:8px 0">${storm?"Poyraz ve lodos fırtınalarının sık olduğu dönem; çıkmadan önce kısa vadeye mutlaka bak.":m>=5&&m<=8?"Sıcak ve genelde sakin; sabah erken ve akşam saatleri verimli. Öğleden sonra imbat ya da meltem artar.":"Geçiş mevsimi; hava hızlı değişebilir."}</p><div class="meta">Sezondaki türler (${sp.length}): <b>${esc(sp.slice(0,8).map(x=>x.ad).join(", ")||"yok")}</b></div></div>`}).join("");
- out.innerHTML=`<h3 style="margin-bottom:8px">Önümüzdeki 30 gün: ay takvimi</h3><div class="cal">${cells.join("")}</div><p class="legend">Turuncu günler yeni aya ya da dolunaya yakın: gelgit ve akıntılar güçlenir, birçok tür daha hareketli olur. Türkiye denizlerinde gelgit zayıf olsa da Boğazlarda ve sığ koylarda etkisi hissedilir.</p><h3 style="margin-top:22px">Önümüzdeki 3 ay: mevsim eğilimi</h3><div class="mo3">${ms}</div><p class="legend">Uzun vade bir tahmin değil, ${esc(r.dz[0]||"iç bölge")} için uzun yıllar ortalamasıdır. 10 günden sonrası için kimse güvenilir günlük tahmin veremez.</p>`;
+ out.innerHTML=`<h3 style="margin-bottom:8px">Önümüzdeki 30 gün: ay takvimi</h3><div class="cal">${cells.join("")}</div><p class="legend">Turuncu günler yeni aya ya da dolunaya yakın. Balıkçı gözlemine göre bazı türler bu günlerde daha hareketli olur; bu kesin bir bilgi değil. Gelgit de bu günlerde biraz büyür, ama Türkiye kıyılarında fark birkaç santimle yaklaşık 20 santim arasında kalır.</p><h3 style="margin-top:22px">Önümüzdeki 3 ay: mevsim eğilimi</h3><div class="mo3">${ms}</div><p class="legend">Uzun vade bir tahmin değil, ${esc(r.dz[0]||"iç bölge")} için uzun yıllar ortalamasıdır. 10 günden sonrası için kimse güvenilir günlük tahmin veremez.</p>`;
 }
 document.querySelectorAll("[data-fc]").forEach(b=>b.onclick=()=>{S.fc=b.dataset.fc;document.querySelectorAll("[data-fc]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderFc()});
 $("fcout").addEventListener("click",e=>{const b=e.target.closest(".dr");if(!b)return;const i=+b.dataset.i;if(i>=0&&i<10){S.day=i;$("day").value=i;refreshAll();document.getElementById("hero").scrollIntoView({behavior:"smooth"})}});
@@ -1713,7 +1726,7 @@ function renderDay(){
  const dt=selDate(),r=reg(),s=sun(dt,r.lat,r.lon),mo=moon(dt),w=dayWx(),dz=r.su.includes("deniz");
  $("r-sun").textContent=hm(s.rise)+" / "+hm(s.set);
  $("r-moon").innerHTML=moonSvg(mo.p)+"%"+mo.ill;$("r-ml").textContent=mo.nm;
- $("wins").innerHTML=[["sabah",add(s.rise,-60),add(s.rise,90)],["akşam",add(s.set,-90),add(s.set,60)]].map(([n,a,b])=>`<span>En iyi ${n} penceresi ${hm(a)}–${hm(b)}</span>`).join("")+(mo.ill<8||mo.ill>92?`<span>${mo.ill<8?"Yeni aya yakın":"Dolunaya yakın"}: akıntılar güçlü, balık hareketli olur</span>`:"");
+ $("wins").innerHTML=[["sabah",add(s.rise,-60),add(s.rise,90)],["akşam",add(s.set,-90),add(s.set,60)]].map(([n,a,b])=>`<span>En iyi ${n} penceresi ${hm(a)}–${hm(b)}</span>`).join("")+(mo.ill<8||mo.ill>92?`<span>${mo.ill<8?"Yeni aya yakın":"Dolunaya yakın"}: balıkçı gözlemine göre balık daha hareketli</span>`:"");
  if(w){
   $("r-wind").textContent=Math.round(w.wind)+" ("+Math.round(w.gust)+")";
   const wv=wvOf(w);$("r-wave").textContent=dz?wv+" m":"Göl";
@@ -1733,6 +1746,22 @@ function renderDay(){
  }
  renderAlerts(w);
  renderWear();
+ renderGelgit(dt,r,w);
+}
+// Gelgit: Antalya'da saatli hesap, diğer kıyılarda yayımlanmış fark. Puana katılmaz.
+const vir=x=>x.toFixed(1).replace(".",",").replace(",0","");
+function renderGelgit(dt,r,w){
+ const g=BRGelgit.bilgi(r,ymd(dt)),D=$("gelgit");D.hidden=!g;if(!g)return;
+ const src=k=>`<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.ad)}</a>`,bs=BRGelgit.basinc(r,w&&w.p);
+ const uzak=g.uzak>=10?`, ${esc(r.ilce)} buradan yaklaşık ${Math.round(g.uzak/5)*5} km uzakta`:"";
+ if(g.tur==="saat"){
+  $("gelgith").textContent=`Gelgit: en çok ${Math.round(g.fark)} cm, etkisi küçük`;
+  $("gelgitb").innerHTML=`<ul>${g.uclar.map(u=>`<li><b>${hm(u.t)}</b><span>${u.ertesi?"Ertesi gün ":""}${u.yuksek?"yüksek su":"alçak su"}, ${u.cm<0?"−":"+"}${Math.abs(Math.round(u.cm))} cm</span></li>`).join("")}</ul><p>Ortalama su seviyesine göre hesap. ${esc(g.ist.ad)} istasyonunun ${esc(g.ist.donem)} ölçümlerine dayanır${uzak}; saat ve yükseklik biraz kayabilir.</p>`;
+ }else{
+  $("gelgith").textContent=`Gelgit: ${g.yer.cm<9?"birkaç santim":"yaklaşık "+Math.round(g.yer.cm)+" cm"}, etkisi küçük`;
+  $("gelgitb").innerHTML=`<p>En yakın yayımlanmış ölçüm ${esc(g.yer.ad)}${uzak}. Orada yeni ay ve dolunay günlerinde ortalama fark ${vir(g.yer.cm)} cm. Bu kıyı için yüksek ve alçak su saati veremiyoruz, çünkü kullanabileceğimiz ölçüm yok.</p>`;
+ }
+ $("gelgitb").innerHTML+=(bs!=null&&Math.abs(bs)>=3?`<p>Bugünkü basınç tahmini (${Math.round(w.p)} hPa) suyu kabaca ${Math.abs(bs)} cm ${bs>0?"yükseltebilir":"alçaltabilir"}.</p>`.replace("Bugünkü",S.day===0?"Bugünkü":"O günkü"):"")+`<p>Türkiye'de su seviyesini çoğu zaman gelgitten çok rüzgar ve basınç değiştirir. Bu yüzden gelgit av puanına katılmaz. Seyir için kullanma.</p><p>Kaynak: ${src(g.tur==="saat"?g.ist.kaynak:g.yer.kaynak)}</p>`;
 }
 // mini hava ikonları (WMO koduna göre), uyarı ikonları
 const WXI=(()=>{
@@ -2043,36 +2072,20 @@ function showId(r){
  $("idlog").onclick=()=>openForm(null,sp?sp.id:"diger",IDF,boy);
 }
 // Hava ve dalga: Open-Meteo
-const PUS=["K","KKD","KD","DKD","D","DGD","GD","GGD","G","GGB","GB","BGB","B","BKB","KB","KKB"];
-const dirOf=d=>d==null||isNaN(d)?"":PUS[Math.round(((+d%360)+360)%360/22.5)%16];
-const WMO={0:"Açık",1:"Çoğunlukla açık",2:"Parçalı bulutlu",3:"Kapalı",45:"Sisli",48:"Kırağılı sis",51:"Hafif çisenti",53:"Çisenti",55:"Yoğun çisenti",56:"Dondurucu çisenti",57:"Dondurucu çisenti",61:"Hafif yağmurlu",63:"Yağmurlu",65:"Kuvvetli yağmur",66:"Dondurucu yağmur",67:"Dondurucu yağmur",71:"Hafif kar",73:"Karlı",75:"Yoğun kar",77:"Kar taneleri",80:"Hafif sağanak",81:"Sağanak",82:"Şiddetli sağanak",85:"Kar sağanağı",86:"Yoğun kar sağanağı",95:"Gök gürültülü fırtına",96:"Dolulu fırtına",99:"Şiddetli dolulu fırtına"};
 const wvOf=o=>{const v=o&&o.wave!=null?o.wave:wave(o?o.wind:0);return v<1?Math.round(v*10)/10:Math.round(v*2)/2};
 let MCP=1,busy=0;
 function note(t,btn){$("wxnote").textContent=t;if(btn){const b=document.createElement("button");b.textContent=btn;b.onclick=()=>loadWx(true);$("wxnote").append(b)}}
 async function getJ(u){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw new Error("http "+r.status);return await r.json()}finally{clearTimeout(tm)}}
-// günlük saatler, su sıcaklığı ve basınç değişimi (türe özel skor için)
-function hourExtras(days,H,MH){
- const hw={},st={};(MH.time||[]).forEach((t,i)=>{hw[t]=MH.wave_height&&MH.wave_height[i];st[t]=MH.sea_surface_temperature&&MH.sea_surface_temperature[i]});
- (H.time||[]).forEach((t,i)=>{const d=days[t.slice(0,10)];if(!d)return;(d.h=d.h||[]).push({h:+t.slice(11,13),wind:+H.wind_speed_10m[i]||0,gust:+H.wind_gusts_10m[i]||0,rain:+H.precipitation_probability[i]||0,p:H.pressure_msl?+H.pressure_msl[i]:null,sst:st[t]!=null?+st[t]:null})});
- for(const t in days){const h=days[t].h||[],ss=h.map(x=>x.sst).filter(x=>x!=null&&!isNaN(x)),a=h.find(x=>x.h===6),b=h.find(x=>x.h===18);
-  days[t].sst=ss.length?ss.reduce((p,c)=>p+c,0)/ss.length:null;days[t].pDelta=a&&b&&a.p&&b.p?b.p-a.p:null;const ps=h.map(x=>x.p).filter(x=>x>0);days[t].p=ps.length?ps.reduce((p,c)=>p+c,0)/ps.length:null}
-}
-function parseWx(r,f,m){
- const days={},D=f.daily||{},MD=(m&&m.daily)||{},mi={};
- (MD.time||[]).forEach((t,i)=>mi[t]=MD.wave_height_max[i]);
- (D.time||[]).forEach((t,i)=>{const c=D.weather_code[i];days[t]={wind:+D.wind_speed_10m_max[i]||0,gust:+D.wind_gusts_10m_max[i]||0,deg:D.wind_direction_10m_dominant[i],dir:dirOf(D.wind_direction_10m_dominant[i]),hi:+D.temperature_2m_max[i],lo:+D.temperature_2m_min[i],rain:+D.precipitation_probability_max[i]||0,mm:+(D.precipitation_sum||[])[i]||0,thunder:c>=95?70:0,code:c,phrase:WMO[c]||"",wave:mi[t]!=null?+mi[t]:null}});
- const H=f.hourly||{},MH=(m&&m.hourly)||{},hw={};
- (MH.time||[]).forEach((t,i)=>hw[t]=MH.wave_height[i]);
- const now=Date.now()-36e5;
- const hours=(H.time||[]).map((t,i)=>({ts:t,t:t.slice(11,16),temp:+H.temperature_2m[i],wind:+H.wind_speed_10m[i]||0,gust:+H.wind_gusts_10m[i]||0,dir:dirOf(H.wind_direction_10m[i]),rain:+H.precipitation_probability[i]||0,code:(H.weather_code||[])[i],gece:H.is_day?H.is_day[i]===0:(+t.slice(11,13)<7||+t.slice(11,13)>=18),wave:hw[t]!=null?+hw[t]:null})).filter(h=>new Date(h.ts).getTime()>=now).slice(0,24);
- hourExtras(days,H,MH);
- if(window.BR_UYARI){const A=BR_UYARI.hesapla(f,m,{deniz:r.su.includes("deniz"),akarsu:r.su.includes("akarsu")});for(const t in days)days[t].alerts=A[t]||[]}
- return{days,hours};
-}
+// Ana ekran widget'ına aynı havayı ver; hava yoksa yalnız bölge adı gider ve widget puan göstermez
+function widgetYaz(r,c){try{BRWidget.kaydet(BR_HAVA.ozet(r,c&&c.f,c&&c.m,c&&c.at)).catch(()=>{})}catch(e){}}
+// Uygulama arka plandan dönünce eskimiş havayı yenile (widget'a dokununca da buradan geçer)
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!(lsg("brh-wx3-"+S.reg,{at:0}).at>Date.now()-18e5))loadWx()});
+BRWidget.eklenebilir().then(v=>{$("wdgbox").hidden=!v}).catch(()=>{});
+$("wdgadd").onclick=async()=>{try{await BRWidget.ekle();$("wdgnote").textContent="Telefonun sorarsa eklemeyi onayla."}catch(e){$("wdgnote").textContent="Buradan eklenemedi. Ana ekranda boş yere basılı tutup Widget'lar listesinden ekleyebilirsin."}};
 async function loadWx(force){
  const r=reg(),my=++busy,ck="brh-wx3-"+r.id,dz=r.su.includes("deniz");
  const cached=lsg(ck,null);
- const use=(c,live)=>{const p=parseWx(r,c.f,c.m);WX={key:r.key,days:p.days};WXH={key:r.key,hours:p.hours};note((live?"Open-Meteo · ":"Çevrimdışı, son veri · ")+r.ad+" · "+(live?"güncelleme ":"")+hm(new Date(c.at)),live?"":"Yenile")};
+ const use=(c,live)=>{const p=parseWx(r,c.f,c.m);WX={key:r.key,days:p.days};WXH={key:r.key,hours:p.hours};widgetYaz(r,c);note((live?"Open-Meteo · ":"Çevrimdışı, son veri · ")+r.ad+" · "+(live?"güncelleme ":"")+hm(new Date(c.at)),live?"":"Yenile")};
  if(cached&&!force&&Date.now()-cached.at<18e5){use(cached,true);renderDay();renderFc();renderToday();return}
  note("Hava verisi yükleniyor…");
  try{
@@ -2085,7 +2098,7 @@ async function loadWx(force){
   const c={at:Date.now(),f,m};lss(ck,c);use(c,true);
  }catch(e){
   if(my!==busy)return;
-  if(cached)use(cached,false);else note(navigator.onLine===false?"İnternet bağlantısı yok; hava verisi alınamadı. Ay, güneş ve türler yine çalışır.":"Hava verisi alınamadı.","Tekrar dene");
+  if(cached)use(cached,false);else widgetYaz(r,null),note(navigator.onLine===false?"İnternet bağlantısı yok; hava verisi alınamadı. Ay, güneş ve türler yine çalışır.":"Hava verisi alınamadı.","Tekrar dene");
  }
  renderDay();renderFc();renderToday();if(typeof planNotif==='function')planNotif();
 }
