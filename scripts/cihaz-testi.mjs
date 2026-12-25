@@ -207,5 +207,14 @@ assert.ok(yeniEkran, "arka planda yenilenmedi"); resim("7-widget-yenilendi");
 console.log("Uygulama kapalıyken yenilendi:", [...yeniEkran.matchAll(/text="([^"]+)" resource-id="com\.windpace[^"]*"/g)].map((x) => x[1]).join(" | "));
 sh("am", "start", "-n", PAKET + "/.MainActivity"); u = await ac();
 assert.equal(await u.js(GUNLUK), once, "widget günlüğü değiştirdi");
+// Haritadaki rüzgâr, gerçek tahmin servisiyle: yazı gelmeli ve çizgiler gerçekten hareket etmeli
+await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();location.hash="#harita";return 1})()`);
+const ruzgar = await dene("canlı rüzgâr", 120, () => u.js(`(()=>{const b=document.getElementById("mlruz");return !b.hidden&&!b.disabled&&b.textContent})()`));
+assert.match(ruzgar, /^Rüzgâr .*Saat \d\d:\d\d tahmini/);
+await u.js(`(()=>{const b=document.getElementById("mlruz");if(b.querySelector("svg[aria-label=Oynat]"))b.click();return 1})()`); // test telefonunda animasyonlar kapalı, elle başlatılır
+const izle = () => u.js(`(()=>{const c=document.querySelector("#mlmap canvas[aria-hidden=true]"),d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;let h=0,n=0;for(let i=3;i<d.length;i+=4)if(d[i]){n++;h=(h*31+i)|0}return n+":"+h})()`);
+await bekle(3000); const iz1 = await izle(); await bekle(1500); const iz2 = await izle(); resim("8-ruzgar");
+console.log("Rüzgâr gerçek tahminle:", ruzgar, "| çizim", iz1, iz2);
+assert.ok(parseInt(iz1) > 100 && iz1 !== iz2, "rüzgâr çizgileri hareket etmiyor");
 console.log("Dalga servisi:", await u.js(`(async()=>{const r=BR_REG.find(x=>x.id==="ant");try{const y=await fetch(BR_HAVA.adresler(r).deniz),t=await y.text();return y.status+" "+t.slice(0,300)+" … "+t.slice(-250)}catch(e){return String(e)}})()`));
 u.kapat();
