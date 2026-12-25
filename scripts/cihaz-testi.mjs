@@ -37,7 +37,7 @@ function oran(png, hex) {
 async function cizildi(ad) {
   let deniz = 0, kara = 0;
   for (const bitis = Date.now() + 30000; Date.now() < bitis; await bekle(2000)) {
-    const b = resim(ad); deniz = oran(b, "#0A2540"); kara = oran(b, "#2B4B68");
+    const b = resim(ad); deniz = oran(b, "#CBE4EC"); kara = oran(b, "#FBFAF4");
     if (deniz > 5 && kara > 5) break;
   }
   console.log(`${ad}: deniz %${deniz.toFixed(1)}, kara %${kara.toFixed(1)}`);
@@ -45,6 +45,11 @@ async function cizildi(ad) {
   console.log("Öndeki pencere:", sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'"));
   console.log("Yanıt vermeyen ya da çöken:", sh("logcat -d | grep -E 'ANR in|FATAL EXCEPTION|Render process.*(gone|crash)' | tail -10; true"));
   assert.fail(`${ad}: harita çizilmemiş`);
+}
+// Uygulama ya da WebView çökmüşse testi durdurur
+function cokme() {
+  const L = sh(`logcat -d | grep -E '(Process:|>>>) ${PAKET}|Render(er)? process.*(gone|crash)' | tail -10; true`);
+  assert.equal(L, "", "uygulama çöktü");
 }
 async function dene(ad, sn, f) {
   let son;
@@ -75,7 +80,7 @@ async function baglan() {
   let n = 0, kopuk = false; const W = new Map();
   ws.onmessage = (m) => { const d = JSON.parse(m.data); if (W.has(d.id)) { W.get(d.id).ok(d); W.delete(d.id); } };
   // Yanıt bekleyen çağrılar sonsuza dek asılı kalmasın
-  ws.onclose = () => { kopuk = true; for (const y of W.values()) y.no(new Error("WebView bağlantısı kapandı")); W.clear(); };
+  ws.onclose = (e) => { kopuk = true; console.log(`WebView bağlantısı kapandı (kod ${e.code})`); for (const y of W.values()) y.no(new Error("WebView bağlantısı kapandı")); W.clear(); };
   const js = async (ifade) => {
     if (kopuk) throw new Error("WebView bağlantısı kapandı");
     const id = ++n, y = new Promise((ok, no) => W.set(id, { ok, no }));
@@ -112,11 +117,24 @@ await bekle(2000);
 u = await ac();
 assert.equal(await u.js(GUNLUK), once, "güncellemeden sonra günlük değişti");
 console.log("Günlük ve fotoğraf güncellemeden sonra aynı.");
-assert.equal(await u.js(`fetch("https://api.open-meteo.com/v1/forecast?latitude=36&longitude=30").then(()=>"var",()=>"yok")`), "yok", "internet kapalı olmalıydı");
+// Uçak modu komutu döndükten sonra ağ bir süre daha açık kalabiliyor; harita ancak internet gerçekten kesilince denenir
+await dene("internetin kesilmesi", 40, () => u.js(`fetch("https://api.open-meteo.com/v1/forecast?latitude=36&longitude=30",{cache:"no-store"}).then(()=>false,()=>true)`));
 
-await u.js(`(()=>{const w=document.getElementById("wgo");if(w)w.click();window.__t=performance.now();location.hash="#harita";return 1})()`);
+await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();window.__t=performance.now();location.hash="#harita";return 1})()`);
 const hazir = `(()=>{const g=i=>document.getElementById(i);if(!g("mapbox").hidden&&/açılamadı/.test(g("maphint").textContent))return "çizim";return !g("mlbox").hidden&&g("mln").hidden&&g("mlmap").querySelector("canvas")?"harita "+Math.round(performance.now()-window.__t):""})()`;
-const sonuc = await dene("harita", 90, () => u.js(hazir));
+// Yavaş emülatörde hata ayıklama bağlantısı bu sırada da kopabiliyor. Uygulama çökmediyse yeniden bağlanılır:
+// süreç aynı, günlükte çökme yok ve sayfa baştan yüklenmemiş (__t duruyor) olmalı.
+const surec = sh("pidof", PAKET);
+let sonuc;
+for (let i = 1; !sonuc; i++) {
+  try { sonuc = await dene("harita", 90, () => u.js(hazir).catch((e) => { if (/bağlantısı kapandı/.test(e.message)) return "kopuk"; throw e; })); } catch (e) { cokme(); throw e; }
+  if (sonuc !== "kopuk") break;
+  cokme();
+  assert.equal(sh("pidof", PAKET), surec, "harita açılırken uygulama kapandı");
+  assert.ok(i < 3, "WebView bağlantısı sürekli kopuyor");
+  sonuc = ""; await bekle(1000); u = await baglan();
+  assert.equal(await u.js("typeof window.__t"), "number", "harita açılırken sayfa baştan yüklendi");
+}
 console.log("Uçak modunda sonuç:", sonuc, "ms |", await u.js("navigator.userAgent"));
 assert.match(sonuc, /^harita/, "harita motoru açılamadı, çizim haritaya düşüldü");
 await bekle(4000); await cizildi("1-turkiye");

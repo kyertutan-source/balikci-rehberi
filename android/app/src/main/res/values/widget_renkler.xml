@@ -6,7 +6,7 @@
     <color name="widget_metin">#06263F</color>
     <color name="widget_soluk">#456074</color>
     <color name="widget_halka">#CBE4EC</color>
-    <color name="widget_uygun">#1F7A3E</color>
-    <color name="widget_orta">#9A6700</color>
-    <color name="widget_zayif">#C4302B</color>
+    <color name="widget_uygun">#0B4672</color>
+    <color name="widget_orta">#2A7799</color>
+    <color name="widget_zayif">#586F7C</color>
 </resources>
