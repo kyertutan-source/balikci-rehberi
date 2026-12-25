@@ -103,3 +103,15 @@ h4{color:var(--ink);font-size:16px}
 #mapbox .mapout{border-radius:9px}
 #toast{background:var(--ink);border-radius:9px}
 #hero h1{margin-bottom:14px}
+
+/* kendi avlaklarım ve karar: sözcük aynı, renk derinlik */
+.k-uygun{--k:#0B4672}.k-orta{--k:#2A7799}.k-zayif{--k:#586F7C}
+.kr,.krt{border-radius:12px;background:var(--card)}.kr{box-shadow:inset 0 0 0 1.5px var(--k)}
+.krs{border-radius:7px}.krg button,.onk{border-radius:10px}.krg button[aria-pressed=true]{background:var(--fill)}
+#avsheet .avr button,#avsheet .avr a{border-radius:9px}
+#mlbas,#mlbox.yer #mlyer{background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:9px}
+#mlbas{color:var(--acc)}
+#mlyer button{border-color:var(--acc);border-radius:9px;color:var(--acc)}#mlyer #yerkoy{background:var(--acc);border-color:var(--acc);color:#fff}
+.hlej .ben{color:#C2401C}
+.glg{border-radius:12px}
+.avtut:focus-visible{outline:0}.avtut:focus-visible::before{background:var(--acc);width:52px;height:6px}
