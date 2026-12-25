@@ -56,7 +56,7 @@ Avlanmadan önce bölgendeki Tarım ve Orman İl Müdürlüğü duyurularını k
 Spor (alternatif: Yaşam tarzı). Etiketler: balıkçılık, hava durumu, harita.
 
 ## Görseller
-- Uygulama simgesi (512×512): `ikon-512.png`
+- Uygulama simgesi (512×512): `ikon-512.png` (`scripts/ikon.mjs` üretir)
 - Öne çıkan görsel (1024×500): `tanitim-1024x500.png`
 - Telefon ekran görüntüleri (1080×1920, 8 adet): `ekran/` klasörü. Sıra: açılış, bugün, plan, avlak, tür skoru, türler, tür tanıma, düğüm.
 

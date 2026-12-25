@@ -33,7 +33,7 @@ function oran(png, hex) {
 }
 // src/harita.js içindeki deniz ve kara renkleri ekranda görünmeli; ölçüm Türkiye ve Antalya görünümünde yapılır
 function cizildi(ad) {
-  const b = resim(ad), deniz = oran(b, "#0A2540"), kara = oran(b, "#2B4B68");
+  const b = resim(ad), deniz = oran(b, "#CBE4EC"), kara = oran(b, "#FBFAF4");
   console.log(`${ad}: deniz %${deniz.toFixed(1)}, kara %${kara.toFixed(1)}`);
   assert.ok(deniz > 5 && kara > 5, `${ad}: harita çizilmemiş`);
 }
@@ -90,7 +90,7 @@ assert.equal(await u.js(GUNLUK), once, "güncellemeden sonra günlük değişti"
 console.log("Günlük ve fotoğraf güncellemeden sonra aynı.");
 assert.equal(await u.js(`fetch("https://api.open-meteo.com/v1/forecast?latitude=36&longitude=30").then(()=>"var",()=>"yok")`), "yok", "internet kapalı olmalıydı");
 
-await u.js(`(()=>{const w=document.getElementById("wgo");if(w)w.click();window.__t=performance.now();location.hash="#harita";return 1})()`);
+await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();window.__t=performance.now();location.hash="#harita";return 1})()`);
 const hazir = `(()=>{const g=i=>document.getElementById(i);if(!g("mapbox").hidden&&/açılamadı/.test(g("maphint").textContent))return "çizim";return !g("mlbox").hidden&&g("mln").hidden&&g("mlmap").querySelector("canvas")?"harita "+Math.round(performance.now()-window.__t):""})()`;
 const sonuc = await dene("harita", 90, () => u.js(hazir));
 console.log("Uçak modunda sonuç:", sonuc, "ms |", await u.js("navigator.userAgent"));

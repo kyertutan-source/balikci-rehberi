@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  const C = { ana: "#0B3D6E", uc: "#4F8FCB", igne: "#8E8E93", ok: "#E8890C", alt: "#9DB7D3" };
+  const C = { ana: "#0B4672", uc: "#4F8FCB", igne: "#8E8E93", ok: "#E8890C", alt: "#9DB7D3" };
 
   const yol = (d, renk, w) => `<path d="${d}" fill="none" stroke="${renk}" stroke-width="${w || 3.2}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const ana = (d) => yol(d, C.ana);

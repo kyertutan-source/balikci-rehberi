@@ -4,11 +4,11 @@ import { PMTiles, Protocol } from "pmtiles";
 import { alanlar, merkezler, kapaliAlanlar, daire, yaricap } from "./harita-veri.js";
 
 const R = {
-  deniz: "#0A2540", kara: "#2B4B68", kiyi: "#7D9AB5", su: "#0A2540", akarsu: "#17406A", kumsal: "#6B6A58", falez: "#8FA3B5",
-  yapi: "#C9D6E2", yolAna: "#6C8BA8", yol: "#456583", metin: "#D5E1EB", metin2: "#A9BDCD", metinSu: "#6DB8F5",
-  aday: "#F5B83D", kesin: "#2ED3C6", yasak: "#FF7A75", ben: "#6DB8F5",
+  deniz: "#CBE4EC", kara: "#FBFAF4", kiyi: "#06263F", su: "#CBE4EC", akarsu: "#7DBBD0", kumsal: "#F0DFB4", falez: "#7A6A55",
+  yapi: "#2C4E64", yolAna: "#B9B29F", yol: "#DAD5C6", metin: "#06263F", metin2: "#3B586B", metinSu: "#0E5E8C", hale: "#FFFFFF",
+  aday: "#B25A00", kesin: "#0B4672", yasak: "#C4302B", ben: "#0E6FB0",
 };
-const YAZI = ["Inter", "Roboto", "sans-serif"];
+const YAZI = ["Archivo", "Roboto", "sans-serif"];
 const TR = [[25.6, 35.75], [44.85, 42.2]];
 const ANTALYA = [[29.25, 35.95], [32.65, 37.0]];
 const AYRINTI_Z = 11;
@@ -35,7 +35,7 @@ function resim(n, ciz) {
 }
 const halka = (dolu) => resim(56, (x, n) => {
   x.beginPath(); x.arc(n / 2, n / 2, n / 2 - 6, 0, 7);
-  x.fillStyle = dolu ? R.kesin : "rgba(245,184,61,.22)"; x.fill();
+  x.fillStyle = dolu ? R.kesin : "rgba(178,90,0,.2)"; x.fill();
   x.lineWidth = 5; x.strokeStyle = dolu ? "#fff" : R.aday; if (!dolu) x.setLineDash([11, 7.5]); x.stroke();
 });
 const tarama = () => resim(32, (x, n) => {
@@ -47,7 +47,7 @@ const tarama = () => resim(32, (x, n) => {
 const yazi = (id, source, katman, filter, minzoom, boy, renk, ek = {}, boya = {}) => ({
   id, type: "symbol", source, ...(katman ? { "source-layer": katman } : {}), ...(filter ? { filter } : {}), minzoom,
   layout: { "text-field": ["get", "ad"], "text-font": YAZI, "text-size": boy, "text-max-width": 8, "text-padding": 4, ...ek },
-  paint: { "text-color": renk, "text-halo-color": R.deniz, "text-halo-width": 1.4, ...boya },
+  paint: { "text-color": renk, "text-halo-color": R.hale, "text-halo-width": 1.4, ...boya },
 });
 const tur = (...t) => ["in", ["get", "tur"], ["literal", t]];
 const zum = (...d) => ["interpolate", ["exponential", 1.5], ["zoom"], ...d];
@@ -86,10 +86,10 @@ function stil() {
       cizgi("an-yapi-c", "antalya", "yapi", R.yapi, zum(12, 1, 16, 5), { minzoom: 12, filter: ["==", ["geometry-type"], "LineString"] }),
       { id: "alan", type: "fill", source: "alan", minzoom: HALKA_BITIS, paint: { "fill-color": R.aday, "fill-opacity": 0.13 } },
       { id: "alan-c", type: "line", source: "alan", minzoom: HALKA_BITIS, paint: { "line-color": R.aday, "line-width": 2, "line-dasharray": [3, 2] } },
-      { id: "alan-sec", type: "line", source: "alan", minzoom: HALKA_BITIS, filter: ["==", ["get", "id"], ""], paint: { "line-color": "#fff", "line-width": 3 } },
+      { id: "alan-sec", type: "line", source: "alan", minzoom: HALKA_BITIS, filter: ["==", ["get", "id"], ""], paint: { "line-color": R.metin, "line-width": 3 } },
       { id: "kapali", type: "fill", source: "kapali", paint: { "fill-pattern": "tarama", "fill-opacity": 0.6 } },
       { id: "kapali-c", type: "line", source: "kapali", paint: { "line-color": R.yasak, "line-width": 2 } },
-      { id: "ilce", type: "circle", source: "ilce", filter: ["any", ["get", "secili"], [">=", ["zoom"], 6.4]], paint: { "circle-radius": ["case", ["get", "secili"], 6, 3.5], "circle-color": ["case", ["get", "secili"], R.ben, R.metin2], "circle-stroke-color": R.deniz, "circle-stroke-width": 1.5 } },
+      { id: "ilce", type: "circle", source: "ilce", filter: ["any", ["get", "secili"], [">=", ["zoom"], 6.4]], paint: { "circle-radius": ["case", ["get", "secili"], 6, 3.5], "circle-color": ["case", ["get", "secili"], R.ben, R.metin2], "circle-stroke-color": R.hale, "circle-stroke-width": 1.5 } },
       { id: "ben-a", type: "fill", source: "ben", filter: ["==", ["geometry-type"], "Polygon"], paint: { "fill-color": R.ben, "fill-opacity": 0.18 } },
       { id: "ben", type: "circle", source: "ben", filter: ["==", ["geometry-type"], "Point"], paint: { "circle-radius": 7, "circle-color": R.ben, "circle-stroke-color": "#fff", "circle-stroke-width": 2.5 } },
       yazi("suad", "turkiye", "suad", null, 6, 12, R.metinSu),
@@ -98,11 +98,11 @@ function stil() {
       yazi("an-doga", "antalya", "doga", null, 11, 12, R.metinSu),
       yazi("an-yapiad", "antalya", "yapi", null, 14, 12, R.metin2),
       yazi("an-yer", "antalya", "yer", null, 12, 12, R.metin2),
-      yazi("kapali-ad", "kapali", null, null, 9, 13, R.yasak, { "text-field": ["concat", "Yasak: ", ["get", "ad"]], "text-allow-overlap": true, "text-offset": [0, 1.8] }, { "text-color": "#FFC9C6", "text-halo-width": 2.5 }),
-      { id: "kume", type: "symbol", source: "merkez", maxzoom: HALKA_BITIS, filter: ["has", "point_count"], layout: { "icon-image": "aday", "icon-size": 1.25, "icon-allow-overlap": true, "text-field": ["to-string", ["get", "point_count"]], "text-font": YAZI, "text-size": 13, "text-allow-overlap": true }, paint: { "text-color": "#fff", "text-halo-color": R.deniz, "text-halo-width": 1.4 } },
+      yazi("kapali-ad", "kapali", null, null, 9, 13, R.yasak, { "text-field": ["concat", "Yasak: ", ["get", "ad"]], "text-allow-overlap": true, "text-offset": [0, 1.8] }, { "text-color": "#8A1C17", "text-halo-width": 2.5 }),
+      { id: "kume", type: "symbol", source: "merkez", maxzoom: HALKA_BITIS, filter: ["has", "point_count"], layout: { "icon-image": "aday", "icon-size": 1.25, "icon-allow-overlap": true, "text-field": ["to-string", ["get", "point_count"]], "text-font": YAZI, "text-size": 13, "text-allow-overlap": true }, paint: { "text-color": R.metin, "text-halo-color": R.hale, "text-halo-width": 1.4 } },
       { id: "merkez", type: "symbol", source: "merkez", maxzoom: HALKA_BITIS, filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kesin"], 0]], layout: { "icon-image": "aday", "icon-size": 0.75, "icon-allow-overlap": true } },
       { id: "nokta", type: "symbol", source: "merkez", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kesin"], 1]], layout: { "icon-image": "kesin", "icon-size": 0.8, "icon-allow-overlap": true } },
-      yazi("avlak-ad", "merkez", null, ["!", ["has", "point_count"]], 8.6, 13, "#FFE2A3", { "text-variable-anchor": ["center", "top", "bottom"], "text-radial-offset": 0.6 }),
+      yazi("avlak-ad", "merkez", null, ["!", ["has", "point_count"]], 8.6, 13, "#6B3600", { "text-variable-anchor": ["center", "top", "bottom"], "text-radial-offset": 0.6 }),
     ],
   };
 }
@@ -118,6 +118,8 @@ export async function kur(s) {
   const [tr, an] = await Promise.all([dosya("turkiye"), dosya("antalya")]);
   p.add(tr); p.add(an);
   addProtocol("pmtiles", p.tile);
+  // Harita yazıları tuvale çizilir; yazı tipi hazır değilse yedek yazı tipiyle kalırdı
+  if (document.fonts) await Promise.all(["400", "600"].map((k) => document.fonts.load(`${k} 13px Archivo`, "Iığş"))).catch(() => {});
   setWorkerUrl(new URL("harita-isci.js", document.baseURI).href);
   const map = new MLMap({
     container: s.kutu, style: stil(), bounds: TR, fitBoundsOptions: { padding: 6 }, minZoom: 3, maxZoom: 16,
