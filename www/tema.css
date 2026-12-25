@@ -115,3 +115,64 @@ h4{color:var(--ink);font-size:16px}
 .hlej .ben{color:#C2401C}
 .glg{border-radius:12px}
 .avtut:focus-visible{outline:0}.avtut:focus-visible::before{background:var(--acc);width:52px;height:6px}
+
+/* ===== Ortak görsel dil =====
+   Yeni ekranlar bu değişken ve sınıfları kullanır; sabit renk, gölge ya da süre yazma.
+   Gece görünümü (isteğe bağlı) <html data-gece> ile aynı değişkenleri değiştirir. Örnekler: docs/gorsel-dil.md */
+:root{
+ /* yüzey: --bg sayfa, --card düz kutu, --yuz gölgeli kart */
+ --yuz:#FFFFFF;--yuz2:#F0F6F8;--r-s:10px;--r-k:20px;--r-hap:99px;
+ --golge:0 1px 2px rgba(6,38,63,.05),0 8px 24px -8px rgba(6,38,63,.14);
+ --golge-ust:0 2px 6px rgba(6,38,63,.08),0 14px 36px -10px rgba(6,38,63,.26);
+ --kenar:inset 0 0 0 1px rgba(6,38,63,.07);
+ --dgm:linear-gradient(180deg,#14629A,#0B4672);--parlak:#1777B5;
+ /* hareket: dokunma, geçiş, giriş, sayı/grafik çizimi */
+ --t1:.14s;--t2:.28s;--t3:.5s;--t4:.9s;--yay:cubic-bezier(.2,.8,.2,1);--yayli:cubic-bezier(.3,1.5,.5,1);
+ /* grafik: renk veriye aittir, sıraya değil. Dalga ile rüzgâr dalgası ayrıca düz ve kesik çizgiyle ayrılır */
+ --g-dalga:#0B6FAE;--g-rdalga:#12A594;--g-ruzgar:#5E6FC4;--g-seviye:#0E8397;--g-basinc:#6B6494;
+ --g-izgara:#DCE7EC;--g-eksen:#5B7485;--g-gunduz:#FFF7E3;--g-gece:#E6EDF3;--g-simdi:#06263F;--g-gunes:#A86A00;
+ /* çizim ve sahne: kum, kaya, şamandıra */
+ --s-kum:#E8DCC2;--s-kum2:#CDB991;--s-kaya:#5C7180;--s-kaya2:#36495A;--s-kirmizi:#D8402B;--s-beyaz:#FFFFFF}
+
+/* kart ve başlığı: <section class="kart"><h3 class="kartb"><svg/>Başlık</h3>…</section> */
+.kart{position:relative;background:var(--yuz);border-radius:var(--r-k);box-shadow:var(--kenar),var(--golge);padding:16px;margin:0 0 14px}
+.kartb{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:18px;line-height:1.2;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.kartb>svg{flex:none;width:24px;height:24px;color:var(--parlak)}
+.kart .not{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--mut)}
+/* küçük değer kutusu: <div class="olcu"><span>Ad</span><b>1,2 m</b></div> */
+.olculer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.olcu{background:var(--yuz2);border-radius:14px;padding:10px 12px}.olcu span{display:block;font-size:13px;color:var(--mut);line-height:1.3}
+.olcu b{display:block;margin-top:2px;font-size:18px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+/* hap düğme: seçilebilir küçük düğme, harita üstü dahil */
+.hap{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 15px;border:0;border-radius:var(--r-hap);background:var(--yuz);color:var(--ink);box-shadow:var(--kenar),var(--golge);font:600 14.5px/1 Archivo,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.hap svg{width:19px;height:19px;flex:none}.hap[aria-pressed=true],.hap[aria-selected=true]{background:var(--dgm);color:#fff}
+/* ana düğme */
+.btn:not(.g){background:var(--dgm);color:#fff;border-radius:14px;box-shadow:0 6px 16px -6px rgba(11,70,114,.5)}
+/* giriş: ekran açılınca kartlar sırayla gelir. <div class="giris"> içindeki çocuklar */
+@media(prefers-reduced-motion:no-preference){
+ .btn,.hap,.kart[role=button],button.kart,a.kart,.barcam,#tabbar a{transition:transform var(--t1) var(--yay),background-color var(--t2),color var(--t2),box-shadow var(--t2)}
+ .btn:active,.hap:active,.barcam:active{transform:scale(.96)}.kart[role=button]:active,button.kart:active,a.kart:active{transform:scale(.985)}
+ .giris>*{animation:giris var(--t3) var(--yay) both}.giris>:nth-child(2){animation-delay:.05s}.giris>:nth-child(3){animation-delay:.1s}.giris>:nth-child(4){animation-delay:.15s}.giris>:nth-child(n+5){animation-delay:.2s}
+ @keyframes giris{from{opacity:0;transform:translateY(14px)}}
+}
+/* alt menü: yüzen çubuk, seçili sekmede kayan mavi hap (www/altmenu.js --x ve --g verir) */
+#tabbar{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;padding:5px;border:0;border-radius:24px;background:var(--yuz);box-shadow:var(--kenar),var(--golge-ust);backdrop-filter:none;-webkit-backdrop-filter:none}
+#tabbar a{position:relative;z-index:1;padding:7px 0 6px;gap:3px;font-size:12px;line-height:1.15;border-radius:19px;color:#4F6A7B;-webkit-tap-highlight-color:transparent}
+#tabbar a svg{width:24px;height:24px}
+#tabbar a[aria-current=page]{color:#fff}
+#tabbar .isik{position:absolute;z-index:0;left:0;top:5px;bottom:5px;width:var(--g,0);transform:translateX(var(--x,0));border-radius:19px;background:var(--dgm);box-shadow:0 6px 14px -6px rgba(11,70,114,.6)}
+@media(prefers-reduced-motion:no-preference){#tabbar .isik.hazir{transition:transform .38s var(--yay),width .38s var(--yay)}#tabbar a[aria-current=page] svg{animation:zipla .42s var(--yayli)}@keyframes zipla{40%{transform:translateY(-3px) scale(1.08)}}}
+
+/* gece görünümü: yalnız değişkenler. Ayarlar'daki düğme deniz ekranıyla gelir */
+:root[data-gece]{color-scheme:dark;
+ --bg:#071726;--card:#0F2539;--ink:#EAF3F8;--mut:#9DB6C6;--hd:#EAF3F8;--line:#21405A;--fill:#17344D;--foam:#0F2539;--sea:#071726;--sea2:#0F2539;
+ --acc:#7CC4F5;--on:#06263F;--ok:#6BD3A6;--warn:#F3B65C;--bad:#FF8A7E;
+ --d1:#12304A;--d2:#1B4566;--d3:#3B86AE;--d4:#7CC4E4;--d5:#CFEAF6;
+ --yuz:#0F2539;--yuz2:#17324A;--golge:0 8px 24px -8px rgba(0,0,0,.5);--golge-ust:0 14px 36px -10px rgba(0,0,0,.7);--kenar:inset 0 0 0 1px rgba(160,205,235,.12);
+ --dgm:linear-gradient(180deg,#2B83C2,#1C669E);--parlak:#62B8F0;
+ --g-dalga:#5B8DEF;--g-rdalga:#1FA08E;--g-ruzgar:#8E9BEA;--g-seviye:#35AEC2;--g-basinc:#A49CD6;
+ --g-izgara:#21405A;--g-eksen:#9DB6C6;--g-gunduz:#1C3A52;--g-gece:#0B1D2E;--g-simdi:#EAF3F8;--g-gunes:#F3B65C}
+:root[data-gece] #tabbar a{color:#9DB6C6}:root[data-gece] #tabbar a[aria-current=page]{color:#fff}
+/* yüzen menünün altında sayfa yumuşakça biter */
+body::after{content:"";position:fixed;z-index:29;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(transparent,var(--bg) 70%)}
+body.mltam::after{display:none}
