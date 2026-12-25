@@ -2,8 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { PMTiles } from "pmtiles";
-import { izgara, kapsar, adres, coz, simdiki, oku, anlat, ESKI_SA } from "../src/ruzgar-veri.js";
+import { izgara, kapsar, adres, coz, simdiki, oku, anlat, ESKI_SA, hedef } from "../src/ruzgar-veri.js";
 import { derinlikOku, derinlikSoz, icinde } from "../src/derinlik.js";
+import { kod, metre, renk } from "../src/derinlik-renk.js";
+import { bolge, BOLGELER, kesit } from "../src/karo.js";
+import { bicim } from "../src/harita-veri.js";
+import { access } from "node:fs/promises";
 
 const SA = 36e5, T0 = Date.UTC(2026, 0, 1, 12);
 const yanit = (n, hiz, yon) => Array.from({ length: n }, () => ({ hourly: { time: Array.from({ length: 8 }, (_, i) => (T0 + (i - 1) * SA) / 1000), wind_speed_10m: Array(8).fill(hiz), wind_direction_10m: Array(8).fill(yon) } }));
@@ -50,4 +54,43 @@ test("nokta-alan sınaması delikleri dışarıda bırakır", () => {
   const k = (a, b) => [{ x: a, y: a }, { x: b, y: a }, { x: b, y: b }, { x: a, y: b }, { x: a, y: a }];
   assert.ok(icinde([k(0, 10), k(4, 6)], 2, 2));
   assert.ok(!icinde([k(0, 10), k(4, 6)], 5, 5));
+});
+
+test("rüzgâr saati: +3, +6 ve sabah aynı tahminden okunur", () => {
+  const i = izgara([30, 36, 31, 37]), y = yanit(i.nx * i.ny, 20, 0), n = 33;
+  for (const q of y) { q.hourly.time = Array.from({ length: n }, (_, k) => (T0 + (k - 1) * SA) / 1000); q.hourly.wind_speed_10m = q.hourly.time.map((_, k) => k); q.hourly.wind_direction_10m = Array(n).fill(0); }
+  const v = coz(i, y, T0), hiz = (s) => Math.round(-oku(simdiki(v, T0, hedef(s, T0)), 30.5, 36.5)[1]);
+  assert.deepEqual([hiz("0"), hiz("3"), hiz("6")], [1, 4, 7]);
+  assert.equal(new Date(hedef("sabah", T0)).toISOString(), "2026-01-02T03:00:00.000Z", "Türkiye saatiyle ertesi sabah 06.00");
+  assert.equal(hedef("sabah", Date.UTC(2026, 0, 2, 0)), Date.UTC(2026, 0, 2, 3), "gece yarısından sonra aynı günün sabahı");
+  assert.equal(hiz("sabah"), 16);
+});
+
+test("renkli derinlik: kod geri çevrilir, derinleştikçe koyulaşır", async () => {
+  for (const m of [0, 7, 50, 900, 4000]) assert.ok(Math.abs(metre(kod(m)) - m) < 1e-6 * (m + 1));
+  const parlak = [0, 10, 20, 50, 100, 200, 500, 1000, 2000, 4000].map((m) => { const [r, g, b] = renk(kod(m)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; });
+  parlak.reduce((a, b) => (assert.ok(b < a), b));
+});
+
+test("uydu dosyası karonun yerine göre seçilir ve pakette vardır", async () => {
+  for (const b of BOLGELER) await access(new URL(`../www/harita/uydu-${b}.pmtiles`, import.meta.url));
+  const k = (lon, lat, z = 11) => { const n = 2 ** z; return bolge(z, Math.floor(((lon + 180) / 360) * n), Math.floor(((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2) * n)); };
+  assert.deepEqual([k(27.1, 38.4), k(29, 41), k(39.7, 41), k(34.6, 36.8)], ["ege", "marmara", "karadeniz", "dogu"]);
+});
+
+test("deniz tabanı kesiti açığa bakar, kıyının ilk 250 metresini boş bırakır", async () => {
+  // Kıyı 36 enleminde doğu-batı uzanır, deniz güneydedir; derinlik uzaklığın onda biri
+  const deniz = async (lon, lat) => { const u = Math.max((36 - lat) * 110950, 0); return [u / 10, Math.min(u, 800)]; };
+  const k = await kesit(deniz, 36, 30);
+  assert.equal(k.yon, 180);
+  assert.equal(k.N[0].m, null); assert.equal(k.N[2].m, null);
+  assert.ok(Math.abs(k.N[20].m - 200) < 2);
+  assert.equal(await kesit(async () => null, 39, 33), null, "karada kesit yok");
+});
+
+test("ucu olan iğne yalnız yeri 250 m içinde bilinen kaynaklı avlakta", () => {
+  assert.equal(bicim({ durum: "kaynakli", hassas: "yakin" }), "igne");
+  assert.equal(bicim({ durum: "kaynakli", hassas: "bolge", km: 1 }), "yuvarlak");
+  assert.equal(bicim({ durum: "aday", hassas: "yakin" }), "aday");
+  assert.equal(bicim({}), "aday");
 });

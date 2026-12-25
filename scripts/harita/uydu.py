@@ -194,23 +194,24 @@ def acik_deniz(f7, f8):
     return al
 
 
+def kucult(ham, z, son):
+    """z+1 düzeyindeki ham karolardan z, z-1 … son düzeylerini üretir."""
+    for q in range(z, son - 1, -1):
+        for x, y in {(a >> 1, b >> 1) for k, a, b in list(ham) if k == q + 1}:
+            t = np.zeros((3, T, T), "uint8")
+            for i in (0, 1):
+                for j in (0, 1):
+                    c = ham.get((q + 1, 2 * x + i, 2 * y + j))
+                    if c is not None:
+                        c = c.astype("uint16")
+                        t[:, j * T // 2:(j + 1) * T // 2, i * T // 2:(i + 1) * T // 2] = (c[:, ::2, ::2] + c[:, 1::2, ::2] + c[:, ::2, 1::2] + c[:, 1::2, 1::2]) // 4
+            ham[(q, x, y)] = t
+
+
 def main():
     f7, f8, cikti = sys.argv[1:4]
     saydam = acik_deniz(f7, f8)
     ham, webp = {}, {}
-
-    def kucult(z, son):
-        """z+1 düzeyindeki ham karolardan z, z-1 … son düzeylerini üretir."""
-        for q in range(z, son - 1, -1):
-            for x, y in {(a >> 1, b >> 1) for k, a, b in list(ham) if k == q + 1}:
-                t = np.zeros((3, T, T), "uint8")
-                for i in (0, 1):
-                    for j in (0, 1):
-                        c = ham.get((q + 1, 2 * x + i, 2 * y + j))
-                        if c is not None:
-                            c = c.astype("uint16")
-                            t[:, j * T // 2:(j + 1) * T // 2, i * T // 2:(i + 1) * T // 2] = (c[:, ::2, ::2] + c[:, 1::2, ::2] + c[:, ::2, 1::2] + c[:, 1::2, 1::2]) // 4
-                ham[(q, x, y)] = t
 
     def sahne_bul(kutu, kac, ay):
         ks = kareler(kutu)
@@ -228,8 +229,8 @@ def main():
     with ProcessPoolExecutor(5) as h:
         for L in h.map(blok_yap, isler):
             ham.update(L)
-    kucult(Z_TR - 1, 3)
-    kucult(Z_ORTA - 1, Z_TR + 1)
+    kucult(ham, Z_TR - 1, 3)
+    kucult(ham, Z_ORTA - 1, Z_TR + 1)
     for (z, x, y), a in ham.items():
         if a.any():
             b = io.BytesIO()
