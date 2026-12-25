@@ -45,12 +45,12 @@
     $("dzreg").innerHTML = $("reg").innerHTML;
     $("dzreg").onchange = (e) => o.bolgeSec(e.target.value);
     $("dzt").addEventListener("input", (e) => { dur(); canli = false; git(+e.target.value); });
-    $("dzsimdi").onclick = () => { dur(); canli = true; gunSec(o.ymd(new Date()), true); };
+    $("dzsimdi").onclick = () => { dur(); canli = true; gunSec(bugun(), true); };
     $("dztek").onclick = () => o.yenile();
     $("dzoyn").onclick = () => (oyn ? dur() : oynat());
     $("dzhaf").addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (!b) return; dur(); canli = false; gunSec(b.dataset.g); $("dzsahne").scrollIntoView({ behavior: durgun.matches ? "auto" : "smooth", block: "center" }); });
     // Ekran açık kaldıkça "şimdi" ilerler
-    setInterval(() => { if (!document.hidden && canli && S && $("deniz").offsetParent) { if (gun !== o.ymd(new Date())) gunSec(o.ymd(new Date()), true); else { t = simdi(); git(t); grafikler(false); } } }, 60000);
+    setInterval(() => { if (!document.hidden && canli && S && $("deniz").offsetParent) { if (gun !== bugun()) gunSec(bugun(), true); else { t = simdi(); git(t); grafikler(false); } } }, 60000);
     document.addEventListener("visibilitychange", () => { if (document.hidden) dur(); });
     new ResizeObserver(() => { if (S && !bekleyen) isaretle(); }).observe($("dzicerik")); // ekran ilk açılınca ve dönünce imleçler yerine otursun
     const gor = new IntersectionObserver((E) => E.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("yeni"); gor.unobserve(e.target); } }), { threshold: .3 });
@@ -63,7 +63,8 @@
     sahne = window.BR_SAHNE.kur($("dzsahne"), { olcu: (x, y) => { const e = $("dzcd"); e.style.transform = `translate(calc(${Math.round(x)}px - 100%),calc(${Math.round(y)}px - 50%))`; } });
   }
   const simdi = () => { const d = new Date(Date.now() + 108e5); return Math.min(23.75, d.getUTCHours() + d.getUTCMinutes() / 60); }; // Türkiye saati
-  const bugunMu = () => gun === o.ymd(new Date());
+  const bugun = () => new Date(Date.now() + 108e5).toISOString().slice(0, 10); // tahmin günleri Türkiye saatiyledir; telefonun saat dilimi başka olabilir
+  const bugunMu = () => gun === bugun();
 
   // Bölge ya da hava değişince. v: ham Open-Meteo yanıtı ({f,m,at}) ya da null
   function yaz(bolge, v, durum) {
@@ -71,7 +72,7 @@
     const yeniBolge = !r || r.id !== bolge.id; r = bolge; c = v; alinamadi = !v && durum === "yok";
     $("dzreg").value = r.id; $("dzyer").textContent = r.ad;
     if (yeniBolge || !gun) { dur(); canli = true; }
-    if (canli || gun < o.ymd(new Date())) { gun = o.ymd(new Date()); canli = true; t = simdi(); }
+    if (canli || gun < bugun()) { gun = bugun(); canli = true; t = simdi(); }
     if (acik) ciz(); else bekleyen = true;
   }
   function gunSec(g, an) {
@@ -201,7 +202,7 @@ ${bugunMu() ? `<path d="M${gx(n)} ${Y0}V${Y1}" stroke="var(--g-simdi)" stroke-wi
   function hafta() {
     const L = D.hafta(c), en = Math.max(1, ...L.map((x) => x.dalga || 0)), K = $("dzhaf").querySelector(".dzh");
     if (!L.length) { K.innerHTML = '<p class="bos">Tahmin alınamadı. İnternet gelince burada görünür.</p>'; return; }
-    K.innerHTML = L.map((x) => { const [y, a, g] = x.gun.split("-").map(Number), d = new Date(y, a - 1, g, 12), z = (h) => (h == null ? "Bilinmiyor" : D.m1(h)); return `<button type="button" data-g="${x.gun}" aria-pressed="${x.gun === gun}"><span><b>${x.gun === o.ymd(new Date()) ? "Bugün" : o.gunKisa(d)}</b><small>${o.tarih(d)}</small></span><span class="cb" aria-hidden="true">${x.dalga == null ? "" : `<i style="width:${(x.dalga / en) * 100}%"></i>`}${x.rdalga == null ? "" : `<i style="width:${(x.rdalga / en) * 100}%"></i>`}</span><span class="sy">${z(x.dalga)}</span><span class="sy r">${z(x.rdalga)}</span></button>`; }).join("");
+    K.innerHTML = L.map((x) => { const [y, a, g] = x.gun.split("-").map(Number), d = new Date(y, a - 1, g, 12), z = (h) => (h == null ? "Bilinmiyor" : D.m1(h)); return `<button type="button" data-g="${x.gun}" aria-pressed="${x.gun === gun}"><span><b>${x.gun === bugun() ? "Bugün" : o.gunKisa(d)}</b><small>${o.tarih(d)}</small></span><span class="cb" aria-hidden="true">${x.dalga == null ? "" : `<i style="width:${(x.dalga / en) * 100}%"></i>`}${x.rdalga == null ? "" : `<i style="width:${(x.rdalga / en) * 100}%"></i>`}</span><span class="sy">${z(x.dalga)}</span><span class="sy r">${z(x.rdalga)}</span></button>`; }).join("");
   }
   function tablo() {
     const dz = r.su.includes("deniz"), y = (v, f) => (v == null ? "–" : f(v)), n = (v) => nk(v, 1);

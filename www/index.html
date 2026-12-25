@@ -1493,9 +1493,11 @@ const lss=(k,v)=>{
 const ILK=(()=>{try{return !Object.keys(localStorage).some(k=>/^brh(-(wx|log|avlak|takim|yedek|iz|eq)|$)/.test(k))}catch(e){return false}})();
 const S=Object.assign({reg:"ist",su:[],y:[],season:false,region:false,q:"",wear:"kiyi"},lsg("brh",{}));
 S.day=0;S.q="";
-const ACILDI=new Date().toDateString();
+// Günler, tahmin gibi Türkiye saatine göredir (UTC+3); telefonun saat dilimi başka olabilir. Dönen tarih o günün öğlenidir
+const trGun=(t,i=0)=>{const d=new Date(+t+108e5);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+i,12)},gunDt=i=>trGun(Date.now(),i);
+const ACILDI=gunDt(0).toDateString();
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const selDate=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+S.day);return d};
+const selDate=()=>gunDt(S.day);
 const reg=()=>REG.find(r=>r.id===S.reg)||REG[0];
 const save=()=>lss("brh",{reg:S.reg,su:S.su,y:S.y,season:S.season,region:S.region,wear:S.wear});
 const inR=(m,d,[a,b,c,e])=>{const v=m*100+d,s=a*100+b,t=c*100+e;return s<=t?v>=s&&v<=t:v>=s||v<=t};
@@ -1840,7 +1842,7 @@ const kmOf=(a,b,c,d)=>{const R=6371,k=Math.PI/180,x=(c-a)*k,y=(d-b)*k,h=Math.sin
 let NEAR=null,NEARB=0;
 function nearRegs(r){return REG.map(x=>({x,d:kmOf(r.lat,r.lon,x.lat,x.lon)})).filter(o=>o.d<=150).sort((a,b)=>a.d-b.d).slice(0,6).map(o=>o.x)}
 async function loadNear(){
- const r=reg(),R=nearRegs(r),key=R.map(x=>x.id).join(",")+ymd(new Date()),my=++NEARB;
+ const r=reg(),R=nearRegs(r),key=R.map(x=>x.id).join(",")+ymd(gunDt(0)),my=++NEARB;
  if(NEAR&&NEAR.key===key&&Date.now()-NEAR.at<18e5){renderPlan();return}
  const ck="brh-near-"+r.id,c=lsg(ck,null);
  if(c&&c.key===key&&Date.now()-c.at<18e5){NEAR=parseNear(R,c);renderPlan();return}
@@ -1858,7 +1860,7 @@ async function loadNear(){
 function parseNear(R,c){const days={};R.forEach((x,i)=>{const mi=c.sea?c.sea.indexOf(x.id):-1;try{days[x.id]=parseWx(x,c.f[i]||{},mi>=0&&c.m?c.m[mi]:null).days}catch(e){days[x.id]={}}});return{key:c.key,at:c.at,R,days}}
 function renderPlan(){
  const out=$("planout");if(!out||!NEAR)return;
- const t0=new Date();t0.setHours(12,0,0,0);const C=[];
+ const t0=gunDt(0),C=[];
  for(const x of NEAR.R)for(let d=0;d<3;d++){const dt=new Date(t0);dt.setDate(dt.getDate()+d);const w=(NEAR.days[x.id]||{})[ymd(dt)]||null;
   for(const sp of SP){if(!inRegion(sp,x))continue;const sk=spScore(sp,dt,x,w,d===0?dec(new Date()):null);if(!sk||sk.yasak||!sk.pen)continue;C.push({x,d,dt,sp,sk,w})}}
  C.sort((a,b)=>b.sk.puan-a.sk.puan);
@@ -1876,7 +1878,6 @@ function renderPlan(){
 $("planout").addEventListener("click",e=>{const a=e.target.closest("[data-av]");if(a){location.hash="#harita";setTimeout(()=>showAvlak(a.dataset.av),80);return}const b=e.target.closest("[data-sp]");if(b)openSp(b.dataset.sp)});
 document.addEventListener("brh-page",e=>{if(e.detail==="plan"){loadNear();renderOneri()}else if(e.detail!=="harita"&&YER)yerBitir()});
 // ---- Bugün gidilir mi: karar, dayanak ve öneri ----
-const gunDt=i=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i);return d};
 const gunAd=i=>i===0?"Bugün":i===1?"Yarın":DNL[gunDt(i).getDay()];
 const avKonumlu=a=>MY.includes(a)||avKesin(a)&&a.hassas!=="bolge";
 const avSu=a=>a.su||(a.tip==="gol"||a.tip==="baraj"?"gol":a.tip==="akarsu"?"akarsu":"deniz");
@@ -2093,7 +2094,7 @@ function dayWx(){const r=reg();return WX&&WX.key===r.key?WX.days[ymd(selDate())]
 const scCol=v=>v>=70?"#0B4672":v>=45?"#2A7799":"#647C8A";
 let WXH=null;S.fc="kisa";
 function renderFc(){
- const r=reg(),dz=r.su.includes("deniz"),out=$("fcout"),t0=new Date();t0.setHours(12,0,0,0);
+ const r=reg(),dz=r.su.includes("deniz"),out=$("fcout"),t0=gunDt(0);
  $("fch").textContent=r.ilce+" hava tahmini";
  if(S.fc==="kisa"){
   const H=WXH&&WXH.key===r.key?WXH.hours:null;
@@ -2384,7 +2385,7 @@ function formDurum(){
 }
 $("form").addEventListener("change",formDurum);$("f-saat").addEventListener("input",formDurum);
 $("f-hizli").onclick=e=>{const b=e.target.closest("[data-hz]");if(b){$("f-tur").value=b.dataset.hz;titre("sec");formDurum()}};
-$("f-saatk").onclick=e=>{const b=e.target.closest("[data-once]");if(!b)return;const d=new Date(Date.now()-b.dataset.once*36e5);if(ymd(d)!==$("f-date").value)$("f-date").value=ymd(d);$("f-saat").value=hm(d);titre("sec");formDurum()};
+$("f-saatk").onclick=e=>{const b=e.target.closest("[data-once]");if(!b)return;const d=new Date(Date.now()-b.dataset.once*36e5);$("f-date").value=ymd(trGun(d));$("f-saat").value=hm(d);titre("sec");formDurum()};
 $("form").querySelectorAll("[data-ad]").forEach(b=>b.onclick=()=>{const i=$("f-adet");i.value=Math.max(0,Math.min(999,(+i.value||0)+ +b.dataset.ad));titre("sec")});
 $("f-date").addEventListener("invalid",()=>{$("f-det").open=true});
 $("addbtn").onclick=()=>openForm(null);
@@ -2551,7 +2552,7 @@ async function getJ(u){const ac=new AbortController(),tm=setTimeout(()=>ac.abort
 // Ana ekran widget'ına aynı havayı ver; hava yoksa yalnız bölge adı gider ve widget puan göstermez
 function widgetYaz(r,c){try{BRWidget.kaydet(BR_HAVA.ozet(r,c&&c.f,c&&c.m,c&&c.at)).catch(()=>{})}catch(e){}}
 // Uygulama arka plandan dönünce eskimiş havayı yenile (widget'a dokununca da buradan geçer)
-document.addEventListener("visibilitychange",()=>{if($("ilkdlg").open)return;if(!document.hidden&&new Date().toDateString()!==ACILDI&&!document.querySelector("dialog[open]")){location.reload();return}const c=lsg("brh-wx3-"+S.reg,null);if(!document.hidden&&!(c&&wxTaze(reg(),c)))loadWx()});
+document.addEventListener("visibilitychange",()=>{if($("ilkdlg").open)return;if(!document.hidden&&gunDt(0).toDateString()!==ACILDI&&!document.querySelector("dialog[open]")){location.reload();return}const c=lsg("brh-wx3-"+S.reg,null);if(!document.hidden&&!(c&&wxTaze(reg(),c)))loadWx()});
 {const y=()=>document.querySelectorAll("[data-gor]").forEach(b=>b.setAttribute("aria-checked",b.dataset.gor===BRGorunum.oku()));y();
 $("gorsec").onclick=e=>{const b=e.target.closest("[data-gor]");if(b){BRGorunum.sec(b.dataset.gor);y()}}}
 BRWidget.eklenebilir().then(v=>{$("wdgbox").hidden=!v}).catch(()=>{});
@@ -2750,10 +2751,10 @@ $("reg").innerHTML=regOpts();
 if(!REG.some(r=>r.id===S.reg))S.reg="ist";
 $("reg").value=S.reg;
 $("a-hedef").innerHTML='<option value="">Fark etmez</option>'+[...SP].sort((a,b)=>a.ad.localeCompare(b.ad,"tr")).map(x=>`<option value="${x.id}">${esc(x.ad)}</option>`).join("");
-const t0=new Date();
+const t0=gunDt(0);
 $("day").innerHTML=Array.from({length:10},(_,i)=>{const d=new Date(t0);d.setDate(d.getDate()+i);return `<option value="${i}">${i===0?"Bugün":i===1?"Yarın":DN[d.getDay()]} · ${d.getDate()} ${MN[d.getMonth()]}</option>`}).join("");
 // Akşam penceresi kapandıysa uygulama yarını açar; bugüne şeritten dönülür
-if(dec(new Date())>dec(sun(new Date(),reg().lat,reg().lon).set)+1){S.day=1;$("day").value=1}
+if(dec(new Date())>dec(sun(gunDt(0),reg().lat,reg().lon).set)+1){S.day=1;$("day").value=1}
 $("reg").onchange=e=>pickRegion(e.target.value);
 $("mapout").onclick=e=>{e.stopPropagation();zoomTo(0,0,1)};
 {const rc=$("regcount");if(rc)rc.textContent=REG.length+" bölge · "+new Set(REG.map(r=>r.il)).size+" il"}
@@ -2770,7 +2771,7 @@ $("avlakl").onclick=e=>{const c=e.target.closest("[data-av]");if(c)showAvlak(c.d
 ["dlg","fdlg","adlg","idlg"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target===$(id))$(id).close()}));
 // Deniz ekranı (deniz.js): aynı bölge, aynı tahmin; ayrı istek yapılmaz
 BR_DENIZE.kur({ymd,bolgeSec:pickRegion,yenile:()=>loadWx(true),gunes:(d,r)=>sun(d,r.lat,r.lon),gunAdi:d=>`${d.getDate()} ${MN[d.getMonth()]}, ${DNL[d.getDay()]}`,gunKisa:d=>DNL[d.getDay()],tarih:d=>`${d.getDate()} ${MN[d.getMonth()]}`,
- gunAcik:g=>{const[y,a,k]=g.split("-").map(Number),t=new Date();t.setHours(12,0,0,0);if(PRO||(new Date(y,a-1,k,12)-t)/864e5<FREE_DAYS-.5)return true;openPay();return false}});
+ gunAcik:g=>{const[y,a,k]=g.split("-").map(Number),t=gunDt(0);if(PRO||(new Date(y,a-1,k,12)-t)/864e5<FREE_DAYS-.5)return true;openPay();return false}});
 // Rehber (rehber.js): canlı sahneler, deniz okuma, düğümler, takım dolabı, aktif türler
 BR_PROVA.kur({esc,tur:SPX,resim:id=>BR_REHBER.resim(id),durum:sp=>status(sp,selDate())[0],hava:dayWx,deniz:()=>reg().su.includes("deniz"),oku:()=>lsg("brh-prova",{}),yaz:v=>lss("brh-prova",v),
  yerZaman:()=>{const d=selDate();return reg().ad+", "+d.getDate()+" "+MN[d.getMonth()]},gunes:()=>{const r=reg(),s=sun(selDate(),r.lat,r.lon);return[dec(s.rise),dec(s.set)]},
