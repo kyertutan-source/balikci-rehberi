@@ -204,11 +204,22 @@ const yaz = (bolgeId, bolge, yas) => {
 };
 await yaz("bod", "Muğla · Bodrum", 0);
 await u.js("BRWidget.ekle().then(()=>1)");
-const dugme = await dene("ekleme penceresi", 30, () => ekran().match(/<node[^>]*text="Add to home screen"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/i));
+const ekleDugmesi = () => ekran().match(/<node[^>]*text="Add to home screen"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/i);
+let dugme = await dene("ekleme penceresi", 30, ekleDugmesi);
 resim("4-widget-ekle");
-sh("input", "tap", String((+dugme[1] + +dugme[3]) / 2), String((+dugme[2] + +dugme[4]) / 2));
-await bekle(3000); sh("input", "keyevent", "3");
-const widget = (ad, ...metin) => dene(ad, 90, () => { const e = ekran(); return metin.every((m) => e.includes(m)) && e; });
+// Pencere hâlâ kayarak açılıyorsa dokunuş düğmeyi ıskalayabilir: pencere açık kaldıysa düğmenin yeni yerine yeniden dokunulur
+for (let i = 1; dugme && i <= 3; i++) {
+  if (i > 1) console.log(`Ekleme penceresi açık kaldı, ${i}. dokunuş`);
+  sh("input", "tap", String((+dugme[1] + +dugme[3]) / 2), String((+dugme[2] + +dugme[4]) / 2));
+  await bekle(3000); dugme = ekleDugmesi();
+}
+sh("input", "keyevent", "3");
+// Beklenen yazı gelmezse ekranda ne olduğu ve widget'ın eklenip eklenmediği yazılır
+const widget = (ad, ...metin) => dene(ad, 90, () => { const e = ekran(); return metin.every((m) => e.includes(m)) && e; }).catch((h) => {
+  console.log("Ekrandaki yazılar:", [...ekran().matchAll(/ text="([^"]+)"/g)].map((x) => x[1]).join(" | ") || "okunamadı");
+  console.log("Ekli widget'lar:\n" + sh(`dumpsys appwidget | grep -A6 -i "${PAKET}" | head -40; true`));
+  throw h;
+});
 await widget("taze widget", "Bodrum", "Uygun", "88", "Tahmin: bugün"); resim("5-widget-taze");
 await yaz("ant", "Antalya · Konyaaltı", 13);
 const eskiEkran = await widget("eski tahminli widget", "Konyaaltı", "Değerlendirilemiyor", "Son tahmin"); resim("6-widget-eski");
@@ -245,7 +256,13 @@ bellek("harita"); baglar();
 sh("settings", "put", "global", "animator_duration_scale", "1"); sh("settings", "put", "global", "transition_animation_scale", "1"); sh("settings", "put", "global", "window_animation_scale", "1");
 u.kapat(); u = await ac(); // WebView hareket ayarını yalnız açılışta okur
 await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change",{bubbles:true}));location.hash="#deniz";scrollTo(0,0);return 1})()`);
-const deniz = await dene("deniz tahmini", 90, () => u.js(`(()=>{const t=document.getElementById("dzsoz").textContent;return /^(Dalga|Deniz)/.test(t)&&t})()`));
+// Tahmin servisi yanıt vermezse uygulama kendiliğinden yeniden istemez; kullanıcının yapacağı gibi "Tekrar dene"ye en çok 3 kez basılır
+let tekrar = 0;
+const deniz = await dene("deniz tahmini", 120, async () => {
+  const [soz, not] = await u.js(`[document.getElementById("dzsoz").textContent,document.getElementById("wxnote").textContent]`);
+  if (/^(Dalga|Deniz)/.test(soz)) return soz;
+  if (/Tekrar dene/.test(not) && tekrar < 3) { console.log(`Deniz tahmini gelmedi (${++tekrar}): ${soz} | ${not}`); await bekle(10000); await u.js(`(()=>{const b=document.querySelector("#wxnote button");if(b)b.click();return 1})()`); }
+});
 await bekle(6000); ekranda("9-deniz", resim("9-deniz"));
 console.log("Deniz:", deniz, "|", await u.js(`[...document.querySelectorAll("#dzkosl .olcu:not(.pus)")].map(x=>x.innerText.replace(/\\n/g," ")).join(", ")`));
 assert.equal(await u.js(`document.querySelectorAll("#dzkosl .yok").length`), 0, "servisin göndermediği deniz alanı var");
