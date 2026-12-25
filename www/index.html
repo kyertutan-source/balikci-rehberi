@@ -1764,7 +1764,7 @@ function avKarar(a,i){
  // Önce hedef, bu avlaktaki günlük kayıtları ve kaynaklı liste; denizde ayrıca o denizde bulunan türler.
  // Göl ve akarsuda hangi türün yaşadığına dair kaynaklı veri olmadığından tür tahmin edilmez.
  const gunluk=LOG.filter(e=>trk(e.yer)===trk(a.ad)&&+e.adet>0).map(e=>e.tur);
- const one=[...new Set([a.hedef,...gunluk,...(a.turKaynak?a.tur||[]:[])])].map(id=>SP.find(x=>x.id===id)).filter(sp=>sp&&sp.su.includes(su)&&sp.y[yon]);
+ const one=[...new Set([a.hedef,...gunluk,...(a.turKaynak?a.tur||[]:[])])].map(id=>SP.find(x=>x.id===id)).filter(sp=>sp&&sp.su.includes(su)&&sp.y[yon]&&(sp.id===a.hedef||!ONERME.has(sp.id)));
  const havuz=[...new Set(one.concat(deniz&&r?SP.filter(sp=>sp.y[yon]&&!ONERME.has(sp.id)&&inRegion(sp,r)):[]))];
  let tur=null,yasakta=[];
  if(havuz.length){
