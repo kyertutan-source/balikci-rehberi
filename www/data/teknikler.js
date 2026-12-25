@@ -204,7 +204,7 @@
     akya: ["Canlı zargana ya da istavritle büyük akya yakalanır.", "Çok güçlüdür; fren ayarını hafif bırak, yorarak al."],
     eskina: ["Gece kayalık ve kovuklarda avlanır; karides ve sülünez kullan.", "Boy sınırı kaynaklarda farklıdır; büyük olanı al, küçüğü bırak."],
     kirlangic: ["Kum ve çamur diplerde, kış aylarında daha bol bulunur.", "Göğüs yüzgeçleri dikenlidir, dikkatle tut."],
-    ahtapot: ["Asgari ağırlık 1 kg'dır; küçüğü bırak.", "Kayalık ve taşlık sığlıklarda, dalgasız günlerde sonuç alınır."],
+    ahtapot: ["Asgari ağırlık 750 g'dır; küçüğü bırak.", "Kayalık ve taşlık sığlıklarda, dalgasız günlerde sonuç alınır."],
     kalamar: ["Sonbahar ve kış akşamlarında iskele ışıkları en iyi yerlerdir.", "Mürekkep fışkırtır; tekneye almadan önce suya doğru tut."],
     sinarit: ["Canlı yemle derin kayalık sırtlarda avlanır.", "Güçlü takım ve sağlam düğüm şart."],
     zargana: ["Yüzeyde beslenir; şamandıranın altını kısa tut.", "Ağzı uzun ve serttir, küçük ve keskin iğne kullan."],
