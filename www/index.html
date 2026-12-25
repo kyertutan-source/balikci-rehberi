@@ -524,10 +524,12 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 #mapbox .mapout{position:absolute;top:16px;left:16px;min-height:36px;padding:0 12px;border:0;border-radius:18px;background:rgba(255,255,255,.92);color:#0B4672;font:600 14px/1 Archivo,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer}
 </style>
 <link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="deniz.css">
 <link rel="stylesheet" href="karsilastir.css">
 <link rel="stylesheet" href="karne.css">
 </head>
 <body>
+<script src="gorunum.js"></script>
 <header id="appbar"><span class="brand">Balıkçının Rehberi</span><span class="barr"><button type="button" id="barcam" class="barcam" aria-label="Fotoğrafla tür tanı"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4A1.5 1.5 0 0 1 9.9 5h4.2a1.5 1.5 0 0 1 1.3.6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></button><a href="#ayar" id="barpro"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></svg>Pro</a></span></header><input type="file" id="camfile" accept="image/*" capture="environment" hidden>
 <header id="hero" class="band">
  <div class="wrap">
@@ -577,6 +579,7 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
  </div>
 </header>
 
+<section id="deniz" class="band"><div class="wrap"></div></section>
 <section id="rmenu" class="band"><div class="wrap"><div class="over">Bilgi ve araçlar</div><h2>Rehber</h2><div class="tiles"><a href="#tani"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3"/></svg><span>Fotoğraftan tür tanıma</span></a><a href="#safety"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6L12 3z"/></svg><span>Güvenlik ve ilk yardım</span></a><a href="#wear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3.5 6 5.5 10 8 9v12h8V9l2.5 1 2-4L16 3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></svg><span>Kıyafet önerisi</span></a><a href="#knots"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-3 2.5-5 5-5s4 2 3 5-2 5 1 5 5-2 9-5"/><circle cx="8" cy="12" r="2.5"/></svg><span>Düğümler</span></a><a href="#gear"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Ekipman listesi</span></a><a href="#rules"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6h5L5 8zM19 8l-2.5 6h5L19 8z"/></svg><span>Kurallar ve yasaklar</span></a><a href="#ayar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Ayarlar ve Pro</span></a></div></div></section>
 <section id="harita" class="band"><div class="wrap"><div class="over" id="regcount">Bölgeler</div><h2>Avlak haritası</h2>
 <div id="mlbox" hidden><div id="mlmap"></div><div class="mlb"><button type="button" id="mltr">Türkiye</button><button type="button" id="mlan">Antalya</button><button type="button" id="mlad" aria-pressed="true">Avlaklar</button></div><button type="button" id="mlben" aria-label="Konumumu göster"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button type="button" id="mlkat" class="mly" aria-label="Harita görünümü ve katmanlar" aria-expanded="false" aria-controls="mlpan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg></button><button type="button" id="mltam" class="mly" aria-label="Tam ekran" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ac" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="kp" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button type="button" id="mlruz" hidden></button>
@@ -783,6 +786,8 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
   <h3>Balıkçının Rehberi Pro</h3>
   <div id="substat" class="sub"></div>
   <div class="keyrow"><button class="btn" id="subbuy" type="button">Pro'ya geç</button><button class="btn g" id="subrestore" type="button">Satın alımları geri yükle</button><button class="btn g" id="submanage" type="button" hidden>Aboneliği yönet</button></div>
+  <h3 style="margin-top:22px">Görünüm</h3>
+  <div class="segin gor" id="gorsec" role="radiogroup" aria-label="Görünüm"><button type="button" role="radio" data-gor="acik">Açık</button><button type="button" role="radio" data-gor="gece">Gece</button><button type="button" role="radio" data-gor="oto">Telefona uy</button></div>
   <h3 style="margin-top:22px">Bildirimler</h3>
   <label class="ck"><input type="checkbox" id="notif"> İyi av günlerinden bir önceki akşam haber ver (Pro)</label>
   <div id="keybox">
@@ -810,8 +815,9 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
  </div>
 </footer>
 
-<nav id="tabbar" aria-label="Ana menü"><a href="#bugun" data-v="bugun"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Bugün</span></a><a href="#turler" data-v="turler"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c3.5-5 10-6.5 14.5-2.5L21 6.5v11l-4.5-3C12 18.5 5.5 17 2 12z"/><circle cx="7.5" cy="11" r=".9"/></svg><span>Türler</span></a><a href="#harita" data-v="harita"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Harita</span></a><a href="#gunluk" data-v="gunluk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5v-15z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/></svg><span>Günlük</span></a><a href="#rehber" data-v="rehber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Rehber</span></a></nav>
+<nav id="tabbar" aria-label="Ana menü"><a href="#bugun" data-v="bugun"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Bugün</span></a><a href="#deniz" data-v="deniz"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 18.5c2.4 0 2.4-1.5 4.750-1.5s2.4 1.5 4.750 1.5 2.4-1.5 4.750-1.5 2.4 1.5 4.750 1.5"/><path d="M2.5 13.5C4 7.5 8.5 4.5 13 6c3 1 3.2 4.4.8 4.8-1.7.3-2.7-1.2-1.7-2.4"/><path d="M13.8 10.8c1.9 1.7 4.7 2.3 7.7 1.9"/></svg><span>Deniz</span></a><a href="#turler" data-v="turler"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c3.5-5 10-6.5 14.5-2.5L21 6.5v11l-4.5-3C12 18.5 5.5 17 2 12z"/><circle cx="7.5" cy="11" r=".9"/></svg><span>Türler</span></a><a href="#harita" data-v="harita"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Harita</span></a><a href="#gunluk" data-v="gunluk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5v-15z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/></svg><span>Günlük</span></a><a href="#rehber" data-v="rehber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Rehber</span></a></nav>
 <div id="welcome" role="img" aria-label="Balıkçının Rehberi açılıyor"><canvas aria-hidden="true"></canvas></div>
+<script src="altmenu.js"></script>
 <script src="data/logo.js"></script>
 <script src="acilis.js"></script>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
@@ -908,7 +914,11 @@ body .sat .row a{border:0;background:var(--fill);color:var(--acc);font-weight:60
 <script src="data/hava.js"></script>
 <script src="karsilastir.js"></script>
 <script src="data/gelgit-veri.js"></script>
+<script src="data/gelgit-model.js"></script>
 <script src="gelgit.js"></script>
+<script src="data/deniz.js"></script>
+<script src="deniz-sahne.js"></script>
+<script src="deniz.js"></script>
 <script src="widget.js"></script>
 <script>
 // Tür fotoğrafları: Wikipedia/Wikimedia Commons'tan özgür lisanslı fotoğraf, çeken ve lisans bilgisiyle
@@ -2080,6 +2090,7 @@ function renderDay(){
  renderAlerts(w);
  renderWear();
  renderGelgit(dt,r,w);
+ BR_DENIZE.yaz(r,WX&&WX.key===r.key?WX.ham:null);
 }
 // Gelgit: Antalya'da saatli hesap, diğer kıyılarda yayımlanmış fark. Puana katılmaz.
 const vir=x=>x.toFixed(1).replace(".",",").replace(",0","");
@@ -2089,7 +2100,7 @@ function renderGelgit(dt,r,w){
  const uzak=g.uzak>=10?`, ${esc(r.ilce)} buradan yaklaşık ${Math.round(g.uzak/5)*5} km uzakta`:"";
  if(g.tur==="saat"){
   $("gelgith").textContent=`Gelgit: en çok ${Math.round(g.fark)} cm, etkisi küçük`;
-  $("gelgitb").innerHTML=`<ul>${g.uclar.map(u=>`<li><b>${hm(u.t)}</b><span>${u.ertesi?"Ertesi gün ":""}${u.yuksek?"yüksek su":"alçak su"}, ${u.cm<0?"−":"+"}${Math.abs(Math.round(u.cm))} cm</span></li>`).join("")}</ul><p>Ortalama su seviyesine göre hesap. ${esc(g.ist.ad)} istasyonunun ${esc(g.ist.donem)} ölçümlerine dayanır${uzak}; saat ve yükseklik biraz kayabilir.</p>`;
+  $("gelgitb").innerHTML=`<ul>${g.uclar.map(u=>`<li><b>${hm(u.t)}</b><span>${u.ertesi?"Ertesi gün ":""}${u.yuksek?"yüksek su":"alçak su"}, ${u.cm<0?"−":"+"}${Math.abs(Math.round(u.cm))} cm</span></li>`).join("")}</ul><p>Ortalama su seviyesine göre hesap. ${g.ist.model?"Uydu ölçümlerine dayanan bir gelgit modelinden; koy ve liman içinde":esc(g.ist.ad)+" istasyonunun "+esc(g.ist.donem)+" ölçümlerine dayanır"+uzak+";"} saat ve yükseklik biraz kayabilir.</p>`;
  }else{
   $("gelgith").textContent=`Gelgit: ${g.yer.cm<9?"birkaç santim":"yaklaşık "+Math.round(g.yer.cm)+" cm"}, etkisi küçük`;
   $("gelgitb").innerHTML=`<p>En yakın yayımlanmış ölçüm ${esc(g.yer.ad)}${uzak}. Orada yeni ay ve dolunay günlerinde ortalama fark ${vir(g.yer.cm)} cm. Bu kıyı için yüksek ve alçak su saati veremiyoruz, çünkü kullanabileceğimiz ölçüm yok.</p>`;
@@ -2431,7 +2442,8 @@ function showId(r){
 // Dalga tahmini yoksa rüzgardan uydurulmaz, "yok" yazılır
 const dalgaY=o=>o&&o.wave!=null?(o.wave<1?Math.round(o.wave*10)/10:Math.round(o.wave*2)/2)+" m":"yok";
 // Dalgası eksik gelen deniz tahmini 30 dakika beklemeden yenilenir
-const wxTaze=(r,c)=>Date.now()-c.at<(r.su.includes("deniz")&&!c.m?6e4:18e5);
+// Deniz ekranının alanları olmayan eski kayıt da yenilenir
+const wxTaze=(r,c)=>Date.now()-c.at<(r.su.includes("deniz")&&!c.m?6e4:18e5)&&!(c.m&&c.m.hourly&&!("wave_direction" in c.m.hourly));
 let MCP=1,busy=0;
 function note(t,btn){$("wxnote").textContent=t;if(btn){const b=document.createElement("button");b.textContent=btn;b.onclick=()=>loadWx(true);$("wxnote").append(b)}}
 async function getJ(u){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw new Error("http "+r.status);return await r.json()}finally{clearTimeout(tm)}}
@@ -2439,6 +2451,8 @@ async function getJ(u){const ac=new AbortController(),tm=setTimeout(()=>ac.abort
 function widgetYaz(r,c){try{BRWidget.kaydet(BR_HAVA.ozet(r,c&&c.f,c&&c.m,c&&c.at)).catch(()=>{})}catch(e){}}
 // Uygulama arka plandan dönünce eskimiş havayı yenile (widget'a dokununca da buradan geçer)
 document.addEventListener("visibilitychange",()=>{const c=lsg("brh-wx3-"+S.reg,null);if(!document.hidden&&!(c&&wxTaze(reg(),c)))loadWx()});
+{const y=()=>document.querySelectorAll("[data-gor]").forEach(b=>b.setAttribute("aria-checked",b.dataset.gor===BRGorunum.oku()));y();
+$("gorsec").onclick=e=>{const b=e.target.closest("[data-gor]");if(b){BRGorunum.sec(b.dataset.gor);y()}}}
 BRWidget.eklenebilir().then(v=>{$("wdgbox").hidden=!v}).catch(()=>{});
 $("wdgadd").onclick=async()=>{try{await BRWidget.ekle();$("wdgnote").textContent="Telefonun sorarsa eklemeyi onayla."}catch(e){$("wdgnote").textContent="Buradan eklenemedi. Ana ekranda boş yere basılı tutup Widget'lar listesinden ekleyebilirsin."}};
 // Bir bölgenin 10 günlük ham tahmini. Yalnız bölgenin hazır koordinatı gönderilir, kullanıcının yeri değil.
@@ -2449,7 +2463,7 @@ function wxIndir(r){
   const q="latitude="+r.lat+"&longitude="+r.lon+"&timezone=Europe%2FIstanbul";
   const fp=getJ("https://api.open-meteo.com/v1/forecast?"+q+"&forecast_days=10&wind_speed_unit=kmh&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,precipitation_probability_max,precipitation_sum&hourly=temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation_probability,precipitation,weather_code,pressure_msl,is_day");
   const mq="latitude="+r.mlat+"&longitude="+r.mlon+"&timezone=Europe%2FIstanbul";
-  const mu="https://marine-api.open-meteo.com/v1/marine?"+mq+"&forecast_days=10&daily=wave_height_max&hourly=wave_height,sea_surface_temperature,swell_wave_height,swell_wave_period",mp=dz?getJ(mu).catch(()=>getJ(mu)).catch(()=>null):Promise.resolve(null);
+  const mu="https://marine-api.open-meteo.com/v1/marine?"+mq+"&forecast_days=10&daily=wave_height_max&hourly=wave_height,sea_surface_temperature,swell_wave_height,swell_wave_period,wave_direction,wave_period,wind_wave_height,sea_level_height_msl,ocean_current_velocity",mp=dz?getJ(mu).catch(()=>getJ(mu)).catch(()=>null):Promise.resolve(null);
   const [f,m]=await Promise.all([fp,mp]);
   return{at:Date.now(),f,m};
  })().finally(()=>{delete WXIS[r.id]}));
@@ -2457,7 +2471,7 @@ function wxIndir(r){
 async function loadWx(force){
  const r=reg(),my=++busy,ck="brh-wx3-"+r.id;
  const cached=lsg(ck,null);
- const use=(c,live)=>{const p=parseWx(r,c.f,c.m);WX={key:r.key,days:p.days};WXH={key:r.key,hours:p.hours};widgetYaz(r,c);note((live?"Open-Meteo · ":"Çevrimdışı, son veri · ")+r.ad+" · "+(live?"güncelleme ":"")+hm(new Date(c.at)),live?"":"Yenile")};
+ const use=(c,live)=>{const p=parseWx(r,c.f,c.m);WX={key:r.key,days:p.days,ham:c};WXH={key:r.key,hours:p.hours};widgetYaz(r,c);note((live?"Open-Meteo · ":"Çevrimdışı, son veri · ")+r.ad+" · "+(live?"güncelleme ":"")+hm(new Date(c.at)),live?"":"Yenile")};
  if(cached&&!force&&wxTaze(r,cached)){use(cached,true);renderDay();renderFc();renderToday();return}
  note("Hava verisi yükleniyor…");
  try{
@@ -2645,6 +2659,9 @@ $("list").onclick=e=>{const c=e.target.closest(".row");if(c)openSp(c.dataset.id)
 $("todayl").onclick=e=>{const c=e.target.closest("button[data-id]");if(c)openSp(c.dataset.id)};
 $("avlakl").onclick=e=>{const c=e.target.closest("[data-av]");if(c)showAvlak(c.dataset.av)};
 ["dlg","fdlg","adlg","idlg"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target===$(id))$(id).close()}));
+// Deniz ekranı (deniz.js): aynı bölge, aynı tahmin; ayrı istek yapılmaz
+BR_DENIZE.kur({ymd,bolgeSec:pickRegion,gunes:(d,r)=>sun(d,r.lat,r.lon),gunAdi:d=>`${d.getDate()} ${MN[d.getMonth()]}, ${DNL[d.getDay()]}`,gunKisa:d=>DNL[d.getDay()],tarih:d=>`${d.getDate()} ${MN[d.getMonth()]}`,
+ gunAcik:g=>{const[y,a,k]=g.split("-").map(Number),t=new Date();t.setHours(12,0,0,0);if(PRO||(new Date(y,a-1,k,12)-t)/864e5<FREE_DAYS-.5)return true;openPay();return false}});
 renderEq();refreshAll();renderLog();
 note("Hava verisi için bağlantı kuruluyor…");
 loadWx();
@@ -2660,7 +2677,7 @@ $("keydel").onclick=()=>{try{localStorage.removeItem("brh-key")}catch(e){}$("api
 <script>
 // Sekmeli gezinme: beş görünüm, her görünümde tek sayfa; hiçbir ekran alt alta uzamaz
 (()=>{
- const V={bugun:["hero","plan","fc"],turler:["flt","turler"],harita:["harita","satici"],gunluk:["log","karne","galeri"],rehber:["rmenu","tani","safety","wear","knots","gear","rules","ayar"]};
+ const V={bugun:["hero","plan","fc"],deniz:["deniz"],turler:["flt","turler"],harita:["harita","satici"],gunluk:["log","karne","galeri"],rehber:["rmenu","tani","safety","wear","knots","gear","rules","ayar"]};
  const SEG={bugun:[["hero","Bugün"],["plan","Av Planı"],["fc","Hava Tahmini"]],harita:[["harita","Harita"],["satici","Yakınımda"]],gunluk:[["log","Kayıtlar"],["karne","Karne"],["galeri","Galeri"]]};
  const foot=document.querySelector("body>footer"),anchor=document.getElementById("tabbar"),box={},page={};
  for(const k in V){const d=document.createElement("div");d.className="view";d.id="v-"+k;

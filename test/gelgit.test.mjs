@@ -5,8 +5,9 @@ import vm from "node:vm";
 import { bilgi, basinc } from "../src/gelgit.js";
 
 const window = {};
-for (const f of ["bolgeler", "gelgit-veri"]) vm.runInNewContext(await readFile(new URL(`../www/data/${f}.js`, import.meta.url), "utf8"), { window });
-const V = window.BR_GELGIT_VERI, bolge = (id) => window.BR_REG.find((r) => r.id === id);
+for (const f of ["bolgeler", "gelgit-veri", "gelgit-model"]) vm.runInNewContext(await readFile(new URL(`../www/data/${f}.js`, import.meta.url), "utf8"), { window });
+globalThis.window = window;
+const V = window.BR_GELGIT_VERI, M = window.BR_GELGIT_MODEL, bolge = (id) => window.BR_REG.find((r) => r.id === id);
 
 test("Antalya'da saatler bağımsız hesapla aynı", () => {
   // Beklenen değerler aynı sabitlerle UTide 0.3 (Python) kütüphanesinden, dakikalık adımla (UTC)
@@ -32,11 +33,11 @@ test("bir yıl boyunca gelgit küçük kalır ve her gün hesaplanır", () => {
   }
 });
 
-test("saat yalnız Antalya kıyısında; diğer kıyıda kaynaklı fark, gölde hiçbir şey", () => {
+test("saat Ege ve Akdeniz'de; Marmara ve Karadeniz'de kaynaklı fark, gölde hiçbir şey", () => {
   for (const r of window.BR_REG) {
     const g = bilgi(r, "2026-12-25", V);
     if (!r.su.includes("deniz")) { assert.equal(g, null, r.id); continue; }
-    assert.equal(g.tur, r.il === "Antalya" ? "saat" : "aralik", r.id);
+    assert.equal(g.tur, r.dz.some((d) => d === "Marmara" || d === "Karadeniz") ? "aralik" : "saat", r.id);
     const k = (g.ist || g.yer).kaynak;
     assert.ok(k.ad && /^https:/.test(k.url), r.id);
     if (g.yer) assert.ok(g.yer.dz.some((d) => r.dz.includes(d)), r.id);
@@ -49,4 +50,18 @@ test("basınç etkisi yalnız Ege ve Akdeniz'de", () => {
   assert.equal(basinc(bolge("sam"), 1003), null);
   assert.equal(basinc(bolge("cnk"), 1003), null);
   assert.equal(basinc(bolge("ant"), null), null);
+});
+
+test("model, yayımlanmış ölçümlerle uyumlu", () => {
+  // Ortalama büyük gelgit farkı = 2 × (M2 + S2). Yayımlanmış değerler gelgit-veri.js içinde
+  for (const [id, yer] of [["izm", "Karşıyaka"], ["bod", "Bodrum"], ["cnk_bozcaada", "Bozcaada"], ["ant", "Antalya"]]) {
+    const c = Object.fromEntries(M[id].sabit), fark = 2 * (c.M2 + c.S2), olcum = V.aralik.find((a) => a.ad === yer).cm;
+    assert.ok(Math.abs(fark - olcum) < 5, `${yer}: ${fark} / ${olcum}`);
+  }
+  // Antalya'da model saatleri istasyon saatleriyle yarım saat içinde aynı
+  for (const gun of ["2026-12-25", "2027-06-10"]) {
+    const a = bilgi(bolge("ant"), gun).uclar, b = bilgi({ ...bolge("ant"), il: "" }, gun).uclar;
+    assert.equal(a.length, b.length);
+    a.forEach((u, i) => assert.ok(Math.abs(u.t - b[i].t) < 30 * 60_000, `${gun} ${i}`));
+  }
 });

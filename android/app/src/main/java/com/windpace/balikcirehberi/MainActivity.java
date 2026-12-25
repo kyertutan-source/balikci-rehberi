@@ -11,8 +11,9 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(AvWidgetPlugin.class);
+        registerPlugin(ZeminPlugin.class);
         super.onCreate(savedInstanceState);
-        // Uygulama her zaman açık renkli: telefonun koyu modunda da saat ve pil simgeleri koyu kalsın
+        // Açılış her zaman açık renkli: telefonun koyu modunda da saat ve pil simgeleri koyu kalsın. Gece görünümü seçiliyse src/gorunum.js değiştirir
         SystemBarStyle acik = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT);
         EdgeToEdge.enable(this, acik, acik);
     }

@@ -1,11 +1,12 @@
-// Android emülatöründe üç şeyi sınar:
+// Android emülatöründe dört şeyi sınar:
 // 1) Yayındaki sürümün üstüne kurulunca av günlüğü ve fotoğraflar aynen kalıyor mu?
 // 2) Uçak modunda avlak haritası ve avlak kartı açılıyor mu?
 // 3) Ana ekran widget'ı ekleniyor, eski tahminle puan göstermiyor ve uygulama kapalıyken kendini yeniliyor mu?
+// 4) Deniz ekranı gerçek tahminle doluyor, sahne WebGL ile çiziliyor ve hareket ediyor mu?
 // Kullanım: node scripts/cihaz-testi.mjs <eski.apk> <yeni.apk> <ekran görüntüsü klasörü>
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { inflateSync } from "node:zlib";
+import { deflateSync, inflateSync } from "node:zlib";
 import assert from "node:assert/strict";
 
 const [eski, yeni, cikti] = process.argv.slice(2), PAKET = "com.windpace.balikcirehberi";
@@ -42,6 +43,12 @@ function ornek(png, n = 36) {
   const { w, h, k, o } = piksel(png), a = w / n;
   for (let y = 0; y < Math.floor(h / a); y++) console.log("ORNEK " + Array.from({ length: n }, (_, x) => { const i = (Math.floor((y + 0.5) * a) * w + Math.floor((x + 0.5) * a)) * k; return Buffer.from(o.subarray(i, i + 3)).toString("hex"); }).join(""));
 }
+// Gerçek ekranın küçültülmüş hâlini günlüğe yazar (sıkıştırılmış RGB): geliştirici aracının görüntüsünde WebGL çizimi eksik kalabiliyor
+function ekranda(ad, png, n = 360) {
+  const { w, h, k, o } = piksel(png), a = w / n, m = Math.floor(h / a), b = Buffer.alloc(n * m * 3);
+  for (let y = 0; y < m; y++) for (let x = 0; x < n; x++) { const i = (Math.floor((y + 0.5) * a) * w + Math.floor((x + 0.5) * a)) * k; for (let j = 0; j < 3; j++) b[(y * n + x) * 3 + j] = o[i + j]; }
+  console.log(`EKRAN ${ad} ${n} ${m} ${deflateSync(b, { level: 9 }).toString("base64")}`);
+}
 // src/harita.js içindeki deniz (uzakta düz, yakında derinliğe göre iki koyu ton) ve kara renkleri ekranda görünmeli; ölçüm Türkiye ve Antalya görünümünde yapılır
 // Yavaş emülatörde çizim gecikebilir: 30 saniye boyunca denenir. Olmazsa ekranda ne olduğu yazılır.
 async function cizildi(ad) {
@@ -56,6 +63,8 @@ async function cizildi(ad) {
   console.log("Yanıt vermeyen ya da çöken:", sh("logcat -d | grep -E 'ANR in|FATAL EXCEPTION|Render process.*(gone|crash)' | tail -10; true"));
   assert.fail(`${ad}: harita çizilmemiş`);
 }
+// Test düşerse Android'in uygulamayı neden kapattığını yaz (sistem baskısı, bağlı sağlayıcının ölmesi, çökme)
+process.on("uncaughtExceptionMonitor", () => { try { console.log("Uygulamanın kapanma kayıtları:\n" + sh(`logcat -d -b main,system,crash,events | grep -E "am_(kill|proc_died|crash|anr).*(${PAKET}|gms)|FATAL|Fatal signal|Watchdog" | tail -25; true`)); baglar(); } catch (e) { console.log("Sanal telefon yanıt vermiyor."); } });
 // Uygulama ya da WebView çökmüşse testi durdurur
 function cokme() {
   const L = sh(`logcat -d | grep -E '(Process:|>>>) ${PAKET}|Render(er)? process.*(gone|crash)' | tail -10; true`);
@@ -75,7 +84,7 @@ async function ac() {
   sh("am", "start", "-n", `${PAKET}/.MainActivity`);
   // Sayfa açılırken WebView bağlantıyı kapatabiliyor; uygulamayı yeniden başlatmadan tekrar bağlanılır
   for (let i = 1; ; i++) {
-    try { return await baglan(); } catch (e) { if (i === 3) throw e; console.log(`Bağlantı ${i} koptu: ${e.message}`); await bekle(1000); }
+    try { return await baglan(); } catch (e) { if (i === 3) { console.log("Son olaylar:\n" + sh(`logcat -d -b main,system,crash,events | grep -E "am_proc_died|am_kill|am_crash|FATAL|Fatal signal|lowmemorykiller|SIG(SEGV|ABRT|ILL)|Render process|chromium.*(ERROR|FATAL)" | tail -40; true`)); throw e; } console.log(`Bağlantı ${i} koptu: ${e.message}`); await bekle(1000); }
   }
 }
 async function baglan() {
@@ -109,6 +118,11 @@ async function baglan() {
 
 const KAYIT = [{ id: "ltest", tarih: "2026-12-20", reg: "ant_kemer", yer: "Şile “mendireği”", tur: "levrek", yon: "kiyi", adet: 2, boy: 42.5, kg: 1, yem: "karides", not: "ğüşiöç", birak: false, ay: "", foto: "ptest", created: 1, hava: "" }];
 const GUNLUK = `(async()=>{const b=await PHOTOS.get("ptest");return JSON.stringify([JSON.parse(localStorage.getItem("brh-log")),b?[...new Uint8Array(await b.arrayBuffer())]:null])})()`;
+
+// Uygulamanın kullandığı bellek: WebView ayrı bir işlemde çizer, ikisi de yazılır
+// Uygulamanın bağlı olduğu başka uygulama sağlayıcıları: sağlayıcı ölürse Android uygulamayı da kapatır
+const baglar = () => console.log("Bağlı sağlayıcılar:", sh(`dumpsys activity processes ${PAKET} | grep -A6 -i "conProviders\\|ConnectionRecord\\|ContentProviderConnection" | grep -E "ContentProvider|FontsProvider" | head -8; true`) || "yok");
+const bellek = (ad) => console.log(`Bellek (${ad}):`, sh(`dumpsys meminfo | grep -E "K: .*(${PAKET}|webview:sandboxed)" | head -4; grep MemAvailable /proc/meminfo; true`).replace(/\s*\n\s*/g, " | "));
 
 // Yavaş emülatörde sistem uygulamalarının "yanıt vermiyor" penceresi ekranı kaplayıp ölçümü bozabilir
 sh("settings", "put", "global", "hide_error_dialogs", "1");
@@ -217,4 +231,27 @@ await bekle(3000); const iz1 = await izle(); await bekle(1500); const iz2 = awai
 console.log("Rüzgâr gerçek tahminle:", ruzgar, "| çizim", iz1, iz2);
 assert.ok(parseInt(iz1) > 100 && iz1 !== iz2, "rüzgâr çizgileri hareket etmiyor");
 console.log("Dalga servisi:", await u.js(`(async()=>{const r=BR_REG.find(x=>x.id==="ant");try{const y=await fetch(BR_HAVA.adresler(r).deniz),t=await y.text();return y.status+" "+t.slice(0,300)+" … "+t.slice(-250)}catch(e){return String(e)}})()`));
+
+bellek("harita"); baglar();
+// Deniz ekranı, gerçek tahmin servisiyle. Test telefonunda animasyonlar kapalıdır; hareketi görmek için açılır.
+sh("settings", "put", "global", "animator_duration_scale", "1"); sh("settings", "put", "global", "transition_animation_scale", "1"); sh("settings", "put", "global", "window_animation_scale", "1");
+u.kapat(); u = await ac(); // WebView hareket ayarını yalnız açılışta okur
+await u.js(`(()=>{const w=document.getElementById("welcome");if(w)w.click();const s=document.getElementById("reg");s.value="ant_kemer";s.dispatchEvent(new Event("change",{bubbles:true}));location.hash="#deniz";scrollTo(0,0);return 1})()`);
+const deniz = await dene("deniz tahmini", 90, () => u.js(`(()=>{const t=document.getElementById("dzsoz").textContent;return /^(Dalga|Deniz)/.test(t)&&t})()`));
+await bekle(6000); ekranda("9-deniz", resim("9-deniz"));
+console.log("Deniz:", deniz, "|", await u.js(`[...document.querySelectorAll("#dzkosl .olcu:not(.pus)")].map(x=>x.innerText.replace(/\\n/g," ")).join(", ")`));
+assert.equal(await u.js(`document.querySelectorAll("#dzkosl .yok").length`), 0, "servisin göndermediği deniz alanı var");
+const sahne = await u.js(`(async()=>{let n=0;const t=performance.now();await new Promise(ok=>{const f=()=>{n++;performance.now()-t<4000?requestAnimationFrame(f):ok()};requestAnimationFrame(f)});const c=document.querySelectorAll("#dzsahne canvas");return JSON.stringify({kare:Math.round(n/4),azalt:matchMedia("(prefers-reduced-motion: reduce)").matches,tuval:c.length,boyut:c[0].width+"x"+c[0].height,webgl:!!c[0].getContext("webgl")&&!c[0].getContext("webgl").isContextLost()})})()`);
+console.log("Sahne:", sahne, "| hız", JSON.stringify(await u.js("BR_DENIZE.hiz()"))); bellek("deniz");
+assert.equal(JSON.parse(sahne).azalt, false, "test telefonunda hareket kapalı kaldı");
+assert.ok(JSON.parse(sahne).webgl && JSON.parse(sahne).tuval === 2, "sahne WebGL ile açılmadı");
+const sah = () => u.js(`(()=>{const c=document.querySelectorAll("#dzsahne canvas")[1],d=c.getContext("2d").getImageData(0,0,c.width,c.height).data;let h=0;for(let i=0;i<d.length;i+=16)h=(h*31+d[i])|0;return h})()`);
+// WebGL tuvalinde gerçekten resim olmalı: çizimden hemen sonra, aynı karede okunur
+const renk = await u.js(`(async()=>{const G=document.querySelector("#dzsahne canvas"),c=document.createElement("canvas");c.width=c.height=12;const x=c.getContext("2d",{willReadFrequently:true});let en=0;for(let i=0;i<120&&en<8;i++){await new Promise(requestAnimationFrame);x.drawImage(G,0,0,12,12);const d=x.getImageData(0,0,12,12).data,S=new Set();for(let j=0;j<d.length;j+=4)S.add(d[j]+","+d[j+1]+","+d[j+2]);en=Math.max(en,S.size)}return en})()`);
+console.log("Sahnedeki renk sayısı:", renk); assert.ok(renk >= 8, "deniz sahnesi boş çiziliyor");
+const s1 = await sah(); await bekle(1200); assert.notEqual(await sah(), s1, "deniz sahnesi hareket etmiyor");
+await u.js(`BRGorunum.sec("gece")`); await bekle(1500); const geceEkran = resim("10-deniz-gece"); ekranda("10-deniz-gece", geceEkran);
+{ const { w, h, k, o } = piksel(geceEkran); for (const y of [4, h - 4]) { const i = (y * w + 40) * k; assert.ok(o[i] < 40 && o[i + 2] < 70, "gece görünümünde saat ya da gezinme çubuğunun arkası açık renk kaldı"); } }
+ await u.js(`scrollTo(0,900)`); await bekle(2500); ekranda("11-deniz-grafik", resim("11-deniz-grafik")); await u.js(`BRGorunum.sec("acik")`);
+cokme();
 u.kapat();
