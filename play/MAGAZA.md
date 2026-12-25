@@ -22,6 +22,7 @@ BUGÜN
 AV PLANLAYICI
 • Çevrendeki ilçelerin önümüzdeki 3 gününü karşılaştırır
 • Gün, saat ve tür önerir, nedenini yazar
+• İki ya da üç avlağı aynı gün için yan yana karşılaştır
 
 112 TÜR
 • Deniz, göl ve akarsu türleri
@@ -31,8 +32,11 @@ AV PLANLAYICI
 • Adım adım tarifler
 
 HARİTA
-• İnternetsiz açılan kıyı haritası; ayrıntılı kıyı şimdilik Antalya
-• Kıyı, göl, baraj ve akarsulardan 101 avlak. Antalya'daki 15 avlağın kaynağı kartında yazar. Kalan 86 avlağın yeri yaklaşıktır ve henüz doğrulanmadı; uygulama bunu açıkça belirtir
+• Tam ekran harita: Harita, Uydu ya da Hibrit görünüm, internetsiz de açılır. Ayrıntılı kıyı ve yakın uydu görüntüsü şimdilik Antalya'da
+• O saatin rüzgâr tahmini haritada akar (internet gerekir)
+• Derinlik katmanı: denize dokun, yaklaşık derinliği gör. Kıyıya yakın yerlerde kaba tahmindir, seyir için kullanılmaz
+• 167 avlak: 88'inin kaynağı kartında yazar. Kalan 79'unun yeri yaklaşıktır, kaynağı yoktur; uygulama bunu açıkça belirtir
+• Sınırı bilinen avcılığa kapalı alanlar haritada çizili
 • Bilinmeyen bilgi tahminle doldurulmaz, "Bilinmiyor" yazar
 • Yakınımda: yemci, av bayisi, hastane ve eczaneyi Google Haritalar'da bul
 
@@ -46,7 +50,9 @@ ANA EKRAN WIDGET'I
 • Tahmin eskiyse puan göstermez, bunu yazar
 
 AV GÜNLÜĞÜ
-• Avlarını yer, yem, hava ve fotoğrafla kaydet, istersen paylaş
+• Avlarını yer, saat, yem, hava ve fotoğrafla kaydet
+• Av karnesi: kayıtlarında hangi saat, yem, rüzgar ve ay evresi öne çıkıyor, türlerin en büyüğü hangisi
+• Paylaşım kartı: avını tek resim olarak paylaş; avlağının adı ve bölgesi karta yazılmaz
 • Kayıtların yalnızca telefonunda saklanır; fotoğraflarıyla yedek al, geri yükle
 
 REHBER
@@ -67,16 +73,17 @@ Spor (alternatif: Yaşam tarzı). Etiketler: balıkçılık, hava durumu, harita
 ## Görseller
 - Uygulama simgesi (512×512): `ikon-512.png` (`scripts/ikon.mjs` üretir)
 - Öne çıkan görsel (1024×500): `tanitim-1024x500.png`
-- Telefon ekran görüntüleri (1080×1920, 8 adet): `ekran/` klasörü. Sıra: açılış, bugün, plan, harita, avlak kartı, tür puanı, türler, düğüm.
+- Telefon ekran görüntüleri (1080×1920, 8 adet): `ekran/` klasörü. Sıra: açılış, bugün, plan, harita, avlak kartı, karşılaştırma, tür puanı, türler.
 
-Not: Ekran görüntüleri örnek hava verisiyle alındı. Tür fotoğrafları uygulama çalışırken Wikimedia'dan geldiği için burada çizim görünüyor; istersen telefonundan gerçek fotoğraflı ekranlar alıp değiştirebilirsin.
+Not: Ekran görüntüleri örnek hava verisiyle alındı; haritada rüzgâr bu yüzden kapalı. Tür fotoğrafları uygulama çalışırken Wikimedia'dan geldiği için burada çizim görünüyor; istersen telefonundan gerçek fotoğraflı ekranlar alıp değiştirebilirsin.
 
 ## Sürüm notları (en fazla 500 karakter)
 Yepyeni görünüm, logo ve açılış.
-• Kendi avlaklarını haritaya kaydet
-• "Bugün gidilir mi?": uygun, orta ya da zayıf, nedeniyle
-• Antalya'da 15 kaynaklı avlak
-• Gelgit bilgisi
-• Ana ekran widget'ı
+• Tam ekran harita: akan rüzgâr, uydu, derinlik
+• 167 avlak, 88'i kaynaklı
+• Kendi avlaklarını kaydet, avlakları karşılaştır
+• "Bugün gidilir mi?" önerisi, nedeniyle
+• Av karnesi ve paylaşım kartı
+• Gelgit bilgisi ve ana ekran widget'ı
 • Tarif sayfasında kaydırma düzeltildi
 Hata ve önerilerini bize yaz.
