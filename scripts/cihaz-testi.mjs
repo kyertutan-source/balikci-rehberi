@@ -49,6 +49,12 @@ async function dene(ad, sn, f) {
 async function ac() {
   sh("am", "force-stop", PAKET);
   sh("am", "start", "-n", `${PAKET}/.MainActivity`);
+  // Sayfa açılırken WebView bağlantıyı kapatabiliyor; uygulamayı yeniden başlatmadan tekrar bağlanılır
+  for (let i = 1; ; i++) {
+    try { return await baglan(); } catch (e) { if (i === 3) throw e; console.log(`Bağlantı ${i} koptu: ${e.message}`); await bekle(1000); }
+  }
+}
+async function baglan() {
   const hedef = await dene("WebView", 60, async () => {
     const pid = sh("pidof", PAKET);
     adb("forward", "tcp:9222", `localabstract:webview_devtools_remote_${pid}`);
@@ -57,16 +63,23 @@ async function ac() {
   });
   const ws = new WebSocket(hedef.webSocketDebuggerUrl);
   await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
-  let n = 0; const W = new Map();
-  ws.onmessage = (m) => { const d = JSON.parse(m.data); if (W.has(d.id)) { W.get(d.id)(d); W.delete(d.id); } };
+  let n = 0, kopuk = false; const W = new Map();
+  ws.onmessage = (m) => { const d = JSON.parse(m.data); if (W.has(d.id)) { W.get(d.id).ok(d); W.delete(d.id); } };
+  // Yanıt bekleyen çağrılar sonsuza dek asılı kalmasın
+  ws.onclose = () => { kopuk = true; for (const y of W.values()) y.no(new Error("WebView bağlantısı kapandı")); W.clear(); };
   const js = async (ifade) => {
-    const id = ++n, y = new Promise((r) => W.set(id, r));
+    if (kopuk) throw new Error("WebView bağlantısı kapandı");
+    const id = ++n, y = new Promise((ok, no) => W.set(id, { ok, no }));
     ws.send(JSON.stringify({ id, method: "Runtime.evaluate", params: { expression: ifade, awaitPromise: true, returnByValue: true } }));
     const d = await y, h = d.result.exceptionDetails;
     if (h) throw new Error((h.exception && h.exception.description) || h.text);
     return d.result.result.value;
   };
-  await dene("sayfa", 60, () => js(`document.readyState==="complete"&&typeof brBack==="function"`));
+  await dene("sayfa", 60, async () => {
+    if (kopuk) return "kopuk";
+    return js(`document.readyState==="complete"&&typeof brBack==="function"`);
+  });
+  if (kopuk) throw new Error("WebView bağlantısı kapandı");
   return { js, kapat: () => ws.close() };
 }
 
@@ -85,7 +98,8 @@ sh("cmd", "connectivity", "airplane-mode", "enable");
 sh("am", "force-stop", PAKET);
 adb("install", "-r", "-d", yeni); // -d: bu iş akışının sürüm numarası yayındakinden küçük
 await bekle(2000);
-u = await ac();
+sh("am", "start", "-n", `${PAKET}/.MainActivity`); await bekle(1500); resim("0-acilis");
+u = await ac(); await bekle(3000); resim("0-bugun");
 assert.equal(await u.js(GUNLUK), once, "güncellemeden sonra günlük değişti");
 console.log("Günlük ve fotoğraf güncellemeden sonra aynı.");
 assert.equal(await u.js(`fetch("https://api.open-meteo.com/v1/forecast?latitude=36&longitude=30").then(()=>"var",()=>"yok")`), "yok", "internet kapalı olmalıydı");
