@@ -145,6 +145,13 @@ sh("cmd", "connectivity", "airplane-mode", "enable");
 sh("am", "force-stop", PAKET);
 adb("install", "-r", "-d", yeni); // -d: bu iş akışının sürüm numarası yayındakinden küçük
 await bekle(2000);
+// Açılış (sistemin açılış ekranı, canlandırma, uygulama) ve ana ekrandaki simge: günlükteki görüntülerden gözle bakılır
+sh("am", "start", "-n", `${PAKET}/.MainActivity`);
+const kareler = [];
+for (let i = 0; i < 9; i++) { kareler.push(resim(`0-acilis-${i}`)); await bekle(150); }
+kareler.forEach((k, i) => ekranda(`acilis-${i}`, k, 180));
+sh("input", "keyevent", "3"); await bekle(1500); sh("input", "swipe", "540", "1900", "540", "500", "200"); await bekle(2500);
+ekranda("simge", resim("0-simge"));
 u = await ac();
 assert.equal(await u.js(GUNLUK), once, "güncellemeden sonra günlük değişti");
 console.log("Günlük ve fotoğraf güncellemeden sonra aynı.");

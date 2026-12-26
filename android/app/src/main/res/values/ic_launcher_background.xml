@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#FFFFFF</color>
-    <color name="acilis_zemin">#F7FAFA</color>
+    <color name="ic_launcher_background">#06243F</color>
+    <color name="acilis_zemin">#06243F</color>
     <color name="zemin_acik">#FFFFFF</color>
     <color name="zemin_gece">#071726</color>
 </resources>

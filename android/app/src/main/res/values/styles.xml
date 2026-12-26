@@ -18,6 +18,9 @@
 
 
     <!-- ZeminPlugin: uygulamadaki açık ve gece görünümünde çubukların arkası -->
+    <style name="ZeminAcilis">
+        <item name="android:windowBackground">@color/acilis_zemin</item>
+    </style>
     <style name="ZeminAcik">
         <item name="android:windowBackground">@color/zemin_acik</item>
     </style>
@@ -28,5 +31,7 @@
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/acilis_zemin</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/acilis_simge</item>
+        <!-- Bu olmadan installSplashScreen sonrası AppCompat "Theme.AppCompat gerekli" diye çöker -->
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>
 </resources>
