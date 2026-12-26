@@ -13,7 +13,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ZeminPlugin.hazir = false;
-        long son = SystemClock.uptimeMillis() + 4000; // sayfa haber veremezse açılış ekranı takılı kalmaz
+        long son = SystemClock.uptimeMillis() + 6000; // sayfa haber veremezse açılış ekranı takılı kalmaz
         SplashScreen acilis = SplashScreen.installSplashScreen(this);
         registerPlugin(AvWidgetPlugin.class);
         registerPlugin(ZeminPlugin.class);
